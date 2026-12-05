@@ -122,6 +122,44 @@ let cachedState = null;
 let apiAvailable = null;
 let syncChannel = null;
 
+// Private closure-scoped RAM credentials (populated ONLY while Seller Vault is unlocked)
+let _runtimeGhToken = "";
+let _runtimeApiToken = "";
+
+export function setRuntimeAdminSession({ ghToken, apiToken } = {}) {
+  if (typeof ghToken === "string") _runtimeGhToken = ghToken.trim();
+  if (typeof apiToken === "string") _runtimeApiToken = apiToken.trim();
+}
+
+export function clearRuntimeAdminSession() {
+  _runtimeGhToken = "";
+  _runtimeApiToken = "";
+  if (cachedState && Array.isArray(cachedState.orders)) {
+    const clean = { ...cachedState };
+    delete clean.orders;
+    cachedState = clean;
+  }
+}
+
+export function escapeHtml(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&#39;");
+}
+
+export function sanitizeUrl(url, fallback = "#") {
+  const raw = String(url ?? "").trim();
+  if (!raw) return fallback;
+  if (/^(javascript|vbscript|file):/i.test(raw)) return fallback;
+  if (/^data:/i.test(raw) && !/^data:image\/(png|jpe?g|webp|gif|svg\+xml);/i.test(raw)) {
+    return fallback;
+  }
+  return raw;
+}
+
 try {
   if (typeof BroadcastChannel !== "undefined") {
     syncChannel = new BroadcastChannel(CHANNEL_NAME);
@@ -168,7 +206,7 @@ function notifyBroadcast(type = "state-updated") {
 
 function getBrowserGitHubConfig(stateObj) {
   try {
-    const token = (localStorage.getItem("af_gh_token") || "").trim();
+    const token = _runtimeGhToken;
     const repo = (
       stateObj?.settings?.githubRepo ||
       localStorage.getItem("af_gh_repo") ||
@@ -181,17 +219,25 @@ function getBrowserGitHubConfig(stateObj) {
   }
 }
 
+function stripSensitiveStoreInfo(storeInfo) {
+  const clean = { ...(storeInfo || {}) };
+  // Never publish legacy unsalted SHA-256 hashes in public-catalog.json
+  delete clean.adminPasswordHash;
+  delete clean.adminPasswordUpdatedAt;
+  return clean;
+}
+
 export async function syncPublicCatalogToGitHub(
   stateObj,
   commitMessage = "Update Azeem Fashion catalog & theme from Seller Dashboard"
 ) {
   const { token, repo, branch } = getBrowserGitHubConfig(stateObj);
-  if (!token || !repo.includes("/")) return false;
+  if (!token || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) return false;
 
   const publicPayload = {
     version: 2,
     updatedAt: new Date().toISOString(),
-    storeInfo: stateObj.storeInfo,
+    storeInfo: stripSensitiveStoreInfo(stateObj.storeInfo),
     theme: stateObj.theme,
     collections: stateObj.collections,
     trouserVariants: stateObj.trouserVariants,
@@ -246,11 +292,16 @@ export async function loadStoreState({ includeOrders = false, forceRefresh = fal
 
   // 1. Try Live Backend API first (only when NOT on static *.github.io hosting to avoid 404 console logs)
   if (!isStaticGithubPagesHost()) {
-    const endpoint = includeOrders ? "./api/admin/state" : "./api/state";
+    const useAdminEndpoint = Boolean(includeOrders && _runtimeApiToken);
+    const endpoint = useAdminEndpoint ? "./api/admin/state" : "./api/state";
+    const reqHeaders = { Accept: "application/json" };
+    if (useAdminEndpoint && _runtimeApiToken) {
+      reqHeaders.Authorization = `Bearer ${_runtimeApiToken}`;
+    }
     try {
       const res = await fetch(endpoint, {
         method: "GET",
-        headers: { Accept: "application/json" },
+        headers: reqHeaders,
         cache: "no-store",
       });
       if (res.ok) {
@@ -361,9 +412,13 @@ export function isLiveApiConnected() {
 }
 
 async function apiRequest(path, method, body) {
+  const headers = { "Content-Type": "application/json", Accept: "application/json" };
+  if (_runtimeApiToken) {
+    headers.Authorization = `Bearer ${_runtimeApiToken}`;
+  }
   const res = await fetch(path, {
     method,
-    headers: { "Content-Type": "application/json", Accept: "application/json" },
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   if (!res.ok) {
@@ -1372,9 +1427,10 @@ export function applyThemeToDocument(theme = DEFAULT_THEME, doc = document) {
 // ==========================================================================
 // REAL-TIME SUBSCRIPTION (SSE + BroadcastChannel + Storage + Shopify Preview Bridge)
 // ==========================================================================
-export function subscribeToLiveUpdates(onChange) {
+export function subscribeToLiveUpdates(onChange, { includeOrders = false } = {}) {
   const trigger = async () => {
-    const fresh = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    const wantOrders = Boolean(includeOrders && (_runtimeApiToken || isStaticGithubPagesHost()));
+    const fresh = await loadStoreState({ includeOrders: wantOrders, forceRefresh: true });
     onChange(fresh);
   };
 
@@ -1386,8 +1442,9 @@ export function subscribeToLiveUpdates(onChange) {
     if (e.key === LOCAL_DB_KEY) trigger();
   });
 
-  // Instant 0ms Shopify Theme Customizer iframe preview bridge
+  // Strict Same-Origin Shopify Theme Customizer iframe preview bridge
   const msgHandler = (e) => {
+    if (e.origin !== window.location.origin) return;
     if (e?.data && e.data.type === "AF_LIVE_THEME_PREVIEW" && e.data.state) {
       onChange(e.data.state);
     }

@@ -2762,3 +2762,10 @@ body.admin-dark .sh-preview-stage {
     font-size: 0.75rem;
   }
 }
+
+.shopify-global-bar[hidden],
+.seller-shell[hidden],
+.seller-mobile-nav[hidden],
+[hidden] {
+  display: none !important;
+}

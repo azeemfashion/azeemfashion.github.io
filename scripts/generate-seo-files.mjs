@@ -485,7 +485,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=22"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=23"></script>`
   );
 
   const html = `<!DOCTYPE html>
@@ -499,6 +499,11 @@ for (const col of COLLECTIONS) {
     <meta name="keywords" content="${escHtml(kw)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+    />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
     <meta name="geo.placename" content="Gulistan-e-Johar, Karachi, Sindh, Pakistan" />
@@ -536,7 +541,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=22" />
+    <link rel="stylesheet" href="./css/styles.css?v=23" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -667,7 +672,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=22"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=23"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -699,6 +704,11 @@ for (const prod of PRODUCTS) {
     <meta name="keywords" content="${escHtml(kw)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+    />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
     <meta name="geo.placename" content="Gulistan-e-Johar, Karachi, Sindh, Pakistan" />
@@ -728,7 +738,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=22" />
+    <link rel="stylesheet" href="./css/styles.css?v=23" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1011,6 +1021,11 @@ const newIndexHead = `<head>
     <meta name="author" content="Azeem Fashion Karachi" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+        <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+    />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
     <meta name="geo.placename" content="Gulistan-e-Johar, Karachi, Sindh, Pakistan" />
@@ -1053,10 +1068,10 @@ const newIndexHead = `<head>
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=22" />
+    <link rel="modulepreload" href="./js/app.js?v=23" />
     <link rel="modulepreload" href="./js/catalog.js" />
-    <link rel="modulepreload" href="./js/store-service.js?v=22" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=22" />
+    <link rel="modulepreload" href="./js/store-service.js?v=23" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=23" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1073,7 +1088,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=22" />
+    <link rel="stylesheet" href="./css/styles.css?v=23" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1142,7 +1157,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=22"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=23"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

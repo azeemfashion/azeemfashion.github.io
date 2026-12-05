@@ -1,9 +1,10 @@
-// Azeem Fashion — Full-Stack Storefront, Seller Dashboard API & Live Sync Server
-// Binds to 0.0.0.0:3000 (accepts all preview hosts/origins & iframe embedding)
+// Azeem Fashion — Hardened Zero-Trust Storefront, Seller Dashboard API & Live Sync Server
+// Binds to 0.0.0.0:3000 (accepts preview hosts/origins & iframe embedding safely)
 
 import http from "node:http";
 import fs from "node:fs";
 import path from "node:path";
+import crypto from "node:crypto";
 import { execFile } from "node:child_process";
 import { promisify } from "node:util";
 import { fileURLToPath } from "node:url";
@@ -28,6 +29,152 @@ const UPLOADS_DIR = path.join(__dirname, "images", "uploads");
 
 fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
+
+// ============================================================================
+// CRYPTOGRAPHIC AUTH & BRUTE-FORCE RATE LIMITER
+// ============================================================================
+const PBKDF2_ITERATIONS = 210000;
+const DEFAULT_SALT_HEX = "a94f71c83e12d05b98e47a11c3609f2d";
+const DEFAULT_HASH_HEX = "f75b4e4e6db7e230835c553f9934bfdfdeb4a08af33651f844f6e30a598a7fa9";
+
+const adminSessions = new Map(); // token -> { createdAt, lastSeenAt, ip }
+const loginAttemptsByIp = new Map(); // ip -> { fails, lockedUntil }
+const orderRateByIp = new Map(); // ip -> number[]
+
+const SESSION_IDLE_MS = 30 * 60 * 1000; // 30 min idle
+const SESSION_MAX_MS = 8 * 60 * 60 * 1000; // 8 hours max
+
+const CSP_HEADER = [
+  "default-src 'self'",
+  "script-src 'self' 'unsafe-inline'",
+  "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
+  "font-src 'self' https://fonts.gstatic.com data:",
+  "img-src 'self' data: blob: https:",
+  "connect-src 'self' https://api.github.com",
+  "frame-src 'self' https://www.google.com https://maps.google.com",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "form-action 'self' https://wa.me https://api.whatsapp.com",
+].join("; ");
+
+const BASE_SECURITY_HEADERS = {
+  "X-Content-Type-Options": "nosniff",
+  "Referrer-Policy": "strict-origin-when-cross-origin",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
+  "Cross-Origin-Opener-Policy": "same-origin-allow-popups",
+  "Content-Security-Policy": CSP_HEADER,
+};
+
+function getClientIp(req) {
+  const xff = String(req.headers["x-forwarded-for"] || "")
+    .split(",")[0]
+    .trim();
+  return xff || req.socket?.remoteAddress || "unknown";
+}
+
+function timingSafeHexEqual(hexA, hexB) {
+  try {
+    const a = Buffer.from(String(hexA || ""), "hex");
+    const b = Buffer.from(String(hexB || ""), "hex");
+    if (a.length === 0 || a.length !== b.length) return false;
+    return crypto.timingSafeEqual(a, b);
+  } catch (_) {
+    return false;
+  }
+}
+
+function derivePbkdf2HexNode(secret, saltHex, iterations = PBKDF2_ITERATIONS) {
+  return crypto
+    .pbkdf2Sync(String(secret || ""), Buffer.from(saltHex, "hex"), iterations, 32, "sha256")
+    .toString("hex");
+}
+
+function sanitizeText(val, maxLen = 400) {
+  return String(val ?? "")
+    .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F<>]/g, "")
+    .trim()
+    .slice(0, maxLen);
+}
+
+function stripPublicStoreInfo(storeInfo) {
+  const clean = { ...(storeInfo || {}) };
+  delete clean.adminPasswordHash;
+  delete clean.adminPasswordUpdatedAt;
+  return clean;
+}
+
+function hasValidImageMagicBytes(buf) {
+  if (!Buffer.isBuffer(buf) || buf.length < 12) return null;
+  // JPEG: FF D8 FF
+  if (buf[0] === 0xff && buf[1] === 0xd8 && buf[2] === 0xff) return "jpg";
+  // PNG: 89 50 4E 47 0D 0A 1A 0A
+  if (
+    buf[0] === 0x89 &&
+    buf[1] === 0x50 &&
+    buf[2] === 0x4e &&
+    buf[3] === 0x47 &&
+    buf[4] === 0x0d &&
+    buf[5] === 0x0a &&
+    buf[6] === 0x1a &&
+    buf[7] === 0x0a
+  ) {
+    return "png";
+  }
+  // WebP: RIFF....WEBP
+  if (
+    buf.slice(0, 4).toString("ascii") === "RIFF" &&
+    buf.slice(8, 12).toString("ascii") === "WEBP"
+  ) {
+    return "webp";
+  }
+  return null;
+}
+
+function isAdminAuthenticated(req) {
+  const auth = String(req.headers.authorization || "");
+  if (!auth.startsWith("Bearer ")) return false;
+  const token = auth.slice(7).trim();
+  if (!token || token.length < 48) return false;
+  const sess = adminSessions.get(token);
+  if (!sess) return false;
+  const now = Date.now();
+  if (now - sess.lastSeenAt > SESSION_IDLE_MS || now - sess.createdAt > SESSION_MAX_MS) {
+    adminSessions.delete(token);
+    return false;
+  }
+  sess.lastSeenAt = now;
+  return true;
+}
+
+function buildCorsHeaders(req, allowAuth = false) {
+  const origin = String(req.headers.origin || "");
+  const host = String(req.headers.host || "");
+  let allowedOrigin = "";
+  if (origin) {
+    try {
+      const u = new URL(origin);
+      if (
+        u.host === host ||
+        u.hostname === "localhost" ||
+        u.hostname === "127.0.0.1" ||
+        u.hostname === "azeemfashion.github.io" ||
+        u.hostname.endsWith(".e2b.app")
+      ) {
+        allowedOrigin = origin;
+      }
+    } catch (_) {}
+  }
+  const headers = { ...BASE_SECURITY_HEADERS };
+  if (allowedOrigin) {
+    headers["Access-Control-Allow-Origin"] = allowedOrigin;
+    headers["Vary"] = "Origin";
+    headers["Access-Control-Allow-Methods"] = "GET, POST, PUT, DELETE, OPTIONS";
+    headers["Access-Control-Allow-Headers"] = allowAuth
+      ? "Content-Type, Accept, Authorization"
+      : "Content-Type, Accept";
+  }
+  return headers;
+}
 
 function buildInitialDb() {
   return {
@@ -119,9 +266,19 @@ function buildInitialDb() {
         trackingNote: "",
       },
     ],
+    adminSecurity: {
+      v: 2,
+      alg: "PBKDF2-SHA256",
+      iter: PBKDF2_ITERATIONS,
+      pwSalt: DEFAULT_SALT_HEX,
+      pwHash: DEFAULT_HASH_HEX,
+      twoFactorEnabled: false,
+      pinSalt: "",
+      pinHash: "",
+      updatedAt: 0,
+    },
     settings: {
-      pinEnabled: false,
-      sellerPin: "1234",
+      pinEnabled: true,
       orderCounter: 1002,
       githubRepo: "azeemfashion/azeemfashion.github.io",
       githubBranch: "main",
@@ -133,12 +290,11 @@ let db = null;
 
 function persistDb() {
   db.updatedAt = new Date().toISOString();
-  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), "utf8");
-  // Also write public snapshot (without private customer addresses) for GitHub Pages static sync
+  fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), { encoding: "utf8", mode: 0o600 });
   const publicSnapshot = {
     version: db.version,
     updatedAt: db.updatedAt,
-    storeInfo: db.storeInfo,
+    storeInfo: stripPublicStoreInfo(db.storeInfo),
     theme: db.theme,
     collections: db.collections,
     trouserVariants: db.trouserVariants,
@@ -155,10 +311,16 @@ function loadDb() {
       db = {
         ...defaults,
         ...parsed,
-        storeInfo: { ...defaults.storeInfo, ...(parsed.storeInfo || {}), domain: parsed.storeInfo?.domain || "azeemfashions.com" },
+        storeInfo: stripPublicStoreInfo({
+          ...defaults.storeInfo,
+          ...(parsed.storeInfo || {}),
+          domain: parsed.storeInfo?.domain || "azeemfashions.com",
+        }),
         theme: { ...defaults.theme, ...(parsed.theme || {}) },
+        adminSecurity: { ...defaults.adminSecurity, ...(parsed.adminSecurity || {}) },
         settings: { ...defaults.settings, ...(parsed.settings || {}) },
       };
+      delete db.settings.sellerPin;
       persistDb();
       return;
     } catch (err) {
@@ -171,7 +333,6 @@ function loadDb() {
 
 loadDb();
 
-// SSE Connected Clients for Instant Real-Time Sync
 const sseClients = new Set();
 
 function broadcastUpdate(reason = "updated") {
@@ -189,7 +350,7 @@ function getPublicState() {
   return {
     version: db.version,
     updatedAt: db.updatedAt,
-    storeInfo: db.storeInfo,
+    storeInfo: stripPublicStoreInfo(db.storeInfo),
     theme: db.theme,
     collections: db.collections,
     trouserVariants: db.trouserVariants,
@@ -197,19 +358,32 @@ function getPublicState() {
   };
 }
 
-function sendJson(res, status, data) {
+function getSanitizedAdminState() {
+  return {
+    ...db,
+    storeInfo: stripPublicStoreInfo(db.storeInfo),
+  };
+}
+
+function sendJson(req, res, status, data, allowAuth = true) {
   const body = JSON.stringify(data);
   res.writeHead(status, {
+    ...buildCorsHeaders(req, allowAuth),
     "Content-Type": "application/json; charset=utf-8",
     "Cache-Control": "no-store",
-    "Access-Control-Allow-Origin": "*",
-    "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-    "Access-Control-Allow-Headers": "Content-Type, Accept",
   });
   res.end(body);
 }
 
-function readJsonBody(req, maxBytes = 15 * 1024 * 1024) {
+function requireAdminAuth(req, res) {
+  if (!isAdminAuthenticated(req)) {
+    sendJson(req, res, 401, { error: "Unauthorized — valid Seller session required." });
+    return false;
+  }
+  return true;
+}
+
+function readJsonBody(req, maxBytes = 8 * 1024 * 1024) {
   return new Promise((resolve, reject) => {
     const chunks = [];
     let total = 0;
@@ -226,7 +400,7 @@ function readJsonBody(req, maxBytes = 15 * 1024 * 1024) {
       try {
         const raw = Buffer.concat(chunks).toString("utf8");
         resolve(raw ? JSON.parse(raw) : {});
-      } catch (err) {
+      } catch (_) {
         reject(new Error("Invalid JSON body"));
       }
     });
@@ -252,6 +426,24 @@ const MIME_TYPES = {
   ".webmanifest": "application/manifest+json; charset=utf-8",
 };
 
+// Block direct HTTP access to server internals, private DB, scripts & dotfiles
+function isBlockedStaticPath(relPath) {
+  const norm = relPath.replace(/\\/g, "/").toLowerCase();
+  if (norm.split("/").some((seg) => seg.startsWith(".") && seg !== ".nojekyll")) return true;
+  if (
+    norm === "/server.js" ||
+    norm === "/seller-gateway.js" ||
+    norm === "/package.json" ||
+    norm === "/package-lock.json" ||
+    norm === "/vercel.json" ||
+    norm.startsWith("/scripts/") ||
+    (norm.startsWith("/data/") && norm !== "/data/public-catalog.json")
+  ) {
+    return true;
+  }
+  return false;
+}
+
 function listAllStoreImages() {
   const results = [];
   const mainImgDir = path.join(__dirname, "images");
@@ -275,11 +467,7 @@ function listAllStoreImages() {
 const server = http.createServer(async (req, res) => {
   try {
     if (req.method === "OPTIONS") {
-      res.writeHead(204, {
-        "Access-Control-Allow-Origin": "*",
-        "Access-Control-Allow-Methods": "GET, POST, PUT, DELETE, OPTIONS",
-        "Access-Control-Allow-Headers": "Content-Type, Accept",
-      });
+      res.writeHead(204, buildCorsHeaders(req, true));
       res.end();
       return;
     }
@@ -288,14 +476,116 @@ const server = http.createServer(async (req, res) => {
     const pathname = decodeURIComponent(urlObj.pathname);
 
     // ========================================================================
-    // SSE LIVE STREAM
+    // ADMIN AUTHENTICATION ENDPOINTS (PBKDF2-SHA256 210k + RATE LIMIT)
+    // ========================================================================
+    if (pathname === "/api/auth/meta" && req.method === "GET") {
+      sendJson(req, res, 200, {
+        twoFactorEnabled: Boolean(db.adminSecurity?.twoFactorEnabled),
+      });
+      return;
+    }
+
+    if (pathname === "/api/auth/login" && req.method === "POST") {
+      const ip = getClientIp(req);
+      const now = Date.now();
+      const guard = loginAttemptsByIp.get(ip) || { fails: 0, lockedUntil: 0 };
+      if (guard.lockedUntil > now) {
+        const waitSec = Math.ceil((guard.lockedUntil - now) / 1000);
+        sendJson(req, res, 429, {
+          error: `Too many failed attempts. Locked for ${waitSec}s.`,
+          remainingSec: waitSec,
+        });
+        return;
+      }
+
+      const body = await readJsonBody(req, 16 * 1024);
+      const pw = String(body.password || "").trim();
+      const pin = String(body.twoFactorPin || "").trim();
+      const sec = db.adminSecurity || buildInitialDb().adminSecurity;
+
+      const candidateHash = derivePbkdf2HexNode(pw, sec.pwSalt, Number(sec.iter) || PBKDF2_ITERATIONS);
+      const pwOk = timingSafeHexEqual(candidateHash, sec.pwHash);
+
+      let pinOk = true;
+      if (pwOk && sec.twoFactorEnabled && sec.pinSalt && sec.pinHash) {
+        if (!pin) {
+          sendJson(req, res, 401, { needsTwoFactor: true, error: "2-Step Security PIN required." });
+          return;
+        }
+        const pinCandidate = derivePbkdf2HexNode(pin, sec.pinSalt, Number(sec.iter) || PBKDF2_ITERATIONS);
+        pinOk = timingSafeHexEqual(pinCandidate, sec.pinHash);
+      }
+
+      if (!pwOk || !pinOk) {
+        guard.fails += 1;
+        if (guard.fails >= 10) guard.lockedUntil = now + 15 * 60 * 1000;
+        else if (guard.fails >= 8) guard.lockedUntil = now + 5 * 60 * 1000;
+        else if (guard.fails >= 5) guard.lockedUntil = now + 60 * 1000;
+        loginAttemptsByIp.set(ip, guard);
+        sendJson(req, res, 401, { error: "Invalid credentials." });
+        return;
+      }
+
+      loginAttemptsByIp.delete(ip);
+      const sessionToken = crypto.randomBytes(32).toString("hex");
+      adminSessions.set(sessionToken, { createdAt: now, lastSeenAt: now, ip });
+      sendJson(req, res, 200, {
+        ok: true,
+        sessionToken,
+        adminSecurity: {
+          v: sec.v,
+          alg: sec.alg,
+          iter: sec.iter,
+          pwSalt: sec.pwSalt,
+          pwHash: sec.pwHash,
+          twoFactorEnabled: Boolean(sec.twoFactorEnabled),
+          pinSalt: sec.pinSalt || "",
+          pinHash: sec.pinHash || "",
+          updatedAt: sec.updatedAt || 0,
+        },
+      });
+      return;
+    }
+
+    if (pathname === "/api/auth/logout" && req.method === "POST") {
+      const auth = String(req.headers.authorization || "");
+      if (auth.startsWith("Bearer ")) {
+        adminSessions.delete(auth.slice(7).trim());
+      }
+      sendJson(req, res, 200, { ok: true });
+      return;
+    }
+
+    if (pathname === "/api/auth/sync-vault" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req, 32 * 1024);
+      if (body.vaultRecord && body.vaultRecord.pwSalt && body.vaultRecord.pwHash) {
+        db.adminSecurity = {
+          v: 2,
+          alg: "PBKDF2-SHA256",
+          iter: Number(body.vaultRecord.iter) || PBKDF2_ITERATIONS,
+          pwSalt: sanitizeText(body.vaultRecord.pwSalt, 128),
+          pwHash: sanitizeText(body.vaultRecord.pwHash, 128),
+          twoFactorEnabled: Boolean(body.vaultRecord.twoFactorEnabled),
+          pinSalt: sanitizeText(body.vaultRecord.pinSalt || "", 128),
+          pinHash: sanitizeText(body.vaultRecord.pinHash || "", 128),
+          updatedAt: Number(body.vaultRecord.updatedAt) || Date.now(),
+        };
+        persistDb();
+      }
+      sendJson(req, res, 200, { ok: true });
+      return;
+    }
+
+    // ========================================================================
+    // SSE LIVE STREAM (Public event ping only — contains zero sensitive data)
     // ========================================================================
     if (pathname === "/api/events" && req.method === "GET") {
       res.writeHead(200, {
+        ...buildCorsHeaders(req, false),
         "Content-Type": "text/event-stream",
         "Cache-Control": "no-cache, no-transform",
         Connection: "keep-alive",
-        "Access-Control-Allow-Origin": "*",
       });
       res.write(`event: connected\ndata: {"ok":true}\n\n`);
       sseClients.add(res);
@@ -304,213 +594,68 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ========================================================================
-    // REST API ENDPOINTS
+    // PUBLIC READ / CUSTOMER ORDER ENDPOINTS
     // ========================================================================
     if (pathname === "/api/state" && req.method === "GET") {
-      sendJson(res, 200, getPublicState());
+      sendJson(req, res, 200, getPublicState(), false);
       return;
     }
 
-    if (pathname === "/api/admin/state" && req.method === "GET") {
-      sendJson(res, 200, db);
-      return;
-    }
-
-    if (pathname === "/api/images" && req.method === "GET") {
-      sendJson(res, 200, { images: listAllStoreImages() });
-      return;
-    }
-
-    // Add Product
-    if (pathname === "/api/products" && req.method === "POST") {
-      const body = await readJsonBody(req);
-      let id = String(body.id || "").trim();
-      if (!id) {
-        id = `AF-NEW-${Date.now().toString().slice(-4)}`;
-      }
-      const col = db.collections.find((c) => c.id === body.collectionId);
-      const newProduct = {
-        id,
-        collectionId: body.collectionId || db.collections[0]?.id || "ladies-kurti",
-        collectionName: col ? col.name : body.collectionName || "Ladies Kurti",
-        title: String(body.title || "New Designer Outfit").trim(),
-        price: Number(body.price) || 0,
-        comparePrice: body.comparePrice ? Number(body.comparePrice) : null,
-        craft: body.craft || "embroidered",
-        craftLabel: body.craftLabel || "Luxury Stitch & Finish",
-        fabric: body.fabric || "Premium Fabric",
-        image: body.image || "./images/kurti-ivory-gold.jpg",
-        sizes: Array.isArray(body.sizes) && body.sizes.length ? body.sizes : ["S", "M", "L", "XL"],
-        colors:
-          Array.isArray(body.colors) && body.colors.length
-            ? body.colors
-            : [{ name: "Signature Gold", hex: "#D4AF37" }],
-        isStorePhoto: Boolean(body.isStorePhoto),
-        featured: Boolean(body.featured),
-        inStock: body.inStock !== false,
-        stockQty: Number(body.stockQty ?? 15),
-        badge: body.badge || "New Arrival",
-        description: body.description || "Available at Azeem Fashion, Basera Shopping Mall Karachi & online.",
-      };
-
-      const existingIdx = db.products.findIndex((p) => p.id === newProduct.id);
-      if (existingIdx >= 0) {
-        db.products[existingIdx] = newProduct;
-      } else {
-        db.products.unshift(newProduct);
-      }
-      persistDb();
-      broadcastUpdate("product-created");
-      sendJson(res, 200, { ok: true, product: newProduct, state: db });
-      return;
-    }
-
-    // Update / Delete Product
-    if (pathname.startsWith("/api/products/")) {
-      const prodId = pathname.slice("/api/products/".length);
-      if (req.method === "PUT") {
-        const body = await readJsonBody(req);
-        const idx = db.products.findIndex((p) => p.id === prodId);
-        const col = db.collections.find((c) => c.id === body.collectionId);
-        const updated = {
-          ...(idx >= 0 ? db.products[idx] : {}),
-          ...body,
-          id: prodId,
-          collectionName: col ? col.name : body.collectionName || db.products[idx]?.collectionName,
-          price: Number(body.price ?? db.products[idx]?.price ?? 0),
-          comparePrice:
-            body.comparePrice === "" || body.comparePrice === null
-              ? null
-              : Number(body.comparePrice ?? db.products[idx]?.comparePrice ?? 0) || null,
-        };
-        if (idx >= 0) {
-          db.products[idx] = updated;
-        } else {
-          db.products.unshift(updated);
-        }
-        // Sync trouser studio variant price/image if matching trouser product edited
-        db.trouserVariants.forEach((tv) => {
-          if (tv.productId === prodId) {
-            tv.price = updated.price;
-            if (updated.image) tv.image = updated.image;
-          }
-        });
-        persistDb();
-        broadcastUpdate("product-updated");
-        sendJson(res, 200, { ok: true, product: updated, state: db });
-        return;
-      }
-
-      if (req.method === "DELETE") {
-        db.products = db.products.filter((p) => p.id !== prodId);
-        persistDb();
-        broadcastUpdate("product-deleted");
-        sendJson(res, 200, { ok: true, state: db });
-        return;
-      }
-    }
-
-    // Collections CRUD
-    if (pathname === "/api/collections" && req.method === "POST") {
-      const body = await readJsonBody(req);
-      const id =
-        body.id ||
-        String(body.name || "collection")
-          .toLowerCase()
-          .replace(/[^a-z0-9]+/g, "-")
-          .replace(/(^-|-$)/g, "");
-      const colObj = {
-        id,
-        name: body.name || "New Collection",
-        urduHint: body.urduHint || "نئی کلیکشن",
-        shortDesc: body.shortDesc || "Curated luxury designs by Azeem Fashion",
-        cover: body.cover || "./images/farshi-black-gold.jpg",
-        badge: body.badge || "Featured",
-        searchTerms: body.searchTerms || body.name || "",
-      };
-      db.collections.push(colObj);
-      persistDb();
-      broadcastUpdate("collection-added");
-      sendJson(res, 200, { ok: true, collection: colObj, state: db });
-      return;
-    }
-
-    if (pathname.startsWith("/api/collections/")) {
-      const colId = pathname.slice("/api/collections/".length);
-      if (req.method === "PUT") {
-        const body = await readJsonBody(req);
-        const idx = db.collections.findIndex((c) => c.id === colId);
-        const updatedCol = { ...(idx >= 0 ? db.collections[idx] : { id: colId }), ...body, id: colId };
-        if (idx >= 0) db.collections[idx] = updatedCol;
-        else db.collections.push(updatedCol);
-        db.products.forEach((p) => {
-          if (p.collectionId === colId) p.collectionName = updatedCol.name;
-        });
-        persistDb();
-        broadcastUpdate("collection-updated");
-        sendJson(res, 200, { ok: true, collection: updatedCol, state: db });
-        return;
-      }
-
-      if (req.method === "DELETE") {
-        db.collections = db.collections.filter((c) => c.id !== colId);
-        persistDb();
-        broadcastUpdate("collection-deleted");
-        sendJson(res, 200, { ok: true, state: db });
-        return;
-      }
-    }
-
-    // Theme, Store Info & Settings Update
-    if (pathname === "/api/theme" && req.method === "PUT") {
-      const body = await readJsonBody(req);
-      if (body.theme) {
-        db.theme = { ...db.theme, ...body.theme };
-      }
-      if (body.storeInfo) {
-        db.storeInfo = { ...db.storeInfo, ...body.storeInfo };
-      }
-      if (body.settings) {
-        db.settings = { ...db.settings, ...body.settings };
-      }
-      persistDb();
-      broadcastUpdate("theme-updated");
-      sendJson(res, 200, { ok: true, state: db });
-      return;
-    }
-
-    // Image Upload
-    if (pathname === "/api/upload" && req.method === "POST") {
-      const body = await readJsonBody(req);
-      const dataUrl = String(body.dataUrl || "");
-      const match = dataUrl.match(/^data:image\/(png|jpe?g|webp);base64,(.+)$/i);
-      if (!match) {
-        sendJson(res, 400, { error: "Invalid image data URL" });
-        return;
-      }
-      const ext = match[1].toLowerCase() === "png" ? "png" : match[1].toLowerCase() === "webp" ? "webp" : "jpg";
-      const safeBase = String(body.filename || "outfit")
-        .replace(/\.[^.]+$/, "")
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .slice(0, 32);
-      const finalName = `${safeBase || "item"}-${Date.now()}.${ext}`;
-      const filePath = path.join(UPLOADS_DIR, finalName);
-      fs.writeFileSync(filePath, Buffer.from(match[2], "base64"));
-      sendJson(res, 200, { ok: true, url: `./images/uploads/${finalName}` });
-      return;
-    }
-
-    // Create Order (Customer Storefront OR Seller Manual Order)
+    // Create Order (Customer Storefront COD OR Authenticated Seller Manual Order)
     if (pathname === "/api/orders" && req.method === "POST") {
-      const body = await readJsonBody(req);
+      const isAdmin = isAdminAuthenticated(req);
+      if (!isAdmin) {
+        const ip = getClientIp(req);
+        const now = Date.now();
+        const recent = (orderRateByIp.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
+        if (recent.length >= 12) {
+          sendJson(req, res, 429, { error: "Order rate limit reached. Please try again shortly." }, false);
+          return;
+        }
+        recent.push(now);
+        orderRateByIp.set(ip, recent);
+      }
+
+      const body = await readJsonBody(req, 128 * 1024);
+      const rawItems = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
+      const sanitizedItems = rawItems.map((it) => {
+        const prodId = sanitizeText(it.id, 64);
+        const catalogMatch = db.products.find((p) => p.id === prodId);
+        const unitPrice = !isAdmin && catalogMatch
+          ? Math.max(0, Number(catalogMatch.price) || 0)
+          : Math.max(0, Number(it.price) || 0);
+        const qty = Math.min(50, Math.max(1, Math.floor(Number(it.qty) || 1)));
+        return {
+          id: prodId,
+          title: sanitizeText(catalogMatch?.title || it.title || "Item", 180),
+          collectionName: sanitizeText(catalogMatch?.collectionName || it.collectionName || "", 120),
+          craftLabel: sanitizeText(it.craftLabel || catalogMatch?.craftLabel || "", 120),
+          size: sanitizeText(it.size || "M", 16),
+          color: sanitizeText(it.color || "", 60),
+          qty,
+          price: unitPrice,
+          image: sanitizeText(catalogMatch?.image || it.image || "", 260),
+        };
+      });
+
+      const computedSubtotal = sanitizedItems.reduce((s, it) => s + it.price * it.qty, 0);
+      const cityClean = sanitizeText(body.customer?.city || "Karachi", 80);
+      const payClean = sanitizeText(body.customer?.paymentMethod || "Cash on Delivery (COD)", 80);
+      const freeMin = Number(db.storeInfo?.freeDeliveryThreshold ?? 8000);
+      const computedDelivery =
+        payClean.toLowerCase().includes("pickup") || (freeMin > 0 && computedSubtotal >= freeMin)
+          ? 0
+          : cityClean.toLowerCase() === "karachi"
+          ? Number(db.storeInfo?.deliveryKarachi ?? 250)
+          : Number(db.storeInfo?.deliveryNationwide ?? 350);
+
       const nextNum = Number(db.settings?.orderCounter || 1002) + 1;
       db.settings.orderCounter = nextNum;
       const orderObj = {
         orderId: `AF-${nextNum}`,
         createdAt: new Date().toISOString(),
         createdAtPKT:
-          body.createdAtPKT ||
+          sanitizeText(body.createdAtPKT, 60) ||
           new Date().toLocaleString("en-GB", {
             timeZone: "Asia/Karachi",
             day: "2-digit",
@@ -520,48 +665,265 @@ const server = http.createServer(async (req, res) => {
             minute: "2-digit",
             hour12: true,
           }),
-        status: body.status || "New",
-        source: body.source || `Website (${db.storeInfo.domain || "azeemfashions.com"})`,
+        status: isAdmin ? sanitizeText(body.status || "New", 40) : "New",
+        source: sanitizeText(body.source || `Website (${db.storeInfo.domain || "azeemfashions.com"})`, 120),
         customer: {
-          name: body.customer?.name || "Customer",
-          phone: body.customer?.phone || "",
-          city: body.customer?.city || "Karachi",
-          address: body.customer?.address || "",
-          paymentMethod: body.customer?.paymentMethod || "Cash on Delivery (COD)",
-          notes: body.customer?.notes || "",
+          name: sanitizeText(body.customer?.name || "Customer", 120),
+          phone: sanitizeText(body.customer?.phone || "", 40),
+          city: cityClean,
+          address: sanitizeText(body.customer?.address || "", 400),
+          paymentMethod: payClean,
+          notes: sanitizeText(body.customer?.notes || "", 400),
         },
-        items: Array.isArray(body.items) ? body.items : [],
-        subtotal: Number(body.subtotal || 0),
-        deliveryFee: Number(body.deliveryFee || 0),
-        total: Number(body.total || 0),
-        trackingNote: body.trackingNote || "",
+        items: sanitizedItems,
+        subtotal: computedSubtotal,
+        deliveryFee: computedDelivery,
+        total: computedSubtotal + computedDelivery,
+        trackingNote: isAdmin ? sanitizeText(body.trackingNote || "", 200) : "",
       };
 
       db.orders.unshift(orderObj);
       persistDb();
       broadcastUpdate("new-order");
-      sendJson(res, 200, { ok: true, order: orderObj, state: db });
+      // Never return all private orders to unauthenticated public callers!
+      sendJson(
+        req,
+        res,
+        200,
+        isAdmin ? { ok: true, order: orderObj, state: getSanitizedAdminState() } : { ok: true, order: orderObj },
+        isAdmin
+      );
       return;
     }
 
-    // Update / Delete Order
+    // ========================================================================
+    // PROTECTED ADMIN REST API ENDPOINTS (REQUIRE VALID BEARER SESSION)
+    // ========================================================================
+    if (pathname === "/api/admin/state" && req.method === "GET") {
+      if (!requireAdminAuth(req, res)) return;
+      sendJson(req, res, 200, getSanitizedAdminState());
+      return;
+    }
+
+    if (pathname === "/api/images" && req.method === "GET") {
+      if (!requireAdminAuth(req, res)) return;
+      sendJson(req, res, 200, { images: listAllStoreImages() });
+      return;
+    }
+
+    if (pathname === "/api/products" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req);
+      let id = sanitizeText(body.id || "", 64);
+      if (!id) id = `AF-NEW-${Date.now().toString().slice(-4)}`;
+      const col = db.collections.find((c) => c.id === body.collectionId);
+      const newProduct = {
+        id,
+        collectionId: sanitizeText(body.collectionId || db.collections[0]?.id || "ladies-kurti", 64),
+        collectionName: col ? col.name : sanitizeText(body.collectionName || "Ladies Kurti", 120),
+        title: sanitizeText(body.title || "New Designer Outfit", 200),
+        price: Math.max(0, Number(body.price) || 0),
+        comparePrice: body.comparePrice ? Math.max(0, Number(body.comparePrice)) : null,
+        craft: sanitizeText(body.craft || "embroidered", 60),
+        craftLabel: sanitizeText(body.craftLabel || "Luxury Stitch & Finish", 140),
+        fabric: sanitizeText(body.fabric || "Premium Fabric", 140),
+        image: sanitizeText(body.image || "./images/kurti-ivory-gold.jpg", 300),
+        sizes: Array.isArray(body.sizes) && body.sizes.length ? body.sizes.slice(0, 10).map((s) => sanitizeText(s, 16)) : ["S", "M", "L", "XL"],
+        colors:
+          Array.isArray(body.colors) && body.colors.length
+            ? body.colors.slice(0, 12).map((c) => ({
+                name: sanitizeText(c?.name || "Classic", 48),
+                hex: /^#[0-9a-fA-F]{3,8}$/.test(String(c?.hex || "")) ? c.hex : "#D4AF37",
+              }))
+            : [{ name: "Signature Gold", hex: "#D4AF37" }],
+        isStorePhoto: Boolean(body.isStorePhoto),
+        featured: Boolean(body.featured),
+        inStock: body.inStock !== false,
+        stockQty: Math.max(0, Math.floor(Number(body.stockQty ?? 15))),
+        badge: sanitizeText(body.badge || "New Arrival", 48),
+        description: sanitizeText(
+          body.description || "Available at Azeem Fashion, Basera Shopping Mall Karachi & online.",
+          1200
+        ),
+      };
+
+      const existingIdx = db.products.findIndex((p) => p.id === newProduct.id);
+      if (existingIdx >= 0) db.products[existingIdx] = newProduct;
+      else db.products.unshift(newProduct);
+      persistDb();
+      broadcastUpdate("product-created");
+      sendJson(req, res, 200, { ok: true, product: newProduct, state: getSanitizedAdminState() });
+      return;
+    }
+
+    if (pathname.startsWith("/api/products/")) {
+      if (!requireAdminAuth(req, res)) return;
+      const prodId = sanitizeText(pathname.slice("/api/products/".length), 64);
+      if (req.method === "PUT") {
+        const body = await readJsonBody(req);
+        const idx = db.products.findIndex((p) => p.id === prodId);
+        const col = db.collections.find((c) => c.id === body.collectionId);
+        const updated = {
+          ...(idx >= 0 ? db.products[idx] : {}),
+          ...body,
+          id: prodId,
+          title: sanitizeText(body.title ?? db.products[idx]?.title ?? "Outfit", 200),
+          collectionName: col ? col.name : sanitizeText(body.collectionName || db.products[idx]?.collectionName || "", 120),
+          price: Math.max(0, Number(body.price ?? db.products[idx]?.price ?? 0)),
+          comparePrice:
+            body.comparePrice === "" || body.comparePrice === null
+              ? null
+              : Math.max(0, Number(body.comparePrice ?? db.products[idx]?.comparePrice ?? 0)) || null,
+        };
+        if (idx >= 0) db.products[idx] = updated;
+        else db.products.unshift(updated);
+        db.trouserVariants.forEach((tv) => {
+          if (tv.productId === prodId) {
+            tv.price = updated.price;
+            if (updated.image) tv.image = updated.image;
+          }
+        });
+        persistDb();
+        broadcastUpdate("product-updated");
+        sendJson(req, res, 200, { ok: true, product: updated, state: getSanitizedAdminState() });
+        return;
+      }
+
+      if (req.method === "DELETE") {
+        db.products = db.products.filter((p) => p.id !== prodId);
+        persistDb();
+        broadcastUpdate("product-deleted");
+        sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
+        return;
+      }
+    }
+
+    if (pathname === "/api/collections" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req);
+      const id =
+        sanitizeText(body.id || "", 64)
+          .toLowerCase()
+          .replace(/[^a-z0-9-]+/g, "") ||
+        String(body.name || "collection")
+          .toLowerCase()
+          .replace(/[^a-z0-9]+/g, "-")
+          .replace(/(^-|-$)/g, "");
+      const colObj = {
+        id,
+        name: sanitizeText(body.name || "New Collection", 120),
+        urduHint: sanitizeText(body.urduHint || "نئی کلیکشن", 120),
+        shortDesc: sanitizeText(body.shortDesc || "Curated luxury designs by Azeem Fashion", 240),
+        cover: sanitizeText(body.cover || "./images/farshi-black-gold.jpg", 300),
+        badge: sanitizeText(body.badge || "Featured", 48),
+        searchTerms: sanitizeText(body.searchTerms || body.name || "", 240),
+      };
+      db.collections.push(colObj);
+      persistDb();
+      broadcastUpdate("collection-added");
+      sendJson(req, res, 200, { ok: true, collection: colObj, state: getSanitizedAdminState() });
+      return;
+    }
+
+    if (pathname.startsWith("/api/collections/")) {
+      if (!requireAdminAuth(req, res)) return;
+      const colId = sanitizeText(pathname.slice("/api/collections/".length), 64);
+      if (req.method === "PUT") {
+        const body = await readJsonBody(req);
+        const idx = db.collections.findIndex((c) => c.id === colId);
+        const updatedCol = {
+          ...(idx >= 0 ? db.collections[idx] : { id: colId }),
+          ...body,
+          id: colId,
+          name: sanitizeText(body.name ?? db.collections[idx]?.name ?? "Collection", 120),
+        };
+        if (idx >= 0) db.collections[idx] = updatedCol;
+        else db.collections.push(updatedCol);
+        db.products.forEach((p) => {
+          if (p.collectionId === colId) p.collectionName = updatedCol.name;
+        });
+        persistDb();
+        broadcastUpdate("collection-updated");
+        sendJson(req, res, 200, { ok: true, collection: updatedCol, state: getSanitizedAdminState() });
+        return;
+      }
+
+      if (req.method === "DELETE") {
+        db.collections = db.collections.filter((c) => c.id !== colId);
+        persistDb();
+        broadcastUpdate("collection-deleted");
+        sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
+        return;
+      }
+    }
+
+    if (pathname === "/api/theme" && req.method === "PUT") {
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req);
+      if (body.theme && typeof body.theme === "object") {
+        db.theme = { ...db.theme, ...body.theme };
+      }
+      if (body.storeInfo && typeof body.storeInfo === "object") {
+        db.storeInfo = stripPublicStoreInfo({ ...db.storeInfo, ...body.storeInfo });
+      }
+      if (body.settings && typeof body.settings === "object") {
+        const nextSettings = { ...db.settings, ...body.settings };
+        delete nextSettings.sellerPin;
+        db.settings = nextSettings;
+      }
+      persistDb();
+      broadcastUpdate("theme-updated");
+      sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
+      return;
+    }
+
+    // Binary Magic-Byte Verified Image Upload
+    if (pathname === "/api/upload" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req);
+      const dataUrl = String(body.dataUrl || "");
+      const match = dataUrl.match(/^data:image\/(png|jpe?g|webp);base64,([A-Za-z0-9+/=\s]+)$/i);
+      if (!match) {
+        sendJson(req, res, 400, { error: "Invalid image data URL" });
+        return;
+      }
+      const rawBuf = Buffer.from(match[2], "base64");
+      const verifiedExt = hasValidImageMagicBytes(rawBuf);
+      if (!verifiedExt) {
+        sendJson(req, res, 400, { error: "Rejected: file header is not a valid JPEG, PNG, or WebP image." });
+        return;
+      }
+      const safeBase = String(body.filename || "outfit")
+        .replace(/\.[^.]+$/, "")
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .slice(0, 32);
+      const finalName = `${safeBase || "item"}-${Date.now()}.${verifiedExt}`;
+      const filePath = path.join(UPLOADS_DIR, finalName);
+      fs.writeFileSync(filePath, rawBuf);
+      sendJson(req, res, 200, { ok: true, url: `./images/uploads/${finalName}` });
+      return;
+    }
+
     if (pathname.startsWith("/api/orders/")) {
-      const orderId = pathname.slice("/api/orders/".length);
+      if (!requireAdminAuth(req, res)) return;
+      const orderId = sanitizeText(pathname.slice("/api/orders/".length), 48);
       if (req.method === "PUT") {
         const body = await readJsonBody(req);
         const idx = db.orders.findIndex((o) => o.orderId === orderId);
         if (idx < 0) {
-          sendJson(res, 404, { error: "Order not found" });
+          sendJson(req, res, 404, { error: "Order not found" });
           return;
         }
         db.orders[idx] = {
           ...db.orders[idx],
           ...body,
+          orderId,
           customer: { ...db.orders[idx].customer, ...(body.customer || {}) },
         };
         persistDb();
         broadcastUpdate("order-updated");
-        sendJson(res, 200, { ok: true, order: db.orders[idx], state: db });
+        sendJson(req, res, 200, { ok: true, order: db.orders[idx], state: getSanitizedAdminState() });
         return;
       }
 
@@ -569,25 +931,29 @@ const server = http.createServer(async (req, res) => {
         db.orders = db.orders.filter((o) => o.orderId !== orderId);
         persistDb();
         broadcastUpdate("order-deleted");
-        sendJson(res, 200, { ok: true, state: db });
+        sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
         return;
       }
     }
 
-    // 1-Click Full Website Push to User's GitHub Repo (Never persists token to disk)
     if (pathname === "/api/deploy-github" && req.method === "POST") {
-      const body = await readJsonBody(req);
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req, 32 * 1024);
       const repo = String(body.repo || "azeemfashion/azeemfashion.github.io").trim();
       const branch = String(body.branch || "main").trim();
       const token = String(body.token || "").trim();
 
-      if (!token || !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
-        sendJson(res, 400, { error: "Valid GitHub repository (owner/repo) and token required." });
+      if (
+        !token ||
+        !/^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo) ||
+        !/^[A-Za-z0-9._/-]+$/.test(branch) ||
+        branch.startsWith("-")
+      ) {
+        sendJson(req, res, 400, { error: "Valid GitHub repository (owner/repo), branch, and token required." });
         return;
       }
 
       persistDb();
-      // Commit latest changes (excluding sensitive/local files)
       await execFileAsync(
         "git",
         [
@@ -611,15 +977,20 @@ const server = http.createServer(async (req, res) => {
           "llms.txt",
           "af88e4c2d9104b73a519e602f4c81b9a.txt",
           ".nojekyll",
-          "vercel.json",
         ],
-        {
-          cwd: __dirname,
-        }
+        { cwd: __dirname }
       ).catch(() => {});
       await execFileAsync(
         "git",
-        ["-c", "user.name=Azeem Fashion", "-c", "user.email=owner@azeemfashion.github.io", "commit", "-m", "Publish Azeem Fashion live website & catalog"],
+        [
+          "-c",
+          "user.name=Azeem Fashion",
+          "-c",
+          "user.email=owner@azeemfashion.github.io",
+          "commit",
+          "-m",
+          "Publish Azeem Fashion live website & catalog",
+        ],
         { cwd: __dirname }
       ).catch(() => {});
 
@@ -629,7 +1000,6 @@ const server = http.createServer(async (req, res) => {
         timeout: 60000,
       });
 
-      // Automatically enable GitHub Pages on main branch / root if not enabled yet
       await fetch(`https://api.github.com/repos/${repo}/pages`, {
         method: "POST",
         headers: {
@@ -646,7 +1016,7 @@ const server = http.createServer(async (req, res) => {
         ? `https://${repo.split("/")[1]}/`
         : `https://${ownerName}.github.io/${repo.split("/")[1]}/`;
 
-      sendJson(res, 200, {
+      sendJson(req, res, 200, {
         ok: true,
         liveUrl,
         sellerUrl: `${liveUrl}seller.html`,
@@ -654,34 +1024,39 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // Reset Factory Defaults
     if (pathname === "/api/reset" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
+      const preservedSecurity = db.adminSecurity;
       db = buildInitialDb();
+      if (preservedSecurity) db.adminSecurity = preservedSecurity;
       persistDb();
       broadcastUpdate("reset");
-      sendJson(res, 200, { ok: true, state: db });
+      sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
       return;
     }
 
-    // Import Full Backup State
     if (pathname === "/api/import" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
       const body = await readJsonBody(req);
       const defaults = buildInitialDb();
+      const preservedSecurity = db.adminSecurity;
       db = {
         ...defaults,
         ...body,
-        storeInfo: { ...defaults.storeInfo, ...(body.storeInfo || {}) },
+        storeInfo: stripPublicStoreInfo({ ...defaults.storeInfo, ...(body.storeInfo || {}) }),
         theme: { ...defaults.theme, ...(body.theme || {}) },
+        adminSecurity: preservedSecurity || defaults.adminSecurity,
         settings: { ...defaults.settings, ...(body.settings || {}) },
       };
+      delete db.settings.sellerPin;
       persistDb();
       broadcastUpdate("imported");
-      sendJson(res, 200, { ok: true, state: db });
+      sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
       return;
     }
 
     // ========================================================================
-    // CLEAN STATIC & ROUTE SERVING
+    // HARDENED STATIC & ROUTE SERVING
     // ========================================================================
     let relFile = pathname;
     if (pathname === "/" || pathname === "/index.html" || pathname === "/store") {
@@ -696,10 +1071,16 @@ const server = http.createServer(async (req, res) => {
       relFile = "/seller.html";
     }
 
+    if (isBlockedStaticPath(relFile)) {
+      res.writeHead(403, { ...BASE_SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+      res.end("403 Forbidden");
+      return;
+    }
+
     const safeTarget = path.normalize(path.join(__dirname, relFile));
-    if (!safeTarget.startsWith(__dirname)) {
-      res.writeHead(403);
-      res.end("Forbidden");
+    if (!safeTarget.startsWith(__dirname + path.sep) && safeTarget !== __dirname) {
+      res.writeHead(403, { ...BASE_SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
+      res.end("403 Forbidden");
       return;
     }
 
@@ -712,6 +1093,7 @@ const server = http.createServer(async (req, res) => {
       const ext = path.extname(resolvedTarget).toLowerCase();
       const mime = MIME_TYPES[ext] || "application/octet-stream";
       res.writeHead(200, {
+        ...BASE_SECURITY_HEADERS,
         "Content-Type": mime,
         "Cache-Control": ext === ".html" || ext === ".json" ? "no-cache" : "public, max-age=3600",
       });
@@ -719,16 +1101,16 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
+    res.writeHead(404, { ...BASE_SECURITY_HEADERS, "Content-Type": "text/plain; charset=utf-8" });
     res.end("404 Not Found");
   } catch (err) {
     console.error("Server request error:", err);
-    sendJson(res, 500, { error: err.message || "Internal Server Error" });
+    sendJson(req, res, 500, { error: "Internal Server Error" });
   }
 });
 
 server.listen(PORT, "0.0.0.0", () => {
-  console.log(`Azeem Fashion Storefront & Seller API listening on http://0.0.0.0:${PORT}`);
+  console.log(`Azeem Fashion Hardened Storefront & Seller API listening on http://0.0.0.0:${PORT}`);
   console.log(` -> Storefront:       http://0.0.0.0:${PORT}/`);
   console.log(` -> Seller Dashboard: http://0.0.0.0:${PORT}/seller`);
 });
