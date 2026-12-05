@@ -1,0 +1,10 @@
+{
+  "name": "azeem-fashion-store-and-seller-panel",
+  "version": "2.0.0",
+  "description": "Azeem Fashion (azeemfashions.com) Luxury Women's Storefront + Full Seller Dashboard, Product Manager, Order Manager & Theme Editor",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js",
+    "seller": "node seller-gateway.js"
+  }
+}

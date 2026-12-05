@@ -1,0 +1,8 @@
+{
+  "cleanUrls": true,
+  "rewrites": [
+    { "source": "/product", "destination": "/product.html" },
+    { "source": "/seller", "destination": "/seller.html" },
+    { "source": "/admin", "destination": "/seller.html" }
+  ]
+}

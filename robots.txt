@@ -1,0 +1,46 @@
+# Azeem Fashion — Official Search Engine Crawler Directives
+# Website: https://azeemfashion.github.io/
+# Boutique: Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi
+
+User-agent: *
+Allow: /
+Allow: /collections/
+Allow: /products/
+Allow: /images/
+Allow: /css/
+Allow: /js/
+Disallow: /seller.html
+Disallow: /seller
+Disallow: /admin
+Disallow: /dashboard
+Disallow: /data/store-db.json
+
+User-agent: Googlebot
+Allow: /
+Disallow: /seller.html
+
+User-agent: Googlebot-Image
+Allow: /images/
+Allow: /
+
+User-agent: Storebot-Google
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+Disallow: /seller.html
+
+User-agent: GPTBot
+Allow: /
+Disallow: /seller.html
+
+User-agent: ChatGPT-User
+Allow: /
+Disallow: /seller.html
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /seller.html
+
+Sitemap: https://azeemfashion.github.io/sitemap.xml
+Sitemap: https://azeemfashion.github.io/image-sitemap.xml

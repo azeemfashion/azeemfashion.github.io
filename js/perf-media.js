@@ -1,0 +1,140 @@
+// Responsive WebP Media Helper (Zero Visual Change, 80%+ Mobile Bandwidth Reduction)
+const WEBP_READY_SET = new Set([
+  "3pc-black-gold-formal.jpg",
+  "3pc-champagne-organza.jpg",
+  "3pc-maroon-zari.jpg",
+  "3pc-silk-4.jpg",
+  "3pc-slate-formal.jpg",
+  "coatset-emerald-botanical.jpg",
+  "coatset-ivory-floral.jpg",
+  "coatset-maroon-boho.jpg",
+  "coatset-monochrome-baroque.jpg",
+  "coatset-navy-silk.jpg",
+  "coatset-stone-minimal.jpg",
+  "coatset-terracotta-print.jpg",
+  "farshi-black-gold.jpg",
+  "farshi-cotton-baroque.jpg",
+  "farshi-ice-sequin.jpg",
+  "farshi-ivory-angrakha.jpg",
+  "farshi-mint-silk.jpg",
+  "farshi-orange-emb.jpg",
+  "farshi-plum-silk.jpg",
+  "georgette-formal-3.jpg",
+  "georgette-formal-5.jpg",
+  "georgette-ivory-maxi.jpg",
+  "georgette-mint-emb.jpg",
+  "gmap-3pc-royal-blue.jpg",
+  "gmap-lawn3pc-noir.jpg",
+  "gmap-lawnmaxi-crimson.jpg",
+  "gmap-maxi-black.jpg",
+  "jeans-classic-blue.jpg",
+  "jeans-dark-rinse-wide.jpg",
+  "jeans-indigo-tailored-studio.jpg",
+  "jeans-indigo-wide.jpg",
+  "jeans-sky-relaxed.jpg",
+  "jeans-straight-mid.jpg",
+  "kaftan-embroidered-noir.jpg",
+  "kaftan-grip-print.jpg",
+  "kaftan-premium-3.jpg",
+  "kaftan-printed-onyx.jpg",
+  "kaftan-silk-emb-2.jpg",
+  "kaftan2pc-apricot-baroque.jpg",
+  "kaftan2pc-emerald-silk.jpg",
+  "kaftan2pc-noir-diamond.jpg",
+  "kaftan2pc-plum-paisley.jpg",
+  "kaftan3pc-bronze-zari.jpg",
+  "kaftan3pc-champagne-sequin.jpg",
+  "kaftan3pc-noir-gold-couture.jpg",
+  "kaftan3pc-sapphire-royal.jpg",
+  "kurti-green-print.jpg",
+  "kurti-ivory-gold.jpg",
+  "kurti-khaddar-emb.jpg",
+  "kurti-noir-resham.jpg",
+  "kurti-pearl-schiffli.jpg",
+  "kurti-pink-lawn.jpg",
+  "kurti-ruby-frock.jpg",
+  "kurti-sage-emb.jpg",
+  "lawn2pc-cobalt-floral.jpg",
+  "lawn2pc-emerald-floral.jpg",
+  "lawn2pc-ivory-gold.jpg",
+  "lawn2pc-noir-print.jpg",
+  "lawn2pc-pink-print.jpg",
+  "lawn2pc-plum-print.jpg",
+  "lawn2pc-sage-schiffli.jpg",
+  "lawn3pc-emerald-gold.jpg",
+  "lawn3pc-festive-3.jpg",
+  "lawn3pc-indigo-emb.jpg",
+  "lawn3pc-ivory-crimson.jpg",
+  "lawn3pc-rose-floral.jpg",
+  "lawn3pc-texture-5.jpg",
+  "lawnmaxi-blush-lace.jpg",
+  "lawnmaxi-ivory-ajrak.jpg",
+  "lawnmaxi-mustard-summer.jpg",
+  "lawnmaxi-pistachio-floral.jpg",
+  "lawnmaxi-teal-festive.jpg",
+  "maxi-crimson-gold-couture.jpg",
+  "maxi-noir-lace-3pc.jpg",
+  "maxi-slate-embroidered.jpg",
+  "premium-3pc-cream-emerald.jpg",
+  "premium-boutique-display.jpg",
+  "premium-boutique-racks.jpg",
+  "premium-coatset-cobalt-gold.jpg",
+  "premium-jeans-indigo-wide.jpg",
+  "storefront-closeup.jpg",
+  "storefront-main.jpg",
+  "top-black-peplum.jpg",
+  "top-blush-satin.jpg",
+  "top-champagne-wrap.jpg",
+  "top-ivory-pleated.jpg",
+  "top-navy-tunic.jpg",
+  "top-noir-peplum-studio.jpg",
+  "top-sand-tunic.jpg",
+  "trouser-black.jpg",
+  "trouser-ice-cutwork.jpg",
+  "trouser-ivory-palazzo.jpg",
+  "trouser-pink.jpg",
+  "trouser-purple.jpg",
+  "trouser-red.jpg",
+  "trouser-white.jpg",
+]);
+
+function extractKnownBase(src) {
+  if (!src || typeof src !== "string") return "";
+  const clean = src.split("?")[0].split("#")[0];
+  const m = clean.match(/(?:^|\/)images\/([^/]+)$/i);
+  if (!m) return "";
+  const fname = m[1];
+  if (!WEBP_READY_SET.has(fname)) return "";
+  return fname.replace(/\.(jpe?g|png)$/i, "");
+}
+
+export function responsiveImgAttrs(src, { spotlight = false, eager = false, sizes = "" } = {}) {
+  const safeSrc = String(src || "").replace(/"/g, "&quot;");
+  const base = extractKnownBase(src);
+  const loadAttr = eager ? 'fetchpriority="high"' : 'loading="lazy" decoding="async"';
+  if (!base) {
+    return `src="${safeSrc}" ${loadAttr}`;
+  }
+  const resolvedSizes =
+    sizes ||
+    (spotlight
+      ? "(max-width: 720px) 93vw, (max-width: 1100px) 48vw, 360px"
+      : "(max-width: 720px) 45vw, 300px");
+  return `src="./images/webp-sm/${base}.webp" srcset="./images/webp-sm/${base}.webp 340w, ./images/webp-md/${base}.webp 760w" sizes="${resolvedSizes}" ${loadAttr}`;
+}
+
+export function applyResponsiveAttrsToElement(imgEl, src, { eager = false, sizes = "" } = {}) {
+  if (!imgEl) return;
+  const base = extractKnownBase(src);
+  if (!base) {
+    imgEl.removeAttribute("srcset");
+    imgEl.removeAttribute("sizes");
+    imgEl.src = src;
+    return;
+  }
+  const resolvedSizes = sizes || "(max-width: 720px) 94vw, 560px";
+  imgEl.sizes = resolvedSizes;
+  imgEl.srcset = `./images/webp-sm/${base}.webp 340w, ./images/webp-md/${base}.webp 760w`;
+  imgEl.src = `./images/webp-md/${base}.webp`;
+  if (eager) imgEl.setAttribute("fetchpriority", "high");
+}

@@ -1,0 +1,5820 @@
+// Azeem Fashion — Complete Shopify-Style Store Admin, Product Manager, Order Center & Theme Studio
+import {
+  loadStoreState,
+  subscribeToLiveUpdates,
+  isLiveApiConnected,
+  saveProduct,
+  deleteProductById,
+  saveCollection,
+  deleteCollectionById,
+  saveThemeAndStore,
+  uploadProductImage,
+  createOrder,
+  updateOrderRecord,
+  deleteOrderRecord,
+  resetStoreToDefaults,
+  importFullState,
+  buildSellerWhatsAppUrl,
+  buildCustomerReplyWhatsAppUrl,
+  DEFAULT_BUY_NOW_WHATSAPP_TEMPLATE,
+  renderBuyNowWhatsAppBody,
+  formatPKR,
+  THEME_PRESETS,
+  DEFAULT_THEME,
+} from "./store-service.js?v=21";
+
+const ui = {
+  activeTab: "dashboard",
+  homeMetricTab: "sales",
+  setupOpen: false,
+  prodTab: "all",
+  prodSearch: "",
+  prodColFilter: "all",
+  selectedProdIds: new Set(),
+  colViewMode: "table",
+  invSearch: "",
+  invColFilter: "all",
+  invEdits: {},
+  orderStatusFilter: "all",
+  orderSearch: "",
+  custSearch: "",
+  storeImages: [],
+  adminDark: localStorage.getItem("af_admin_theme") === "dark",
+  // Always require password on every Seller Dashboard link open / reload
+  unlocked: false,
+};
+
+const DEFAULT_ADMIN_PW_HASH = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4"; // SHA-256("1234")
+
+// Pure-JS SHA-256 (works identically across HTTPS, HTTP, iOS Safari & Android WebViews)
+function sha256Hex(ascii) {
+  function rightRotate(value, amount) {
+    return (value >>> amount) | (value << (32 - amount));
+  }
+  const mathPow = Math.pow;
+  const maxWord = mathPow(2, 32);
+  let result = "";
+  const words = [];
+  const utf8 = unescape(encodeURIComponent(String(ascii)));
+  const asciiBitLength = utf8.length * 8;
+  let hash = sha256Hex.h || [];
+  const k = sha256Hex.k || [];
+  let primeCounter = k.length;
+  const isComposite = {};
+  for (let candidate = 2; primeCounter < 64; candidate++) {
+    if (!isComposite[candidate]) {
+      for (let i = 0; i < 313; i += candidate) isComposite[i] = candidate;
+      hash[primeCounter] = (mathPow(candidate, 0.5) * maxWord) | 0;
+      k[primeCounter++] = (mathPow(candidate, 1 / 3) * maxWord) | 0;
+    }
+  }
+  sha256Hex.h = hash.slice(0, 8);
+  sha256Hex.k = k;
+  hash = sha256Hex.h.slice(0);
+
+  let str = utf8 + "\x80";
+  while ((str.length % 64) - 56) str += "\x00";
+  for (let i = 0; i < str.length; i++) {
+    const j = str.charCodeAt(i);
+    words[i >> 2] |= j << (((3 - i) % 4) * 8);
+  }
+  words[words.length] = (asciiBitLength / maxWord) | 0;
+  words[words.length] = asciiBitLength;
+
+  for (let j = 0; j < words.length; ) {
+    const w = words.slice(j, (j += 16));
+    const oldHash = hash.slice(0);
+    for (let i = 0; i < 64; i++) {
+      const w15 = w[i - 15];
+      const w2 = w[i - 2];
+      const a = hash[0];
+      const e = hash[4];
+      const temp1 =
+        hash[7] +
+        (rightRotate(e, 6) ^ rightRotate(e, 11) ^ rightRotate(e, 25)) +
+        ((e & hash[5]) ^ (~e & hash[6])) +
+        k[i] +
+        (w[i] =
+          i < 16
+            ? w[i]
+            : (w[i - 16] +
+                (rightRotate(w15, 7) ^ rightRotate(w15, 18) ^ (w15 >>> 3)) +
+                w[i - 7] +
+                (rightRotate(w2, 17) ^ rightRotate(w2, 19) ^ (w2 >>> 10))) |
+              0);
+      const temp2 =
+        (rightRotate(a, 2) ^ rightRotate(a, 13) ^ rightRotate(a, 22)) +
+        ((a & hash[1]) ^ (a & hash[2]) ^ (hash[1] & hash[2]));
+      hash = [(temp1 + temp2) | 0].concat(hash);
+      hash[4] = (hash[4] + temp1) | 0;
+      hash.pop();
+    }
+    for (let i = 0; i < 8; i++) hash[i] = (hash[i] + oldHash[i]) | 0;
+  }
+  for (let i = 0; i < 8; i++) {
+    for (let j = 3; j + 1; j--) {
+      const b = (hash[i] >> (j * 8)) & 255;
+      result += (b < 16 ? "0" : "") + b.toString(16);
+    }
+  }
+  return result;
+}
+
+function getActiveAdminPasswordHash() {
+  const localHash = (localStorage.getItem("af_admin_pw_hash") || "").trim();
+  const localTs = Number(localStorage.getItem("af_admin_pw_updated_at") || 0);
+  const cloudHash = (storeState?.storeInfo?.adminPasswordHash || "").trim();
+  const cloudTs = Number(storeState?.storeInfo?.adminPasswordUpdatedAt || 0);
+
+  if (localHash && localTs >= cloudTs) return localHash;
+  if (cloudHash) return cloudHash;
+  return DEFAULT_ADMIN_PW_HASH;
+}
+
+let storeState = null;
+
+function esc(str) {
+  return String(str ?? "")
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+let toastTimer = null;
+function showToast(msg) {
+  const el = document.getElementById("s-toast");
+  if (!el) return;
+  el.textContent = msg;
+  el.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.classList.remove("show"), 3200);
+}
+
+function applyAdminAppearance() {
+  document.body.classList.toggle("admin-dark", Boolean(ui.adminDark));
+  const ico = document.getElementById("admin-theme-icon");
+  if (ico) ico.textContent = ui.adminDark ? "☀️" : "🌙";
+}
+
+function downloadCsv(filename, headers, rows) {
+  const csvLine = (arr) =>
+    arr
+      .map((cell) => {
+        const s = String(cell ?? "").replace(/"/g, '""');
+        return /[",\n]/.test(s) ? `"${s}"` : s;
+      })
+      .join(",");
+  const csv = [csvLine(headers), ...rows.map(csvLine)].join("\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = filename;
+  a.click();
+  showToast(`Exported ${filename}`);
+}
+
+function getMergedCustomers() {
+  const map = new Map();
+  const orders = storeState?.orders || [];
+  orders.forEach((o) => {
+    const c = o.customer || {};
+    const rawPhone = String(c.phone || "").trim();
+    const key = rawPhone.replace(/\D/g, "") || (c.name || "guest").toLowerCase();
+    const existing = map.get(key) || {
+      id: key,
+      name: c.name || "Walk-in Customer",
+      phone: rawPhone || "—",
+      city: c.city || "Karachi",
+      address: c.address || "",
+      ordersCount: 0,
+      totalSpent: 0,
+      tag: "Online Order",
+      lastOrder: o.createdAtPKT || "",
+    };
+    existing.ordersCount += 1;
+    if (o.status !== "Cancelled") {
+      existing.totalSpent += Number(o.total || 0);
+    }
+    if (c.name) existing.name = c.name;
+    if (c.city) existing.city = c.city;
+    if (c.address) existing.address = c.address;
+    map.set(key, existing);
+  });
+
+  const vips = storeState?.settings?.vipCustomers || [];
+  vips.forEach((v) => {
+    const key = String(v.phone || "").replace(/\D/g, "") || v.id || v.name;
+    if (map.has(key)) {
+      const ex = map.get(key);
+      ex.tag = v.tag || "VIP Client";
+      if (v.notes) ex.notes = v.notes;
+    } else {
+      map.set(key, {
+        id: v.id || key,
+        name: v.name || "Boutique Client",
+        phone: v.phone || "—",
+        city: v.city || "Karachi",
+        address: v.address || "",
+        ordersCount: 0,
+        totalSpent: 0,
+        tag: v.tag || "VIP Boutique",
+        notes: v.notes || "",
+      });
+    }
+  });
+
+  return Array.from(map.values());
+}
+
+async function fetchStoreImageLibrary() {
+  try {
+    const res = await fetch("./api/images", { cache: "no-store" });
+    if (res.ok) {
+      const data = await res.json();
+      if (Array.isArray(data.images)) {
+        ui.storeImages = data.images;
+        return;
+      }
+    }
+  } catch (_) {}
+
+  const set = new Set();
+  (storeState?.products || []).forEach((p) => {
+    if (p.image) set.add(p.image);
+    (p.colors || []).forEach((c) => c.image && set.add(c.image));
+  });
+  (storeState?.collections || []).forEach((c) => c.cover && set.add(c.cover));
+  ui.storeImages = Array.from(set);
+}
+
+const TAB_TITLES = {
+  dashboard: [
+    "Home",
+    "Live store performance, actionable tasks & quick controls for azeemfashion.github.io",
+  ],
+  orders: [
+    "Orders",
+    "Track customer orders, print parcel slips & send 1-tap WhatsApp confirmations",
+  ],
+  products: [
+    "Products",
+    "Manage all catalog designs, prices, variants, stock status & bulk actions",
+  ],
+  collections: [
+    "Collections",
+    "Organize your 13 signature collections and seasonal lookbooks",
+  ],
+  inventory: [
+    "Inventory",
+    "Bulk edit sale prices, compare-at prices, quantities & stock availability",
+  ],
+  customers: [
+    "Customers",
+    "View customer order history, total spend, VIP boutique clients & WhatsApp reach",
+  ],
+  analytics: [
+    "Analytics",
+    "Store sales metrics, catalog valuation, collection breakdown & craft mix",
+  ],
+  marketing: [
+    "WhatsApp & Promotions",
+    "Share collection links to WhatsApp Status, configure Buy Now & store announcement promos",
+  ],
+  security: [
+    "Security",
+    "Seller Dashboard Password protection — manage & update your dashboard access password",
+  ],
+  theme: [
+    "Themes",
+    "Online Store · Publish couture color schemes or open the live Shopify Theme Customizer",
+  ],
+  pages: [
+    "Boutique Info & Pages",
+    "Manage flagship boutique address, hours, interior photos, customer reviews & Google SEO",
+  ],
+  settings: [
+    "Settings & GitHub Cloud Sync",
+    "Free domain configuration, 1-click GitHub Pages sync, Admin PIN lock & full store backup",
+  ],
+  "store-hub": [
+    "Store",
+    "Quick access to every Azeem Fashion store management channel & tool",
+  ],
+};
+
+function closeMobileSidebar() {
+  document.getElementById("seller-sidebar")?.classList.remove("mob-open");
+  document.getElementById("mob-drawer-backdrop")?.classList.remove("open");
+}
+
+function switchTab(tabId) {
+  ui.activeTab = tabId;
+  closeMobileSidebar();
+  document.getElementById("sgb-notif-popover")?.classList.remove("open");
+
+  document.querySelectorAll("[data-tab]").forEach((btn) => {
+    if (
+      btn.classList.contains("s-nav-btn") ||
+      btn.classList.contains("s-subnav-btn") ||
+      btn.classList.contains("mob-tab-btn")
+    ) {
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+    }
+  });
+
+  const [title, sub] = TAB_TITLES[tabId] || TAB_TITLES.dashboard;
+  const hEl = document.getElementById("topbar-heading");
+  const sEl = document.getElementById("topbar-subheading");
+  if (hEl) hEl.textContent = title;
+  if (sEl) sEl.textContent = sub;
+
+  renderActiveTab();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function updateShellBadges() {
+  if (!storeState) return;
+  const prodCount = (storeState.products || []).length;
+  const colCount = (storeState.collections || []).length;
+  const orders = storeState.orders || [];
+  const newOrderCount = orders.filter((o) => o.status === "New").length;
+  const custCount = getMergedCustomers().length;
+
+  const pEl = document.getElementById("nav-prod-count");
+  if (pEl) pEl.textContent = prodCount;
+
+  const cEl = document.getElementById("nav-col-count");
+  if (cEl) cEl.textContent = colCount;
+
+  const custEl = document.getElementById("nav-cust-count");
+  if (custEl) custEl.textContent = custCount;
+
+  const oEl = document.getElementById("nav-order-count");
+  if (oEl) {
+    oEl.textContent = newOrderCount > 0 ? `${newOrderCount}` : String(orders.length);
+    oEl.classList.toggle("alert", newOrderCount > 0);
+  }
+
+  const mobBadge = document.getElementById("mob-order-badge");
+  if (mobBadge) {
+    mobBadge.style.display = newOrderCount > 0 ? "grid" : "none";
+    mobBadge.textContent = String(newOrderCount);
+  }
+
+  const notifDot = document.getElementById("sgb-notif-count");
+  if (notifDot) {
+    notifDot.style.display = newOrderCount > 0 ? "grid" : "none";
+    notifDot.textContent = String(newOrderCount);
+  }
+
+  const domEl = document.getElementById("sidebar-domain");
+  if (domEl) domEl.textContent = storeState.storeInfo?.domain || "azeemfashion.github.io";
+
+  const syncBadge = document.getElementById("sync-status-badge");
+  if (syncBadge) {
+    const live = isLiveApiConnected();
+    const hasGhToken = Boolean((localStorage.getItem("af_gh_token") || "").trim());
+    syncBadge.innerHTML = live
+      ? `<span class="s-live-dot"></span><span>Server Sync</span>`
+      : hasGhToken
+      ? `<span class="s-live-dot"></span><span>Cloud Synced</span>`
+      : `<span class="s-live-dot" style="background:#f5b041;box-shadow:none;"></span><span>Connect Cloud</span>`;
+  }
+}
+
+function checkPinLock() {
+  const overlay = document.getElementById("pin-lock-overlay");
+  if (!overlay) return;
+  if (!ui.unlocked) {
+    overlay.classList.add("open");
+    document.body.classList.add("seller-locked");
+  } else {
+    overlay.classList.remove("open");
+    document.body.classList.remove("seller-locked");
+  }
+}
+
+function lockSellerDashboard() {
+  ui.unlocked = false;
+  closeModals();
+  closeMobileSidebar();
+  checkPinLock();
+  const inp = document.getElementById("pin-unlock-input");
+  if (inp) {
+    inp.value = "";
+    setTimeout(() => inp.focus(), 40);
+  }
+}
+
+function openCommandSearch() {
+  if (!storeState || !ui.unlocked) return;
+  document.getElementById("s-backdrop")?.classList.add("open");
+  const modal = document.getElementById("cmd-search-modal");
+  modal?.classList.add("open");
+  const inp = document.getElementById("cmd-search-input");
+  if (inp) {
+    inp.value = "";
+    renderCommandResults("");
+    setTimeout(() => inp.focus(), 40);
+  }
+}
+
+function renderCommandResults(query) {
+  const box = document.getElementById("cmd-search-results");
+  if (!box || !storeState) return;
+  const q = query.trim().toLowerCase();
+
+  const quickActions = [
+    { label: "➕ Add new product", sub: "Create a new suit or outfit listing", act: "add-prod" },
+    { label: "🎨 Customize Online Store Theme", sub: "Open live Shopify OS 2.0 Visual Customizer", act: "customize" },
+    { label: "🔒 Security · Seller Dashboard Password", sub: "Change Seller Dashboard password", tab: "security" },
+    { label: "📥 Create manual / walk-in order", sub: "Log a WhatsApp or boutique sale", act: "add-order" },
+    { label: "📊 Open Bulk Inventory & Price Matrix", sub: "Edit prices & stock across all products", tab: "inventory" },
+    { label: "📣 Share Collection Links on WhatsApp", sub: "Open WhatsApp & Promotions center", tab: "marketing" },
+    { label: "🚀 GitHub Pages Cloud Sync & Backup", sub: "Publish updates to azeemfashion.github.io", tab: "settings" },
+  ].filter((a) => !q || `${a.label} ${a.sub}`.toLowerCase().includes(q));
+
+  const matchedProds = (storeState.products || [])
+    .filter((p) => !q || `${p.title} ${p.id} ${p.collectionName} ${p.fabric}`.toLowerCase().includes(q))
+    .slice(0, q ? 8 : 4);
+
+  const matchedCols = (storeState.collections || [])
+    .filter((c) => q && `${c.name} ${c.urduHint || ""}`.toLowerCase().includes(q))
+    .slice(0, 4);
+
+  const matchedOrders = (storeState.orders || [])
+    .filter((o) => q && `${o.orderId} ${o.customer?.name} ${o.customer?.phone}`.toLowerCase().includes(q))
+    .slice(0, 4);
+
+  box.innerHTML = `
+    ${
+      quickActions.length
+        ? `<div style="font-size:0.7rem;font-weight:700;color:var(--s-muted);padding:6px 10px;text-transform:uppercase;">Quick Actions</div>
+           ${quickActions
+             .map(
+               (a) => `
+               <button type="button" class="s-cmd-item" data-cmd-act="${a.act || ""}" data-cmd-tab="${a.tab || ""}">
+                 <div>
+                   <div style="font-weight:600;font-size:0.83rem;">${a.label}</div>
+                   <div style="font-size:0.73rem;color:var(--s-muted);">${a.sub}</div>
+                 </div>
+                 <span style="font-size:0.72rem;color:var(--s-muted);">↵</span>
+               </button>
+             `
+             )
+             .join("")}`
+        : ""
+    }
+    ${
+      matchedCols.length
+        ? `<div style="font-size:0.7rem;font-weight:700;color:var(--s-muted);padding:8px 10px 4px;text-transform:uppercase;">Collections</div>
+           ${matchedCols
+             .map(
+               (c) => `
+               <button type="button" class="s-cmd-item" data-cmd-col="${esc(c.id)}">
+                 <div style="display:flex;align-items:center;gap:10px;">
+                   <img src="${esc(c.cover)}" alt="" style="width:32px;height:32px;border-radius:6px;object-fit:cover;" />
+                   <div>
+                     <div style="font-weight:600;font-size:0.83rem;">${esc(c.name)}</div>
+                     <div style="font-size:0.72rem;color:var(--s-muted);">Collection</div>
+                   </div>
+                 </div>
+                 <span class="sp-badge active">View</span>
+               </button>
+             `
+             )
+             .join("")}`
+        : ""
+    }
+    ${
+      matchedOrders.length
+        ? `<div style="font-size:0.7rem;font-weight:700;color:var(--s-muted);padding:8px 10px 4px;text-transform:uppercase;">Orders</div>
+           ${matchedOrders
+             .map(
+               (o) => `
+               <button type="button" class="s-cmd-item" data-cmd-order="${esc(o.orderId)}">
+                 <div>
+                   <div style="font-weight:700;font-size:0.83rem;">Order #${esc(o.orderId)} · ${esc(o.customer?.name)}</div>
+                   <div style="font-size:0.72rem;color:var(--s-muted);">${esc(o.customer?.phone)} · ${formatPKR(o.total)}</div>
+                 </div>
+                 <span class="status-pill status-${esc(o.status)}">${esc(o.status)}</span>
+               </button>
+             `
+             )
+             .join("")}`
+        : ""
+    }
+    ${
+      matchedProds.length
+        ? `<div style="font-size:0.7rem;font-weight:700;color:var(--s-muted);padding:8px 10px 4px;text-transform:uppercase;">Products</div>
+           ${matchedProds
+             .map(
+               (p) => `
+               <button type="button" class="s-cmd-item" data-cmd-prod="${esc(p.id)}">
+                 <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+                   <img src="${esc(p.image)}" alt="" style="width:34px;height:42px;border-radius:6px;object-fit:cover;flex-shrink:0;" />
+                   <div style="min-width:0;">
+                     <div style="font-weight:600;font-size:0.82rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(p.title)}</div>
+                     <div style="font-size:0.72rem;color:var(--s-muted);">${esc(p.id)} · ${esc(p.collectionName)}</div>
+                   </div>
+                 </div>
+                 <strong style="font-size:0.82rem;white-space:nowrap;">${formatPKR(p.price)}</strong>
+               </button>
+             `
+             )
+             .join("")}`
+        : `<div style="padding:18px;text-align:center;color:var(--s-muted);font-size:0.82rem;">No matching items found.</div>`
+    }
+  `;
+
+  box.querySelectorAll("[data-cmd-act]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const act = btn.getAttribute("data-cmd-act");
+      const tab = btn.getAttribute("data-cmd-tab");
+      closeModals();
+      if (tab) switchTab(tab);
+      else if (act === "add-prod") openProductModal(null);
+      else if (act === "customize") {
+        switchTab("theme");
+        openShopifyCustomizer();
+      } else if (act === "add-order") openManualOrderModal();
+    });
+  });
+
+  box.querySelectorAll("[data-cmd-prod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-cmd-prod");
+      const p = (storeState.products || []).find((x) => x.id === id);
+      closeModals();
+      if (p) openProductModal(p);
+    });
+  });
+
+  box.querySelectorAll("[data-cmd-col]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ui.prodColFilter = btn.getAttribute("data-cmd-col");
+      closeModals();
+      switchTab("products");
+    });
+  });
+
+  box.querySelectorAll("[data-cmd-order]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ui.orderSearch = btn.getAttribute("data-cmd-order");
+      closeModals();
+      switchTab("orders");
+    });
+  });
+}
+
+function renderNotifPopover() {
+  const pop = document.getElementById("sgb-notif-popover");
+  if (!pop || !storeState) return;
+  const orders = storeState.orders || [];
+  const newOrders = orders.filter((o) => o.status === "New");
+  const hasGh = Boolean((localStorage.getItem("af_gh_token") || "").trim());
+
+  pop.innerHTML = `
+    <div style="display:flex;justify-content:space-between;align-items:center;padding-bottom:8px;border-bottom:1px solid var(--s-border);margin-bottom:8px;">
+      <strong style="font-size:0.84rem;">Alerts &amp; Activity</strong>
+      <span class="sp-badge ${newOrders.length ? "amber" : "active"}">${newOrders.length ? `${newOrders.length} Unfulfilled` : "All caught up"}</span>
+    </div>
+    ${
+      newOrders.length
+        ? newOrders
+            .slice(0, 4)
+            .map(
+              (o) => `
+              <button type="button" class="s-cmd-item" data-notif-order="${esc(o.orderId)}" style="padding:8px;">
+                <div>
+                  <div style="font-weight:700;font-size:0.8rem;">New Order #${esc(o.orderId)} · ${formatPKR(o.total)}</div>
+                  <div style="font-size:0.72rem;color:var(--s-muted);">${esc(o.customer?.name)} (${esc(o.customer?.city)})</div>
+                </div>
+                <span style="color:var(--s-blue);font-size:0.75rem;font-weight:700;">View →</span>
+              </button>
+            `
+            )
+            .join("")
+        : `<div style="padding:10px 6px;font-size:0.79rem;color:var(--s-muted);">No pending unfulfilled orders right now.</div>`
+    }
+    <div style="border-top:1px solid var(--s-border);margin-top:8px;padding-top:8px;display:flex;justify-content:space-between;align-items:center;font-size:0.75rem;">
+      <span style="color:var(--s-muted);">${hasGh ? "🟢 GitHub Cloud Connected" : "⚠️ Cloud Token Not Set"}</span>
+      <button type="button" style="background:none;border:none;color:var(--s-blue);font-weight:700;cursor:pointer;" id="notif-goto-settings">Settings</button>
+    </div>
+  `;
+
+  pop.querySelectorAll("[data-notif-order]").forEach((b) => {
+    b.addEventListener("click", () => {
+      pop.classList.remove("open");
+      ui.orderStatusFilter = "New";
+      switchTab("orders");
+    });
+  });
+
+  pop.querySelector("#notif-goto-settings")?.addEventListener("click", () => {
+    pop.classList.remove("open");
+    switchTab("settings");
+  });
+}
+
+function renderActiveTab() {
+  updateShellBadges();
+  const root = document.getElementById("seller-view-root");
+  if (!root || !storeState) return;
+
+  if (ui.activeTab === "dashboard") renderDashboardTab(root);
+  else if (ui.activeTab === "products") renderProductsTab(root);
+  else if (ui.activeTab === "orders") renderOrdersTab(root);
+  else if (ui.activeTab === "collections") renderCollectionsTab(root);
+  else if (ui.activeTab === "inventory") renderInventoryTab(root);
+  else if (ui.activeTab === "customers") renderCustomersTab(root);
+  else if (ui.activeTab === "analytics") renderAnalyticsTab(root);
+  else if (ui.activeTab === "marketing") renderMarketingTab(root);
+  else if (ui.activeTab === "security") renderSecurityTab(root);
+  else if (ui.activeTab === "theme") renderThemeTab(root);
+  else if (ui.activeTab === "pages") renderPagesTab(root);
+  else if (ui.activeTab === "settings") renderSettingsTab(root);
+  else if (ui.activeTab === "store-hub") renderStoreHubTab(root);
+}
+
+// ==========================================================================
+// TAB 1: SHOPIFY HOME FEED (METRICS, SPARKLINE, TO-DO PILLS & SETUP GUIDE)
+// ==========================================================================
+function renderDashboardTab(root) {
+  const products = storeState.products || [];
+  const collections = storeState.collections || [];
+  const orders = storeState.orders || [];
+
+  const activeOrders = orders.filter((o) => o.status !== "Cancelled");
+  const totalRevenue = activeOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+  const newOrdersCount = orders.filter((o) => o.status === "New").length;
+  const inStockCount = products.filter((p) => p.inStock !== false).length;
+  const outStockCount = products.length - inStockCount;
+  const catalogRetailValue = products.reduce((s, p) => s + Number(p.price || 0), 0);
+  const hasGhToken = Boolean((localStorage.getItem("af_gh_token") || "").trim());
+
+  const maxColCount = Math.max(
+    1,
+    ...collections.map((c) => products.filter((p) => p.collectionId === c.id).length)
+  );
+
+  const sparkCurves = {
+    sales: "M0,62 C60,58 110,44 170,46 C230,48 280,22 350,26 C420,30 470,12 540,15 C590,17 640,8 700,10",
+    orders: "M0,58 C70,52 130,36 200,40 C260,44 330,18 400,24 C470,28 530,14 600,16 C650,18 680,10 700,12",
+    products: "M0,50 C90,48 180,38 270,32 C360,26 450,20 540,14 C610,11 660,10 700,10",
+    catalogValue: "M0,54 C85,49 175,40 265,35 C355,28 455,21 555,15 C625,12 670,10 700,9",
+  };
+  const curve = sparkCurves[ui.homeMetricTab] || sparkCurves.sales;
+
+  root.innerHTML = `
+    <div class="sp-home-channel-bar">
+      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
+        <span class="sp-channel-pill">📅 All time · Live</span>
+        <span class="sp-channel-pill">
+          <span class="s-live-dot"></span>
+          <span>Online Store · ${esc(storeState.storeInfo?.domain || "azeemfashion.github.io")}</span>
+        </span>
+        <span class="sp-channel-pill">💬 WhatsApp: ${esc(storeState.storeInfo?.phoneLocal || "0331-2206617")}</span>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="s-btn-outline" id="dash-open-customizer">🎨 Customize theme</button>
+        <button type="button" class="s-btn-outline" id="dash-manual-order">+ Create order</button>
+      </div>
+    </div>
+
+    <div class="sp-metrics-card">
+      <div class="sp-metrics-tabs">
+        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "sales" ? "active" : ""}" data-hm-tab="sales">
+          <span class="sp-metric-label">Total sales</span>
+          <div class="sp-metric-val">${formatPKR(totalRevenue)}</div>
+          <div class="sp-metric-sub">↗ ${activeOrders.length} active orders</div>
+        </button>
+
+        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "orders" ? "active" : ""}" data-hm-tab="orders">
+          <span class="sp-metric-label">Orders</span>
+          <div class="sp-metric-val">${orders.length}</div>
+          <div class="sp-metric-sub">${newOrdersCount > 0 ? `${newOrdersCount} unfulfilled (New)` : "All fulfilled"}</div>
+        </button>
+
+        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "products" ? "active" : ""}" data-hm-tab="products">
+          <span class="sp-metric-label">Active products</span>
+          <div class="sp-metric-val">${inStockCount} <span style="font-size:0.85rem;color:var(--s-muted);font-weight:500;">/ ${products.length}</span></div>
+          <div class="sp-metric-sub">Across ${collections.length} collections</div>
+        </button>
+
+        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "catalogValue" ? "active" : ""}" data-hm-tab="catalogValue">
+          <span class="sp-metric-label">Catalog unit sum</span>
+          <div class="sp-metric-val">${formatPKR(catalogRetailValue)}</div>
+          <div class="sp-metric-sub">Avg ${formatPKR(Math.round(catalogRetailValue / Math.max(1, products.length)))} / suit</div>
+        </button>
+      </div>
+
+      <div class="sp-chart-area">
+        <svg viewBox="0 0 700 78" width="100%" height="78" preserveAspectRatio="none" style="display:block;">
+          <defs>
+            <linearGradient id="spChartGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="#005bd3" stop-opacity="0.22"/>
+              <stop offset="100%" stop-color="#005bd3" stop-opacity="0.0"/>
+            </linearGradient>
+          </defs>
+          <line x1="0" y1="20" x2="700" y2="20" stroke="var(--s-border)" stroke-dasharray="3 3" />
+          <line x1="0" y1="48" x2="700" y2="48" stroke="var(--s-border)" stroke-dasharray="3 3" />
+          <path d="${curve} L700,78 L0,78 Z" fill="url(#spChartGrad)" />
+          <path d="${curve}" fill="none" stroke="#005bd3" stroke-width="2.4" stroke-linecap="round" />
+        </svg>
+        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--s-muted);margin-top:4px;">
+          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today (Live)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="sp-todo-strip">
+      <button type="button" class="sp-todo-card" data-jump-tab="orders">
+        <span>📥 ${newOrdersCount > 0 ? `${newOrdersCount} order${newOrdersCount > 1 ? "s" : ""} to confirm on WhatsApp` : `Review ${orders.length} customer orders`}</span>
+        <span>→</span>
+      </button>
+
+      <button type="button" class="sp-todo-card" id="dash-todo-customize">
+        <span>🎨 Customize Online Store sections &amp; banners</span>
+        <span>→</span>
+      </button>
+
+      <button type="button" class="sp-todo-card" data-jump-tab="inventory">
+        <span>🏷️ ${outStockCount > 0 ? `${outStockCount} sold-out items · Manage inventory` : `Bulk edit ${products.length} product prices`}</span>
+        <span>→</span>
+      </button>
+
+      <button type="button" class="sp-todo-card" data-jump-tab="${hasGhToken ? "marketing" : "settings"}">
+        <span>${hasGhToken ? "📣 Share collection links on WhatsApp Status" : "☁️ Connect GitHub Cloud Sync token"}</span>
+        <span>→</span>
+      </button>
+    </div>
+
+    <div class="s-panel" style="padding:14px 18px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;cursor:pointer;" id="toggle-setup-guide">
+        <div style="display:flex;align-items:center;gap:12px;flex-wrap:wrap;">
+          <strong style="font-size:0.88rem;">Store launch &amp; readiness guide</strong>
+          <span class="sp-badge active">5 of 5 completed</span>
+          <div class="sp-progress-track"><div class="sp-progress-fill" style="width:100%;"></div></div>
+        </div>
+        <button type="button" class="s-btn-outline" style="padding:4px 10px;font-size:0.74rem;">
+          ${ui.setupOpen ? "Hide ▲" : "Details ▼"}
+        </button>
+      </div>
+
+      ${
+        ui.setupOpen
+          ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--s-border);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.8rem;">
+              <div>✅ <strong>106 Couture Products Listed</strong> across all 13 collections</div>
+              <div>✅ <strong>Direct WhatsApp Buy Now</strong> active (${esc(storeState.storeInfo?.phoneDisplay || "+92 331 2206617")})</div>
+              <div>✅ <strong>Free Lifetime Domain</strong> live on <code>azeemfashion.github.io</code></div>
+              <div>✅ <strong>Shopify Visual Theme Customizer</strong> enabled with live preview</div>
+              <div>${hasGhToken ? "✅" : "⚡"} <strong>GitHub Cloud Sync:</strong> ${hasGhToken ? "Connected & pushing live" : "Open Settings to connect token"}</div>
+            </div>`
+          : ""
+      }
+    </div>
+
+    <div class="dash-two-col">
+      <div class="s-panel no-pad">
+        <div class="s-panel-header" style="padding:15px 18px 0;">
+          <h3 class="s-panel-title">Recent orders</h3>
+          <button type="button" class="s-btn-outline" data-jump-tab="orders">View all orders</button>
+        </div>
+
+        ${
+          orders.length === 0
+            ? `<p style="padding:18px;color:var(--s-muted);font-size:0.84rem;">No orders yet. Orders logged or placed appear here.</p>`
+            : `<div class="s-table-wrap" style="margin-top:10px;">
+                <table class="s-table">
+                  <thead>
+                    <tr>
+                      <th>Order</th>
+                      <th>Customer</th>
+                      <th>Total</th>
+                      <th>Fulfillment</th>
+                      <th>WhatsApp</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    ${orders
+                      .slice(0, 6)
+                      .map(
+                        (o) => `
+                        <tr>
+                          <td>
+                            <strong>#${esc(o.orderId)}</strong>
+                            <div style="font-size:0.7rem;color:var(--s-muted);">${esc(o.createdAtPKT || "")}</div>
+                          </td>
+                          <td>
+                            <div style="font-weight:600;">${esc(o.customer?.name)}</div>
+                            <div style="font-size:0.72rem;color:var(--s-muted);">${esc(o.customer?.city)} · ${(o.items || []).length} item(s)</div>
+                          </td>
+                          <td><strong>${formatPKR(o.total)}</strong></td>
+                          <td>
+                            <select class="s-select" style="padding:4px 8px;font-size:0.75rem;" data-dash-order-status="${esc(
+                              o.orderId
+                            )}">
+                              ${["New", "Confirmed", "Packed", "Dispatched", "Delivered", "Cancelled"]
+                                .map(
+                                  (st) =>
+                                    `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+                                )
+                                .join("")}
+                            </select>
+                          </td>
+                          <td>
+                            <a href="${buildCustomerReplyWhatsAppUrl(
+                              o,
+                              "confirm",
+                              storeState.storeInfo
+                            )}" target="_blank" rel="noopener" class="s-btn-wa" style="padding:5px 10px;font-size:0.72rem;">
+                              💬 Confirm
+                            </a>
+                          </td>
+                        </tr>
+                      `
+                      )
+                      .join("")}
+                  </tbody>
+                </table>
+              </div>`
+        }
+      </div>
+
+      <div class="s-panel">
+        <div class="s-panel-header">
+          <h3 class="s-panel-title">Products by collection (${collections.length})</h3>
+          <button type="button" class="s-btn-outline" data-jump-tab="collections">Manage</button>
+        </div>
+        <div>
+          ${collections
+            .map((c) => {
+              const cnt = products.filter((p) => p.collectionId === c.id).length;
+              const pct = Math.round((cnt / maxColCount) * 100);
+              return `
+                <div class="col-stat-row">
+                  <button type="button" data-filter-col-jump="${esc(
+                    c.id
+                  )}" style="background:none;border:none;color:var(--s-text);text-align:left;cursor:pointer;font-size:0.79rem;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">
+                    ${esc(c.name)}
+                  </button>
+                  <div class="col-bar-track"><div class="col-bar-fill" style="width:${pct}%;"></div></div>
+                  <span style="text-align:right;color:var(--s-muted);font-weight:700;font-size:0.75rem;">${cnt} items</span>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  root.querySelectorAll("[data-hm-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ui.homeMetricTab = btn.getAttribute("data-hm-tab");
+      renderDashboardTab(root);
+    });
+  });
+
+  document.getElementById("toggle-setup-guide")?.addEventListener("click", () => {
+    ui.setupOpen = !ui.setupOpen;
+    renderDashboardTab(root);
+  });
+
+  document.getElementById("dash-open-customizer")?.addEventListener("click", () => {
+    switchTab("theme");
+    openShopifyCustomizer();
+  });
+  document.getElementById("dash-todo-customize")?.addEventListener("click", () => {
+    switchTab("theme");
+    openShopifyCustomizer();
+  });
+  document.getElementById("dash-manual-order")?.addEventListener("click", () => openManualOrderModal());
+
+  root.querySelectorAll("[data-jump-tab]").forEach((b) => {
+    b.addEventListener("click", () => switchTab(b.getAttribute("data-jump-tab")));
+  });
+
+  root.querySelectorAll("[data-filter-col-jump]").forEach((b) => {
+    b.addEventListener("click", () => {
+      ui.prodColFilter = b.getAttribute("data-filter-col-jump");
+      switchTab("products");
+    });
+  });
+
+  root.querySelectorAll("[data-dash-order-status]").forEach((sel) => {
+    sel.addEventListener("change", async (e) => {
+      const orderId = sel.getAttribute("data-dash-order-status");
+      await updateOrderRecord(orderId, { status: e.target.value });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Order #${orderId} marked as ${e.target.value}`);
+      renderActiveTab();
+    });
+  });
+}
+
+// ==========================================================================
+// TAB 2: SHOPIFY PRODUCTS INDEX (FILTER TABS, BULK BAR, CSV & INLINE EDIT)
+// ==========================================================================
+function renderProductsTab(root) {
+  const products = storeState.products || [];
+  const collections = storeState.collections || [];
+  const q = ui.prodSearch.trim().toLowerCase();
+
+  Array.from(ui.selectedProdIds).forEach((id) => {
+    if (!products.some((p) => p.id === id)) ui.selectedProdIds.delete(id);
+  });
+
+  const filtered = products.filter((p) => {
+    if (ui.prodColFilter !== "all" && p.collectionId !== ui.prodColFilter) return false;
+    if (ui.prodTab === "active" && p.inStock === false) return false;
+    if (ui.prodTab === "out" && p.inStock !== false) return false;
+    if (ui.prodTab === "featured" && !p.featured) return false;
+    if (ui.prodTab === "embroidered" && p.craft !== "embroidered") return false;
+    if (ui.prodTab === "printed" && p.craft !== "printed") return false;
+    if (ui.prodTab === "western" && p.craft !== "western") return false;
+    if (q) {
+      const hay = `${p.title} ${p.id} ${p.collectionName} ${p.craftLabel} ${p.fabric}`.toLowerCase();
+      return hay.includes(q);
+    }
+    return true;
+  });
+
+  const inStockTotal = products.filter((p) => p.inStock !== false).length;
+  const outTotal = products.length - inStockTotal;
+  const featuredTotal = products.filter((p) => p.featured).length;
+  const allFilteredSelected =
+    filtered.length > 0 && filtered.every((p) => ui.selectedProdIds.has(p.id));
+
+  root.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total catalog</div>
+        <div class="kpi-value">${products.length}</div>
+        <div class="kpi-sub">Across ${collections.length} collections</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Active (In stock)</div>
+        <div class="kpi-value" style="color:var(--s-green);">${inStockTotal}</div>
+        <div class="kpi-sub">Visible &amp; ready for WhatsApp orders</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Out of stock</div>
+        <div class="kpi-value">${outTotal}</div>
+        <div class="kpi-sub">${outTotal === 0 ? "100% catalog stocked" : "Marked sold out"}</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Featured highlights</div>
+        <div class="kpi-value">${featuredTotal}</div>
+        <div class="kpi-sub">Pinned ★ designs</div>
+      </div>
+    </div>
+
+    <div class="s-panel no-pad">
+      <div class="sp-filter-tabs">
+        ${[
+          ["all", `All (${products.length})`],
+          ["active", `Active (${inStockTotal})`],
+          ["out", `Sold out (${outTotal})`],
+          ["featured", `Featured ★ (${featuredTotal})`],
+          ["embroidered", "Embroidered"],
+          ["printed", "Printed"],
+          ["western", "Western / Denim"],
+        ]
+          .map(
+            ([id, label]) => `
+            <button type="button" class="sp-tab-pill ${ui.prodTab === id ? "active" : ""}" data-ptab="${id}">
+              ${label}
+            </button>
+          `
+          )
+          .join("")}
+
+        <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
+          <button type="button" class="s-btn-outline" id="prod-export-csv-btn">⬇ Export CSV</button>
+          <button type="button" class="s-btn-gold" id="prod-tab-add-btn">+ Add product</button>
+        </div>
+      </div>
+
+      <div class="s-toolbar">
+        <input
+          type="search"
+          id="prod-search-input"
+          class="s-input"
+          style="flex:1;min-width:220px;"
+          placeholder="Filter products by title, SKU (AF-...), fabric..."
+          value="${esc(ui.prodSearch)}"
+        />
+
+        <select id="prod-col-filter" class="s-select">
+          <option value="all">All ${collections.length} collections</option>
+          ${collections
+            .map(
+              (c) =>
+                `<option value="${esc(c.id)}" ${ui.prodColFilter === c.id ? "selected" : ""}>${esc(
+                  c.name
+                )}</option>`
+            )
+            .join("")}
+        </select>
+
+        ${
+          ui.prodColFilter !== "all" || ui.prodSearch || ui.prodTab !== "all"
+            ? `<button type="button" class="s-btn-outline" id="prod-clear-filters">Clear filters</button>`
+            : ""
+        }
+      </div>
+
+      ${
+        ui.selectedProdIds.size > 0
+          ? `<div class="sp-bulk-bar">
+              <div>
+                <strong>${ui.selectedProdIds.size} product${ui.selectedProdIds.size > 1 ? "s" : ""} selected</strong>
+                <button type="button" style="margin-left:10px;background:none;border:none;color:var(--s-blue);cursor:pointer;font-weight:600;" id="bulk-clear-sel">Deselect all</button>
+              </div>
+              <div style="display:flex;flex-wrap:wrap;gap:6px;">
+                <button type="button" class="s-btn-outline" data-bulk-act="instock">Set Active (In stock)</button>
+                <button type="button" class="s-btn-outline" data-bulk-act="out">Set Out of stock</button>
+                <button type="button" class="s-btn-outline" data-bulk-act="feature">★ Pin Featured</button>
+                <button type="button" class="s-btn-danger" data-bulk-act="delete">🗑 Delete selected</button>
+              </div>
+            </div>`
+          : ""
+      }
+
+      <div class="s-table-wrap">
+        <table class="s-table">
+          <thead>
+            <tr>
+              <th style="width:34px;">
+                <input type="checkbox" id="prod-select-all" ${allFilteredSelected ? "checked" : ""} />
+              </th>
+              <th style="width:54px;"></th>
+              <th>Product</th>
+              <th>Status</th>
+              <th>Inventory &amp; Variants</th>
+              <th>Collection</th>
+              <th>Price (PKR)</th>
+              <th style="text-align:right;">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              filtered.length === 0
+                ? `<tr><td colspan="8" style="text-align:center;padding:34px;color:var(--s-muted);">No products match this filter.</td></tr>`
+                : filtered
+                    .map(
+                      (p) => `
+                      <tr>
+                        <td>
+                          <input type="checkbox" data-sel-prod="${esc(p.id)}" ${
+                        ui.selectedProdIds.has(p.id) ? "checked" : ""
+                      } />
+                        </td>
+                        <td>
+                          <img src="${esc(p.image)}" alt="${esc(p.title)}" class="prod-row-img" loading="lazy" />
+                        </td>
+                        <td>
+                          <button type="button" data-edit-prod="${esc(
+                            p.id
+                          )}" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-weight:600;color:var(--s-text);font-size:0.83rem;max-width:270px;">
+                            ${esc(p.title)}
+                          </button>
+                          <div style="font-size:0.72rem;color:var(--s-muted);margin-top:2px;">
+                            <code>${esc(p.id)}</code> · ${esc(p.craftLabel || p.craft)}
+                            ${p.featured ? `<span style="color:#b98900;font-weight:700;margin-left:4px;">★ Featured</span>` : ""}
+                          </div>
+                        </td>
+                        <td>
+                          <button type="button" data-toggle-stock-pill="${esc(p.id)}" style="border:none;background:none;padding:0;cursor:pointer;" title="Click to toggle Active / Sold out">
+                            <span class="sp-badge ${p.inStock !== false ? "active" : "draft"}">
+                              ${p.inStock !== false ? "Active" : "Sold out"}
+                            </span>
+                          </button>
+                        </td>
+                        <td style="font-size:0.75rem;color:var(--s-muted);">
+                          <div>${(p.sizes || []).join(", ")}</div>
+                          <div style="display:flex;gap:4px;margin-top:4px;align-items:center;">
+                            ${(p.colors || [])
+                              .map(
+                                (c) =>
+                                  `<span title="${esc(
+                                    c.name
+                                  )}" style="width:12px;height:12px;border-radius:50%;background:${esc(
+                                    c.hex || "#d4af37"
+                                  )};border:1px solid rgba(128,128,128,0.45);display:inline-block;"></span>`
+                              )
+                              .join("")}
+                            <span>(${(p.colors || []).length} color${(p.colors || []).length === 1 ? "" : "s"})</span>
+                          </div>
+                        </td>
+                        <td>
+                          <span class="s-pill-count">${esc(p.collectionName)}</span>
+                        </td>
+                        <td>
+                          <div class="inline-price-wrap">
+                            <input
+                              type="number"
+                              class="inline-price-input"
+                              data-price-input="${esc(p.id)}"
+                              value="${Number(p.price)}"
+                              min="0"
+                            />
+                            <button
+                              type="button"
+                              class="s-btn-outline"
+                              style="padding:5px 9px;font-size:0.71rem;"
+                              data-quick-save-price="${esc(p.id)}"
+                            >
+                              Save
+                            </button>
+                          </div>
+                        </td>
+                        <td style="text-align:right;white-space:nowrap;">
+                          <div style="display:inline-flex;gap:5px;">
+                            <button type="button" class="s-btn-outline" style="padding:5px 10px;font-size:0.73rem;" data-edit-prod="${esc(
+                              p.id
+                            )}">Edit</button>
+                            <button type="button" class="s-btn-outline" style="padding:5px 8px;font-size:0.73rem;" data-dup-prod="${esc(
+                              p.id
+                            )}" title="Duplicate product">⧉</button>
+                            <a href="./product.html?id=${encodeURIComponent(
+                              p.id
+                            )}" target="_blank" class="s-btn-outline" style="padding:5px 8px;font-size:0.73rem;" title="View on Online Store">↗</a>
+                            <button type="button" class="s-btn-danger" style="padding:5px 8px;" data-del-prod="${esc(
+                              p.id
+                            )}" title="Delete">🗑</button>
+                          </div>
+                        </td>
+                      </tr>
+                    `
+                    )
+                    .join("")
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("prod-tab-add-btn")?.addEventListener("click", () => openProductModal(null));
+
+  document.getElementById("prod-export-csv-btn")?.addEventListener("click", () => {
+    downloadCsv(
+      "azeem-fashion-products.csv",
+      ["SKU", "Title", "Collection", "Status", "Price_PKR", "ComparePrice_PKR", "Craft", "Sizes", "Image"],
+      filtered.map((p) => [
+        p.id,
+        p.title,
+        p.collectionName,
+        p.inStock !== false ? "Active" : "Sold Out",
+        p.price,
+        p.comparePrice || "",
+        p.craftLabel || p.craft,
+        (p.sizes || []).join("|"),
+        p.image,
+      ])
+    );
+  });
+
+  root.querySelectorAll("[data-ptab]").forEach((b) => {
+    b.addEventListener("click", () => {
+      ui.prodTab = b.getAttribute("data-ptab");
+      renderProductsTab(root);
+    });
+  });
+
+  document.getElementById("prod-clear-filters")?.addEventListener("click", () => {
+    ui.prodTab = "all";
+    ui.prodColFilter = "all";
+    ui.prodSearch = "";
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-search-input")?.addEventListener("input", (e) => {
+    ui.prodSearch = e.target.value;
+    const pos = e.target.selectionStart;
+    renderProductsTab(root);
+    const input = document.getElementById("prod-search-input");
+    if (input) {
+      input.focus();
+      input.setSelectionRange(pos, pos);
+    }
+  });
+
+  document.getElementById("prod-col-filter")?.addEventListener("change", (e) => {
+    ui.prodColFilter = e.target.value;
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-select-all")?.addEventListener("change", (e) => {
+    if (e.target.checked) {
+      filtered.forEach((p) => ui.selectedProdIds.add(p.id));
+    } else {
+      filtered.forEach((p) => ui.selectedProdIds.delete(p.id));
+    }
+    renderProductsTab(root);
+  });
+
+  root.querySelectorAll("[data-sel-prod]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const id = chk.getAttribute("data-sel-prod");
+      if (chk.checked) ui.selectedProdIds.add(id);
+      else ui.selectedProdIds.delete(id);
+      renderProductsTab(root);
+    });
+  });
+
+  document.getElementById("bulk-clear-sel")?.addEventListener("click", () => {
+    ui.selectedProdIds.clear();
+    renderProductsTab(root);
+  });
+
+  root.querySelectorAll("[data-bulk-act]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const act = btn.getAttribute("data-bulk-act");
+      const ids = Array.from(ui.selectedProdIds);
+      if (!ids.length) return;
+      if (act === "delete" && !confirm(`Delete ${ids.length} selected product(s)?`)) return;
+
+      for (const id of ids) {
+        const p = storeState.products.find((x) => x.id === id);
+        if (!p) continue;
+        if (act === "delete") await deleteProductById(id);
+        else if (act === "instock") await saveProduct({ ...p, inStock: true });
+        else if (act === "out") await saveProduct({ ...p, inStock: false });
+        else if (act === "feature") await saveProduct({ ...p, featured: true });
+      }
+      ui.selectedProdIds.clear();
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Bulk updated ${ids.length} product(s)!`);
+      renderProductsTab(root);
+      updateShellBadges();
+    });
+  });
+
+  root.querySelectorAll("[data-quick-save-price]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-quick-save-price");
+      const prod = storeState.products.find((x) => x.id === id);
+      const input = root.querySelector(`[data-price-input="${CSS.escape(id)}"]`);
+      if (!prod || !input) return;
+      const newPrice = Number(input.value);
+      await saveProduct({ ...prod, price: newPrice });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Updated ${prod.id} price to ${formatPKR(newPrice)}`);
+      renderProductsTab(root);
+    });
+  });
+
+  root.querySelectorAll("[data-toggle-stock-pill]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-toggle-stock-pill");
+      const prod = storeState.products.find((x) => x.id === id);
+      if (!prod) return;
+      const next = prod.inStock === false;
+      await saveProduct({ ...prod, inStock: next });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`${prod.title} marked ${next ? "Active" : "Sold out"}`);
+      renderProductsTab(root);
+    });
+  });
+
+  root.querySelectorAll("[data-edit-prod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const prod = storeState.products.find((x) => x.id === btn.getAttribute("data-edit-prod"));
+      if (prod) openProductModal(prod);
+    });
+  });
+
+  root.querySelectorAll("[data-dup-prod]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const prod = storeState.products.find((x) => x.id === btn.getAttribute("data-dup-prod"));
+      if (!prod) return;
+      const copy = {
+        ...JSON.parse(JSON.stringify(prod)),
+        id: `${prod.id}-COPY`,
+        title: `${prod.title} (Copy)`,
+      };
+      openProductModal(copy, true);
+    });
+  });
+
+  root.querySelectorAll("[data-del-prod]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-del-prod");
+      const prod = storeState.products.find((x) => x.id === id);
+      if (!prod) return;
+      if (!confirm(`Delete "${prod.title}" (${id}) from your store?`)) return;
+      await deleteProductById(id);
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Deleted "${prod.title}"`);
+      renderProductsTab(root);
+      updateShellBadges();
+    });
+  });
+}
+
+// ==========================================================================
+// SHOPIFY 2-COLUMN PRODUCT ADD / EDIT MODAL
+// ==========================================================================
+const COMMON_SIZES = [
+  "XS",
+  "S",
+  "M",
+  "L",
+  "XL",
+  "Free Size",
+  "26",
+  "28",
+  "30",
+  "32",
+  "34",
+];
+
+async function openProductModal(existingProduct = null, isNewCopy = false) {
+  await fetchStoreImageLibrary();
+  const isEditing = Boolean(existingProduct) && !isNewCopy;
+  const collections = storeState.collections || [];
+  const defaultCol =
+    ui.prodColFilter !== "all" ? ui.prodColFilter : collections[0]?.id || "ladies-kurti";
+
+  const draft = existingProduct
+    ? JSON.parse(JSON.stringify(existingProduct))
+    : {
+        id: `AF-${Math.floor(100 + Math.random() * 900)}`,
+        collectionId: defaultCol,
+        title: "",
+        price: 3450,
+        comparePrice: 4200,
+        craft: "embroidered",
+        craftLabel: "Zari & Resham Embroidery",
+        fabric: "Premium Lawn / Cambric",
+        image: "./images/kurti-ivory-gold.jpg",
+        sizes: ["S", "M", "L", "XL"],
+        colors: [{ name: "Signature Gold", hex: "#D4AF37", image: "" }],
+        badge: "New Arrival",
+        inStock: true,
+        featured: true,
+        isStorePhoto: false,
+        description: "",
+      };
+
+  if (!Array.isArray(draft.colors) || draft.colors.length === 0) {
+    draft.colors = [{ name: "Classic", hex: "#D4AF37", image: "" }];
+  }
+
+  document.getElementById("product-modal-title").textContent = isEditing
+    ? `Edit product · ${draft.id}`
+    : "Add product";
+
+  const modalBody = document.getElementById("product-modal-body");
+
+  function renderForm() {
+    const discPct =
+      draft.comparePrice && Number(draft.comparePrice) > Number(draft.price)
+        ? Math.round(((draft.comparePrice - draft.price) / draft.comparePrice) * 100)
+        : 0;
+
+    modalBody.innerHTML = `
+      <form id="product-editor-form">
+        <div class="sp-editor-grid">
+          <div>
+            <div class="sp-editor-card">
+              <div class="s-field">
+                <label>Title *</label>
+                <input type="text" id="pm-title" class="s-input" value="${esc(
+                  draft.title
+                )}" placeholder="e.g. Emerald Zari Embroidered 3 Pcs Suit" required />
+              </div>
+              <div class="s-field" style="margin-bottom:0;">
+                <label>Description</label>
+                <textarea id="pm-desc" class="s-textarea" rows="3" placeholder="Describe print, embroidery, dupatta, length, and styling...">${esc(
+                  draft.description || ""
+                )}</textarea>
+              </div>
+            </div>
+
+            <div class="sp-editor-card">
+              <h4>Media</h4>
+              <div class="img-upload-box">
+                <img src="${esc(draft.image)}" id="pm-img-preview" class="img-upload-preview" alt="Preview" />
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+                    <label class="s-btn-gold" style="cursor:pointer;">
+                      📷 Upload image
+                      <input type="file" id="pm-file-input" accept="image/*" style="display:none;" />
+                    </label>
+                    <button type="button" class="s-btn-outline" id="pm-toggle-gallery">
+                      🖼️ Select existing (${ui.storeImages.length})
+                    </button>
+                  </div>
+                  <input
+                    type="text"
+                    id="pm-image-url"
+                    class="s-input"
+                    style="width:100%;"
+                    value="${esc(draft.image)}"
+                    placeholder="./images/... or https://..."
+                  />
+                  <div id="pm-gallery-drawer" style="display:none;">
+                    <div class="gallery-picker-grid">
+                      ${ui.storeImages
+                        .map(
+                          (imgUrl) => `
+                          <button type="button" class="gallery-thumb-btn ${
+                            draft.image === imgUrl ? "active" : ""
+                          }" data-pick-img="${esc(imgUrl)}">
+                            <img src="${esc(imgUrl)}" loading="lazy" alt="" />
+                          </button>
+                        `
+                        )
+                        .join("")}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="sp-editor-card">
+              <h4>Variants (Sizes &amp; Color Swatches)</h4>
+              <div class="s-field">
+                <label>Available sizes</label>
+                <div class="size-check-wrap">
+                  ${COMMON_SIZES.map(
+                    (sz) => `
+                    <label class="size-check-pill">
+                      <input type="checkbox" value="${sz}" class="pm-size-chk" ${
+                      (draft.sizes || []).includes(sz) ? "checked" : ""
+                    } />
+                      <span>${sz}</span>
+                    </label>
+                  `
+                  ).join("")}
+                </div>
+              </div>
+
+              <div class="s-field" style="margin-bottom:0;">
+                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
+                  <label style="margin:0;">Color options</label>
+                  <button type="button" class="s-btn-outline" style="padding:4px 10px;font-size:0.72rem;" id="pm-add-color-btn">
+                    + Add color
+                  </button>
+                </div>
+                <div id="pm-colors-list">
+                  ${draft.colors
+                    .map(
+                      (c, idx) => `
+                      <div class="color-row-item" data-color-idx="${idx}">
+                        <input type="color" class="pm-c-hex" value="${esc(
+                          c.hex || "#d4af37"
+                        )}" style="width:36px;height:34px;border:1px solid var(--s-border-strong);border-radius:7px;background:none;cursor:pointer;" />
+                        <input type="text" class="s-input pm-c-name" value="${esc(
+                          c.name || ""
+                        )}" placeholder="Color (e.g. Black, Pink)" />
+                        <input type="text" class="s-input pm-c-img color-img-input" value="${esc(
+                          c.image || ""
+                        )}" placeholder="Optional variant image URL" />
+                        ${
+                          draft.colors.length > 1
+                            ? `<button type="button" class="s-btn-danger" data-rm-color="${idx}">✕</button>`
+                            : `<span></span>`
+                        }
+                      </div>
+                    `
+                    )
+                    .join("")}
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div>
+            <div class="sp-editor-card">
+              <h4>Status</h4>
+              <div style="display:flex;flex-direction:column;gap:8px;">
+                <label class="s-switch">
+                  <input type="checkbox" id="pm-instock" ${draft.inStock !== false ? "checked" : ""} />
+                  <span>Active (Available In Stock)</span>
+                </label>
+                <label class="s-switch">
+                  <input type="checkbox" id="pm-featured" ${draft.featured ? "checked" : ""} />
+                  <span>★ Pin as Featured Product</span>
+                </label>
+                <label class="s-switch">
+                  <input type="checkbox" id="pm-storephoto" ${draft.isStorePhoto ? "checked" : ""} />
+                  <span>Authentic Boutique Photo</span>
+                </label>
+              </div>
+            </div>
+
+            <div class="sp-editor-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <h4 style="margin:0;">Pricing</h4>
+                ${discPct > 0 ? `<span class="sp-badge active">${discPct}% OFF</span>` : ""}
+              </div>
+              <div class="form-grid-2">
+                <div class="s-field">
+                  <label>Price (PKR) *</label>
+                  <input type="number" id="pm-price" class="s-input" value="${Number(
+                    draft.price
+                  )}" min="0" required />
+                </div>
+                <div class="s-field">
+                  <label>Compare-at price</label>
+                  <input type="number" id="pm-compare" class="s-input" value="${
+                    draft.comparePrice ? Number(draft.comparePrice) : ""
+                  }" placeholder="e.g. 5900" />
+                </div>
+              </div>
+            </div>
+
+            <div class="sp-editor-card">
+              <h4>Product organization</h4>
+              <div class="s-field">
+                <label>Collection *</label>
+                <select id="pm-collection" class="s-select">
+                  ${collections
+                    .map(
+                      (c) =>
+                        `<option value="${esc(c.id)}" ${
+                          draft.collectionId === c.id ? "selected" : ""
+                        }>${esc(c.name)}</option>`
+                    )
+                    .join("")}
+                </select>
+              </div>
+
+              <div class="s-field">
+                <label>SKU / Product Code *</label>
+                <input type="text" id="pm-id" class="s-input" value="${esc(draft.id)}" ${
+      isEditing ? "readonly style='opacity:0.75;'" : ""
+    } required />
+              </div>
+
+              <div class="s-field">
+                <label>Design craft category</label>
+                <select id="pm-craft" class="s-select">
+                  <option value="embroidered" ${
+                    draft.craft === "embroidered" ? "selected" : ""
+                  }>Embroidered &amp; Zari</option>
+                  <option value="printed" ${
+                    draft.craft === "printed" ? "selected" : ""
+                  }>Prints &amp; Floral</option>
+                  <option value="western" ${
+                    draft.craft === "western" ? "selected" : ""
+                  }>Western Tops &amp; Jeans</option>
+                </select>
+              </div>
+
+              <div class="s-field">
+                <label>Work / Craft label</label>
+                <input type="text" id="pm-craft-label" class="s-input" value="${esc(
+                  draft.craftLabel || ""
+                )}" placeholder="e.g. Heavy Tilla & Sequins Work" />
+              </div>
+
+              <div class="s-field">
+                <label>Fabric</label>
+                <input type="text" id="pm-fabric" class="s-input" value="${esc(
+                  draft.fabric || ""
+                )}" placeholder="e.g. Pure Lawn + Chiffon Dupatta" />
+              </div>
+
+              <div class="s-field" style="margin-bottom:0;">
+                <label>Badge tag</label>
+                <input type="text" id="pm-badge" class="s-input" value="${esc(
+                  draft.badge || "New Arrival"
+                )}" placeholder="New Arrival / Bestseller" />
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:10px;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--s-border);">
+          <button type="button" class="s-btn-outline" id="pm-cancel-btn">Discard</button>
+          <button type="submit" class="s-btn-gold" style="padding:9px 22px;">
+            ${isEditing ? "Save product" : "Save & publish product"}
+          </button>
+        </div>
+      </form>
+    `;
+
+    function captureDraftFields() {
+      draft.title = document.getElementById("pm-title")?.value || "";
+      draft.collectionId = document.getElementById("pm-collection")?.value || defaultCol;
+      draft.price = Number(document.getElementById("pm-price")?.value || 0);
+      const cmp = document.getElementById("pm-compare")?.value;
+      draft.comparePrice = cmp ? Number(cmp) : null;
+      draft.id = (document.getElementById("pm-id")?.value || draft.id).trim();
+      draft.craft = document.getElementById("pm-craft")?.value || "embroidered";
+      draft.craftLabel = document.getElementById("pm-craft-label")?.value || "";
+      draft.badge = document.getElementById("pm-badge")?.value || "New Arrival";
+      draft.fabric = document.getElementById("pm-fabric")?.value || "";
+      draft.image = document.getElementById("pm-image-url")?.value || draft.image;
+      draft.description = document.getElementById("pm-desc")?.value || "";
+      draft.inStock = Boolean(document.getElementById("pm-instock")?.checked);
+      draft.featured = Boolean(document.getElementById("pm-featured")?.checked);
+      draft.isStorePhoto = Boolean(document.getElementById("pm-storephoto")?.checked);
+
+      const checkedSizes = Array.from(modalBody.querySelectorAll(".pm-size-chk:checked")).map(
+        (el) => el.value
+      );
+      draft.sizes = checkedSizes.length ? checkedSizes : ["S", "M", "L", "XL"];
+
+      const colorRows = Array.from(modalBody.querySelectorAll(".color-row-item"));
+      draft.colors = colorRows.map((row) => ({
+        hex: row.querySelector(".pm-c-hex")?.value || "#d4af37",
+        name: row.querySelector(".pm-c-name")?.value || "Classic",
+        image: row.querySelector(".pm-c-img")?.value.trim() || undefined,
+      }));
+    }
+
+    document.getElementById("pm-image-url")?.addEventListener("input", (e) => {
+      draft.image = e.target.value;
+      const prev = document.getElementById("pm-img-preview");
+      if (prev) prev.src = draft.image;
+    });
+
+    document.getElementById("pm-file-input")?.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      captureDraftFields();
+      showToast("Uploading & optimizing product photo...");
+      const uploadedUrl = await uploadProductImage(file);
+      draft.image = uploadedUrl;
+      if (!ui.storeImages.includes(uploadedUrl)) ui.storeImages.unshift(uploadedUrl);
+      showToast("Photo uploaded!");
+      renderForm();
+    });
+
+    document.getElementById("pm-toggle-gallery")?.addEventListener("click", () => {
+      const dr = document.getElementById("pm-gallery-drawer");
+      if (dr) dr.style.display = dr.style.display === "none" ? "block" : "none";
+    });
+
+    modalBody.querySelectorAll("[data-pick-img]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        captureDraftFields();
+        draft.image = btn.getAttribute("data-pick-img");
+        renderForm();
+      });
+    });
+
+    document.getElementById("pm-add-color-btn")?.addEventListener("click", () => {
+      captureDraftFields();
+      draft.colors.push({ name: "New Color", hex: "#d4af37", image: "" });
+      renderForm();
+    });
+
+    modalBody.querySelectorAll("[data-rm-color]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        captureDraftFields();
+        const idx = Number(btn.getAttribute("data-rm-color"));
+        draft.colors.splice(idx, 1);
+        renderForm();
+      });
+    });
+
+    document.getElementById("pm-cancel-btn")?.addEventListener("click", closeModals);
+
+    document.getElementById("product-editor-form")?.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      captureDraftFields();
+      await saveProduct(draft);
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      closeModals();
+      showToast(`Saved "${draft.title}" live to storefront!`);
+      renderActiveTab();
+    });
+  }
+
+  renderForm();
+  document.getElementById("s-backdrop")?.classList.add("open");
+  document.getElementById("product-modal")?.classList.add("open");
+}
+
+// ==========================================================================
+// TAB 3: SHOPIFY ORDERS & WHATSAPP DISPATCH CENTER
+// ==========================================================================
+function renderOrdersTab(root) {
+  const orders = storeState.orders || [];
+  const statuses = ["all", "New", "Confirmed", "Packed", "Dispatched", "Delivered", "Cancelled"];
+  const q = ui.orderSearch.trim().toLowerCase();
+
+  const newCnt = orders.filter((o) => o.status === "New").length;
+  const inProgCnt = orders.filter((o) => o.status === "Confirmed" || o.status === "Packed").length;
+  const dispCnt = orders.filter((o) => o.status === "Dispatched").length;
+  const delivCnt = orders.filter((o) => o.status === "Delivered").length;
+
+  const filtered = orders.filter((o) => {
+    if (ui.orderStatusFilter !== "all" && o.status !== ui.orderStatusFilter) return false;
+    if (q) {
+      const hay = `${o.orderId} ${o.customer?.name} ${o.customer?.phone} ${o.customer?.city} ${o.customer?.address}`.toLowerCase();
+      return hay.includes(q);
+    }
+    return true;
+  });
+
+  root.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total orders</div>
+        <div class="kpi-value">${orders.length}</div>
+        <div class="kpi-sub">WhatsApp &amp; store orders</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Unfulfilled (New)</div>
+        <div class="kpi-value" style="color:${newCnt ? "var(--s-amber)" : "var(--s-text)"};">${newCnt}</div>
+        <div class="kpi-sub">Needs WhatsApp confirmation</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Confirmed / Dispatched</div>
+        <div class="kpi-value">${inProgCnt + dispCnt}</div>
+        <div class="kpi-sub">${inProgCnt} packed · ${dispCnt} in transit</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Delivered</div>
+        <div class="kpi-value" style="color:var(--s-green);">${delivCnt}</div>
+        <div class="kpi-sub">Completed orders</div>
+      </div>
+    </div>
+
+    <div class="s-panel no-pad" style="margin-bottom:14px;">
+      <div class="sp-filter-tabs">
+        ${statuses
+          .map((st) => {
+            const cnt =
+              st === "all" ? orders.length : orders.filter((x) => x.status === st).length;
+            return `
+              <button
+                type="button"
+                class="sp-tab-pill ${ui.orderStatusFilter === st ? "active" : ""}"
+                data-order-filter="${st}"
+              >
+                ${st === "all" ? "All" : st} (${cnt})
+              </button>
+            `;
+          })
+          .join("")}
+
+        <div style="margin-left:auto;display:flex;gap:8px;">
+          <button type="button" class="s-btn-outline" id="orders-export-csv-btn">⬇ Export CSV</button>
+          <button type="button" class="s-btn-gold" id="orders-add-manual-btn">+ Create order</button>
+        </div>
+      </div>
+
+      <div class="s-toolbar" style="border-bottom:none;">
+        <input
+          type="search"
+          id="order-search-input"
+          class="s-input"
+          style="flex:1;min-width:240px;"
+          placeholder="Search order #AF-..., customer name, phone or city..."
+          value="${esc(ui.orderSearch)}"
+        />
+      </div>
+    </div>
+
+    ${
+      filtered.length === 0
+        ? `<div class="s-panel" style="text-align:center;padding:42px 16px;color:var(--s-muted);">
+            No orders match this filter yet. Click <strong>+ Create order</strong> to log a WhatsApp or walk-in sale.
+          </div>`
+        : filtered
+            .map(
+              (o) => `
+              <div class="order-card">
+                <div class="order-card-top">
+                  <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                    <strong style="font-size:1.05rem;">#${esc(o.orderId)}</strong>
+                    <span class="status-pill status-${esc(o.status)}">${esc(o.status)}</span>
+                    <span class="sp-badge draft">${esc(o.customer?.paymentMethod || "COD")}</span>
+                    <span style="font-size:0.76rem;color:var(--s-muted);">📅 ${esc(
+                      o.createdAtPKT || ""
+                    )}</span>
+                  </div>
+
+                  <div style="display:flex;align-items:center;gap:8px;">
+                    <label style="font-size:0.74rem;color:var(--s-muted);font-weight:600;">Status:</label>
+                    <select class="s-select" data-order-status-sel="${esc(o.orderId)}">
+                      ${["New", "Confirmed", "Packed", "Dispatched", "Delivered", "Cancelled"]
+                        .map(
+                          (st) =>
+                            `<option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>`
+                        )
+                        .join("")}
+                    </select>
+                  </div>
+                </div>
+
+                <div class="order-card-grid">
+                  <div style="font-size:0.82rem;">
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--s-muted);margin-bottom:6px;">
+                      Customer &amp; Shipping
+                    </div>
+                    <div style="margin-bottom:3px;"><strong>${esc(o.customer?.name)}</strong></div>
+                    <div style="margin-bottom:3px;">
+                      📞 <a href="tel:${esc(o.customer?.phone)}" style="color:var(--s-blue);font-weight:600;">${esc(
+                o.customer?.phone
+              )}</a> · ${esc(o.customer?.city)}
+                    </div>
+                    <div style="margin-bottom:4px;color:var(--s-muted);">📍 ${esc(
+                      o.customer?.address
+                    )}</div>
+                    ${
+                      o.customer?.notes
+                        ? `<div style="margin-top:6px;padding:6px 10px;border-radius:8px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.76rem;">📝 ${esc(
+                            o.customer.notes
+                          )}</div>`
+                        : ""
+                    }
+
+                    <div style="display:flex;gap:6px;margin-top:10px;">
+                      <input
+                        type="text"
+                        class="s-input"
+                        style="flex:1;padding:6px 10px;font-size:0.77rem;"
+                        placeholder="Rider / Leopard / TCS Tracking #..."
+                        value="${esc(o.trackingNote || "")}"
+                        data-tracking-input="${esc(o.orderId)}"
+                      />
+                      <button type="button" class="s-btn-outline" style="padding:6px 11px;font-size:0.74rem;" data-save-tracking="${esc(
+                        o.orderId
+                      )}">
+                        Save
+                      </button>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;color:var(--s-muted);margin-bottom:6px;">
+                      Items (${(o.items || []).reduce((s, x) => s + Number(x.qty || 1), 0)})
+                    </div>
+                    ${(o.items || [])
+                      .map(
+                        (it) => `
+                        <div class="order-item-mini">
+                          <img src="${esc(it.image || "./images/farshi-black-gold.jpg")}" alt="" />
+                          <div style="flex:1;font-size:0.79rem;">
+                            <div style="font-weight:600;color:var(--s-text);">${esc(it.title)}</div>
+                            <div style="font-size:0.72rem;color:var(--s-muted);">
+                              ${esc(it.id)} · Size: <strong>${esc(it.size)}</strong>${
+                          it.color ? ` · ${esc(it.color)}` : ""
+                        } × ${it.qty}
+                            </div>
+                          </div>
+                          <strong style="font-size:0.82rem;">${formatPKR(it.price * it.qty)}</strong>
+                        </div>
+                      `
+                      )
+                      .join("")}
+
+                    <div style="display:flex;justify-content:space-between;padding-top:6px;font-size:0.8rem;color:var(--s-muted);">
+                      <span>Subtotal ${formatPKR(o.subtotal)} · Shipping ${
+                o.deliveryFee === 0 ? "Free" : formatPKR(o.deliveryFee)
+              }</span>
+                      <strong style="font-size:0.98rem;color:var(--s-text);">Total: ${formatPKR(
+                        o.total
+                      )}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="order-actions-bar">
+                  <a
+                    href="${buildCustomerReplyWhatsAppUrl(o, "confirm", storeState.storeInfo)}"
+                    target="_blank"
+                    rel="noopener"
+                    class="s-btn-wa"
+                  >
+                    💬 Confirm on WhatsApp
+                  </a>
+                  <a
+                    href="${buildCustomerReplyWhatsAppUrl(o, "dispatch", storeState.storeInfo)}"
+                    target="_blank"
+                    rel="noopener"
+                    class="s-btn-outline"
+                  >
+                    🚚 Send Dispatch Update
+                  </a>
+                  <a
+                    href="${buildSellerWhatsAppUrl(o, storeState.storeInfo)}"
+                    target="_blank"
+                    rel="noopener"
+                    class="s-btn-outline"
+                  >
+                    📲 Forward to My WhatsApp
+                  </a>
+                  <button type="button" class="s-btn-outline" data-print-order="${esc(o.orderId)}">
+                    🖨️ Print Slip
+                  </button>
+                  <button type="button" class="s-btn-danger" style="margin-left:auto;" data-del-order="${esc(
+                    o.orderId
+                  )}">
+                    Delete
+                  </button>
+                </div>
+              </div>
+            `
+            )
+            .join("")
+    }
+  `;
+
+  document
+    .getElementById("orders-add-manual-btn")
+    ?.addEventListener("click", () => openManualOrderModal());
+
+  document.getElementById("orders-export-csv-btn")?.addEventListener("click", () => {
+    downloadCsv(
+      "azeem-fashion-orders.csv",
+      ["OrderID", "Date", "Customer", "Phone", "City", "Address", "Status", "Total_PKR", "Items"],
+      filtered.map((o) => [
+        o.orderId,
+        o.createdAtPKT || "",
+        o.customer?.name || "",
+        o.customer?.phone || "",
+        o.customer?.city || "",
+        o.customer?.address || "",
+        o.status,
+        o.total,
+        (o.items || []).map((i) => `${i.qty}x ${i.id} (${i.size})`).join(" | "),
+      ])
+    );
+  });
+
+  root.querySelectorAll("[data-order-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ui.orderStatusFilter = btn.getAttribute("data-order-filter");
+      renderOrdersTab(root);
+    });
+  });
+
+  document.getElementById("order-search-input")?.addEventListener("input", (e) => {
+    ui.orderSearch = e.target.value;
+    const pos = e.target.selectionStart;
+    renderOrdersTab(root);
+    const inp = document.getElementById("order-search-input");
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(pos, pos);
+    }
+  });
+
+  root.querySelectorAll("[data-order-status-sel]").forEach((sel) => {
+    sel.addEventListener("change", async (e) => {
+      const orderId = sel.getAttribute("data-order-status-sel");
+      await updateOrderRecord(orderId, { status: e.target.value });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Order #${orderId} updated to ${e.target.value}`);
+      renderOrdersTab(root);
+      updateShellBadges();
+    });
+  });
+
+  root.querySelectorAll("[data-save-tracking]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const orderId = btn.getAttribute("data-save-tracking");
+      const inp = root.querySelector(`[data-tracking-input="${CSS.escape(orderId)}"]`);
+      if (!inp) return;
+      await updateOrderRecord(orderId, { trackingNote: inp.value.trim() });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Saved tracking note for #${orderId}`);
+    });
+  });
+
+  root.querySelectorAll("[data-print-order]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const order = storeState.orders.find(
+        (x) =>
+          x.id === btn.getAttribute("data-print-order") ||
+          x.orderId === btn.getAttribute("data-print-order")
+      );
+      if (order) printOrderInvoice(order);
+    });
+  });
+
+  root.querySelectorAll("[data-del-order]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const orderId = btn.getAttribute("data-del-order");
+      if (!confirm(`Delete Order #${orderId}?`)) return;
+      await deleteOrderRecord(orderId);
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Deleted Order #${orderId}`);
+      renderOrdersTab(root);
+      updateShellBadges();
+    });
+  });
+}
+
+function printOrderInvoice(order) {
+  const win = window.open("", "_blank", "width=720,height=840");
+  if (!win) return;
+  const s = storeState.storeInfo || {};
+  win.document.write(`
+    <!DOCTYPE html>
+    <html>
+      <head>
+        <title>Parcel Slip #${esc(order.orderId)} — Azeem Fashion</title>
+        <style>
+          body { font-family: Arial, sans-serif; padding: 28px; color: #111; }
+          .box { border: 2px solid #111; padding: 20px; border-radius: 8px; }
+          h1 { margin: 0 0 4px; font-size: 22px; letter-spacing: 1px; }
+          table { width: 100%; border-collapse: collapse; margin-top: 14px; }
+          th, td { border: 1px solid #ccc; padding: 8px; text-align: left; font-size: 13px; }
+          .cod { font-size: 20px; font-weight: bold; margin-top: 14px; text-align: right; }
+        </style>
+      </head>
+      <body>
+        <div class="box">
+          <h1>AZEEM FASHION (${esc(s.domain || "azeemfashion.github.io")})</h1>
+          <div style="font-size:12px;margin-bottom:14px;">
+            ${esc(s.addressShort || "Basera Shopping Mall, Block 17 Johar, Karachi")} · Tel: ${esc(
+    s.phoneDisplay || "+92 331 2206617"
+  )}
+          </div>
+          <hr/>
+          <p><strong>Order ID:</strong> #${esc(order.orderId)} &nbsp;|&nbsp; <strong>Date:</strong> ${esc(
+    order.createdAtPKT || ""
+  )}</p>
+          <p><strong>Customer:</strong> ${esc(order.customer?.name)} (${esc(order.customer?.phone)})</p>
+          <p><strong>Deliver To:</strong> ${esc(order.customer?.address)}, ${esc(order.customer?.city)}</p>
+          <p><strong>Payment Method:</strong> ${esc(order.customer?.paymentMethod)}</p>
+          <table>
+            <thead><tr><th>Item</th><th>Code</th><th>Size / Color</th><th>Qty</th><th>Total</th></tr></thead>
+            <tbody>
+              ${(order.items || [])
+                .map(
+                  (i) =>
+                    `<tr><td>${esc(i.title)}</td><td>${esc(i.id)}</td><td>${esc(i.size)} ${esc(
+                      i.color || ""
+                    )}</td><td>${i.qty}</td><td>${formatPKR(i.price * i.qty)}</td></tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>
+          <div class="cod">TOTAL COLLECTABLE: ${formatPKR(order.total)}</div>
+        </div>
+        <script>window.print();<\/script>
+      </body>
+    </html>
+  `);
+  win.document.close();
+}
+
+function openManualOrderModal() {
+  const products = storeState.products || [];
+  const body = document.getElementById("manual-order-body");
+  body.innerHTML = `
+    <form id="manual-order-form">
+      <div class="form-grid-2">
+        <div class="s-field">
+          <label>Customer full name *</label>
+          <input type="text" id="mo-name" class="s-input" required placeholder="Customer Name" />
+        </div>
+        <div class="s-field">
+          <label>Customer phone / WhatsApp *</label>
+          <input type="tel" id="mo-phone" class="s-input" required placeholder="03XX-XXXXXXX" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="s-field">
+          <label>City *</label>
+          <input type="text" id="mo-city" class="s-input" value="Karachi" required />
+        </div>
+        <div class="s-field">
+          <label>Payment method</label>
+          <select id="mo-method" class="s-select">
+            <option value="Cash on Delivery (COD)">Cash on Delivery (COD)</option>
+            <option value="Store Walk-In — Basera Mall">Store Walk-In — Basera Mall</option>
+            <option value="EasyPaisa / JazzCash / Bank Paid">EasyPaisa / JazzCash / Bank Paid</option>
+          </select>
+        </div>
+      </div>
+      <div class="s-field">
+        <label>Delivery address *</label>
+        <input type="text" id="mo-address" class="s-input" required placeholder="House/Flat, Area, City" />
+      </div>
+      <div class="form-grid-3">
+        <div class="s-field">
+          <label>Select product *</label>
+          <select id="mo-prod" class="s-select">
+            ${products
+              .map(
+                (p) =>
+                  `<option value="${esc(p.id)}">${esc(p.title)} (${formatPKR(p.price)})</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+        <div class="s-field">
+          <label>Size</label>
+          <input type="text" id="mo-size" class="s-input" value="M" />
+        </div>
+        <div class="s-field">
+          <label>Quantity</label>
+          <input type="number" id="mo-qty" class="s-input" value="1" min="1" />
+        </div>
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:12px;">
+        <button type="button" class="s-btn-outline" id="mo-cancel">Cancel</button>
+        <button type="submit" class="s-btn-gold">Create order</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById("mo-cancel")?.addEventListener("click", closeModals);
+  document.getElementById("manual-order-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const prod =
+      products.find((p) => p.id === document.getElementById("mo-prod").value) || products[0];
+    const qty = Number(document.getElementById("mo-qty").value || 1);
+    await createOrder({
+      customer: {
+        name: document.getElementById("mo-name").value.trim(),
+        phone: document.getElementById("mo-phone").value.trim(),
+        city: document.getElementById("mo-city").value.trim(),
+        address: document.getElementById("mo-address").value.trim(),
+        paymentMethod: document.getElementById("mo-method").value,
+        notes: "Created in Shopify Store Admin",
+      },
+      items: [
+        {
+          id: prod.id,
+          title: prod.title,
+          collectionName: prod.collectionName,
+          craftLabel: prod.craftLabel || "",
+          size: document.getElementById("mo-size").value.trim() || "M",
+          color: prod.colors?.[0]?.name || "",
+          qty,
+          price: Number(prod.price),
+          image: prod.image,
+        },
+      ],
+    });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    closeModals();
+    showToast("Order created!");
+    switchTab("orders");
+  });
+
+  document.getElementById("s-backdrop")?.classList.add("open");
+  document.getElementById("manual-order-modal")?.classList.add("open");
+}
+
+// ==========================================================================
+// TAB 4: SHOPIFY COLLECTIONS (TABLE + VISUAL GRID TOGGLE)
+// ==========================================================================
+function renderCollectionsTab(root) {
+  const collections = storeState.collections || [];
+  const products = storeState.products || [];
+
+  root.innerHTML = `
+    <div class="s-panel no-pad">
+      <div class="sp-filter-tabs">
+        <button type="button" class="sp-tab-pill ${ui.colViewMode === "table" ? "active" : ""}" data-col-view="table">
+          ☰ Table view (${collections.length})
+        </button>
+        <button type="button" class="sp-tab-pill ${ui.colViewMode === "grid" ? "active" : ""}" data-col-view="grid">
+          ⊞ Cover cards
+        </button>
+        <div style="margin-left:auto;">
+          <button type="button" class="s-btn-gold" id="add-col-btn">+ Create collection</button>
+        </div>
+      </div>
+
+      ${
+        ui.colViewMode === "table"
+          ? `<div class="s-table-wrap">
+              <table class="s-table">
+                <thead>
+                  <tr>
+                    <th style="width:54px;"></th>
+                    <th>Title</th>
+                    <th>Products</th>
+                    <th>Badge / Subtitle</th>
+                    <th style="text-align:right;">Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${collections
+                    .map((c) => {
+                      const cnt = products.filter((p) => p.collectionId === c.id).length;
+                      return `
+                        <tr>
+                          <td>
+                            <img src="${esc(c.cover)}" alt="${esc(c.name)}" class="prod-row-img" />
+                          </td>
+                          <td>
+                            <button type="button" data-edit-col="${esc(
+                              c.id
+                            )}" style="background:none;border:none;padding:0;cursor:pointer;font-weight:700;color:var(--s-text);font-size:0.86rem;">
+                              ${esc(c.name)}
+                            </button>
+                            <div style="font-size:0.73rem;color:var(--s-muted);">${esc(c.shortDesc || "")}</div>
+                          </td>
+                          <td><span class="sp-badge active">${cnt} products</span></td>
+                          <td style="font-size:0.76rem;color:var(--s-muted);">
+                            ${esc(c.badge || "Featured")} ${c.urduHint ? `· ${esc(c.urduHint)}` : ""}
+                          </td>
+                          <td style="text-align:right;white-space:nowrap;">
+                            <div style="display:inline-flex;gap:6px;">
+                              <button type="button" class="s-btn-outline" data-view-col-prods="${esc(c.id)}">Products</button>
+                              <button type="button" class="s-btn-outline" data-edit-col="${esc(c.id)}">Edit</button>
+                              <a href="./collection.html?id=${encodeURIComponent(
+                                c.id
+                              )}" target="_blank" class="s-btn-outline" title="Open on Storefront">↗</a>
+                              ${
+                                cnt === 0
+                                  ? `<button type="button" class="s-btn-danger" data-del-col="${esc(c.id)}">🗑</button>`
+                                  : ""
+                              }
+                            </div>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+          : `<div style="padding:16px;" class="admin-col-grid">
+              ${collections
+                .map((c) => {
+                  const cnt = products.filter((p) => p.collectionId === c.id).length;
+                  return `
+                    <div class="admin-col-card">
+                      <img src="${esc(c.cover)}" alt="${esc(c.name)}" />
+                      <div class="admin-col-body">
+                        <div style="display:flex;justify-content:space-between;align-items:center;">
+                          <span class="s-pill-count">${esc(c.badge || "Featured")}</span>
+                          <span style="font-size:0.74rem;color:var(--s-muted);">${cnt} products</span>
+                        </div>
+                        <h4 style="font-size:1.02rem;font-weight:700;color:var(--s-text);">${esc(
+                          c.name
+                        )}</h4>
+                        <p style="font-size:0.76rem;color:var(--s-muted);flex:1;">${esc(
+                          c.shortDesc || ""
+                        )}</p>
+                        <div style="display:flex;gap:6px;margin-top:8px;">
+                          <button type="button" class="s-btn-outline" style="flex:1;" data-edit-col="${esc(
+                            c.id
+                          )}">Edit</button>
+                          <button type="button" class="s-btn-outline" data-view-col-prods="${esc(
+                            c.id
+                          )}">Products</button>
+                          <a href="./collection.html?id=${encodeURIComponent(
+                            c.id
+                          )}" target="_blank" class="s-btn-outline">↗</a>
+                        </div>
+                      </div>
+                    </div>
+                  `;
+                })
+                .join("")}
+            </div>`
+      }
+    </div>
+  `;
+
+  root.querySelectorAll("[data-col-view]").forEach((b) => {
+    b.addEventListener("click", () => {
+      ui.colViewMode = b.getAttribute("data-col-view");
+      renderCollectionsTab(root);
+    });
+  });
+
+  document.getElementById("add-col-btn")?.addEventListener("click", () => openCollectionModal(null));
+
+  root.querySelectorAll("[data-edit-col]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const col = collections.find((x) => x.id === btn.getAttribute("data-edit-col"));
+      if (col) openCollectionModal(col);
+    });
+  });
+
+  root.querySelectorAll("[data-view-col-prods]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ui.prodColFilter = btn.getAttribute("data-view-col-prods");
+      switchTab("products");
+    });
+  });
+
+  root.querySelectorAll("[data-del-col]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const id = btn.getAttribute("data-del-col");
+      if (!confirm("Remove this empty collection?")) return;
+      await deleteCollectionById(id);
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast("Collection removed");
+      renderCollectionsTab(root);
+    });
+  });
+}
+
+async function openCollectionModal(existingCol = null) {
+  await fetchStoreImageLibrary();
+  const isEditing = Boolean(existingCol);
+  const draft = existingCol
+    ? { ...existingCol }
+    : {
+        id: "",
+        name: "",
+        urduHint: "",
+        shortDesc: "",
+        cover: "./images/farshi-black-gold.jpg",
+        badge: "New Collection",
+        searchTerms: "",
+      };
+
+  document.getElementById("collection-modal-title").textContent = isEditing
+    ? `Edit collection · ${draft.name}`
+    : "Create collection";
+
+  const body = document.getElementById("collection-modal-body");
+  body.innerHTML = `
+    <form id="collection-editor-form">
+      <div class="s-field">
+        <label>Collection image</label>
+        <div class="img-upload-box">
+          <img src="${esc(draft.cover)}" id="cm-preview" class="img-upload-preview" alt="" />
+          <div>
+            <label class="s-btn-gold" style="cursor:pointer;margin-bottom:8px;">
+              📷 Upload cover image
+              <input type="file" id="cm-file" accept="image/*" style="display:none;" />
+            </label>
+            <input type="text" id="cm-cover" class="s-input" style="width:100%;" value="${esc(
+              draft.cover
+            )}" />
+          </div>
+        </div>
+      </div>
+
+      <div class="form-grid-2">
+        <div class="s-field">
+          <label>Title *</label>
+          <input type="text" id="cm-name" class="s-input" value="${esc(
+            draft.name
+          )}" required placeholder="e.g. Bridal Velvet Shawls" />
+        </div>
+        <div class="s-field">
+          <label>Badge</label>
+          <input type="text" id="cm-badge" class="s-input" value="${esc(
+            draft.badge || "Featured"
+          )}" />
+        </div>
+      </div>
+
+      <div class="s-field">
+        <label>Urdu / Subtitle hint</label>
+        <input type="text" id="cm-urdu" class="s-input" value="${esc(
+          draft.urduHint || ""
+        )}" placeholder="e.g. برائیڈل کلیکشن" />
+      </div>
+
+      <div class="s-field">
+        <label>Description</label>
+        <input type="text" id="cm-desc" class="s-input" value="${esc(
+          draft.shortDesc || ""
+        )}" placeholder="Short collection description" />
+      </div>
+
+      <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:14px;">
+        <button type="button" class="s-btn-outline" id="cm-cancel">Cancel</button>
+        <button type="submit" class="s-btn-gold">Save collection</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById("cm-cover")?.addEventListener("input", (e) => {
+    document.getElementById("cm-preview").src = e.target.value;
+  });
+
+  document.getElementById("cm-file")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    showToast("Uploading cover photo...");
+    const url = await uploadProductImage(file);
+    document.getElementById("cm-cover").value = url;
+    document.getElementById("cm-preview").src = url;
+    showToast("Cover uploaded!");
+  });
+
+  document.getElementById("cm-cancel")?.addEventListener("click", closeModals);
+
+  document.getElementById("collection-editor-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("cm-name").value.trim();
+    const id =
+      draft.id ||
+      name
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/(^-|-$)/g, "");
+    await saveCollection({
+      id,
+      name,
+      badge: document.getElementById("cm-badge").value.trim(),
+      urduHint: document.getElementById("cm-urdu").value.trim(),
+      shortDesc: document.getElementById("cm-desc").value.trim(),
+      cover: document.getElementById("cm-cover").value.trim(),
+      searchTerms: draft.searchTerms || name.toLowerCase(),
+    });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    closeModals();
+    showToast(`Collection "${name}" saved!`);
+    renderActiveTab();
+  });
+
+  document.getElementById("s-backdrop")?.classList.add("open");
+  document.getElementById("collection-modal")?.classList.add("open");
+}
+
+// ==========================================================================
+// TAB 5A: SHOPIFY INVENTORY & BULK PRICE MATRIX
+// ==========================================================================
+function renderInventoryTab(root) {
+  const products = storeState.products || [];
+  const collections = storeState.collections || [];
+  const q = ui.invSearch.trim().toLowerCase();
+  const dirtyCount = Object.keys(ui.invEdits).length;
+
+  const filtered = products.filter((p) => {
+    if (ui.invColFilter !== "all" && p.collectionId !== ui.invColFilter) return false;
+    if (q && !`${p.title} ${p.id} ${p.collectionName}`.toLowerCase().includes(q)) return false;
+    return true;
+  });
+
+  root.innerHTML = `
+    <div class="s-panel no-pad">
+      <div class="s-toolbar" style="justify-content:space-between;">
+        <div style="display:flex;flex-wrap:wrap;gap:8px;flex:1;">
+          <input
+            type="search"
+            id="inv-search-input"
+            class="s-input"
+            style="min-width:230px;flex:1;max-width:380px;"
+            placeholder="Search SKU or product title..."
+            value="${esc(ui.invSearch)}"
+          />
+          <select id="inv-col-filter" class="s-select">
+            <option value="all">All collections</option>
+            ${collections
+              .map(
+                (c) =>
+                  `<option value="${esc(c.id)}" ${ui.invColFilter === c.id ? "selected" : ""}>${esc(
+                    c.name
+                  )}</option>`
+              )
+              .join("")}
+          </select>
+        </div>
+
+        <div style="display:flex;gap:8px;align-items:center;">
+          ${
+            dirtyCount > 0
+              ? `<span class="sp-badge amber">${dirtyCount} unsaved edit${dirtyCount > 1 ? "s" : ""}</span>
+                 <button type="button" class="s-btn-outline" id="inv-discard-btn">Discard</button>
+                 <button type="button" class="s-btn-gold" id="inv-save-all-btn">Save ${dirtyCount} change${dirtyCount > 1 ? "s" : ""}</button>`
+              : `<span style="font-size:0.76rem;color:var(--s-muted);">Edit any price or stock row below</span>`
+          }
+        </div>
+      </div>
+
+      <div class="s-table-wrap">
+        <table class="s-table">
+          <thead>
+            <tr>
+              <th style="width:50px;"></th>
+              <th>Product &amp; SKU</th>
+              <th>Collection</th>
+              <th>Sale Price (PKR)</th>
+              <th>Compare-at Price</th>
+              <th>Available Qty</th>
+              <th>In Stock</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${filtered
+              .map((p) => {
+                const ed = ui.invEdits[p.id] || {};
+                const curPrice = ed.price ?? p.price;
+                const curCmp = ed.comparePrice !== undefined ? ed.comparePrice : p.comparePrice || "";
+                const curQty = ed.stockQty ?? p.stockQty ?? 15;
+                const curStock = ed.inStock !== undefined ? ed.inStock : p.inStock !== false;
+                return `
+                  <tr>
+                    <td><img src="${esc(p.image)}" alt="" class="prod-row-img" loading="lazy" /></td>
+                    <td>
+                      <div style="font-weight:600;">${esc(p.title)}</div>
+                      <div style="font-size:0.72rem;color:var(--s-muted);"><code>${esc(p.id)}</code></div>
+                    </td>
+                    <td><span class="s-pill-count">${esc(p.collectionName)}</span></td>
+                    <td>
+                      <input type="number" class="inline-price-input" data-inv-field="price" data-inv-id="${esc(
+                        p.id
+                      )}" value="${Number(curPrice)}" min="0" />
+                    </td>
+                    <td>
+                      <input type="number" class="inline-price-input" data-inv-field="comparePrice" data-inv-id="${esc(
+                        p.id
+                      )}" value="${curCmp}" placeholder="—" min="0" />
+                    </td>
+                    <td>
+                      <input type="number" class="inline-price-input" style="width:68px;" data-inv-field="stockQty" data-inv-id="${esc(
+                        p.id
+                      )}" value="${Number(curQty)}" min="0" />
+                    </td>
+                    <td>
+                      <label class="s-switch">
+                        <input type="checkbox" data-inv-stock="${esc(p.id)}" ${curStock ? "checked" : ""} />
+                        <span>${curStock ? "Active" : "Out"}</span>
+                      </label>
+                    </td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("inv-search-input")?.addEventListener("input", (e) => {
+    ui.invSearch = e.target.value;
+    const pos = e.target.selectionStart;
+    renderInventoryTab(root);
+    const inp = document.getElementById("inv-search-input");
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(pos, pos);
+    }
+  });
+
+  document.getElementById("inv-col-filter")?.addEventListener("change", (e) => {
+    ui.invColFilter = e.target.value;
+    renderInventoryTab(root);
+  });
+
+  root.querySelectorAll("[data-inv-field]").forEach((inp) => {
+    inp.addEventListener("change", () => {
+      const id = inp.getAttribute("data-inv-id");
+      const field = inp.getAttribute("data-inv-field");
+      if (!ui.invEdits[id]) ui.invEdits[id] = {};
+      ui.invEdits[id][field] = inp.value === "" ? null : Number(inp.value);
+      renderInventoryTab(root);
+    });
+  });
+
+  root.querySelectorAll("[data-inv-stock]").forEach((chk) => {
+    chk.addEventListener("change", () => {
+      const id = chk.getAttribute("data-inv-stock");
+      if (!ui.invEdits[id]) ui.invEdits[id] = {};
+      ui.invEdits[id].inStock = chk.checked;
+      renderInventoryTab(root);
+    });
+  });
+
+  document.getElementById("inv-discard-btn")?.addEventListener("click", () => {
+    ui.invEdits = {};
+    renderInventoryTab(root);
+  });
+
+  document.getElementById("inv-save-all-btn")?.addEventListener("click", async () => {
+    const ids = Object.keys(ui.invEdits);
+    for (const id of ids) {
+      const prod = storeState.products.find((x) => x.id === id);
+      if (!prod) continue;
+      await saveProduct({ ...prod, ...ui.invEdits[id] });
+    }
+    ui.invEdits = {};
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`Saved inventory & price updates for ${ids.length} product(s)!`);
+    renderInventoryTab(root);
+  });
+}
+
+// ==========================================================================
+// TAB 5B: SHOPIFY CUSTOMERS DIRECTORY & VIP CLIENT MANAGER
+// ==========================================================================
+function renderCustomersTab(root) {
+  const customers = getMergedCustomers();
+  const q = ui.custSearch.trim().toLowerCase();
+  const filtered = customers.filter(
+    (c) => !q || `${c.name} ${c.phone} ${c.city} ${c.tag}`.toLowerCase().includes(q)
+  );
+  const totalCustomerSpend = customers.reduce((s, c) => s + Number(c.totalSpent || 0), 0);
+
+  root.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Total customers</div>
+        <div class="kpi-value">${customers.length}</div>
+        <div class="kpi-sub">Online &amp; boutique clients</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Repeat / VIP buyers</div>
+        <div class="kpi-value">${customers.filter((c) => c.ordersCount > 1 || c.tag.includes("VIP")).length}</div>
+        <div class="kpi-sub">High-value clientele</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Total customer spend</div>
+        <div class="kpi-value">${formatPKR(totalCustomerSpend)}</div>
+        <div class="kpi-sub">Recorded across orders</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Top city</div>
+        <div class="kpi-value">Karachi</div>
+        <div class="kpi-sub">Flagship boutique market</div>
+      </div>
+    </div>
+
+    <div class="s-panel no-pad">
+      <div class="s-toolbar" style="justify-content:space-between;">
+        <input
+          type="search"
+          id="cust-search-input"
+          class="s-input"
+          style="flex:1;max-width:380px;"
+          placeholder="Search customers by name, phone or city..."
+          value="${esc(ui.custSearch)}"
+        />
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="s-btn-outline" id="cust-export-csv">⬇ Export CSV</button>
+          <button type="button" class="s-btn-gold" id="cust-add-btn">+ Add customer</button>
+        </div>
+      </div>
+
+      <div class="s-table-wrap">
+        <table class="s-table">
+          <thead>
+            <tr>
+              <th>Customer name</th>
+              <th>Phone / WhatsApp</th>
+              <th>Location</th>
+              <th>Segment</th>
+              <th>Orders</th>
+              <th>Amount spent</th>
+              <th style="text-align:right;">WhatsApp</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${
+              filtered.length === 0
+                ? `<tr><td colspan="7" style="text-align:center;padding:30px;color:var(--s-muted);">No customers found.</td></tr>`
+                : filtered
+                    .map((c) => {
+                      const cleanNum = String(c.phone || "").replace(/\D/g, "");
+                      const waNum = cleanNum.startsWith("0")
+                        ? "92" + cleanNum.slice(1)
+                        : cleanNum || "923312206617";
+                      const waHref = `https://wa.me/${waNum}?text=${encodeURIComponent(
+                        `Assalam-o-Alaikum ${c.name}! ✨ Welcome to Azeem Fashion (https://azeemfashion.github.io/). Check out our newest luxury arrivals!`
+                      )}`;
+                      return `
+                        <tr>
+                          <td>
+                            <div style="font-weight:700;">${esc(c.name)}</div>
+                            ${c.notes ? `<div style="font-size:0.71rem;color:var(--s-muted);">${esc(c.notes)}</div>` : ""}
+                          </td>
+                          <td>${esc(c.phone)}</td>
+                          <td>${esc(c.city)}</td>
+                          <td><span class="sp-badge ${c.tag.includes("VIP") ? "active" : "blue"}">${esc(c.tag)}</span></td>
+                          <td>${c.ordersCount} order${c.ordersCount === 1 ? "" : "s"}</td>
+                          <td><strong>${formatPKR(c.totalSpent)}</strong></td>
+                          <td style="text-align:right;">
+                            <a href="${waHref}" target="_blank" rel="noopener" class="s-btn-wa" style="padding:5px 10px;font-size:0.74rem;">
+                              💬 Message
+                            </a>
+                          </td>
+                        </tr>
+                      `;
+                    })
+                    .join("")
+            }
+          </tbody>
+        </table>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("cust-search-input")?.addEventListener("input", (e) => {
+    ui.custSearch = e.target.value;
+    const pos = e.target.selectionStart;
+    renderCustomersTab(root);
+    const inp = document.getElementById("cust-search-input");
+    if (inp) {
+      inp.focus();
+      inp.setSelectionRange(pos, pos);
+    }
+  });
+
+  document.getElementById("cust-export-csv")?.addEventListener("click", () => {
+    downloadCsv(
+      "azeem-fashion-customers.csv",
+      ["Name", "Phone", "City", "Segment", "OrdersCount", "TotalSpent_PKR"],
+      filtered.map((c) => [c.name, c.phone, c.city, c.tag, c.ordersCount, c.totalSpent])
+    );
+  });
+
+  document.getElementById("cust-add-btn")?.addEventListener("click", () => openCustomerModal());
+}
+
+function openCustomerModal() {
+  const body = document.getElementById("customer-modal-body");
+  if (!body) return;
+  body.innerHTML = `
+    <form id="add-customer-form">
+      <div class="form-grid-2">
+        <div class="s-field">
+          <label>Full name *</label>
+          <input type="text" id="vc-name" class="s-input" required placeholder="e.g. Ayesha Siddiqui" />
+        </div>
+        <div class="s-field">
+          <label>WhatsApp / Phone *</label>
+          <input type="tel" id="vc-phone" class="s-input" required placeholder="03XX-XXXXXXX" />
+        </div>
+      </div>
+      <div class="form-grid-2">
+        <div class="s-field">
+          <label>City</label>
+          <input type="text" id="vc-city" class="s-input" value="Karachi" />
+        </div>
+        <div class="s-field">
+          <label>Customer tag</label>
+          <select id="vc-tag" class="s-select">
+            <option value="VIP Boutique">VIP Boutique</option>
+            <option value="WhatsApp Inquiry">WhatsApp Inquiry</option>
+            <option value="Repeat Buyer">Repeat Buyer</option>
+          </select>
+        </div>
+      </div>
+      <div class="s-field">
+        <label>Preferred size / styling notes</label>
+        <input type="text" id="vc-notes" class="s-input" placeholder="e.g. Prefers Size L Embroidered 3 Pcs Suits" />
+      </div>
+      <div style="display:flex;justify-content:flex-end;gap:8px;margin-top:14px;">
+        <button type="button" class="s-btn-outline" id="vc-cancel">Cancel</button>
+        <button type="submit" class="s-btn-gold">Save customer</button>
+      </div>
+    </form>
+  `;
+
+  document.getElementById("vc-cancel")?.addEventListener("click", closeModals);
+  document.getElementById("add-customer-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const vips = Array.isArray(storeState.settings?.vipCustomers)
+      ? [...storeState.settings.vipCustomers]
+      : [];
+    vips.unshift({
+      id: `cust-${Date.now()}`,
+      name: document.getElementById("vc-name").value.trim(),
+      phone: document.getElementById("vc-phone").value.trim(),
+      city: document.getElementById("vc-city").value.trim() || "Karachi",
+      tag: document.getElementById("vc-tag").value,
+      notes: document.getElementById("vc-notes").value.trim(),
+    });
+    await saveThemeAndStore({
+      settings: { ...(storeState.settings || {}), vipCustomers: vips },
+    });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    closeModals();
+    showToast("Customer added to directory!");
+    renderActiveTab();
+  });
+
+  document.getElementById("s-backdrop")?.classList.add("open");
+  document.getElementById("customer-modal")?.classList.add("open");
+}
+
+// ==========================================================================
+// TAB 5C: SHOPIFY ANALYTICS & STORE REPORTS
+// ==========================================================================
+function renderAnalyticsTab(root) {
+  const products = storeState.products || [];
+  const collections = storeState.collections || [];
+  const orders = (storeState.orders || []).filter((o) => o.status !== "Cancelled");
+
+  const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
+  const aov = orders.length ? Math.round(totalSales / orders.length) : 0;
+  const avgPrice = products.length
+    ? Math.round(products.reduce((s, p) => s + Number(p.price || 0), 0) / products.length)
+    : 0;
+
+  const embCount = products.filter((p) => p.craft === "embroidered").length;
+  const prtCount = products.filter((p) => p.craft === "printed").length;
+  const wstCount = products.filter((p) => p.craft === "western").length;
+
+  const tierBudget = products.filter((p) => Number(p.price) < 3000).length;
+  const tierMid = products.filter((p) => Number(p.price) >= 3000 && Number(p.price) < 5000).length;
+  const tierLuxury = products.filter((p) => Number(p.price) >= 5000).length;
+
+  root.innerHTML = `
+    <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">Gross order sales</div>
+        <div class="kpi-value">${formatPKR(totalSales)}</div>
+        <div class="kpi-sub">Across ${orders.length} active orders</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average order value</div>
+        <div class="kpi-value">${formatPKR(aov)}</div>
+        <div class="kpi-sub">Per customer checkout</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Average product price</div>
+        <div class="kpi-value">${formatPKR(avgPrice)}</div>
+        <div class="kpi-sub">Across ${products.length} listed outfits</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Google Maps rating</div>
+        <div class="kpi-value">4.6 ★</div>
+        <div class="kpi-sub">Basera Shopping Mall, Karachi</div>
+      </div>
+    </div>
+
+    <div class="dash-two-col">
+      <div class="s-panel no-pad">
+        <div class="s-panel-header" style="padding:16px 18px 0;">
+          <h3 class="s-panel-title">Catalog breakdown by collection</h3>
+        </div>
+        <div class="s-table-wrap" style="margin-top:10px;">
+          <table class="s-table">
+            <thead>
+              <tr>
+                <th>Collection</th>
+                <th>Designs</th>
+                <th>Avg Price</th>
+                <th>Price Range</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${collections
+                .map((c) => {
+                  const items = products.filter((p) => p.collectionId === c.id);
+                  const prices = items.map((p) => Number(p.price || 0));
+                  const minP = prices.length ? Math.min(...prices) : 0;
+                  const maxP = prices.length ? Math.max(...prices) : 0;
+                  const avgP = prices.length
+                    ? Math.round(prices.reduce((a, b) => a + b, 0) / prices.length)
+                    : 0;
+                  return `
+                    <tr>
+                      <td><strong>${esc(c.name)}</strong></td>
+                      <td>${items.length}</td>
+                      <td>${formatPKR(avgP)}</td>
+                      <td style="font-size:0.76rem;color:var(--s-muted);">${formatPKR(minP)} – ${formatPKR(maxP)}</td>
+                    </tr>
+                  `;
+                })
+                .join("")}
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div>
+        <div class="s-panel">
+          <h3 class="s-panel-title" style="margin-bottom:12px;">Catalog craft &amp; style mix</h3>
+          <div class="col-stat-row">
+            <span>Embroidered &amp; Zari</span>
+            <div class="col-bar-track"><div class="col-bar-fill" style="width:${Math.round((embCount / Math.max(1, products.length)) * 100)}%;"></div></div>
+            <strong style="text-align:right;">${embCount}</strong>
+          </div>
+          <div class="col-stat-row">
+            <span>Printed &amp; Lawn</span>
+            <div class="col-bar-track"><div class="col-bar-fill" style="width:${Math.round((prtCount / Math.max(1, products.length)) * 100)}%;background:#005bd3;"></div></div>
+            <strong style="text-align:right;">${prtCount}</strong>
+          </div>
+          <div class="col-stat-row">
+            <span>Western &amp; Denim</span>
+            <div class="col-bar-track"><div class="col-bar-fill" style="width:${Math.round((wstCount / Math.max(1, products.length)) * 100)}%;background:#b98900;"></div></div>
+            <strong style="text-align:right;">${wstCount}</strong>
+          </div>
+        </div>
+
+        <div class="s-panel">
+          <h3 class="s-panel-title" style="margin-bottom:12px;">Price tier distribution</h3>
+          <div class="col-stat-row">
+            <span>Under Rs. 3,000</span>
+            <div class="col-bar-track"><div class="col-bar-fill" style="width:${Math.round((tierBudget / Math.max(1, products.length)) * 100)}%;"></div></div>
+            <strong style="text-align:right;">${tierBudget}</strong>
+          </div>
+          <div class="col-stat-row">
+            <span>Rs. 3,000 – 4,999</span>
+            <div class="col-bar-track"><div class="col-bar-fill" style="width:${Math.round((tierMid / Math.max(1, products.length)) * 100)}%;"></div></div>
+            <strong style="text-align:right;">${tierMid}</strong>
+          </div>
+          <div class="col-stat-row">
+            <span>Rs. 5,000+ Luxury</span>
+            <div class="col-bar-track"><div class="col-bar-fill" style="width:${Math.round((tierLuxury / Math.max(1, products.length)) * 100)}%;"></div></div>
+            <strong style="text-align:right;">${tierLuxury}</strong>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+}
+
+// ==========================================================================
+// TAB 5D: WHATSAPP MARKETING, SHARE LINKS & PROMO BANNER CENTER
+// ==========================================================================
+function renderMarketingTab(root) {
+  const s = storeState.storeInfo || {};
+  const t = { ...DEFAULT_THEME, ...(storeState.theme || {}) };
+  const collections = storeState.collections || [];
+  const baseUrl = `https://${s.domain || "azeemfashion.github.io"}`;
+
+  root.innerHTML = `
+    <div class="dash-two-col">
+      <div class="s-panel">
+        <h3 class="s-panel-title" style="margin-bottom:6px;">WhatsApp Direct Checkout &amp; Promo Bar</h3>
+        <p style="font-size:0.79rem;color:var(--s-muted);margin-bottom:14px;">
+          Configure your live WhatsApp receiver number, Buy Now button text, and optional top sale announcement banner.
+        </p>
+
+        <div class="form-grid-2">
+          <div class="s-field">
+            <label>WhatsApp Order Number (92...)</label>
+            <input type="text" id="mkt-wa-num" class="s-input" value="${esc(
+              s.whatsappNumber || "923312206617"
+            )}" />
+          </div>
+          <div class="s-field">
+            <label>Display Phone</label>
+            <input type="text" id="mkt-phone-disp" class="s-input" value="${esc(
+              s.phoneDisplay || "+92 331 2206617"
+            )}" />
+          </div>
+        </div>
+
+        <div class="form-grid-3">
+          <div class="s-field">
+            <label>Buy Now Button Label</label>
+            <input type="text" id="mkt-buy-lbl" class="s-input" value="${esc(
+              t.buyNowLabel || "Buy Now"
+            )}" />
+          </div>
+          <div class="s-field">
+            <label>Delivery Fee (PKR)</label>
+            <input type="number" id="mkt-deliv-fee" class="s-input" value="${Number(
+              s.deliveryFeeKarachi ?? 250
+            )}" />
+          </div>
+          <div class="s-field">
+            <label>Free Delivery Above (PKR)</label>
+            <input type="number" id="mkt-free-min" class="s-input" value="${Number(
+              s.freeDeliveryThreshold ?? 6000
+            )}" />
+          </div>
+        </div>
+
+        <div style="padding:12px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);margin:10px 0 14px;">
+          <label class="s-switch" style="margin-bottom:8px;">
+            <input type="checkbox" id="mkt-ann-on" ${t.showAnnouncementBar ? "checked" : ""} />
+            <strong>Show Top Promo / Sale Announcement Bar on Storefront</strong>
+          </label>
+          <input
+            type="text"
+            id="mkt-ann-txt"
+            class="s-input"
+            style="width:100%;"
+            value="${esc(t.announcementText || "✦ Free Delivery Across Karachi on Orders Above Rs. 6,000 ✦")}"
+            placeholder="e.g. ✦ Eid Luxury Collection Now Live — Order on WhatsApp! ✦"
+          />
+        </div>
+
+        <div style="padding:13px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);margin:0 0 14px;">
+          <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+            <strong style="font-size:0.86rem;">💬 Buy Now WhatsApp Message Text (Editable)</strong>
+            <button type="button" class="s-btn-outline" id="mkt-wa-msg-reset" style="padding:3px 9px;font-size:0.72rem;">
+              ↺ Reset Default Text
+            </button>
+          </div>
+          <p style="font-size:0.75rem;color:var(--s-muted);margin-bottom:9px;line-height:1.45;">
+            Edit the exact WhatsApp message customers send when clicking <strong>Buy Now</strong>. Selected dress's <strong>Full-Width Image Preview Card</strong> attaches automatically at the top. Tap any tag below to insert automatic product details:
+          </p>
+
+          <div style="display:flex;flex-wrap:wrap;gap:5px;margin-bottom:9px;">
+            ${[
+              ["{dress_name}", "Dress Name"],
+              ["{collection}", "Collection"],
+              ["{code}", "Code"],
+              ["{color}", "Color"],
+              ["{size}", "Size"],
+              ["{qty}", "Quantity"],
+              ["{price}", "Price"],
+              ["{store_name}", "Store Name"],
+            ]
+              .map(
+                ([tag, lbl]) =>
+                  `<button type="button" class="s-btn-outline" data-insert-wa-tag="${tag}" title="Insert ${lbl}" style="padding:3px 8px;font-size:0.71rem;font-family:monospace;">+ ${tag}</button>`
+              )
+              .join("")}
+          </div>
+
+          <textarea
+            id="mkt-wa-msg-tpl"
+            class="s-input"
+            rows="10"
+            style="width:100%;resize:vertical;line-height:1.5;font-size:0.82rem;margin-bottom:10px;"
+            placeholder="Write your custom Buy Now WhatsApp message..."
+          >${esc(
+            typeof s.buyNowMessageTemplate === "string" && s.buyNowMessageTemplate.trim()
+              ? s.buyNowMessageTemplate
+              : DEFAULT_BUY_NOW_WHATSAPP_TEMPLATE
+          )}</textarea>
+
+          <div style="border-radius:9px;background:#0b2c24;color:#e9edef;padding:10px 12px;border:1px solid rgba(37,211,102,0.28);">
+            <div style="font-size:0.69rem;text-transform:uppercase;letter-spacing:0.06em;color:#7ee2a8;font-weight:700;margin-bottom:5px;">
+              📱 Live WhatsApp Message Preview (Sample Order)
+            </div>
+            <div style="font-size:0.72rem;background:rgba(0,0,0,0.28);border-radius:7px;padding:6px 9px;margin-bottom:7px;color:#b8c7c0;">
+              🖼️ <strong>[Full-Width Selected Dress Image Card — 1200×630]</strong><br/>
+              <span style="opacity:0.85;">Shahi Crimson Maroon Zardozi Raw Silk 3 Pcs Suit • azeemfashion.github.io</span>
+            </div>
+            <div id="mkt-wa-msg-live-preview" style="white-space:pre-wrap;font-size:0.78rem;line-height:1.45;font-family:system-ui,-apple-system,sans-serif;"></div>
+          </div>
+        </div>
+
+        <button type="button" class="s-btn-gold" id="mkt-save-btn">Save WhatsApp &amp; Promo Settings</button>
+      </div>
+
+      <div class="s-panel">
+        <h3 class="s-panel-title" style="margin-bottom:6px;">Shareable Store &amp; Collection Links</h3>
+        <p style="font-size:0.79rem;color:var(--s-muted);margin-bottom:12px;">
+          Copy or post direct links to your WhatsApp Status, Instagram Bio, or customer chats.
+        </p>
+
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;border-radius:9px;background:var(--s-surface-2);border:1px solid var(--s-border);margin-bottom:10px;">
+          <div style="min-width:0;">
+            <strong style="font-size:0.82rem;">🏠 Full Online Storefront</strong>
+            <div style="font-size:0.73rem;color:var(--s-muted);overflow:hidden;text-overflow:ellipsis;">${esc(baseUrl)}/</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="s-btn-outline" data-copy-link="${esc(baseUrl)}/">Copy</button>
+            <a href="https://wa.me/?text=${encodeURIComponent(
+              `✨ *Azeem Fashion — The Smart Choice* ✨\nExplore all 13 luxury collections online:\n${baseUrl}/`
+            )}" target="_blank" rel="noopener" class="s-btn-wa">Share</a>
+          </div>
+        </div>
+
+        <div style="max-height:290px;overflow-y:auto;display:flex;flex-direction:column;gap:6px;">
+          ${collections
+            .map((c) => {
+              const link = `${baseUrl}/collection.html?id=${encodeURIComponent(c.id)}`;
+              return `
+                <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 10px;border-radius:8px;border:1px solid var(--s-border);">
+                  <div style="min-width:0;">
+                    <div style="font-weight:600;font-size:0.8rem;">${esc(c.name)}</div>
+                    <div style="font-size:0.7rem;color:var(--s-muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${esc(link)}</div>
+                  </div>
+                  <div style="display:flex;gap:5px;flex-shrink:0;">
+                    <button type="button" class="s-btn-outline" style="padding:4px 9px;font-size:0.72rem;" data-copy-link="${esc(
+                      link
+                    )}">Copy</button>
+                    <a href="https://wa.me/?text=${encodeURIComponent(
+                      `✨ *${c.name} — Azeem Fashion* ✨\nView all designs & prices:\n${link}`
+                    )}" target="_blank" rel="noopener" class="s-btn-wa" style="padding:4px 9px;font-size:0.72rem;">WhatsApp</a>
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  const msgTplInput = document.getElementById("mkt-wa-msg-tpl");
+  const msgLivePreview = document.getElementById("mkt-wa-msg-live-preview");
+  const sampleProd =
+    (storeState.products || []).find((p) => p.id === "AF-3P-05") ||
+    (storeState.products || [])[0] || {
+      id: "AF-3P-05",
+      title: "Shahi Crimson Maroon Zardozi Raw Silk 3 Pcs Suit",
+      collectionName: "3 Pcs Suit",
+      price: 6850,
+    };
+
+  const refreshWaLivePreview = () => {
+    if (!msgLivePreview || !msgTplInput) return;
+    const raw = msgTplInput.value;
+    const rendered = renderBuyNowWhatsAppBody(
+      sampleProd,
+      "M",
+      "Shahi Maroon & Gold",
+      storeState.storeInfo,
+      { qty: 1 },
+      raw
+    );
+    // Render WhatsApp *bold* cleanly in live preview
+    msgLivePreview.innerHTML = esc(rendered).replace(/\*([^*\n]+)\*/g, "<strong>$1</strong>");
+  };
+  refreshWaLivePreview();
+  msgTplInput?.addEventListener("input", refreshWaLivePreview);
+
+  document.getElementById("mkt-wa-msg-reset")?.addEventListener("click", () => {
+    if (!msgTplInput) return;
+    msgTplInput.value = DEFAULT_BUY_NOW_WHATSAPP_TEMPLATE;
+    refreshWaLivePreview();
+    showToast("Reset to default Buy Now message — click Save to publish!");
+  });
+
+  root.querySelectorAll("[data-insert-wa-tag]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      if (!msgTplInput) return;
+      const tag = chip.getAttribute("data-insert-wa-tag") || "";
+      const start = msgTplInput.selectionStart ?? msgTplInput.value.length;
+      const end = msgTplInput.selectionEnd ?? msgTplInput.value.length;
+      msgTplInput.value =
+        msgTplInput.value.slice(0, start) + tag + msgTplInput.value.slice(end);
+      msgTplInput.focus();
+      const nextPos = start + tag.length;
+      msgTplInput.setSelectionRange(nextPos, nextPos);
+      refreshWaLivePreview();
+    });
+  });
+
+  document.getElementById("mkt-save-btn")?.addEventListener("click", async () => {
+    const customMsgTpl = (document.getElementById("mkt-wa-msg-tpl")?.value || "").trim();
+    const nextStore = {
+      ...storeState.storeInfo,
+      whatsappNumber: document.getElementById("mkt-wa-num").value.replace(/\D/g, ""),
+      phoneDisplay: document.getElementById("mkt-phone-disp").value.trim(),
+      deliveryFeeKarachi: Number(document.getElementById("mkt-deliv-fee").value || 0),
+      freeDeliveryThreshold: Number(document.getElementById("mkt-free-min").value || 0),
+      buyNowMessageTemplate: customMsgTpl || DEFAULT_BUY_NOW_WHATSAPP_TEMPLATE,
+    };
+    const nextTheme = {
+      ...storeState.theme,
+      buyNowLabel: document.getElementById("mkt-buy-lbl").value.trim() || "Buy Now",
+      showAnnouncementBar: document.getElementById("mkt-ann-on").checked,
+      announcementText: document.getElementById("mkt-ann-txt").value.trim(),
+    };
+    await saveThemeAndStore({ storeInfo: nextStore, theme: nextTheme });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast("Saved WhatsApp & Buy Now message settings live!");
+  });
+
+  root.querySelectorAll("[data-copy-link]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const url = btn.getAttribute("data-copy-link");
+      try {
+        await navigator.clipboard.writeText(url);
+        showToast("Link copied to clipboard!");
+      } catch (_) {
+        prompt("Copy link:", url);
+      }
+    });
+  });
+}
+
+
+// ==========================================================================
+// TAB 5: SHOPIFY-STYLE ONLINE STORE -> THEMES HUB & LIVE VISUAL CUSTOMIZER
+// ==========================================================================
+const shState = {
+  open: false,
+  railTab: "sections", // "sections" | "settings"
+  mobPane: "sections", // "sections" | "settings" | "preview"
+  activeSection: null, // null = tree view, or section id
+  openAccordion: "colors",
+  previewPage: "./index.html",
+  viewport: "desktop", // "desktop" | "mobile" | "fullscreen"
+  dirty: false,
+  draftTheme: null,
+  draftStore: null,
+  history: [],
+  historyIndex: -1,
+};
+
+function cloneDeep(obj) {
+  return JSON.parse(JSON.stringify(obj || {}));
+}
+
+function getNormalizedDraft() {
+  const t = { ...cloneDeep(DEFAULT_THEME), ...cloneDeep(storeState.theme || {}) };
+  if (!Array.isArray(t.homeSectionOrder) || !t.homeSectionOrder.length) {
+    t.homeSectionOrder = ["hero", "collections", "catalog", "reviews", "boutique"];
+  } else {
+    t.homeSectionOrder = t.homeSectionOrder.filter((k) =>
+      ["hero", "collections", "catalog", "reviews", "boutique"].includes(k)
+    );
+    ["hero", "collections", "catalog", "reviews", "boutique"].forEach((k) => {
+      if (!t.homeSectionOrder.includes(k)) t.homeSectionOrder.push(k);
+    });
+  }
+  if (!Array.isArray(t.heroBanners) || !t.heroBanners.length) {
+    t.heroBanners = [...DEFAULT_THEME.heroBanners];
+  }
+  if (!Array.isArray(t.heroBannerLinks)) {
+    t.heroBannerLinks = t.heroBanners.map(() => "#catalog");
+  }
+  const s = cloneDeep(storeState.storeInfo || {});
+  if (!Array.isArray(s.storePhotos)) s.storePhotos = [];
+  if (!Array.isArray(s.reviews)) s.reviews = [];
+  return { theme: t, storeInfo: s };
+}
+
+function renderThemeTab(root) {
+  const t = { ...DEFAULT_THEME, ...(storeState.theme || {}) };
+  const s = storeState.storeInfo || {};
+  const activePreset =
+    THEME_PRESETS[t.presetId] || THEME_PRESETS["obsidian-gold"] || Object.values(THEME_PRESETS)[0];
+  const lastSaved = storeState.updatedAt
+    ? new Date(storeState.updatedAt).toLocaleString("en-PK", {
+        dateStyle: "medium",
+        timeStyle: "short",
+      })
+    : "Just now";
+
+  root.innerHTML = `
+    <div class="sh-hub-wrap">
+      <!-- Top Shopify Online Store -> Themes Header -->
+      <div class="sh-top-banner">
+        <div>
+          <div style="display:flex;align-items:center;gap:10px;margin-bottom:4px;">
+            <span style="font-size:0.74rem;font-weight:800;letter-spacing:0.12em;text-transform:uppercase;color:var(--s-gold-champagne);">
+              Online Store / Themes
+            </span>
+            <span class="sh-live-pill">Live on ${esc(s.domain || "azeemfashion.github.io")}</span>
+          </div>
+          <h2 style="font-family:var(--s-font-serif);font-size:1.55rem;color:var(--s-text);">
+            Azeem Couture Theme Studio (Shopify OS 2.0)
+          </h2>
+          <p style="font-size:0.8rem;color:var(--s-muted);">
+            Customize every section, banner slide, layout count, color scheme, font &amp; button with live mobile/desktop preview.
+          </p>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <a href="./index.html" target="_blank" class="s-btn-outline">👁️ View Store ↗</a>
+          <button type="button" class="sh-btn-customize" id="sh-open-customizer-top">
+            <span>🎨 Customize</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Current Live Theme Card (Exact Shopify Layout) -->
+      <div class="sh-current-card">
+        <div class="sh-device-mockups">
+          <div class="sh-mock-desktop">
+            <div class="sh-mock-desktop-bar">
+              <span></span><span></span><span></span>
+              <small style="font-size:0.58rem;color:rgba(255,255,255,0.45);margin-left:6px;">
+                ${esc(s.domain || "azeemfashion.github.io")}
+              </small>
+            </div>
+            <iframe src="./index.html?preview_mock=1" title="Desktop Theme Mockup" tabindex="-1"></iframe>
+          </div>
+          <div class="sh-mock-mobile">
+            <iframe src="./index.html?preview_mock=2" title="Mobile Theme Mockup" tabindex="-1"></iframe>
+          </div>
+        </div>
+
+        <div class="sh-current-info">
+          <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+            <span class="sh-live-pill">Current theme</span>
+            <span style="font-size:0.72rem;color:var(--s-gold-champagne);font-weight:700;">Version 2.4.0</span>
+          </div>
+
+          <h2>${esc(activePreset?.name || "Signature Obsidian & 24K Gold")}</h2>
+
+          <div class="sh-meta-list">
+            <span>🕒 Last saved: ${esc(lastSaved)}</span>
+            <span>📑 ${t.homeSectionOrder?.length || 5} Active Homepage Sections</span>
+            <span>👗 ${t.sectionProductsCount || 6} + ${t.sectionShowSpotlight !== false ? "1 Spotlight" : "0"} Layout</span>
+          </div>
+
+          <div class="sh-swatch-strip" style="margin-bottom:18px;">
+            <span title="Background: ${esc(t.bgObsidian)}" style="background:${esc(t.bgObsidian)};"></span>
+            <span title="Card Surface: ${esc(t.bgCard)}" style="background:${esc(t.bgCard)};"></span>
+            <span title="Primary Gold: ${esc(t.goldPrimary)}" style="background:${esc(t.goldPrimary)};"></span>
+            <span title="Gold Shimmer: ${esc(t.goldLight)}" style="background:${esc(t.goldLight)};"></span>
+            <span title="Text: ${esc(t.textIvory)}" style="background:${esc(t.textIvory)};"></span>
+          </div>
+
+          <div class="sh-hub-actions">
+            <button type="button" class="sh-btn-customize" id="sh-open-customizer-main">
+              ✨ Customize
+            </button>
+            <button type="button" class="s-btn-outline" id="sh-export-theme-btn">
+              ⬇ Export JSON
+            </button>
+            <label class="s-btn-outline" style="cursor:pointer;">
+              ⬆ Import JSON
+              <input type="file" id="sh-import-theme-input" accept=".json,application/json" style="display:none;" />
+            </label>
+            <button type="button" class="s-btn-outline" id="sh-reset-theme-btn" style="border-color:rgba(239,83,80,0.45);color:var(--s-red);">
+              ↺ Reset Default
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Shopify Theme Library (Ready-to-Publish Color & Style Themes) -->
+      <div class="s-panel">
+        <div class="s-panel-header" style="margin-bottom:16px;">
+          <div>
+            <h3 class="s-panel-title">Theme Library · Ready-to-Publish Couture Styles</h3>
+            <p style="font-size:0.78rem;color:var(--s-muted);">
+              Publish any couture color theme in 1 click, then fine-tune sections, slides, fonts, and CSS inside <strong>Customize</strong>.
+            </p>
+          </div>
+        </div>
+
+        <div class="sh-library-grid">
+          ${Object.values(THEME_PRESETS)
+            .map((p) => {
+              const isCurrent = t.presetId === p.id;
+              return `
+                <div class="sh-theme-card ${isCurrent ? "active" : ""}">
+                  <div
+                    class="sh-theme-preview-box"
+                    style="background:linear-gradient(145deg, ${p.bgObsidian} 0%, ${p.bgCard} 100%);"
+                  >
+                    <div style="display:flex;justify-content:space-between;align-items:center;">
+                      <span style="font-family:var(--s-font-serif);font-weight:700;font-size:0.95rem;color:${p.goldLight};letter-spacing:0.06em;">
+                        AZEEM FASHION
+                      </span>
+                      ${
+                        isCurrent
+                          ? `<span class="sh-live-pill" style="padding:2px 8px;font-size:0.64rem;">Live</span>`
+                          : `<span style="font-size:0.65rem;color:${p.textMuted};">${
+                              p.mode === "light" ? "Daylight" : "Dark Luxury"
+                            }</span>`
+                      }
+                    </div>
+                    <div style="display:flex;align-items:center;justify-content:space-between;">
+                      <div class="sh-swatch-strip">
+                        <span style="background:${p.bgObsidian};"></span>
+                        <span style="background:${p.bgCard};"></span>
+                        <span style="background:${p.goldPrimary};"></span>
+                        <span style="background:${p.goldLight};"></span>
+                      </div>
+                      <span style="padding:4px 10px;border-radius:999px;background:${p.goldPrimary};color:#090804;font-size:0.64rem;font-weight:800;">
+                        Rs. 4,950
+                      </span>
+                    </div>
+                  </div>
+
+                  <div>
+                    <div style="font-weight:700;font-size:0.9rem;color:var(--s-text);">${esc(p.name)}</div>
+                    <div style="font-size:0.73rem;color:var(--s-muted);margin-top:2px;">
+                      ${
+                        p.mode === "light"
+                          ? "Bright ivory boutique palette with brushed 24K gold accents"
+                          : "Rich luxury dark couture backdrop with metallic gold highlights"
+                      }
+                    </div>
+                  </div>
+
+                  <div style="display:flex;gap:8px;margin-top:auto;">
+                    <button
+                      type="button"
+                      class="s-btn-outline"
+                      style="flex:1;"
+                      data-sh-customize-preset="${esc(p.id)}"
+                    >
+                      Customize
+                    </button>
+                    ${
+                      isCurrent
+                        ? `<button type="button" class="s-btn-gold" style="flex:1;opacity:0.75;" disabled>✓ Published</button>`
+                        : `<button type="button" class="s-btn-gold" style="flex:1;" data-sh-publish-preset="${esc(
+                            p.id
+                          )}">Publish</button>`
+                    }
+                  </div>
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    </div>
+  `;
+
+  document
+    .getElementById("sh-open-customizer-top")
+    ?.addEventListener("click", () => openShopifyCustomizer());
+  document
+    .getElementById("sh-open-customizer-main")
+    ?.addEventListener("click", () => openShopifyCustomizer());
+
+  // Publish Preset in 1 Click
+  root.querySelectorAll("[data-sh-publish-preset]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const pId = btn.getAttribute("data-sh-publish-preset");
+      const preset = THEME_PRESETS[pId];
+      if (!preset) return;
+      await saveThemeAndStore({
+        theme: {
+          ...storeState.theme,
+          presetId: preset.id,
+          bgObsidian: preset.bgObsidian,
+          bgCharcoal: preset.bgCharcoal,
+          bgCard: preset.bgCard,
+          goldPrimary: preset.goldPrimary,
+          goldLight: preset.goldLight,
+          goldChampagne: preset.goldChampagne,
+          goldDeep: preset.goldDeep,
+          textIvory: preset.textIvory,
+          textCream: preset.textCream,
+          textMuted: preset.textMuted,
+        },
+      });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Published "${preset.name}" live! ✨`);
+      renderThemeTab(root);
+    });
+  });
+
+  // Customize starting from a specific preset
+  root.querySelectorAll("[data-sh-customize-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const pId = btn.getAttribute("data-sh-customize-preset");
+      openShopifyCustomizer(pId);
+    });
+  });
+
+  // Export Theme JSON
+  document.getElementById("sh-export-theme-btn")?.addEventListener("click", () => {
+    const payload = JSON.stringify(
+      {
+        exportedAt: new Date().toISOString(),
+        theme: { ...DEFAULT_THEME, ...(storeState.theme || {}) },
+      },
+      null,
+      2
+    );
+    const blob = new Blob([payload], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `azeem-fashion-theme-${Date.now()}.json`;
+    a.click();
+    showToast("Exported Shopify-style theme JSON file!");
+  });
+
+  // Import Theme JSON
+  document.getElementById("sh-import-theme-input")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const parsed = JSON.parse(txt);
+      const importedTheme = parsed.theme || parsed;
+      await saveThemeAndStore({ theme: { ...DEFAULT_THEME, ...importedTheme } });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast("Theme JSON imported & published live! ✨");
+      renderThemeTab(root);
+    } catch (_) {
+      showToast("Invalid Theme JSON file.");
+    }
+  });
+
+  // Reset Theme to Factory Obsidian & 24K Gold Defaults
+  document.getElementById("sh-reset-theme-btn")?.addEventListener("click", async () => {
+    if (!confirm("Reset theme colors, sections & typography back to default Obsidian & 24K Gold?")) {
+      return;
+    }
+    await saveThemeAndStore({ theme: { ...DEFAULT_THEME } });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast("Theme reset to factory Obsidian & 24K Gold defaults! ✨");
+    renderThemeTab(root);
+  });
+}
+
+// ==========================================================================
+// FULL-SCREEN SHOPIFY VISUAL THEME CUSTOMIZER ENGINE
+// ==========================================================================
+function ensureCustomizerShell() {
+  let shell = document.getElementById("sh-customizer-shell");
+  if (shell) return shell;
+
+  shell = document.createElement("div");
+  shell.id = "sh-customizer-shell";
+  shell.className = "sh-customizer-shell";
+  shell.hidden = true;
+  shell.innerHTML = `
+    <header class="sh-cust-topbar">
+      <div class="sh-cust-left">
+        <button type="button" class="sh-exit-btn" id="sh-cust-exit">← Exit</button>
+        <span class="sh-live-pill" style="display:none;" id="sh-unsaved-badge">Unsaved</span>
+      </div>
+
+      <div class="sh-cust-center">
+        <select id="sh-page-selector" class="sh-page-select" aria-label="Select Page Template">
+          <option value="./index.html">🏠 Home page</option>
+          <option value="./collection.html?id=lawn-2pcs">🗂️ Collection page</option>
+          <option value="./product.html?id=AF-3P-05">👗 Product page</option>
+        </select>
+
+        <div class="sh-device-group" role="group" aria-label="Viewport Mode">
+          <button type="button" class="sh-dev-btn active" data-sh-vp="desktop">🖥️ Desktop</button>
+          <button type="button" class="sh-dev-btn" data-sh-vp="mobile">📱 Mobile</button>
+          <button type="button" class="sh-dev-btn" data-sh-vp="fullscreen">⛶ Full</button>
+        </div>
+      </div>
+
+      <div class="sh-cust-right">
+        <button type="button" class="sh-icon-tool-btn" id="sh-undo-btn" title="Undo" disabled>↩</button>
+        <button type="button" class="sh-icon-tool-btn" id="sh-redo-btn" title="Redo" disabled>↪</button>
+        <button type="button" class="sh-save-btn" id="sh-save-btn">Save</button>
+      </div>
+    </header>
+
+    <!-- Mobile 3-Tab Switcher (Sections | Settings | Live Preview) -->
+    <div class="sh-mob-mode-bar">
+      <button type="button" class="sh-mob-mode-btn active" data-sh-mob="sections">📑 Sections</button>
+      <button type="button" class="sh-mob-mode-btn" data-sh-mob="settings">⚙️ Settings</button>
+      <button type="button" class="sh-mob-mode-btn" data-sh-mob="preview">👁️ Live Preview</button>
+    </div>
+
+    <div class="sh-cust-body" id="sh-cust-body" data-mob-pane="sections">
+      <aside class="sh-left-rail">
+        <button type="button" class="sh-rail-btn active" data-sh-rail="sections">
+          <span>📑</span>
+          <span>Sections</span>
+        </button>
+        <button type="button" class="sh-rail-btn" data-sh-rail="settings">
+          <span>⚙️</span>
+          <span>Settings</span>
+        </button>
+      </aside>
+
+      <aside class="sh-inspector-pane" id="sh-inspector-pane"></aside>
+
+      <section class="sh-preview-stage">
+        <div class="sh-preview-frame-wrap" id="sh-preview-frame-wrap">
+          <iframe id="sh-preview-iframe" class="sh-preview-iframe" src="about:blank" title="Live Storefront Preview"></iframe>
+        </div>
+      </section>
+    </div>
+  `;
+  document.body.appendChild(shell);
+
+  // Bind persistent topbar & rail events once
+  shell.querySelector("#sh-cust-exit").addEventListener("click", () => {
+    if (shState.dirty && !confirm("You have unsaved theme changes. Exit without saving?")) {
+      return;
+    }
+    closeShopifyCustomizer();
+  });
+
+  shell.querySelector("#sh-page-selector").addEventListener("change", (e) => {
+    shState.previewPage = e.target.value;
+    const iframe = document.getElementById("sh-preview-iframe");
+    if (iframe) iframe.src = shState.previewPage;
+  });
+
+  shell.querySelectorAll("[data-sh-vp]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      shState.viewport = btn.getAttribute("data-sh-vp");
+      updateCustomizerChrome();
+    });
+  });
+
+  shell.querySelectorAll("[data-sh-rail]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      shState.railTab = btn.getAttribute("data-sh-rail");
+      shState.mobPane = shState.railTab;
+      if (shState.railTab === "settings") shState.activeSection = null;
+      updateCustomizerChrome();
+      renderCustomizerInspector();
+    });
+  });
+
+  shell.querySelectorAll("[data-sh-mob]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const m = btn.getAttribute("data-sh-mob");
+      shState.mobPane = m;
+      if (m === "sections" || m === "settings") {
+        shState.railTab = m;
+        if (m === "settings") shState.activeSection = null;
+        renderCustomizerInspector();
+      } else {
+        pushPreviewToIframe();
+      }
+      updateCustomizerChrome();
+    });
+  });
+
+  shell.querySelector("#sh-undo-btn").addEventListener("click", () => {
+    if (shState.historyIndex > 0) {
+      shState.historyIndex -= 1;
+      const snap = cloneDeep(shState.history[shState.historyIndex]);
+      shState.draftTheme = snap.theme;
+      shState.draftStore = snap.storeInfo;
+      shState.dirty = shState.historyIndex > 0;
+      updateCustomizerChrome();
+      renderCustomizerInspector();
+      pushPreviewToIframe();
+    }
+  });
+
+  shell.querySelector("#sh-redo-btn").addEventListener("click", () => {
+    if (shState.historyIndex < shState.history.length - 1) {
+      shState.historyIndex += 1;
+      const snap = cloneDeep(shState.history[shState.historyIndex]);
+      shState.draftTheme = snap.theme;
+      shState.draftStore = snap.storeInfo;
+      shState.dirty = true;
+      updateCustomizerChrome();
+      renderCustomizerInspector();
+      pushPreviewToIframe();
+    }
+  });
+
+  shell.querySelector("#sh-save-btn").addEventListener("click", async () => {
+    const saveBtn = shell.querySelector("#sh-save-btn");
+    saveBtn.disabled = true;
+    saveBtn.textContent = "Saving...";
+    try {
+      await saveThemeAndStore({
+        theme: shState.draftTheme,
+        storeInfo: shState.draftStore,
+      });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      shState.dirty = false;
+      updateCustomizerChrome();
+      showToast("Theme & Sections saved live to azeemfashion.github.io! ✨");
+    } catch (err) {
+      showToast("Saved locally! Check GitHub connection in Settings if needed.");
+    } finally {
+      saveBtn.disabled = false;
+      saveBtn.textContent = "Save";
+    }
+  });
+
+  shell.querySelector("#sh-preview-iframe").addEventListener("load", () => {
+    setTimeout(() => pushPreviewToIframe(), 120);
+  });
+
+  return shell;
+}
+
+function recordDraftSnapshot() {
+  const snap = cloneDeep({ theme: shState.draftTheme, storeInfo: shState.draftStore });
+  shState.history = shState.history.slice(0, shState.historyIndex + 1);
+  shState.history.push(snap);
+  if (shState.history.length > 35) shState.history.shift();
+  shState.historyIndex = shState.history.length - 1;
+  shState.dirty = shState.historyIndex > 0;
+  updateCustomizerChrome();
+}
+
+function pushPreviewToIframe() {
+  const iframe = document.getElementById("sh-preview-iframe");
+  if (!iframe?.contentWindow || !shState.draftTheme) return;
+  try {
+    iframe.contentWindow.postMessage(
+      {
+        type: "AF_LIVE_THEME_PREVIEW",
+        state: {
+          ...storeState,
+          theme: shState.draftTheme,
+          storeInfo: shState.draftStore,
+        },
+      },
+      "*"
+    );
+  } catch (_) {}
+}
+
+function openShopifyCustomizer(optionalPresetId = null) {
+  const shell = ensureCustomizerShell();
+  const init = getNormalizedDraft();
+  if (optionalPresetId && THEME_PRESETS[optionalPresetId]) {
+    const p = THEME_PRESETS[optionalPresetId];
+    Object.assign(init.theme, {
+      presetId: p.id,
+      bgObsidian: p.bgObsidian,
+      bgCharcoal: p.bgCharcoal,
+      bgCard: p.bgCard,
+      goldPrimary: p.goldPrimary,
+      goldLight: p.goldLight,
+      goldChampagne: p.goldChampagne,
+      goldDeep: p.goldDeep,
+      textIvory: p.textIvory,
+      textCream: p.textCream,
+      textMuted: p.textMuted,
+    });
+  }
+
+  shState.open = true;
+  shState.railTab = "sections";
+  shState.mobPane = "sections";
+  shState.activeSection = null;
+  shState.draftTheme = init.theme;
+  shState.draftStore = init.storeInfo;
+  shState.history = [cloneDeep(init)];
+  shState.historyIndex = 0;
+  shState.dirty = Boolean(optionalPresetId && optionalPresetId !== storeState?.theme?.presetId);
+
+  shell.hidden = false;
+  document.body.style.overflow = "hidden";
+
+  const iframe = document.getElementById("sh-preview-iframe");
+  if (iframe && (!iframe.src || iframe.src === "about:blank")) {
+    iframe.src = shState.previewPage;
+  } else {
+    pushPreviewToIframe();
+  }
+
+  updateCustomizerChrome();
+  renderCustomizerInspector();
+}
+
+function closeShopifyCustomizer() {
+  const shell = document.getElementById("sh-customizer-shell");
+  if (shell) shell.hidden = true;
+  document.body.style.overflow = "";
+  shState.open = false;
+  if (ui.activeTab === "theme") {
+    const root = document.getElementById("seller-view-root");
+    if (root) renderThemeTab(root);
+  }
+}
+
+function updateCustomizerChrome() {
+  const shell = document.getElementById("sh-customizer-shell");
+  if (!shell) return;
+
+  const body = shell.querySelector("#sh-cust-body");
+  const frameWrap = shell.querySelector("#sh-preview-frame-wrap");
+  if (body) {
+    body.setAttribute("data-mob-pane", shState.mobPane);
+    body.classList.toggle("preview-fullscreen", shState.viewport === "fullscreen");
+  }
+  if (frameWrap) {
+    frameWrap.classList.toggle("is-mobile", shState.viewport === "mobile");
+  }
+
+  shell.querySelectorAll("[data-sh-vp]").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-sh-vp") === shState.viewport);
+  });
+  shell.querySelectorAll("[data-sh-rail]").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-sh-rail") === shState.railTab);
+  });
+  shell.querySelectorAll("[data-sh-mob]").forEach((b) => {
+    b.classList.toggle("active", b.getAttribute("data-sh-mob") === shState.mobPane);
+  });
+
+  const undoBtn = shell.querySelector("#sh-undo-btn");
+  const redoBtn = shell.querySelector("#sh-redo-btn");
+  const saveBtn = shell.querySelector("#sh-save-btn");
+  const badge = shell.querySelector("#sh-unsaved-badge");
+
+  if (undoBtn) undoBtn.disabled = shState.historyIndex <= 0;
+  if (redoBtn) redoBtn.disabled = shState.historyIndex >= shState.history.length - 1;
+  if (saveBtn) saveBtn.classList.toggle("dirty", shState.dirty);
+  if (badge) badge.style.display = shState.dirty ? "inline-flex" : "none";
+}
+
+const SECTION_META = {
+  hero: {
+    icon: "🖼️",
+    title: "Hero Banner Slideshow",
+    visKey: "showHeroSection",
+  },
+  collections: {
+    icon: "🎠",
+    title: "Collections Carousel",
+    visKey: "showCollectionsSection",
+  },
+  catalog: {
+    icon: "👗",
+    title: "Category Product Sections",
+    visKey: "showCatalogSection",
+  },
+  reviews: {
+    icon: "⭐",
+    title: "Customer Reviews Carousel",
+    visKey: "showReviewsSection",
+  },
+  boutique: {
+    icon: "📍",
+    title: "Visit Boutique & Google Map",
+    visKey: "showBoutiqueSection",
+  },
+};
+
+function renderCustomizerInspector() {
+  const pane = document.getElementById("sh-inspector-pane");
+  if (!pane || !shState.draftTheme) return;
+
+  if (shState.railTab === "settings") {
+    renderGlobalSettingsPane(pane);
+    return;
+  }
+
+  if (shState.activeSection) {
+    renderSectionDetailPane(pane, shState.activeSection);
+    return;
+  }
+
+  renderSectionTreePane(pane);
+}
+
+function renderSectionTreePane(pane) {
+  const t = shState.draftTheme;
+  const order = t.homeSectionOrder || ["hero", "collections", "catalog", "reviews", "boutique"];
+
+  pane.innerHTML = `
+    <div class="sh-pane-header">
+      <h3>Home page · Sections</h3>
+      <span style="font-size:0.7rem;color:var(--s-muted);">Click to edit</span>
+    </div>
+
+    <!-- HEADER GROUP -->
+    <div class="sh-tree-group">
+      <div class="sh-tree-group-label">Header</div>
+
+      <div class="sh-tree-item ${t.showAnnouncementBar ? "" : "is-hidden"}" data-open-sec="announcement">
+        <div class="sh-tree-item-left">
+          <span>📢</span>
+          <span class="sh-tree-title">Announcement bar</span>
+        </div>
+        <div class="sh-tree-actions">
+          <button type="button" class="sh-mini-icon-btn" data-toggle-vis="showAnnouncementBar" title="Show / Hide">
+            ${t.showAnnouncementBar ? "👁️" : "🚫"}
+          </button>
+        </div>
+      </div>
+
+      <div class="sh-tree-item" data-open-sec="header">
+        <div class="sh-tree-item-left">
+          <span>👑</span>
+          <span class="sh-tree-title">Header &amp; Royal Logo</span>
+        </div>
+        <div class="sh-tree-actions">
+          <span style="font-size:0.7rem;color:var(--s-gold-champagne);">›</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- TEMPLATE SECTIONS GROUP (REORDERABLE + EYE TOGGLES) -->
+    <div class="sh-tree-group">
+      <div class="sh-tree-group-label">Template Sections (Drag / Reorder)</div>
+      ${order
+        .map((key, idx) => {
+          const meta = SECTION_META[key];
+          if (!meta) return "";
+          const visible = t[meta.visKey] !== false;
+          return `
+            <div class="sh-tree-item ${visible ? "" : "is-hidden"}" data-open-sec="${key}">
+              <div class="sh-tree-item-left">
+                <span>${meta.icon}</span>
+                <span class="sh-tree-title">${esc(meta.title)}</span>
+              </div>
+              <div class="sh-tree-actions">
+                <button
+                  type="button"
+                  class="sh-mini-icon-btn"
+                  data-move-sec="${key}"
+                  data-dir="-1"
+                  title="Move Up"
+                  ${idx === 0 ? "disabled" : ""}
+                >↑</button>
+                <button
+                  type="button"
+                  class="sh-mini-icon-btn"
+                  data-move-sec="${key}"
+                  data-dir="1"
+                  title="Move Down"
+                  ${idx === order.length - 1 ? "disabled" : ""}
+                >↓</button>
+                <button
+                  type="button"
+                  class="sh-mini-icon-btn"
+                  data-toggle-vis="${meta.visKey}"
+                  title="Toggle Visibility"
+                >${visible ? "👁️" : "🚫"}</button>
+              </div>
+            </div>
+          `;
+        })
+        .join("")}
+    </div>
+
+    <!-- FOOTER GROUP -->
+    <div class="sh-tree-group">
+      <div class="sh-tree-group-label">Footer &amp; Floating Actions</div>
+
+      <div class="sh-tree-item" data-open-sec="footer">
+        <div class="sh-tree-item-left">
+          <span>🏛️</span>
+          <span class="sh-tree-title">Footer &amp; Copyright</span>
+        </div>
+        <div class="sh-tree-actions">
+          <span style="font-size:0.7rem;color:var(--s-gold-champagne);">›</span>
+        </div>
+      </div>
+
+      <div class="sh-tree-item ${t.showFloatingWhatsApp !== false ? "" : "is-hidden"}" data-open-sec="whatsapp">
+        <div class="sh-tree-item-left">
+          <span>💬</span>
+          <span class="sh-tree-title">Floating WhatsApp Button</span>
+        </div>
+        <div class="sh-tree-actions">
+          <button type="button" class="sh-mini-icon-btn" data-toggle-vis="showFloatingWhatsApp" title="Show / Hide">
+            ${t.showFloatingWhatsApp !== false ? "👁️" : "🚫"}
+          </button>
+        </div>
+      </div>
+    </div>
+  `;
+
+  // Bind eye toggles & move up/down without triggering section open
+  pane.querySelectorAll("[data-toggle-vis]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const prop = btn.getAttribute("data-toggle-vis");
+      if (prop === "showAnnouncementBar") {
+        t.showAnnouncementBar = !Boolean(t.showAnnouncementBar);
+      } else {
+        t[prop] = t[prop] === false ? true : false;
+      }
+      recordDraftSnapshot();
+      renderSectionTreePane(pane);
+      pushPreviewToIframe();
+    });
+  });
+
+  pane.querySelectorAll("[data-move-sec]").forEach((btn) => {
+    btn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const key = btn.getAttribute("data-move-sec");
+      const dir = Number(btn.getAttribute("data-dir"));
+      const idx = t.homeSectionOrder.indexOf(key);
+      const next = idx + dir;
+      if (idx >= 0 && next >= 0 && next < t.homeSectionOrder.length) {
+        const copy = [...t.homeSectionOrder];
+        [copy[idx], copy[next]] = [copy[next], copy[idx]];
+        t.homeSectionOrder = copy;
+        recordDraftSnapshot();
+        renderSectionTreePane(pane);
+        pushPreviewToIframe();
+      }
+    });
+  });
+
+  pane.querySelectorAll("[data-open-sec]").forEach((row) => {
+    row.addEventListener("click", () => {
+      shState.activeSection = row.getAttribute("data-open-sec");
+      renderCustomizerInspector();
+    });
+  });
+}
+
+function renderSectionDetailPane(pane, secId) {
+  const t = shState.draftTheme;
+  const s = shState.draftStore;
+
+  let title = "Section Settings";
+  let bodyHtml = "";
+
+  if (secId === "announcement") {
+    title = "📢 Announcement bar";
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show Announcement Bar</span>
+        <input type="checkbox" data-th-bool="showAnnouncementBar" ${t.showAnnouncementBar ? "checked" : ""} />
+      </label>
+      <div class="sh-field">
+        <label>Announcement Messages (1 per line)</label>
+        <textarea class="s-textarea" rows="4" id="sh-ann-lines">${esc(
+          (t.announcementItems || []).join("\n")
+        )}</textarea>
+      </div>
+      <div class="sh-field">
+        <label>Bar Background Color</label>
+        <div class="color-picker-row">
+          <input type="color" data-th-str="announcementBg" value="${esc(t.announcementBg || "#12100b")}" />
+          <input type="text" class="s-input" data-th-str="announcementBg" value="${esc(
+            t.announcementBg || "#12100b"
+          )}" style="flex:1;" />
+        </div>
+      </div>
+      <div class="sh-field">
+        <label>Bar Text Color</label>
+        <div class="color-picker-row">
+          <input type="color" data-th-str="announcementText" value="${esc(t.announcementText || "#f5df98")}" />
+          <input type="text" class="s-input" data-th-str="announcementText" value="${esc(
+            t.announcementText || "#f5df98"
+          )}" style="flex:1;" />
+        </div>
+      </div>
+    `;
+  } else if (secId === "header") {
+    title = "👑 Header & Royal Logo";
+    bodyHtml = `
+      <div class="sh-field">
+        <label>Brand Wordmark (Gold Text)</label>
+        <input type="text" class="s-input" data-th-str="brandTitleText" value="${esc(
+          t.brandTitleText || "AZEEM FASHION"
+        )}" />
+      </div>
+      <div class="sh-field">
+        <label>Brand Tagline</label>
+        <input type="text" class="s-input" data-st-str="tagline" value="${esc(
+          s.tagline || "The Smart Choice"
+        )}" />
+      </div>
+      <div class="sh-field">
+        <label>Logo Crest Style</label>
+        <select class="s-select" data-th-rerender="logoStyle">
+          <option value="crown" ${t.logoStyle === "crown" ? "selected" : ""}>24K Gold Royal Crown Crest (No Letters)</option>
+          <option value="diamond" ${t.logoStyle === "diamond" ? "selected" : ""}>Faceted Couture Diamond Crest</option>
+          <option value="image" ${t.logoStyle === "image" ? "selected" : ""}>Custom Uploaded Logo Image</option>
+          <option value="none" ${t.logoStyle === "none" ? "selected" : ""}>Wordmark Only (Hide Crest)</option>
+        </select>
+      </div>
+      ${
+        t.logoStyle === "image"
+          ? `<div class="sh-field">
+              <label>Custom Logo Image</label>
+              <div style="display:flex;gap:8px;">
+                <input type="text" class="s-input" data-th-str="customLogoUrl" value="${esc(
+                  t.customLogoUrl || ""
+                )}" placeholder="./images/my-logo.png" style="flex:1;" />
+                <label class="s-btn-outline" style="cursor:pointer;">
+                  📷 Upload
+                  <input type="file" id="sh-upload-custom-logo" accept="image/*" style="display:none;" />
+                </label>
+              </div>
+            </div>`
+          : ""
+      }
+      <div class="sh-field">
+        <label><span>Logo Crest Size</span> <strong id="lbl-logo-sz">${Number(t.logoSize || 34)}px</strong></label>
+        <input type="range" min="24" max="56" value="${Number(
+          t.logoSize || 34
+        )}" data-th-num="logoSize" data-lbl="lbl-logo-sz" data-unit="px" style="accent-color:var(--s-gold);" />
+      </div>
+      <div class="sh-field">
+        <label>Desktop Header Alignment</label>
+        <select class="s-select" data-th-str="headerLayout">
+          <option value="centered" ${t.headerLayout !== "left" ? "selected" : ""}>Centered Brand Logo (Luxury Default)</option>
+          <option value="left" ${t.headerLayout === "left" ? "selected" : ""}>Left-Aligned Brand Logo</option>
+        </select>
+      </div>
+      <label class="sh-toggle-row">
+        <span>Sticky Header on Scroll</span>
+        <input type="checkbox" data-th-bool="stickyHeader" ${t.stickyHeader !== false ? "checked" : ""} />
+      </label>
+      <label class="sh-toggle-row">
+        <span>Show Saved Wishlist Heart Icon</span>
+        <input type="checkbox" data-th-bool="showHeaderWishlist" ${t.showHeaderWishlist !== false ? "checked" : ""} />
+      </label>
+      <label class="sh-toggle-row">
+        <span>Show Selected Suits Bag Icon</span>
+        <input type="checkbox" data-th-bool="showHeaderBag" ${t.showHeaderBag !== false ? "checked" : ""} />
+      </label>
+    `;
+  } else if (secId === "hero") {
+    title = "🖼️ Hero Banner Slideshow";
+    const slides = Array.isArray(t.heroBanners) ? t.heroBanners : [];
+    const links = Array.isArray(t.heroBannerLinks) ? t.heroBannerLinks : [];
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show Hero Slideshow</span>
+        <input type="checkbox" data-th-bool="showHeroSection" ${t.showHeroSection !== false ? "checked" : ""} />
+      </label>
+      <label class="sh-toggle-row">
+        <span>Auto-Rotate Slides</span>
+        <input type="checkbox" data-th-bool="heroAutoplay" ${t.heroAutoplay !== false ? "checked" : ""} />
+      </label>
+      <div class="sh-field">
+        <label><span>Change Slides Every</span> <strong id="lbl-hero-spd">${Number(t.heroSpeedSec || 3)}s</strong></label>
+        <input type="range" min="2" max="8" step="0.5" value="${Number(
+          t.heroSpeedSec || 3
+        )}" data-th-num="heroSpeedSec" data-lbl="lbl-hero-spd" data-unit="s" style="accent-color:var(--s-gold);" />
+      </div>
+      <div class="sh-field">
+        <label>Slideshow Height Ratio</label>
+        <select class="s-select" data-th-str="heroHeightPreset">
+          <option value="tall" ${t.heroHeightPreset === "tall" || !t.heroHeightPreset ? "selected" : ""}>Tall Editorial (Default)</option>
+          <option value="cinema" ${t.heroHeightPreset === "cinema" ? "selected" : ""}>Cinema Extra-Tall</option>
+          <option value="medium" ${t.heroHeightPreset === "medium" ? "selected" : ""}>Medium Standard</option>
+          <option value="compact" ${t.heroHeightPreset === "compact" ? "selected" : ""}>Compact Slim</option>
+        </select>
+      </div>
+
+      <div style="border-top:1px solid var(--s-border);padding-top:12px;margin-top:4px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:0.8rem;color:var(--s-gold-light);">Slides (${slides.length})</strong>
+          <button type="button" class="s-btn-outline" style="padding:5px 10px;font-size:0.72rem;" id="sh-add-hero-slide">
+            + Add Slide
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${slides
+            .map((raw, idx) => {
+              const src = typeof raw === "string" ? raw : raw?.image || "";
+              const lnk = links[idx] || "#catalog";
+              return `
+                <div class="sh-block-card">
+                  <div class="sh-block-thumb-row">
+                    <img src="${esc(src)}" alt="Slide ${idx + 1}" />
+                    <div style="flex:1;min-width:0;">
+                      <div style="font-size:0.76rem;font-weight:700;margin-bottom:4px;">Slide ${idx + 1}</div>
+                      <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                        <label class="s-btn-outline" style="padding:4px 8px;font-size:0.68rem;cursor:pointer;">
+                          📷 Replace
+                          <input type="file" accept="image/*" data-hero-upload="${idx}" style="display:none;" />
+                        </label>
+                        ${
+                          slides.length > 1
+                            ? `<button type="button" class="s-btn-outline" style="padding:4px 8px;font-size:0.68rem;color:var(--s-red);" data-hero-del="${idx}">🗑️</button>`
+                            : ""
+                        }
+                      </div>
+                    </div>
+                  </div>
+                  <input type="text" class="s-input" style="font-size:0.74rem;padding:6px 8px;" value="${esc(
+                    src
+                  )}" data-hero-src="${idx}" placeholder="Image URL" />
+                  <input type="text" class="s-input" style="font-size:0.74rem;padding:6px 8px;" value="${esc(
+                    lnk
+                  )}" data-hero-lnk="${idx}" placeholder="Click Link (e.g. #catalog or ./collection.html?id=lawn-2pcs)" />
+                </div>
+              `;
+            })
+            .join("")}
+        </div>
+      </div>
+    `;
+  } else if (secId === "collections") {
+    title = "🎠 Collections Carousel";
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show Collections Carousel</span>
+        <input type="checkbox" data-th-bool="showCollectionsSection" ${
+          t.showCollectionsSection !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Small Eyebrow Label</label>
+        <input type="text" class="s-input" data-th-str="collectionsEyebrow" value="${esc(
+          t.collectionsEyebrow ?? "The Smart Choice"
+        )}" />
+      </div>
+      <div class="sh-field">
+        <label>Section Heading (&lt;span class="gold-text"&gt; allowed)</label>
+        <input type="text" class="s-input" data-th-str="collectionsHeading" value="${esc(
+          t.collectionsHeading || 'Our <span class="gold-text">Collections</span>'
+        )}" />
+      </div>
+      <label class="sh-toggle-row">
+        <span>Auto-Swipe Carousel</span>
+        <input type="checkbox" data-th-bool="collectionsAutoplay" ${
+          t.collectionsAutoplay !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label><span>Auto-Swipe Speed</span> <strong id="lbl-col-spd">${Number(
+          t.collectionsSpeedSec || 2.8
+        )}s</strong></label>
+        <input type="range" min="1.2" max="6" step="0.2" value="${Number(
+          t.collectionsSpeedSec || 2.8
+        )}" data-th-num="collectionsSpeedSec" data-lbl="lbl-col-spd" data-unit="s" style="accent-color:var(--s-gold);" />
+      </div>
+    `;
+  } else if (secId === "catalog") {
+    title = "👗 Category Product Sections";
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show All Category Sections</span>
+        <input type="checkbox" data-th-bool="showCatalogSection" ${
+          t.showCatalogSection !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Paired Products Per Section (Before Big Single)</label>
+        <select class="s-select" data-th-num="sectionProductsCount">
+          <option value="2" ${Number(t.sectionProductsCount) === 2 ? "selected" : ""}>2 Products (1 row of 2)</option>
+          <option value="4" ${Number(t.sectionProductsCount) === 4 ? "selected" : ""}>4 Products (2 rows of 2)</option>
+          <option value="6" ${Number(t.sectionProductsCount || 6) === 6 ? "selected" : ""}>6 Products (3 rows of 2 — Default)</option>
+          <option value="8" ${Number(t.sectionProductsCount) === 8 ? "selected" : ""}>8 Products (4 rows of 2)</option>
+        </select>
+      </div>
+      <label class="sh-toggle-row">
+        <span>+1 Big Full-Width Spotlight Product Below</span>
+        <input type="checkbox" data-th-bool="sectionShowSpotlight" ${
+          t.sectionShowSpotlight !== false ? "checked" : ""
+        } />
+      </label>
+      <label class="sh-toggle-row">
+        <span>Show Compact "View All" Button</span>
+        <input type="checkbox" data-th-bool="sectionShowViewAll" ${
+          t.sectionShowViewAll !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>"View All" Button Text</label>
+        <input type="text" class="s-input" data-th-str="sectionViewAllLabel" value="${esc(
+          t.sectionViewAllLabel || "View All"
+        )}" />
+      </div>
+      <label class="sh-toggle-row">
+        <span>Show Compare-at Strikethrough Price</span>
+        <input type="checkbox" data-th-bool="showComparePrice" ${
+          t.showComparePrice !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Product Card Image Aspect Ratio</label>
+        <select class="s-select" data-th-str="cardImageRatio">
+          <option value="3 / 3.9" ${(t.cardImageRatio || "3 / 3.9") === "3 / 3.9" ? "selected" : ""}>Portrait 3:4 (Default Couture)</option>
+          <option value="4 / 5" ${t.cardImageRatio === "4 / 5" ? "selected" : ""}>Classic 4:5</option>
+          <option value="2 / 3" ${t.cardImageRatio === "2 / 3" ? "selected" : ""}>Tall Full-Length 2:3</option>
+          <option value="1 / 1" ${t.cardImageRatio === "1 / 1" ? "selected" : ""}>Square 1:1</option>
+        </select>
+      </div>
+    `;
+  } else if (secId === "reviews") {
+    title = "⭐ Customer Reviews Carousel";
+    const revs = Array.isArray(s.reviews) ? s.reviews : [];
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show Customer Reviews</span>
+        <input type="checkbox" data-th-bool="showReviewsSection" ${
+          t.showReviewsSection !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Eyebrow Label</label>
+        <input type="text" class="s-input" data-th-str="reviewsEyebrow" value="${esc(
+          t.reviewsEyebrow ?? "4.6 ★ Google Maps Rated"
+        )}" />
+      </div>
+      <div class="sh-field">
+        <label>Section Heading</label>
+        <input type="text" class="s-input" data-th-str="reviewsHeading" value="${esc(
+          t.reviewsHeading || 'Happy <span class="gold-text">Shoppers</span>'
+        )}" />
+      </div>
+      <label class="sh-toggle-row">
+        <span>Auto-Swipe Reviews</span>
+        <input type="checkbox" data-th-bool="reviewsAutoplay" ${
+          t.reviewsAutoplay !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label><span>Auto-Swipe Interval</span> <strong id="lbl-rev-spd">${Number(
+          t.reviewsSpeedSec || 1
+        )}s</strong></label>
+        <input type="range" min="1" max="5" step="0.5" value="${Number(
+          t.reviewsSpeedSec || 1
+        )}" data-th-num="reviewsSpeedSec" data-lbl="lbl-rev-spd" data-unit="s" style="accent-color:var(--s-gold);" />
+      </div>
+
+      <div style="border-top:1px solid var(--s-border);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:0.8rem;color:var(--s-gold-light);">Review Blocks (${revs.length})</strong>
+          <button type="button" class="s-btn-outline" style="padding:5px 10px;font-size:0.72rem;" id="sh-add-review">
+            + Add Review
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:8px;">
+          ${revs
+            .map(
+              (r, idx) => `
+              <div class="sh-block-card">
+                <div style="display:flex;justify-content:space-between;gap:6px;">
+                  <input type="text" class="s-input" style="padding:6px 8px;font-size:0.75rem;flex:1;" value="${esc(
+                    r.author
+                  )}" data-rev-author="${idx}" placeholder="Customer Name" />
+                  <button type="button" class="s-btn-outline" style="padding:4px 8px;font-size:0.7rem;color:var(--s-red);" data-rev-del="${idx}">🗑️</button>
+                </div>
+                <textarea class="s-textarea" rows="2" style="padding:6px 8px;font-size:0.75rem;" data-rev-text="${idx}" placeholder="Review quote">${esc(
+                r.text
+              )}</textarea>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  } else if (secId === "boutique") {
+    title = "📍 Visit Boutique & Google Map";
+    const photos = (s.storePhotos || []).filter(
+      (ph) =>
+        ph &&
+        ph.src &&
+        !ph.src.includes("storefront-main.jpg") &&
+        !ph.src.includes("gmap-lawnmaxi-crimson.jpg")
+    );
+    s.storePhotos = photos;
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show Boutique Section</span>
+        <input type="checkbox" data-th-bool="showBoutiqueSection" ${
+          t.showBoutiqueSection !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Eyebrow Label</label>
+        <input type="text" class="s-input" data-th-str="boutiqueEyebrow" value="${esc(
+          t.boutiqueEyebrow ?? "Flagship Boutique"
+        )}" />
+      </div>
+      <div class="sh-field">
+        <label>Section Heading</label>
+        <input type="text" class="s-input" data-th-str="boutiqueHeading" value="${esc(
+          t.boutiqueHeading || 'Visit <span class="gold-text">Azeem Fashion</span>'
+        )}" />
+      </div>
+      <label class="sh-toggle-row">
+        <span>Show Boutique Salon Photos</span>
+        <input type="checkbox" data-th-bool="showBoutiqueGallery" ${
+          t.showBoutiqueGallery !== false ? "checked" : ""
+        } />
+      </label>
+      <label class="sh-toggle-row">
+        <span>Show Compact Google Map</span>
+        <input type="checkbox" data-th-bool="showGoogleMap" ${
+          t.showGoogleMap !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Boutique Location Heading</label>
+        <input type="text" class="s-input" data-st-str="addressShort" value="${esc(
+          s.addressShort || "Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi"
+        )}" />
+      </div>
+
+      <div style="border-top:1px solid var(--s-border);padding-top:12px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+          <strong style="font-size:0.8rem;color:var(--s-gold-light);">Salon Photos (${photos.length})</strong>
+          <button type="button" class="s-btn-outline" style="padding:5px 10px;font-size:0.72rem;" id="sh-add-boutique-photo">
+            + Add Photo
+          </button>
+        </div>
+        <div style="display:flex;flex-direction:column;gap:10px;">
+          ${photos
+            .map(
+              (ph, idx) => `
+              <div class="sh-block-card">
+                <div class="sh-block-thumb-row">
+                  <img src="${esc(ph.src)}" alt="${esc(ph.title)}" />
+                  <div style="flex:1;">
+                    <label class="s-btn-outline" style="padding:4px 8px;font-size:0.68rem;cursor:pointer;">
+                      📷 Replace
+                      <input type="file" accept="image/*" data-bph-upload="${idx}" style="display:none;" />
+                    </label>
+                    <button type="button" class="s-btn-outline" style="padding:4px 8px;font-size:0.68rem;color:var(--s-red);" data-bph-del="${idx}">🗑️</button>
+                  </div>
+                </div>
+                <input type="text" class="s-input" style="font-size:0.74rem;padding:6px 8px;" value="${esc(
+                  ph.title
+                )}" data-bph-title="${idx}" placeholder="Photo Title" />
+                <input type="text" class="s-input" style="font-size:0.74rem;padding:6px 8px;" value="${esc(
+                  ph.caption
+                )}" data-bph-cap="${idx}" placeholder="Caption" />
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+    `;
+  } else if (secId === "footer") {
+    title = "🏛️ Footer & Copyright";
+    bodyHtml = `
+      <div class="sh-field">
+        <label>Copyright Line</label>
+        <input type="text" class="s-input" data-th-str="footerCopyright" value="${esc(
+          t.footerCopyright || "© 2026 Azeem Fashion — The Smart Choice."
+        )}" />
+      </div>
+      <label class="sh-toggle-row">
+        <span>Show Seller Dashboard Link in Footer</span>
+        <input type="checkbox" data-th-bool="showSellerFooterLink" ${
+          t.showSellerFooterLink !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Instagram Profile URL</label>
+        <input type="url" class="s-input" data-th-str="socialInstagram" value="${esc(
+          t.socialInstagram || ""
+        )}" placeholder="https://instagram.com/..." />
+      </div>
+      <div class="sh-field">
+        <label>Facebook Page URL</label>
+        <input type="url" class="s-input" data-th-str="socialFacebook" value="${esc(
+          t.socialFacebook || ""
+        )}" placeholder="https://facebook.com/..." />
+      </div>
+      <div class="sh-field">
+        <label>TikTok URL</label>
+        <input type="url" class="s-input" data-th-str="socialTiktok" value="${esc(
+          t.socialTiktok || ""
+        )}" placeholder="https://tiktok.com/@..." />
+      </div>
+    `;
+  } else if (secId === "whatsapp") {
+    title = "💬 Floating WhatsApp Button";
+    bodyHtml = `
+      <label class="sh-toggle-row">
+        <span>Show Floating WhatsApp Concierge</span>
+        <input type="checkbox" data-th-bool="showFloatingWhatsApp" ${
+          t.showFloatingWhatsApp !== false ? "checked" : ""
+        } />
+      </label>
+      <div class="sh-field">
+        <label>Button Corner Position</label>
+        <select class="s-select" data-th-str="floatingWaPosition">
+          <option value="right" ${t.floatingWaPosition !== "left" ? "selected" : ""}>Bottom Right (Default)</option>
+          <option value="left" ${t.floatingWaPosition === "left" ? "selected" : ""}>Bottom Left</option>
+        </select>
+      </div>
+      <div class="sh-field">
+        <label>WhatsApp Order Receiver Number (92...)</label>
+        <input type="text" class="s-input" data-st-str="whatsappNumber" value="${esc(
+          s.whatsappNumber || "923312206617"
+        )}" />
+      </div>
+    `;
+  }
+
+  pane.innerHTML = `
+    <div class="sh-pane-header">
+      <button type="button" class="sh-back-tree-btn" id="sh-back-to-sections">← All sections</button>
+      <span style="font-size:0.75rem;color:var(--s-muted);">${esc(title)}</span>
+    </div>
+    <div class="sh-inspector-body">
+      <h4 style="font-family:var(--s-font-serif);font-size:1.25rem;color:var(--s-gold-light);margin-bottom:2px;">
+        ${esc(title)}
+      </h4>
+      ${bodyHtml}
+    </div>
+  `;
+
+  pane.querySelector("#sh-back-to-sections")?.addEventListener("click", () => {
+    shState.activeSection = null;
+    renderCustomizerInspector();
+  });
+
+  bindDraftInputs(pane);
+
+  // Special handlers inside section inspectors
+  pane.querySelector("#sh-ann-lines")?.addEventListener("input", (e) => {
+    t.announcementItems = e.target.value
+      .split("\n")
+      .map((x) => x.trim())
+      .filter(Boolean);
+    recordDraftSnapshot();
+    pushPreviewToIframe();
+  });
+
+  pane.querySelector("#sh-upload-custom-logo")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    showToast("Uploading custom logo...");
+    const url = await uploadProductImage(file);
+    t.customLogoUrl = url;
+    recordDraftSnapshot();
+    renderSectionDetailPane(pane, secId);
+    pushPreviewToIframe();
+  });
+
+  // Hero slides actions
+  pane.querySelector("#sh-add-hero-slide")?.addEventListener("click", () => {
+    t.heroBanners.push("./images/hero-banner-1.jpg");
+    t.heroBannerLinks.push("#catalog");
+    recordDraftSnapshot();
+    renderSectionDetailPane(pane, secId);
+    pushPreviewToIframe();
+  });
+  pane.querySelectorAll("[data-hero-del]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const i = Number(b.getAttribute("data-hero-del"));
+      t.heroBanners.splice(i, 1);
+      t.heroBannerLinks.splice(i, 1);
+      recordDraftSnapshot();
+      renderSectionDetailPane(pane, secId);
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-hero-src]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      const i = Number(inp.getAttribute("data-hero-src"));
+      t.heroBanners[i] = inp.value.trim();
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-hero-lnk]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      const i = Number(inp.getAttribute("data-hero-lnk"));
+      t.heroBannerLinks[i] = inp.value.trim();
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-hero-upload]").forEach((inp) => {
+    inp.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const i = Number(inp.getAttribute("data-hero-upload"));
+      showToast(`Uploading Slide ${i + 1}...`);
+      const url = await uploadProductImage(file);
+      t.heroBanners[i] = url;
+      recordDraftSnapshot();
+      renderSectionDetailPane(pane, secId);
+      pushPreviewToIframe();
+    });
+  });
+
+  // Review blocks actions
+  pane.querySelector("#sh-add-review")?.addEventListener("click", () => {
+    s.reviews.unshift({
+      author: "Verified Shopper",
+      rating: 5,
+      date: "Karachi Buyer",
+      text: "Zabardast fabric aur stitching, bilkul luxury boutique collection!",
+    });
+    recordDraftSnapshot();
+    renderSectionDetailPane(pane, secId);
+    pushPreviewToIframe();
+  });
+  pane.querySelectorAll("[data-rev-del]").forEach((b) => {
+    b.addEventListener("click", () => {
+      s.reviews.splice(Number(b.getAttribute("data-rev-del")), 1);
+      recordDraftSnapshot();
+      renderSectionDetailPane(pane, secId);
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-rev-author]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      s.reviews[Number(inp.getAttribute("data-rev-author"))].author = inp.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-rev-text]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      s.reviews[Number(inp.getAttribute("data-rev-text"))].text = inp.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+
+  // Boutique gallery photo blocks
+  pane.querySelector("#sh-add-boutique-photo")?.addEventListener("click", () => {
+    s.storePhotos.push({
+      src: "./images/premium-boutique-racks.jpg",
+      title: "Azeem Fashion Salon Showcase",
+      caption: "Basera Shopping Mall, Block 17 Johar, Karachi",
+    });
+    recordDraftSnapshot();
+    renderSectionDetailPane(pane, secId);
+    pushPreviewToIframe();
+  });
+  pane.querySelectorAll("[data-bph-del]").forEach((b) => {
+    b.addEventListener("click", () => {
+      s.storePhotos.splice(Number(b.getAttribute("data-bph-del")), 1);
+      recordDraftSnapshot();
+      renderSectionDetailPane(pane, secId);
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-bph-title]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      s.storePhotos[Number(inp.getAttribute("data-bph-title"))].title = inp.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-bph-cap]").forEach((inp) => {
+    inp.addEventListener("input", () => {
+      s.storePhotos[Number(inp.getAttribute("data-bph-cap"))].caption = inp.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+  pane.querySelectorAll("[data-bph-upload]").forEach((inp) => {
+    inp.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const i = Number(inp.getAttribute("data-bph-upload"));
+      showToast("Uploading boutique photo...");
+      const url = await uploadProductImage(file);
+      s.storePhotos[i].src = url;
+      recordDraftSnapshot();
+      renderSectionDetailPane(pane, secId);
+      pushPreviewToIframe();
+    });
+  });
+}
+
+function renderGlobalSettingsPane(pane) {
+  const t = shState.draftTheme;
+  const s = shState.draftStore;
+  const openAcc = shState.openAccordion || "colors";
+
+  const colorField = (label, key) => `
+    <div class="sh-field">
+      <label>${label}</label>
+      <div class="color-picker-row">
+        <input type="color" data-th-color="${key}" value="${esc(t[key] || "#000000")}" />
+        <input type="text" class="s-input" data-th-color-txt="${key}" value="${esc(
+    t[key] || "#000000"
+  )}" style="flex:1;padding:7px 9px;font-size:0.78rem;" />
+      </div>
+    </div>
+  `;
+
+  const acc = (id, title, inner) => `
+    <div class="sh-setting-group">
+      <button type="button" class="sh-acc-header" data-sh-acc="${id}">
+        <span>${title}</span>
+        <span style="color:var(--s-gold-champagne);">${openAcc === id ? "▾" : "▸"}</span>
+      </button>
+      ${openAcc === id ? `<div class="sh-acc-body">${inner}</div>` : ""}
+    </div>
+  `;
+
+  pane.innerHTML = `
+    <div class="sh-pane-header">
+      <h3>⚙️ Theme settings</h3>
+      <span style="font-size:0.7rem;color:var(--s-muted);">Global styles</span>
+    </div>
+
+    <div class="sh-inspector-body">
+      ${acc(
+        "colors",
+        "🎨 Colors & Color Schemes",
+        `
+          <div class="sh-field">
+            <label>1-Click Color Scheme Preset</label>
+            <div style="display:grid;grid-template-columns:1fr;gap:6px;">
+              ${Object.values(THEME_PRESETS)
+                .map(
+                  (p) => `
+                  <button
+                    type="button"
+                    class="s-btn-outline"
+                    style="justify-content:space-between;padding:8px 10px;${
+                      t.presetId === p.id ? "border-color:var(--s-gold);background:rgba(212,175,55,0.14);" : ""
+                    }"
+                    data-sh-scheme="${esc(p.id)}"
+                  >
+                    <span style="font-size:0.76rem;">${esc(p.name)}</span>
+                    <span style="display:inline-flex;gap:4px;">
+                      <i style="width:12px;height:12px;border-radius:50%;background:${p.bgObsidian};border:1px solid #fff3;"></i>
+                      <i style="width:12px;height:12px;border-radius:50%;background:${p.goldPrimary};"></i>
+                      <i style="width:12px;height:12px;border-radius:50%;background:${p.goldLight};"></i>
+                    </span>
+                  </button>
+                `
+                )
+                .join("")}
+            </div>
+          </div>
+          ${colorField("Primary Gold / Accent", "goldPrimary")}
+          ${colorField("Highlight Gold Shimmer", "goldLight")}
+          ${colorField("Deep Metallic Gold", "goldDeep")}
+          ${colorField("Page Background", "bgObsidian")}
+          ${colorField("Secondary Section Surface", "bgCharcoal")}
+          ${colorField("Product Card Surface", "bgCard")}
+          ${colorField("Primary Heading Text", "textIvory")}
+          ${colorField("Muted Subtitle Text", "textMuted")}
+        `
+      )}
+
+      ${acc(
+        "typography",
+        "🔤 Typography & Fonts",
+        `
+          <div class="sh-field">
+            <label>Heading Font</label>
+            <select class="s-select" data-th-str="headingFont">
+              <option value="'Cormorant Garamond', Georgia, serif" ${
+                t.headingFont?.includes("Cormorant") ? "selected" : ""
+              }>Cormorant Garamond (Couture Serif)</option>
+              <option value="'Playfair Display', Georgia, serif" ${
+                t.headingFont?.includes("Playfair") ? "selected" : ""
+              }>Playfair Display (Vogue Editorial)</option>
+              <option value="'Cinzel', Georgia, serif" ${
+                t.headingFont?.includes("Cinzel") ? "selected" : ""
+              }>Cinzel (Regal Roman Luxury)</option>
+              <option value="'Libre Baskerville', Georgia, serif" ${
+                t.headingFont?.includes("Baskerville") ? "selected" : ""
+              }>Libre Baskerville (Classic Heritage)</option>
+              <option value="'Plus Jakarta Sans', sans-serif" ${
+                t.headingFont?.includes("Jakarta") ? "selected" : ""
+              }>Plus Jakarta Sans (Modern Minimal)</option>
+            </select>
+          </div>
+          <div class="sh-field">
+            <label>Body Font</label>
+            <select class="s-select" data-th-str="bodyFont">
+              <option value="'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif" ${
+                (t.bodyFont || "").includes("Jakarta") ? "selected" : ""
+              }>Plus Jakarta Sans (Clean Default)</option>
+              <option value="'Inter', sans-serif" ${
+                (t.bodyFont || "").includes("Inter") ? "selected" : ""
+              }>Inter (Crisp UI)</option>
+              <option value="'DM Sans', sans-serif" ${
+                (t.bodyFont || "").includes("DM Sans") ? "selected" : ""
+              }>DM Sans (Soft Geometric)</option>
+              <option value="'Montserrat', sans-serif" ${
+                (t.bodyFont || "").includes("Montserrat") ? "selected" : ""
+              }>Montserrat (Boutique Sans)</option>
+            </select>
+          </div>
+          <div class="sh-field">
+            <label><span>Heading Font Scale</span> <strong id="lbl-h-scale">${Number(
+              t.headingScale || 100
+            )}%</strong></label>
+            <input type="range" min="85" max="125" value="${Number(
+              t.headingScale || 100
+            )}" data-th-num="headingScale" data-lbl="lbl-h-scale" data-unit="%" style="accent-color:var(--s-gold);" />
+          </div>
+          <div class="sh-field">
+            <label><span>Body Font Scale</span> <strong id="lbl-b-scale">${Number(
+              t.bodyScale || 100
+            )}%</strong></label>
+            <input type="range" min="90" max="115" value="${Number(
+              t.bodyScale || 100
+            )}" data-th-num="bodyScale" data-lbl="lbl-b-scale" data-unit="%" style="accent-color:var(--s-gold);" />
+          </div>
+        `
+      )}
+
+      ${acc(
+        "layout",
+        "📐 Layout, Cards & Buttons",
+        `
+          <div class="sh-field">
+            <label><span>Page Max Width</span> <strong id="lbl-c-width">${Number(
+              t.containerWidth || 1280
+            )}px</strong></label>
+            <input type="range" min="1120" max="1440" step="20" value="${Number(
+              t.containerWidth || 1280
+            )}" data-th-num="containerWidth" data-lbl="lbl-c-width" data-unit="px" style="accent-color:var(--s-gold);" />
+          </div>
+          <div class="sh-field">
+            <label><span>Card Corner Radius</span> <strong id="lbl-c-rad">${Number(
+              t.cardRadius ?? 14
+            )}px</strong></label>
+            <input type="range" min="0" max="26" value="${Number(
+              t.cardRadius ?? 14
+            )}" data-th-num="cardRadius" data-lbl="lbl-c-rad" data-unit="px" style="accent-color:var(--s-gold);" />
+          </div>
+          <div class="sh-field">
+            <label>Card Gold Border Intensity</label>
+            <select class="s-select" data-th-str="cardBorderStyle">
+              <option value="subtle" ${(t.cardBorderStyle || "subtle") === "subtle" ? "selected" : ""}>Subtle Hairline (Default)</option>
+              <option value="medium" ${t.cardBorderStyle === "medium" ? "selected" : ""}>Medium Gold Frame</option>
+              <option value="strong" ${t.cardBorderStyle === "strong" ? "selected" : ""}>Bold Royal Gold Glow</option>
+            </select>
+          </div>
+          <div class="sh-field">
+            <label>Button Corner Style</label>
+            <select class="s-select" data-th-str="buttonStyle">
+              <option value="rounded" ${(t.buttonStyle || "rounded") === "rounded" ? "selected" : ""}>Rounded Couture (Default)</option>
+              <option value="pill" ${t.buttonStyle === "pill" ? "selected" : ""}>Full Pill Capsule</option>
+              <option value="sharp" ${t.buttonStyle === "sharp" ? "selected" : ""}>Sharp Square Couture</option>
+            </select>
+          </div>
+        `
+      )}
+
+      ${acc(
+        "checkout",
+        "🛍️ Product Page & WhatsApp",
+        `
+          <div class="sh-field">
+            <label>Product Page "Buy Now" Button Label</label>
+            <input type="text" class="s-input" data-th-str="buyNowLabel" value="${esc(
+              t.buyNowLabel || "Buy Now"
+            )}" />
+          </div>
+          <div class="sh-field">
+            <label>WhatsApp Order Number (With 92)</label>
+            <input type="text" class="s-input" data-st-str="whatsappNumber" value="${esc(
+              s.whatsappNumber || "923312206617"
+            )}" />
+          </div>
+          <div class="sh-field">
+            <label>Display Phone Number</label>
+            <input type="text" class="s-input" data-st-str="phoneDisplay" value="${esc(
+              s.phoneDisplay || "+92 331 2206617"
+            )}" />
+          </div>
+          <div class="sh-field">
+            <label>Karachi Delivery Charge (PKR)</label>
+            <input type="number" class="s-input" data-st-num="deliveryKarachi" value="${Number(
+              s.deliveryKarachi ?? 250
+            )}" />
+          </div>
+          <div class="sh-field">
+            <label>Nationwide Delivery Charge (PKR)</label>
+            <input type="number" class="s-input" data-st-num="deliveryNationwide" value="${Number(
+              s.deliveryNationwide ?? 350
+            )}" />
+          </div>
+          <div class="sh-field">
+            <label>Free Delivery Minimum (PKR, 0 = Off)</label>
+            <input type="number" class="s-input" data-st-num="freeDeliveryThreshold" value="${Number(
+              s.freeDeliveryThreshold ?? 8000
+            )}" />
+          </div>
+        `
+      )}
+
+      ${acc(
+        "seo",
+        "🔍 Store Metadata & SEO",
+        `
+          <div class="sh-field">
+            <label>Homepage Browser Title</label>
+            <input type="text" class="s-input" data-th-str="seoTitle" value="${esc(
+              t.seoTitle || "Azeem Fashion — The Smart Choice | Luxury Couture Karachi"
+            )}" />
+          </div>
+          <div class="sh-field">
+            <label>Meta Description</label>
+            <textarea class="s-textarea" rows="3" data-th-str="seoDescription">${esc(
+              t.seoDescription || ""
+            )}</textarea>
+          </div>
+        `
+      )}
+
+      ${acc(
+        "css",
+        "💻 Custom CSS",
+        `
+          <div class="sh-field">
+            <label>Add Custom CSS (Applies to entire store live)</label>
+            <textarea
+              class="s-textarea"
+              rows="6"
+              style="font-family:monospace;font-size:0.76rem;"
+              placeholder="/* Example: .cat-showcase-title { letter-spacing: 0.12em; } */"
+              data-th-str="customCss"
+            >${esc(t.customCss || "")}</textarea>
+          </div>
+        `
+      )}
+    </div>
+  `;
+
+  pane.querySelectorAll("[data-sh-acc]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const id = btn.getAttribute("data-sh-acc");
+      shState.openAccordion = shState.openAccordion === id ? "" : id;
+      renderGlobalSettingsPane(pane);
+    });
+  });
+
+  pane.querySelectorAll("[data-sh-scheme]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const p = THEME_PRESETS[btn.getAttribute("data-sh-scheme")];
+      if (!p) return;
+      Object.assign(t, {
+        presetId: p.id,
+        bgObsidian: p.bgObsidian,
+        bgCharcoal: p.bgCharcoal,
+        bgCard: p.bgCard,
+        goldPrimary: p.goldPrimary,
+        goldLight: p.goldLight,
+        goldChampagne: p.goldChampagne,
+        goldDeep: p.goldDeep,
+        textIvory: p.textIvory,
+        textCream: p.textCream,
+        textMuted: p.textMuted,
+      });
+      recordDraftSnapshot();
+      renderGlobalSettingsPane(pane);
+      pushPreviewToIframe();
+    });
+  });
+
+  pane.querySelectorAll("[data-th-color]").forEach((cInp) => {
+    const key = cInp.getAttribute("data-th-color");
+    const tInp = pane.querySelector(`[data-th-color-txt="${key}"]`);
+    cInp.addEventListener("input", () => {
+      t[key] = cInp.value;
+      if (tInp) tInp.value = cInp.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+    tInp?.addEventListener("input", () => {
+      const v = tInp.value.trim();
+      if (/^#[0-9a-fA-F]{6}$/.test(v)) {
+        t[key] = v;
+        cInp.value = v;
+        recordDraftSnapshot();
+        pushPreviewToIframe();
+      }
+    });
+  });
+
+  bindDraftInputs(pane);
+}
+
+function bindDraftInputs(container) {
+  const t = shState.draftTheme;
+  const s = shState.draftStore;
+
+  container.querySelectorAll("[data-th-str]").forEach((el) => {
+    const key = el.getAttribute("data-th-str");
+    const evt = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(evt, () => {
+      t[key] = el.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+
+  container.querySelectorAll("[data-th-rerender]").forEach((el) => {
+    const key = el.getAttribute("data-th-rerender");
+    el.addEventListener("change", () => {
+      t[key] = el.value;
+      recordDraftSnapshot();
+      renderCustomizerInspector();
+      pushPreviewToIframe();
+    });
+  });
+
+  container.querySelectorAll("[data-th-num]").forEach((el) => {
+    const key = el.getAttribute("data-th-num");
+    const lblId = el.getAttribute("data-lbl");
+    const unit = el.getAttribute("data-unit") || "";
+    const evt = el.tagName === "SELECT" ? "change" : "input";
+    el.addEventListener(evt, () => {
+      t[key] = Number(el.value);
+      if (lblId) {
+        const lbl = container.querySelector(`#${lblId}`);
+        if (lbl) lbl.textContent = `${el.value}${unit}`;
+      }
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+
+  container.querySelectorAll("[data-th-bool]").forEach((el) => {
+    const key = el.getAttribute("data-th-bool");
+    el.addEventListener("change", () => {
+      t[key] = el.checked;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+
+  container.querySelectorAll("[data-st-str]").forEach((el) => {
+    const key = el.getAttribute("data-st-str");
+    el.addEventListener("input", () => {
+      s[key] = key === "whatsappNumber" ? el.value.replace(/\D/g, "") : el.value;
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+
+  container.querySelectorAll("[data-st-num]").forEach((el) => {
+    const key = el.getAttribute("data-st-num");
+    el.addEventListener("input", () => {
+      s[key] = Number(el.value || 0);
+      recordDraftSnapshot();
+      pushPreviewToIframe();
+    });
+  });
+}
+
+
+
+// ==========================================================================
+// TAB 5E: ONLINE STORE -> BOUTIQUE INFO, REVIEWS & GOOGLE SEO PAGES
+// ==========================================================================
+function renderPagesTab(root) {
+  const s = storeState.storeInfo || {};
+  const t = { ...DEFAULT_THEME, ...(storeState.theme || {}) };
+  const photos = (s.storePhotos || []).filter(
+    (ph) =>
+      ph?.src &&
+      !ph.src.includes("storefront-main.jpg") &&
+      !ph.src.includes("gmap-lawnmaxi-crimson.jpg")
+  );
+  const reviews = s.reviews || [];
+
+  root.innerHTML = `
+    <div class="dash-two-col">
+      <!-- Boutique Storefront Details & SEO -->
+      <div class="s-panel">
+        <h3 class="s-panel-title" style="margin-bottom:12px;">Boutique Identity, Location &amp; Google SEO</h3>
+        <div class="form-grid-2">
+          <div class="s-field">
+            <label>Store Name</label>
+            <input type="text" id="pg-name" class="s-input" value="${esc(s.name || "Azeem Fashion")}" />
+          </div>
+          <div class="s-field">
+            <label>Tagline</label>
+            <input type="text" id="pg-tag" class="s-input" value="${esc(s.tagline || "The Smart Choice")}" />
+          </div>
+        </div>
+
+        <div class="s-field">
+          <label>Boutique Full Address</label>
+          <input type="text" id="pg-addr" class="s-input" value="${esc(s.addressFull || "")}" />
+        </div>
+
+        <div class="form-grid-2">
+          <div class="s-field">
+            <label>Store Timings</label>
+            <input type="text" id="pg-hours" class="s-input" value="${esc(s.hours || "")}" />
+          </div>
+          <div class="s-field">
+            <label>Google Maps Link</label>
+            <input type="text" id="pg-map" class="s-input" value="${esc(s.mapShareUrl || "")}" />
+          </div>
+        </div>
+
+        <hr style="border:none;border-top:1px solid var(--s-border);margin:14px 0;" />
+
+        <div class="s-field">
+          <label>Google Search Title (SEO)</label>
+          <input type="text" id="pg-seo-title" class="s-input" value="${esc(t.seoTitle || "")}" />
+        </div>
+        <div class="s-field">
+          <label>Google Meta Description (SEO)</label>
+          <textarea id="pg-seo-desc" class="s-textarea" rows="2">${esc(t.seoDescription || "")}</textarea>
+        </div>
+
+        <div style="display:flex;gap:8px;margin-top:10px;">
+          <button type="button" class="s-btn-gold" id="pg-save-btn">Save Boutique &amp; SEO Info</button>
+          <button type="button" class="s-btn-outline" id="pg-open-cust">🎨 Visual Section Editor</button>
+        </div>
+      </div>
+
+      <!-- Boutique Interior Photos & Customer Reviews Quick View -->
+      <div>
+        <div class="s-panel">
+          <div class="s-panel-header">
+            <h3 class="s-panel-title">Flagship Salon Photos (${photos.length})</h3>
+            <label class="s-btn-outline" style="cursor:pointer;">
+              + Upload Photo
+              <input type="file" id="pg-add-photo" accept="image/*" style="display:none;" />
+            </label>
+          </div>
+          <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:10px;">
+            ${photos
+              .map(
+                (ph, idx) => `
+                <div style="border:1px solid var(--s-border);border-radius:9px;overflow:hidden;background:var(--s-surface-2);">
+                  <img src="${esc(ph.src)}" alt="" style="width:100%;height:96px;object-fit:cover;" />
+                  <div style="padding:6px 8px;display:flex;justify-content:space-between;align-items:center;font-size:0.72rem;">
+                    <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(ph.caption || "Salon")}</span>
+                    <button type="button" style="border:none;background:none;color:var(--s-red);cursor:pointer;" data-rm-bphoto="${idx}">✕</button>
+                  </div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="s-panel">
+          <div class="s-panel-header">
+            <h3 class="s-panel-title">Customer Reviews (${reviews.length})</h3>
+            <button type="button" class="s-btn-outline" id="pg-edit-revs-cust">Edit in Customizer</button>
+          </div>
+          <div style="max-height:200px;overflow-y:auto;display:flex;flex-direction:column;gap:8px;">
+            ${reviews
+              .map(
+                (r) => `
+                <div style="padding:9px 11px;border-radius:8px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.78rem;">
+                  <div style="display:flex;justify-content:space-between;">
+                    <strong>${esc(r.author)}</strong>
+                    <span style="color:#b98900;">${"★".repeat(Number(r.stars || 5))}</span>
+                  </div>
+                  <div style="color:var(--s-muted);margin-top:3px;">"${esc(r.text)}"</div>
+                </div>
+              `
+              )
+              .join("")}
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("pg-save-btn")?.addEventListener("click", async () => {
+    const nextStore = {
+      ...storeState.storeInfo,
+      name: document.getElementById("pg-name").value.trim() || "Azeem Fashion",
+      tagline: document.getElementById("pg-tag").value.trim() || "The Smart Choice",
+      addressFull: document.getElementById("pg-addr").value.trim(),
+      hours: document.getElementById("pg-hours").value.trim(),
+      mapShareUrl: document.getElementById("pg-map").value.trim(),
+    };
+    const nextTheme = {
+      ...storeState.theme,
+      seoTitle: document.getElementById("pg-seo-title").value.trim(),
+      seoDescription: document.getElementById("pg-seo-desc").value.trim(),
+    };
+    await saveThemeAndStore({ storeInfo: nextStore, theme: nextTheme });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast("Saved boutique details & Google SEO!");
+  });
+
+  document.getElementById("pg-open-cust")?.addEventListener("click", () => {
+    switchTab("theme");
+    openShopifyCustomizer();
+  });
+
+  document.getElementById("pg-edit-revs-cust")?.addEventListener("click", () => {
+    switchTab("theme");
+    openShopifyCustomizer();
+    shState.activeSection = "reviews";
+    renderCustomizerInspector();
+  });
+
+  document.getElementById("pg-add-photo")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    showToast("Uploading salon photo...");
+    const url = await uploadProductImage(file);
+    const nextPhotos = [...photos, { src: url, caption: "Azeem Fashion Boutique Interior" }];
+    await saveThemeAndStore({
+      storeInfo: { ...storeState.storeInfo, storePhotos: nextPhotos },
+    });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast("Boutique photo added!");
+    renderPagesTab(root);
+  });
+
+  root.querySelectorAll("[data-rm-bphoto]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const idx = Number(btn.getAttribute("data-rm-bphoto"));
+      const nextPhotos = photos.filter((_, i) => i !== idx);
+      await saveThemeAndStore({
+        storeInfo: { ...storeState.storeInfo, storePhotos: nextPhotos },
+      });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast("Removed boutique photo");
+      renderPagesTab(root);
+    });
+  });
+}
+
+// ==========================================================================
+// MOBILE SHOPIFY APP "STORE" HUB SCREEN
+// ==========================================================================
+function renderStoreHubTab(root) {
+  const prodCount = (storeState.products || []).length;
+  const colCount = (storeState.collections || []).length;
+  const custCount = getMergedCustomers().length;
+
+  const tiles = [
+    { ico: "🔒", title: "Security", sub: "Seller Dashboard Password & lock", tab: "security" },
+    { ico: "🎨", title: "Online Store · Themes", sub: "Live Customize Studio & 5 Couture Themes", tab: "theme" },
+    { ico: "🗂️", title: `Collections (${colCount})`, sub: "Manage all 13 signature collections", tab: "collections" },
+    { ico: "📊", title: `Inventory (${prodCount})`, sub: "Bulk edit prices, compare-at & stock", tab: "inventory" },
+    { ico: "👥", title: `Customers (${custCount})`, sub: "VIP boutique clients & order spend", tab: "customers" },
+    { ico: "📈", title: "Analytics & Reports", sub: "Sales, average order value & catalog mix", tab: "analytics" },
+    { ico: "📣", title: "WhatsApp & Promos", sub: "Share collection links & top sale bar", tab: "marketing" },
+    { ico: "📍", title: "Boutique & SEO Pages", sub: "Address, hours, salon photos & reviews", tab: "pages" },
+    { ico: "⚙️", title: "Settings & Cloud Sync", sub: "azeemfashion.github.io & cloud sync", tab: "settings" },
+  ];
+
+  root.innerHTML = `
+    <div class="sp-hub-grid">
+      ${tiles
+        .map(
+          (t) => `
+          <button type="button" class="sp-hub-tile" data-hub-tab="${t.tab}">
+            <span class="sp-hub-ico">${t.ico}</span>
+            <div>
+              <div style="font-weight:700;font-size:0.88rem;">${t.title}</div>
+              <div style="font-size:0.74rem;color:var(--s-muted);margin-top:2px;">${t.sub}</div>
+            </div>
+          </button>
+        `
+        )
+        .join("")}
+    </div>
+  `;
+
+  root.querySelectorAll("[data-hub-tab]").forEach((b) => {
+    b.addEventListener("click", () => switchTab(b.getAttribute("data-hub-tab")));
+  });
+}
+
+// ==========================================================================
+// SECURITY TAB — SELLER DASHBOARD PASSWORD MANAGEMENT
+// ==========================================================================
+function renderSecurityTab(root) {
+  const ghToken = (localStorage.getItem("af_gh_token") || "").trim();
+
+  root.innerHTML = `
+    <div class="dash-two-col">
+      <!-- Seller Dashboard Password Card -->
+      <div class="s-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
+          <h3 class="s-panel-title">🔒 Seller Dashboard Password</h3>
+          <span class="sp-badge active">🟢 Password Protected</span>
+        </div>
+        <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:16px;">
+          Whenever anyone opens the Seller Dashboard link, this password is required before the dashboard opens. Change your Seller Dashboard password below anytime.
+        </p>
+
+        <form id="change-seller-pw-form" autocomplete="off">
+          <div class="s-field">
+            <label for="sec-current-pw">Current Password</label>
+            <div class="pw-input-wrap">
+              <input
+                type="password"
+                id="sec-current-pw"
+                class="s-input"
+                placeholder="Enter current password"
+                required
+              />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="sec-current-pw" aria-label="Show or Hide">👁️</button>
+            </div>
+          </div>
+
+          <div class="s-field">
+            <label for="sec-new-pw">New Seller Dashboard Password</label>
+            <div class="pw-input-wrap">
+              <input
+                type="password"
+                id="sec-new-pw"
+                class="s-input"
+                placeholder="Enter new password"
+                required
+              />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="sec-new-pw" aria-label="Show or Hide">👁️</button>
+            </div>
+          </div>
+
+          <div class="s-field">
+            <label for="sec-confirm-pw">Confirm New Password</label>
+            <div class="pw-input-wrap">
+              <input
+                type="password"
+                id="sec-confirm-pw"
+                class="s-input"
+                placeholder="Re-enter new password"
+                required
+              />
+              <button type="button" class="pw-eye-btn" data-toggle-pw="sec-confirm-pw" aria-label="Show or Hide">👁️</button>
+            </div>
+          </div>
+
+          <div id="sec-pw-feedback" style="display:none;"></div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;">
+            <button type="submit" class="s-btn-gold" id="sec-save-pw-btn">
+              🔐 Change Seller Dashboard Password
+            </button>
+            <button type="button" class="s-btn-outline" id="sec-lock-now-btn">
+              🔒 Lock Dashboard Now
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Security Status & Info -->
+      <div class="s-panel">
+        <h3 class="s-panel-title" style="margin-bottom:8px;">🛡️ Protection Status</h3>
+        <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:14px;">
+          Your Seller Dashboard is protected on every visit, page refresh, and shared link open.
+        </p>
+
+        <div style="display:grid;gap:10px;font-size:0.8rem;">
+          <div style="padding:11px 13px;border-radius:9px;background:var(--s-surface-2);border:1px solid var(--s-border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>Ask Password on Every Link Open</span>
+            <span class="sp-badge active">Always On</span>
+          </div>
+          <div style="padding:11px 13px;border-radius:9px;background:var(--s-surface-2);border:1px solid var(--s-border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>Password Encryption</span>
+            <span class="sp-badge blue">SHA-256 Protected</span>
+          </div>
+          <div style="padding:11px 13px;border-radius:9px;background:var(--s-surface-2);border:1px solid var(--s-border);display:flex;justify-content:space-between;align-items:center;gap:8px;">
+            <span>Multi-Device Cloud Sync</span>
+            <span class="sp-badge ${ghToken ? "active" : "amber"}">${
+    ghToken ? "Synced Live" : "Local Browser"
+  }</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  `;
+
+  root.querySelectorAll("[data-toggle-pw]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById(btn.getAttribute("data-toggle-pw"));
+      if (!inp) return;
+      inp.type = inp.type === "password" ? "text" : "password";
+    });
+  });
+
+  document.getElementById("sec-lock-now-btn")?.addEventListener("click", () => {
+    lockSellerDashboard();
+    showToast("🔒 Seller Dashboard Locked");
+  });
+
+  document.getElementById("change-seller-pw-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const curVal = document.getElementById("sec-current-pw").value.trim();
+    const newVal = document.getElementById("sec-new-pw").value.trim();
+    const confVal = document.getElementById("sec-confirm-pw").value.trim();
+    const fb = document.getElementById("sec-pw-feedback");
+
+    const showFb = (msg, ok = false) => {
+      if (!fb) return;
+      fb.style.display = "block";
+      fb.className = ok ? "pw-success-msg" : "pw-error-msg";
+      fb.textContent = msg;
+    };
+
+    if (sha256Hex(curVal) !== getActiveAdminPasswordHash()) {
+      showFb("Current password is incorrect — please try again.", false);
+      return;
+    }
+    if (!newVal) {
+      showFb("Please enter a new password.", false);
+      return;
+    }
+    if (newVal !== confVal) {
+      showFb("New password and Confirm password do not match.", false);
+      return;
+    }
+
+    const newHash = sha256Hex(newVal);
+    const nowTs = Date.now();
+    localStorage.setItem("af_admin_pw_hash", newHash);
+    localStorage.setItem("af_admin_pw_updated_at", String(nowTs));
+
+    const saveBtn = document.getElementById("sec-save-pw-btn");
+    if (saveBtn) saveBtn.textContent = "Saving Password...";
+
+    await saveThemeAndStore({
+      storeInfo: {
+        ...storeState.storeInfo,
+        adminPasswordHash: newHash,
+        adminPasswordUpdatedAt: nowTs,
+      },
+      settings: {
+        ...storeState.settings,
+        pinEnabled: true,
+      },
+    });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+
+    if (saveBtn) saveBtn.textContent = "🔐 Change Seller Dashboard Password";
+    document.getElementById("sec-current-pw").value = "";
+    document.getElementById("sec-new-pw").value = "";
+    document.getElementById("sec-confirm-pw").value = "";
+
+    showFb(
+      "✅ Seller Dashboard password updated! Every time Seller Dashboard link is opened, your new password will be asked.",
+      true
+    );
+    showToast("🔐 Seller Dashboard Password Changed!");
+  });
+}
+
+// ==========================================================================
+// TAB 6: SETTINGS, FREE DOMAIN, PIN SECURITY & GITHUB CLOUD SYNC
+// ==========================================================================
+function renderSettingsTab(root) {
+  const s = storeState.storeInfo || {};
+  const settings = storeState.settings || {};
+  const ghToken = localStorage.getItem("af_gh_token") || "";
+
+  root.innerHTML = `
+    <div class="dash-two-col">
+      <!-- Free Domain Setup -->
+      <div class="s-panel">
+        <h3 class="s-panel-title" style="margin-bottom:6px;">1. Domains &amp; Free Lifetime Hosting</h3>
+        <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:14px;">
+          Connected to your <strong>100% Free GitHub Pages Domain</strong> (Rs. 0/month forever).
+        </p>
+
+        <div class="s-field">
+          <label>Primary domain</label>
+          <div style="display:flex;gap:8px;">
+            <input type="text" id="dom-input" class="s-input" style="flex:1;" value="${esc(
+              s.domain || "azeemfashion.github.io"
+            )}" />
+            <button type="button" class="s-btn-gold" id="save-dom-btn">Save</button>
+          </div>
+        </div>
+
+        <div style="margin-top:12px;padding:12px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.78rem;">
+          <strong style="display:block;margin-bottom:8px;">Connected Storefront URLs</strong>
+          <table class="s-table" style="font-size:0.76rem;">
+            <thead><tr><th>Channel</th><th>Live URL</th></tr></thead>
+            <tbody>
+              <tr><td>Online Store</td><td><code>https://azeemfashion.github.io/</code></td></tr>
+              <tr><td>Shopify Admin</td><td><code>https://azeemfashion.github.io/seller.html</code></td></tr>
+              <tr><td>GitHub Repo</td><td><code>azeemfashion/azeemfashion.github.io</code></td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Admin Security & UI Mode -->
+      <div class="s-panel">
+        <h3 class="s-panel-title" style="margin-bottom:6px;">2. Admin Security &amp; Appearance</h3>
+        <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:14px;">
+          <code>/seller.html</code> is password-protected on every link open. Manage your password inside the <strong>Security</strong> tab.
+        </p>
+
+        <div style="padding:12px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);margin-bottom:12px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <span style="font-size:0.82rem;font-weight:600;">🔒 Seller Dashboard Password</span>
+          <span class="sp-badge active">🟢 Active (Asks Every Open)</span>
+        </div>
+
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+          <button type="button" class="s-btn-gold" id="open-security-tab-btn">🔒 Change Seller Password</button>
+          <button type="button" class="s-btn-outline" id="settings-toggle-dark">
+            ${ui.adminDark ? "☀️ Switch to Shopify Light UI" : "🌙 Switch to Couture Dark UI"}
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- GitHub Pages 1-Click Cloud Sync + JSON Backup -->
+    <div class="s-panel">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:6px;">
+        <h3 class="s-panel-title">3. GitHub Pages Direct Cloud Sync &amp; Store Backup</h3>
+        <span class="sp-badge ${ghToken ? "active" : "amber"}">${
+    ghToken ? "🟢 GitHub Token Connected" : "Connect Token Below"
+  }</span>
+      </div>
+      <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:14px;">
+        Every product, collection, and theme edit automatically pushes to <strong>https://${esc(
+          s.domain || "azeemfashion.github.io"
+        )}</strong> when your GitHub token is connected.
+      </p>
+
+      <div class="form-grid-3">
+        <div class="s-field">
+          <label>GitHub Repository</label>
+          <input type="text" id="gh-repo" class="s-input" value="${esc(
+            settings.githubRepo || "azeemfashion/azeemfashion.github.io"
+          )}" />
+        </div>
+        <div class="s-field">
+          <label>Branch</label>
+          <input type="text" id="gh-branch" class="s-input" value="${esc(
+            settings.githubBranch || "main"
+          )}" />
+        </div>
+        <div class="s-field">
+          <label>GitHub Personal Access Token</label>
+          <input type="password" id="gh-token" class="s-input" value="${esc(
+            ghToken
+          )}" placeholder="ghp_xxxxxxxxxxxx" />
+        </div>
+      </div>
+
+      <div id="gh-deploy-result" style="display:none;margin:10px 0;padding:12px 14px;border-radius:10px;background:var(--s-accent-emerald-bg);color:var(--s-accent-emerald-ink);font-size:0.82rem;"></div>
+
+      <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px;">
+        <button type="button" class="s-btn-gold" id="gh-publish-btn">
+          🚀 Sync &amp; Publish Live to azeemfashion.github.io
+        </button>
+        <button type="button" class="s-btn-outline" id="export-backup-btn">
+          ⬇ Export Store Backup (.json)
+        </button>
+        <label class="s-btn-outline" style="cursor:pointer;">
+          ⬆ Import Backup (.json)
+          <input type="file" id="import-backup-file" accept=".json,application/json" style="display:none;" />
+        </label>
+        <button type="button" class="s-btn-danger" id="factory-reset-btn" style="margin-left:auto;">
+          Reset Factory Defaults
+        </button>
+      </div>
+    </div>
+  `;
+
+  document.getElementById("save-dom-btn")?.addEventListener("click", async () => {
+    const domain = document
+      .getElementById("dom-input")
+      .value.trim()
+      .replace(/^https?:\/\//, "")
+      .replace(/\/$/, "");
+    await saveThemeAndStore({ storeInfo: { ...storeState.storeInfo, domain } });
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`Domain updated to ${domain}`);
+    renderSettingsTab(root);
+    updateShellBadges();
+  });
+
+  document.getElementById("open-security-tab-btn")?.addEventListener("click", () => {
+    switchTab("security");
+  });
+
+  document.getElementById("settings-toggle-dark")?.addEventListener("click", () => {
+    ui.adminDark = !ui.adminDark;
+    localStorage.setItem("af_admin_theme", ui.adminDark ? "dark" : "light");
+    applyAdminAppearance();
+    renderSettingsTab(root);
+  });
+
+  document.getElementById("gh-publish-btn")?.addEventListener("click", async () => {
+    const repo = document.getElementById("gh-repo").value.trim();
+    const branch = document.getElementById("gh-branch").value.trim() || "main";
+    const token = document.getElementById("gh-token").value.trim();
+    const resBox = document.getElementById("gh-deploy-result");
+    localStorage.setItem("af_gh_token", token);
+    updateShellBadges();
+
+    await saveThemeAndStore({
+      settings: { ...storeState.settings, githubRepo: repo, githubBranch: branch },
+    });
+
+    if (!token || !repo.includes("/")) {
+      showToast("Paste your GitHub Token (ghp_...) first!");
+      return;
+    }
+
+    try {
+      showToast("Publishing catalog & theme to " + repo + "...");
+      if (isLiveApiConnected()) {
+        const fullPush = await fetch("./api/deploy-github", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ repo, branch, token }),
+        });
+        const data = await fullPush.json();
+        if (!fullPush.ok) throw new Error(data.error || "GitHub push failed");
+        if (resBox) {
+          resBox.style.display = "block";
+          resBox.innerHTML = `✅ <strong>Published Live!</strong> Customer Store: <a href="${esc(
+            data.liveUrl
+          )}" target="_blank" style="text-decoration:underline;font-weight:700;">${esc(
+            data.liveUrl
+          )}</a>`;
+        }
+        showToast("Published live to " + data.liveUrl);
+        return;
+      }
+
+      const publicPayload = {
+        version: 2,
+        updatedAt: new Date().toISOString(),
+        storeInfo: storeState.storeInfo,
+        theme: storeState.theme,
+        collections: storeState.collections,
+        trouserVariants: storeState.trouserVariants,
+        products: storeState.products,
+      };
+      const contentBase64 = btoa(
+        unescape(encodeURIComponent(JSON.stringify(publicPayload, null, 2)))
+      );
+      const apiUrl = `https://api.github.com/repos/${repo}/contents/data/public-catalog.json`;
+
+      let sha = undefined;
+      const getRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, {
+        headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+      });
+      if (getRes.ok) {
+        const existing = await getRes.json();
+        sha = existing.sha;
+      }
+
+      const putRes = await fetch(apiUrl, {
+        method: "PUT",
+        headers: {
+          Authorization: `Bearer ${token}`,
+          Accept: "application/vnd.github+json",
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          message: "Update Azeem Fashion products & theme from Shopify Admin",
+          content: contentBase64,
+          branch,
+          ...(sha ? { sha } : {}),
+        }),
+      });
+
+      if (!putRes.ok) {
+        const errTxt = await putRes.text();
+        throw new Error(errTxt);
+      }
+      if (resBox) {
+        resBox.style.display = "block";
+        resBox.innerHTML = `✅ <strong>Synced live to https://${esc(
+          s.domain || "azeemfashion.github.io"
+        )}/</strong>`;
+      }
+      showToast("Published live to GitHub Pages!");
+    } catch (err) {
+      alert("GitHub Publish Error: " + err.message);
+    }
+  });
+
+  document.getElementById("export-backup-btn")?.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(storeState, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = `azeem-fashion-backup-${new Date().toISOString().slice(0, 10)}.json`;
+    a.click();
+    showToast("Downloaded full store backup JSON");
+  });
+
+  document.getElementById("import-backup-file")?.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const txt = await file.text();
+      const parsed = JSON.parse(txt);
+      await importFullState(parsed);
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast("Backup restored live!");
+      renderActiveTab();
+    } catch (err) {
+      alert("Invalid backup JSON file: " + err.message);
+    }
+  });
+
+  document.getElementById("factory-reset-btn")?.addEventListener("click", async () => {
+    if (
+      !confirm(
+        "Reset all products, collections, and theme back to Azeem Fashion factory defaults?"
+      )
+    ) {
+      return;
+    }
+    storeState = await resetStoreToDefaults();
+    showToast("Restored factory defaults!");
+    renderActiveTab();
+  });
+}
+
+// ==========================================================================
+// MODAL CLOSERS & GLOBAL SHOPIFY ADMIN INIT
+// ==========================================================================
+function closeModals() {
+  document.getElementById("s-backdrop")?.classList.remove("open");
+  document.getElementById("product-modal")?.classList.remove("open");
+  document.getElementById("collection-modal")?.classList.remove("open");
+  document.getElementById("manual-order-modal")?.classList.remove("open");
+  document.getElementById("customer-modal")?.classList.remove("open");
+  document.getElementById("cmd-search-modal")?.classList.remove("open");
+}
+
+function handleHashTokenConnect() {
+  if (window.location.hash && window.location.hash.startsWith("#connect=")) {
+    const hashToken = decodeURIComponent(window.location.hash.slice("#connect=".length)).trim();
+    if (hashToken) {
+      localStorage.setItem("af_gh_token", hashToken);
+      localStorage.setItem("af_gh_repo", "azeemfashion/azeemfashion.github.io");
+    }
+    history.replaceState(null, "", window.location.pathname + window.location.search);
+    updateShellBadges();
+    if (ui.activeTab === "settings" || ui.activeTab === "dashboard") renderActiveTab();
+    setTimeout(() => {
+      showToast("✅ GitHub Cloud Token Connected! Edits publish live to azeemfashion.github.io!");
+    }, 250);
+  }
+}
+
+window.addEventListener("hashchange", handleHashTokenConnect);
+
+document.addEventListener("DOMContentLoaded", async () => {
+  applyAdminAppearance();
+  handleHashTokenConnect();
+
+  storeState = await loadStoreState({ includeOrders: true });
+  checkPinLock();
+  renderActiveTab();
+
+  // Tab navigation buttons (Top brand, Sidebar, Subnav, Header, Mobile bottom bar)
+  document.querySelectorAll("[data-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => switchTab(btn.getAttribute("data-tab")));
+  });
+
+  // Mobile slide-out sidebar drawer
+  document.getElementById("mob-sidebar-toggle")?.addEventListener("click", () => {
+    const sb = document.getElementById("seller-sidebar");
+    const bd = document.getElementById("mob-drawer-backdrop");
+    const open = !sb?.classList.contains("mob-open");
+    sb?.classList.toggle("mob-open", open);
+    bd?.classList.toggle("open", open);
+  });
+  document.getElementById("mob-drawer-backdrop")?.addEventListener("click", closeMobileSidebar);
+
+  // Light / Dark Shopify Admin Mode toggle
+  document.getElementById("toggle-admin-theme-btn")?.addEventListener("click", () => {
+    ui.adminDark = !ui.adminDark;
+    localStorage.setItem("af_admin_theme", ui.adminDark ? "dark" : "light");
+    applyAdminAppearance();
+    if (ui.activeTab === "settings") renderActiveTab();
+  });
+
+  // Sync status badge -> jump to Settings
+  document.getElementById("sync-status-badge")?.addEventListener("click", () => {
+    switchTab("settings");
+  });
+
+  // Notifications bell popover
+  document.getElementById("sgb-notif-btn")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const pop = document.getElementById("sgb-notif-popover");
+    if (!pop) return;
+    const nextOpen = !pop.classList.contains("open");
+    if (nextOpen) renderNotifPopover();
+    pop.classList.toggle("open", nextOpen);
+  });
+
+  document.addEventListener("click", (e) => {
+    const pop = document.getElementById("sgb-notif-popover");
+    if (pop?.classList.contains("open") && !e.target.closest(".sgb-notif-wrap")) {
+      pop.classList.remove("open");
+    }
+  });
+
+  // Global Command Search (Click + Ctrl/Cmd+K)
+  document.getElementById("open-cmd-search-btn")?.addEventListener("click", openCommandSearch);
+  document.getElementById("close-cmd-modal")?.addEventListener("click", closeModals);
+  document.getElementById("cmd-search-input")?.addEventListener("input", (e) => {
+    renderCommandResults(e.target.value);
+  });
+
+  document
+    .getElementById("top-add-product-btn")
+    ?.addEventListener("click", () => openProductModal(null));
+  document.getElementById("close-product-modal")?.addEventListener("click", closeModals);
+  document.getElementById("close-collection-modal")?.addEventListener("click", closeModals);
+  document.getElementById("close-manual-order-modal")?.addEventListener("click", closeModals);
+  document.getElementById("close-customer-modal")?.addEventListener("click", closeModals);
+  document.getElementById("s-backdrop")?.addEventListener("click", closeModals);
+
+  document.getElementById("top-lock-admin-btn")?.addEventListener("click", () => {
+    lockSellerDashboard();
+    showToast("🔒 Seller Dashboard Locked");
+  });
+
+  document.getElementById("pin-unlock-eye")?.addEventListener("click", () => {
+    const inp = document.getElementById("pin-unlock-input");
+    if (!inp) return;
+    inp.type = inp.type === "password" ? "text" : "password";
+    inp.focus();
+  });
+
+  document.getElementById("pin-unlock-input")?.addEventListener("input", () => {
+    const errEl = document.getElementById("pin-unlock-error");
+    if (errEl) errEl.style.display = "none";
+  });
+
+  document.getElementById("pin-unlock-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const inp = document.getElementById("pin-unlock-input");
+    const errEl = document.getElementById("pin-unlock-error");
+    const entered = (inp?.value || "").trim();
+    const activeHash = getActiveAdminPasswordHash();
+
+    if (sha256Hex(entered) === activeHash) {
+      ui.unlocked = true;
+      if (inp) inp.value = "";
+      if (errEl) errEl.style.display = "none";
+      checkPinLock();
+      showToast("🔓 Unlocked Azeem Fashion Seller Dashboard!");
+    } else {
+      if (errEl) errEl.style.display = "block";
+      showToast("Incorrect password — please try again.");
+      inp?.select();
+    }
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") {
+      e.preventDefault();
+      openCommandSearch();
+    } else if (e.key === "Escape") {
+      closeModals();
+      document.getElementById("sgb-notif-popover")?.classList.remove("open");
+    }
+  });
+
+  subscribeToLiveUpdates((freshState) => {
+    const prevOrdersLen = (storeState?.orders || []).length;
+    storeState = freshState;
+    updateShellBadges();
+    if ((freshState.orders || []).length > prevOrdersLen) {
+      showToast("🛍️ New customer order just arrived!");
+      if (ui.activeTab === "dashboard" || ui.activeTab === "orders") {
+        renderActiveTab();
+      }
+    }
+  });
+});
