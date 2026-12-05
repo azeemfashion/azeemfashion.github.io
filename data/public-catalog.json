@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-05T22:57:19.553Z",
+  "updatedAt": "2026-12-05T23:05:03.479Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashions",
@@ -214,7 +214,7 @@
     "buyNowLabel": "Buy Now",
     "showSizeGuideNote": true,
     "footerCopyright": "© 2026 Azeem Fashion — The Smart Choice.",
-    "showSellerFooterLink": true,
+    "showSellerFooterLink": false,
     "floatingWaPosition": "right",
     "showFloatingWhatsApp": true,
     "socialInstagram": "",

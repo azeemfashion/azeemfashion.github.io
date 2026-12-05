@@ -11,8 +11,8 @@ import {
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=23";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=23";
+} from "./store-service.js?v=24";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=24";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -196,9 +196,39 @@ function applyDynamicStoreShell() {
   }
   const sellerPill = document.querySelector(".seller-footer-pill");
   if (sellerPill) {
-    sellerPill.style.display = ACTIVE_THEME.showSellerFooterLink === false ? "none" : "";
+    sellerPill.style.display = ACTIVE_THEME.showSellerFooterLink === true ? "" : "none";
   }
 }
+
+// Secret Owner-Only Access Gesture (5 rapid taps on Brand Logo or Ctrl+Shift+S)
+(function bindSecretOwnerPortalGesture() {
+  let tapCount = 0;
+  let tapResetTimer = null;
+  const brandLogo = document.querySelector(".brand-logo");
+  if (brandLogo) {
+    brandLogo.addEventListener("click", (e) => {
+      tapCount += 1;
+      if (tapCount > 1) {
+        e.preventDefault();
+      }
+      if (tapResetTimer) clearTimeout(tapResetTimer);
+      if (tapCount >= 5) {
+        tapCount = 0;
+        window.location.href = "./seller.html";
+        return;
+      }
+      tapResetTimer = setTimeout(() => {
+        tapCount = 0;
+      }, 2200);
+    });
+  }
+  document.addEventListener("keydown", (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key.toLowerCase() === "s") {
+      e.preventDefault();
+      window.location.href = "./seller.html";
+    }
+  });
+})();
 
 // ==========================================================================
 // 0. PURE TEXT-FREE LUXURY HERO SLIDESHOW (AUTO-PLAY + TOUCH SWIPE)
