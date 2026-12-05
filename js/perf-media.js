@@ -120,7 +120,7 @@ export function responsiveImgAttrs(src, { spotlight = false, eager = false, size
     (spotlight
       ? "(max-width: 720px) 93vw, (max-width: 1100px) 48vw, 360px"
       : "(max-width: 720px) 45vw, 300px");
-  return `src="./images/webp-sm/${base}.webp" srcset="./images/webp-sm/${base}.webp 340w, ./images/webp-md/${base}.webp 760w" sizes="${resolvedSizes}" ${loadAttr}`;
+  return `src="./images/webp-sm/${base}.webp" srcset="./images/webp-sm/${base}.webp 340w, ./images/webp-md/${base}.webp 660w" sizes="${resolvedSizes}" ${loadAttr}`;
 }
 
 export function applyResponsiveAttrsToElement(imgEl, src, { eager = false, sizes = "" } = {}) {
@@ -134,7 +134,7 @@ export function applyResponsiveAttrsToElement(imgEl, src, { eager = false, sizes
   }
   const resolvedSizes = sizes || "(max-width: 720px) 94vw, 560px";
   imgEl.sizes = resolvedSizes;
-  imgEl.srcset = `./images/webp-sm/${base}.webp 340w, ./images/webp-md/${base}.webp 760w`;
+  imgEl.srcset = `./images/webp-sm/${base}.webp 340w, ./images/webp-md/${base}.webp 660w`;
   imgEl.src = `./images/webp-md/${base}.webp`;
   if (eager) imgEl.setAttribute("fetchpriority", "high");
 }

@@ -12,8 +12,8 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=21";
-import { responsiveImgAttrs } from "./perf-media.js?v=21";
+} from "./store-service.js?v=22";
+import { responsiveImgAttrs } from "./perf-media.js?v=22";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js";
 
 let STORE_INFO = { ...DEFAULT_STORE_INFO };
@@ -630,16 +630,21 @@ function renderPdpCarouselDots() {
   });
 }
 
+let pdpCarouselDotRaf = 0;
 function updatePdpActiveCarouselDot() {
-  const track = document.getElementById("collections-bento");
-  const dotsWrap = document.getElementById("collections-carousel-dots");
-  if (!track || !dotsWrap) return;
-  const dots = dotsWrap.querySelectorAll(".carousel-dot");
-  if (!dots.length) return;
-  const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-  const progress = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
-  const activeIdx = Math.min(dots.length - 1, Math.round(progress * (dots.length - 1)));
-  dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+  if (pdpCarouselDotRaf) return;
+  pdpCarouselDotRaf = requestAnimationFrame(() => {
+    pdpCarouselDotRaf = 0;
+    const track = document.getElementById("collections-bento");
+    const dotsWrap = document.getElementById("collections-carousel-dots");
+    if (!track || !dotsWrap) return;
+    const dots = dotsWrap.querySelectorAll(".carousel-dot");
+    if (!dots.length) return;
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const progress = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+    const activeIdx = Math.min(dots.length - 1, Math.round(progress * (dots.length - 1)));
+    dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+  });
 }
 
 function stepPdpCollectionsCarousel(direction = 1) {

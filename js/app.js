@@ -11,8 +11,8 @@ import {
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=21";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=21";
+} from "./store-service.js?v=22";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=22";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -273,9 +273,9 @@ function renderAndSetupHeroSlideshow() {
         if (hm) {
           const n = hm[1];
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp" srcset="./images/webp-hero/hero-banner-${n}-mob.webp 720w, ./images/webp-hero/hero-banner-${n}-desk.webp 1280w" sizes="(max-width: 720px) 96vw, 1200px" alt="Azeem Fashion Couture Banner 1" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp" srcset="./images/webp-hero/hero-banner-${n}-mob.webp 720w, ./images/webp-hero/hero-banner-${n}-desk.webp 1200w" sizes="(max-width: 720px) 96vw, 1200px" alt="Azeem Fashion Couture Banner 1" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-hero-src="./images/webp-hero/hero-banner-${n}-mob.webp" data-hero-srcset="./images/webp-hero/hero-banner-${n}-mob.webp 720w, ./images/webp-hero/hero-banner-${n}-desk.webp 1280w" data-hero-sizes="(max-width: 720px) 96vw, 1200px" alt="Azeem Fashion Couture Banner ${idx + 1}" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-hero-src="./images/webp-hero/hero-banner-${n}-mob.webp" data-hero-srcset="./images/webp-hero/hero-banner-${n}-mob.webp 720w, ./images/webp-hero/hero-banner-${n}-desk.webp 1200w" data-hero-sizes="(max-width: 720px) 96vw, 1200px" alt="Azeem Fashion Couture Banner ${idx + 1}" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
@@ -486,16 +486,21 @@ function renderCarouselDots() {
   });
 }
 
+let carouselDotRaf = 0;
 function updateActiveCarouselDot() {
-  const track = document.getElementById("collections-bento");
-  const dotsWrap = document.getElementById("collections-carousel-dots");
-  if (!track || !dotsWrap) return;
-  const dots = dotsWrap.querySelectorAll(".carousel-dot");
-  if (!dots.length) return;
-  const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
-  const progress = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
-  const activeIdx = Math.min(dots.length - 1, Math.round(progress * (dots.length - 1)));
-  dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+  if (carouselDotRaf) return;
+  carouselDotRaf = requestAnimationFrame(() => {
+    carouselDotRaf = 0;
+    const track = document.getElementById("collections-bento");
+    const dotsWrap = document.getElementById("collections-carousel-dots");
+    if (!track || !dotsWrap) return;
+    const dots = dotsWrap.querySelectorAll(".carousel-dot");
+    if (!dots.length) return;
+    const maxScroll = Math.max(1, track.scrollWidth - track.clientWidth);
+    const progress = Math.min(1, Math.max(0, track.scrollLeft / maxScroll));
+    const activeIdx = Math.min(dots.length - 1, Math.round(progress * (dots.length - 1)));
+    dots.forEach((d, i) => d.classList.toggle("active", i === activeIdx));
+  });
 }
 
 function stepCollectionsCarousel(direction = 1) {

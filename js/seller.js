@@ -21,7 +21,7 @@ import {
   formatPKR,
   THEME_PRESETS,
   DEFAULT_THEME,
-} from "./store-service.js?v=21";
+} from "./store-service.js?v=22";
 
 const ui = {
   activeTab: "dashboard",

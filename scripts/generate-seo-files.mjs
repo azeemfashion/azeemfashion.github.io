@@ -485,7 +485,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=21"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=22"></script>`
   );
 
   const html = `<!DOCTYPE html>
@@ -536,7 +536,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=21" />
+    <link rel="stylesheet" href="./css/styles.css?v=22" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -667,7 +667,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=21"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=22"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -728,7 +728,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=21" />
+    <link rel="stylesheet" href="./css/styles.css?v=22" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1049,14 +1049,14 @@ const newIndexHead = `<head>
       rel="preload"
       as="image"
       href="./images/webp-hero/hero-banner-1-mob.webp"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp 720w, ./images/webp-hero/hero-banner-1-desk.webp 1280w"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp 720w, ./images/webp-hero/hero-banner-1-desk.webp 1200w"
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=21" />
+    <link rel="modulepreload" href="./js/app.js?v=22" />
     <link rel="modulepreload" href="./js/catalog.js" />
-    <link rel="modulepreload" href="./js/store-service.js?v=21" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=21" />
+    <link rel="modulepreload" href="./js/store-service.js?v=22" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=22" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1073,7 +1073,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=21" />
+    <link rel="stylesheet" href="./css/styles.css?v=22" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1087,7 +1087,7 @@ const prerenderedCollectionsCards = COLLECTIONS.map((col) => {
   const cleanName = cleanColName(col.name);
   const m = String(col.cover || "").match(/images\/([^/]+)\.(jpe?g|png)$/i);
   const imgAttrs = m
-    ? `src="./images/webp-sm/${m[1]}.webp" srcset="./images/webp-sm/${m[1]}.webp 340w, ./images/webp-md/${m[1]}.webp 760w" sizes="(max-width: 720px) 45vw, 290px" loading="lazy" decoding="async"`
+    ? `src="./images/webp-sm/${m[1]}.webp" srcset="./images/webp-sm/${m[1]}.webp 340w, ./images/webp-md/${m[1]}.webp 660w" sizes="(max-width: 720px) 45vw, 290px" loading="lazy" decoding="async"`
     : `src="${escHtml(col.cover)}" loading="lazy" decoding="async"`;
   return `<button type="button" class="collection-slide-card" data-default-col="1" data-select-collection="${escHtml(
     col.id
@@ -1142,7 +1142,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=21"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=22"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
