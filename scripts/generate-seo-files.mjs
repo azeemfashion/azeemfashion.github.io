@@ -138,6 +138,11 @@ Allow: /
 Disallow: /seller.html
 
 User-agent: Googlebot-Image
+Allow: /favicon.ico
+Allow: /favicon-48x48.png
+Allow: /favicon-96x96.png
+Allow: /favicon-192x192.png
+Allow: /apple-touch-icon.png
 Allow: /images/
 Allow: /
 
@@ -485,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=24"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=25"></script>`
   );
 
   const html = `<!DOCTYPE html>
@@ -526,6 +531,13 @@ for (const col of COLLECTIONS) {
     <meta name="twitter:title" content="${escHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escHtml(pageDesc)}" />
     <meta name="twitter:image" content="${escHtml(coverUrl)}" />
+    <meta name="application-name" content="Azeem Fashion" />
+    <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
+    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="${FAVICON_DATA_URI}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -541,7 +553,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=24" />
+    <link rel="stylesheet" href="./css/styles.css?v=25" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -672,7 +684,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=24"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=25"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -723,6 +735,13 @@ for (const prod of PRODUCTS) {
     <meta name="twitter:title" content="${escHtml(shortOgTitle)}" />
     <meta name="twitter:description" content="${escHtml(shortOgDesc)}" />
     <meta name="twitter:image" content="${escHtml(ogThumbUrl)}" />
+    <meta name="application-name" content="Azeem Fashion" />
+    <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
+    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="${FAVICON_DATA_URI}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -738,7 +757,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=24" />
+    <link rel="stylesheet" href="./css/styles.css?v=25" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -804,6 +823,19 @@ const homeGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      url: `${SITE_ORIGIN}/`,
+      name: "Azeem Fashion",
+      alternateName: [
+        "Azeem Fashions",
+        "Azeem Fashion Karachi",
+        "azeemfashion.github.io",
+      ],
+      inLanguage: "en-PK",
+      publisher: { "@id": `${SITE_ORIGIN}/#store` },
+    },
+    {
       "@type": ["ClothingStore", "LocalBusiness", "BoutiqueStore"],
       "@id": `${SITE_ORIGIN}/#store`,
       name: "Azeem Fashion",
@@ -826,7 +858,12 @@ const homeGraph = {
         `${SITE_ORIGIN}/images/premium-boutique-racks.jpg`,
         `${SITE_ORIGIN}/images/premium-boutique-display.jpg`,
       ],
-      logo: `${SITE_ORIGIN}/images/hero-banner-1.jpg`,
+      logo: {
+        "@type": "ImageObject",
+        url: `${SITE_ORIGIN}/images/brand-logo-512.png`,
+        width: 512,
+        height: 512,
+      },
       hasMap: STORE_INFO.googleMapsShortUrl,
       sameAs: [STORE_INFO.googleMapsShortUrl, STORE_INFO.googleMapsDirectUrl, `https://wa.me/${STORE_INFO.whatsappNumber}`],
       address: {
@@ -883,15 +920,6 @@ const homeGraph = {
           url: getCollectionCanonicalUrl(c.id),
         })),
       },
-    },
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_ORIGIN}/#website`,
-      url: `${SITE_ORIGIN}/`,
-      name: "Azeem Fashion",
-      alternateName: "Azeem Fashion — The Smart Choice",
-      inLanguage: "en-PK",
-      publisher: { "@id": `${SITE_ORIGIN}/#store` },
     },
     {
       "@type": "ItemList",
@@ -1058,6 +1086,13 @@ const newIndexHead = `<head>
     <meta name="twitter:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg" />
 
     <!-- Bespoke 24K Gold Royal Crown Crest Favicon (No Letters) -->
+    <meta name="application-name" content="Azeem Fashion" />
+    <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
+    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
+    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico" sizes="48x48" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
     <link rel="icon" type="image/svg+xml" href="${FAVICON_DATA_URI}" />
 
     <link
@@ -1068,10 +1103,10 @@ const newIndexHead = `<head>
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=24" />
+    <link rel="modulepreload" href="./js/app.js?v=25" />
     <link rel="modulepreload" href="./js/catalog.js" />
-    <link rel="modulepreload" href="./js/store-service.js?v=24" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=24" />
+    <link rel="modulepreload" href="./js/store-service.js?v=25" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=25" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1088,7 +1123,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=24" />
+    <link rel="stylesheet" href="./css/styles.css?v=25" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1157,7 +1192,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=24"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=25"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

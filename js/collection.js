@@ -15,8 +15,8 @@ import {
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=24";
-import { responsiveImgAttrs } from "./perf-media.js?v=24";
+} from "./store-service.js?v=25";
+import { responsiveImgAttrs } from "./perf-media.js?v=25";
 
 import { updateCollectionSeoHead } from "./seo-runtime.js";
 

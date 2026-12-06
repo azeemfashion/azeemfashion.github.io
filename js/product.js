@@ -12,8 +12,8 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=24";
-import { responsiveImgAttrs } from "./perf-media.js?v=24";
+} from "./store-service.js?v=25";
+import { responsiveImgAttrs } from "./perf-media.js?v=25";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js";
 
 let STORE_INFO = { ...DEFAULT_STORE_INFO };
