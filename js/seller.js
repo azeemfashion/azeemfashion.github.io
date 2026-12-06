@@ -5650,30 +5650,54 @@ function renderSettingsTab(root) {
 
   root.innerHTML = `
     <div class="dash-two-col">
-      <!-- Free Domain Setup -->
+      <!-- Free Domain & Custom Domain 1-Click Connector -->
       <div class="s-panel">
-        <h3 class="s-panel-title" style="margin-bottom:6px;">1. Domains &amp; Free Lifetime Hosting</h3>
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h3 class="s-panel-title">1. Domains &amp; Free Lifetime Hosting</h3>
+          <span class="sp-badge active">🟢 Free SSL + Rs. 0/mo Hosting</span>
+        </div>
         <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:14px;">
-          Connected to your <strong>100% Free GitHub Pages Domain</strong> (Rs. 0/month forever).
+          Use your free <code>azeemfashion.github.io</code> address forever, or connect your own <code>.com</code> / <code>.pk</code> domain in 1 click (hosting &amp; HTTPS SSL remain 100% free).
         </p>
 
         <div class="s-field">
-          <label>Primary domain</label>
-          <div style="display:flex;gap:8px;">
-            <input type="text" id="dom-input" class="s-input" style="flex:1;" value="${esc(
+          <label>Primary Custom Domain (e.g. <code>azeemfashion.com</code> or <code>azeemfashion.pk</code>)</label>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input type="text" id="dom-input" class="s-input" style="flex:1;min-width:200px;" placeholder="azeemfashion.com" value="${esc(
               s.domain || "azeemfashion.github.io"
             )}" />
-            <button type="button" class="s-btn-gold" id="save-dom-btn">Save</button>
+            <button type="button" class="s-btn-gold" id="save-dom-btn">🌐 Connect Domain Live</button>
           </div>
         </div>
+
+        <div id="dom-connect-feedback" style="display:none;margin-top:10px;padding:10px 12px;border-radius:9px;font-size:0.79rem;"></div>
+
+        <details style="margin-top:12px;padding:11px 13px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.77rem;">
+          <summary style="cursor:pointer;font-weight:700;color:var(--s-ink);">
+            📋 Step-by-Step DNS Records (Copy into GoDaddy / Namecheap / Hostinger / HosterPK)
+          </summary>
+          <div style="margin-top:10px;line-height:1.55;color:var(--s-muted);">
+            Jab aap apna domain khareedein, us website ke <strong>DNS Settings</strong> mein yeh 5 records add karein aur upar <strong>Connect Domain Live</strong> daba dein:
+            <table class="s-table" style="font-size:0.74rem;margin-top:8px;">
+              <thead><tr><th>Type</th><th>Host / Name</th><th>Value / Points To</th></tr></thead>
+              <tbody>
+                <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.108.153</code></td></tr>
+                <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.109.153</code></td></tr>
+                <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.110.153</code></td></tr>
+                <tr><td><code>A</code></td><td><code>@</code></td><td><code>185.199.111.153</code></td></tr>
+                <tr><td><code>CNAME</code></td><td><code>www</code></td><td><code>azeemfashion.github.io</code></td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
 
         <div style="margin-top:12px;padding:12px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.78rem;">
           <strong style="display:block;margin-bottom:8px;">Connected Storefront URLs</strong>
           <table class="s-table" style="font-size:0.76rem;">
             <thead><tr><th>Channel</th><th>Live URL</th></tr></thead>
             <tbody>
-              <tr><td>Online Store</td><td><code>https://azeemfashion.github.io/</code></td></tr>
-              <tr><td>Shopify Admin</td><td><code>https://azeemfashion.github.io/seller.html</code></td></tr>
+              <tr><td>Online Store</td><td><code>https://${esc(s.domain || "azeemfashion.github.io")}/</code></td></tr>
+              <tr><td>Shopify Admin</td><td><code>https://${esc(s.domain || "azeemfashion.github.io")}/seller.html</code></td></tr>
               <tr><td>GitHub Repo</td><td><code>azeemfashion/azeemfashion.github.io</code></td></tr>
             </tbody>
           </table>
@@ -5757,16 +5781,142 @@ function renderSettingsTab(root) {
   `;
 
   document.getElementById("save-dom-btn")?.addEventListener("click", async () => {
-    const domain = document
-      .getElementById("dom-input")
-      .value.trim()
+    const rawVal = document.getElementById("dom-input")?.value || "";
+    const domain = rawVal
+      .trim()
+      .toLowerCase()
       .replace(/^https?:\/\//, "")
-      .replace(/\/$/, "");
+      .replace(/\/.*$/, "");
+    const fb = document.getElementById("dom-connect-feedback");
+
+    if (!domain || !/^[a-z0-9.-]+\.[a-z]{2,}$/.test(domain)) {
+      if (fb) {
+        fb.style.display = "block";
+        fb.style.background = "rgba(231,76,60,0.12)";
+        fb.style.color = "#e74c3c";
+        fb.textContent = "❌ Please enter a valid domain like azeemfashion.com or azeemfashion.pk";
+      }
+      return;
+    }
+
+    const btn = document.getElementById("save-dom-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "⏳ Connecting...";
+    }
+
     await saveThemeAndStore({ storeInfo: { ...storeState.storeInfo, domain } });
+
+    const token =
+      document.getElementById("gh-token")?.value.trim() || getDecryptedGitHubToken();
+    const repo =
+      document.getElementById("gh-repo")?.value.trim() ||
+      storeState.settings?.githubRepo ||
+      "azeemfashion/azeemfashion.github.io";
+    const branch =
+      document.getElementById("gh-branch")?.value.trim() ||
+      storeState.settings?.githubBranch ||
+      "main";
+
+    let ghConnected = false;
+    let ghErr = "";
+
+    if (token && /^[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)) {
+      try {
+        const cnameUrl = `https://api.github.com/repos/${repo}/contents/CNAME`;
+        const existingRes = await fetch(`${cnameUrl}?ref=${encodeURIComponent(branch)}`, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" },
+        });
+        const existingSha = existingRes.ok ? (await existingRes.json()).sha : undefined;
+
+        if (domain === "azeemfashion.github.io" || domain.endsWith(".github.io")) {
+          if (existingSha) {
+            await fetch(cnameUrl, {
+              method: "DELETE",
+              headers: {
+                Authorization: `Bearer ${token}`,
+                Accept: "application/vnd.github+json",
+                "Content-Type": "application/json",
+              },
+              body: JSON.stringify({
+                message: "Reset custom domain CNAME to default GitHub Pages",
+                sha: existingSha,
+                branch,
+              }),
+            });
+          }
+          await fetch(`https://api.github.com/repos/${repo}/pages`, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ cname: null }),
+          }).catch(() => {});
+        } else {
+          const putBody = {
+            message: `Connect custom domain ${domain} via Seller Dashboard`,
+            content: btoa(domain + "\n"),
+            branch,
+          };
+          if (existingSha) putBody.sha = existingSha;
+
+          const putRes = await fetch(cnameUrl, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify(putBody),
+          });
+          if (!putRes.ok) {
+            const errData = await putRes.json().catch(() => ({}));
+            throw new Error(errData.message || `GitHub API error (${putRes.status})`);
+          }
+
+          await fetch(`https://api.github.com/repos/${repo}/pages`, {
+            method: "PUT",
+            headers: {
+              Authorization: `Bearer ${token}`,
+              Accept: "application/vnd.github+json",
+              "Content-Type": "application/json",
+            },
+            body: JSON.stringify({ cname: domain, https_enforced: true }),
+          }).catch(() => {});
+        }
+        ghConnected = true;
+      } catch (err) {
+        ghErr = err.message || "Could not write CNAME to GitHub.";
+      }
+    }
+
     storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
-    showToast(`Domain updated to ${domain}`);
     renderSettingsTab(root);
     updateShellBadges();
+
+    const fbAfter = document.getElementById("dom-connect-feedback");
+    if (fbAfter) {
+      fbAfter.style.display = "block";
+      if (ghConnected) {
+        fbAfter.style.background = "var(--s-accent-emerald-bg)";
+        fbAfter.style.color = "var(--s-accent-emerald-ink)";
+        fbAfter.innerHTML = `✅ <strong>${esc(
+          domain
+        )}</strong> connected to GitHub Pages (CNAME + Free SSL requested)! Make sure the 5 DNS records below are added in your domain registrar.`;
+      } else if (ghErr) {
+        fbAfter.style.background = "rgba(245,176,65,0.16)";
+        fbAfter.style.color = "#d68910";
+        fbAfter.textContent = `⚠️ Saved locally, but GitHub CNAME failed: ${ghErr}`;
+      } else {
+        fbAfter.style.background = "rgba(245,176,65,0.16)";
+        fbAfter.style.color = "#d68910";
+        fbAfter.textContent =
+          "ℹ️ Domain saved in dashboard! Paste your GitHub Token in Box 3 below and click 'Connect Domain Live' again to auto-link CNAME + Free SSL on GitHub.";
+      }
+    }
+    showToast(`Domain updated to ${domain}`);
   });
 
   document.getElementById("open-security-tab-btn")?.addEventListener("click", () => {
