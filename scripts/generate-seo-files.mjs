@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=25"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=28"></script>`
   );
 
   const html = `<!DOCTYPE html>
@@ -536,9 +536,8 @@ for (const col of COLLECTIONS) {
     <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
-    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico" sizes="48x48" />
+    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="${FAVICON_DATA_URI}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -553,7 +552,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=25" />
+    <link rel="stylesheet" href="./css/styles.css?v=28" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -684,7 +683,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=25"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=28"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -740,9 +739,8 @@ for (const prod of PRODUCTS) {
     <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
-    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico" sizes="48x48" />
+    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="${FAVICON_DATA_URI}" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -757,7 +755,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=25" />
+    <link rel="stylesheet" href="./css/styles.css?v=28" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -828,9 +826,8 @@ const homeGraph = {
       url: `${SITE_ORIGIN}/`,
       name: "Azeem Fashion",
       alternateName: [
-        "Azeem Fashions",
         "Azeem Fashion Karachi",
-        "azeemfashion.github.io",
+        "Azeem Fashions",
       ],
       inLanguage: "en-PK",
       publisher: { "@id": `${SITE_ORIGIN}/#store` },
@@ -1046,7 +1043,7 @@ const newIndexHead = `<head>
       content="Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections."
     />
     <meta name="keywords" content="${escHtml(masterKeywords)}" />
-    <meta name="author" content="Azeem Fashion Karachi" />
+    <meta name="author" content="Azeem Fashion" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
         <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -1091,9 +1088,8 @@ const newIndexHead = `<head>
     <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
-    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico" sizes="48x48" />
+    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico" />
     <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
-    <link rel="icon" type="image/svg+xml" href="${FAVICON_DATA_URI}" />
 
     <link
       rel="preload"
@@ -1103,10 +1099,10 @@ const newIndexHead = `<head>
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=25" />
+    <link rel="modulepreload" href="./js/app.js?v=28" />
     <link rel="modulepreload" href="./js/catalog.js" />
-    <link rel="modulepreload" href="./js/store-service.js?v=25" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=25" />
+    <link rel="modulepreload" href="./js/store-service.js?v=28" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=28" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1123,7 +1119,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=25" />
+    <link rel="stylesheet" href="./css/styles.css?v=28" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1192,7 +1188,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=25"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=28"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

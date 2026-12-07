@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=25";
+} from "./store-service.js?v=28";
 
 import {
   PBKDF2_ITERATIONS,
@@ -46,7 +46,7 @@ import {
   getAuditLog,
   clearAuditLog,
   evaluatePasswordStrength,
-} from "./security-vault.js?v=25";
+} from "./security-vault.js?v=28";
 
 const ui = {
   activeTab: "dashboard",
