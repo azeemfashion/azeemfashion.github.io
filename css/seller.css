@@ -349,10 +349,11 @@ a {
 }
 
 .sgb-avatar {
-  width: 26px;
-  height: 26px;
-  border-radius: 6px;
-  background: linear-gradient(135deg, #25d366 0%, #008060 100%);
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: linear-gradient(145deg, #17140c 0%, #070709 100%);
+  border: 1px solid rgba(212, 175, 55, 0.55);
   color: #ffffff;
   font-size: 0.68rem;
   font-weight: 800;
@@ -1640,9 +1641,10 @@ body.seller-locked {
 }
 
 .s-brand-box {
-  border-radius: 12px;
-  background: #1a1a1a;
-  border: 1.5px solid #d4af37;
+  border-radius: 14px;
+  background: linear-gradient(145deg, #17140c 0%, #070709 100%);
+  border: 1.5px solid rgba(212, 175, 55, 0.72);
+  box-shadow: 0 6px 22px rgba(212, 175, 55, 0.22);
   display: grid;
   place-items: center;
 }
