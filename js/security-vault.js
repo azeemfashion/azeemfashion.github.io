@@ -18,9 +18,11 @@ const DEFAULT_SALT_HEX = "a94f71c83e12d05b98e47a11c3609f2d";
 const DEFAULT_HASH_HEX = "f75b4e4e6db7e230835c553f9934bfdfdeb4a08af33651f844f6e30a598a7fa9";
 
 // Private closure-scoped RAM state — inaccessible from window/DOM/localStorage
+const COURIER_CIPHER_KEY = "af_courier_vault_v2";
 let _unlocked = false;
 let _activePassphrase = "";
 let _decryptedGhToken = "";
+let _decryptedCouriers = null;
 let _apiSessionToken = "";
 let _idleTimer = null;
 let _lastActivityTs = 0;
@@ -544,6 +546,41 @@ async function unlockAndMigrateGitHubToken(passphrase) {
   }
 }
 
+export function getDecryptedCourierVault() {
+  if (!_unlocked || !Array.isArray(_decryptedCouriers)) return null;
+  return JSON.parse(JSON.stringify(_decryptedCouriers));
+}
+
+export async function storeEncryptedCourierVault(couriersArray) {
+  if (!_unlocked || !_activePassphrase) {
+    throw new Error("Unlock Seller Dashboard before saving Courier credentials.");
+  }
+  const cleanArr = Array.isArray(couriersArray) ? couriersArray : [];
+  _decryptedCouriers = JSON.parse(JSON.stringify(cleanArr));
+  try {
+    const encrypted = await encryptTextAesGcm(JSON.stringify(cleanArr), _activePassphrase);
+    localStorage.setItem(COURIER_CIPHER_KEY, JSON.stringify(encrypted));
+    appendAuditEvent("Courier Credentials Encrypted", "success", `${cleanArr.length} courier profile(s) in AES-256-GCM vault`);
+  } catch (err) {
+    console.warn("Courier vault encryption warning:", err);
+  }
+}
+
+async function unlockCourierVault(passphrase) {
+  _decryptedCouriers = null;
+  try {
+    const cipherRaw = localStorage.getItem(COURIER_CIPHER_KEY);
+    if (cipherRaw) {
+      const parsed = JSON.parse(cipherRaw);
+      const plainJson = await decryptTextAesGcm(parsed, passphrase);
+      const arr = JSON.parse(plainJson);
+      if (Array.isArray(arr)) _decryptedCouriers = arr;
+    }
+  } catch (_) {
+    _decryptedCouriers = null;
+  }
+}
+
 // Primary authentication gate (minimum ~300ms floor against rapid brute-force)
 export async function verifyAndUnlockVault({
   password,
@@ -665,6 +702,7 @@ export async function verifyAndUnlockVault({
   _activePassphrase = enteredPw;
   _lastActivityTs = Date.now();
   await unlockAndMigrateGitHubToken(enteredPw);
+  await unlockCourierVault(enteredPw);
   localStorage.removeItem("af_admin_pw_hash");
   localStorage.removeItem("af_admin_pw_updated_at");
 
@@ -711,10 +749,14 @@ export async function updateVaultPassword({ currentPassword, newPassword, cloudS
   writeLocalVaultRecord(updatedRecord);
   _activePassphrase = next;
 
-  // Re-encrypt GitHub token with the new password so AES-256-GCM stays synced
+  // Re-encrypt GitHub token & Courier Vault with the new password so AES-256-GCM stays synced
   if (_decryptedGhToken) {
     const reEncrypted = await encryptTextAesGcm(_decryptedGhToken, next);
     localStorage.setItem(GH_CIPHER_KEY, JSON.stringify(reEncrypted));
+  }
+  if (Array.isArray(_decryptedCouriers)) {
+    const reEncryptedCouriers = await encryptTextAesGcm(JSON.stringify(_decryptedCouriers), next);
+    localStorage.setItem(COURIER_CIPHER_KEY, JSON.stringify(reEncryptedCouriers));
   }
 
   appendAuditEvent("Seller Password Updated", "success", "New PBKDF2-SHA256 (210,000 rounds) key");
@@ -770,6 +812,7 @@ export function lockSecurityVault(reason = "Manual Lock") {
   _unlocked = false;
   _activePassphrase = "";
   _decryptedGhToken = "";
+  _decryptedCouriers = null;
   _apiSessionToken = "";
   if (wasUnlocked) {
     appendAuditEvent("Seller Dashboard Locked", "info", reason);

@@ -50,7 +50,7 @@ const CSP_HEADER = [
   "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
   "font-src 'self' https://fonts.gstatic.com data:",
   "img-src 'self' data: blob: https:",
-  "connect-src 'self' https://api.github.com",
+  "connect-src 'self' https:",
   "frame-src 'self' https://www.google.com https://maps.google.com",
   "object-src 'none'",
   "base-uri 'self'",
@@ -934,6 +934,71 @@ const server = http.createServer(async (req, res) => {
         sendJson(req, res, 200, { ok: true, state: getSanitizedAdminState() });
         return;
       }
+    }
+
+    if (pathname === "/api/courier/book" && req.method === "POST") {
+      if (!requireAdminAuth(req, res)) return;
+      const body = await readJsonBody(req, 64 * 1024);
+      const endpoint = String(body.endpoint || "").trim();
+      const method = String(body.method || "POST").toUpperCase() === "GET" ? "GET" : "POST";
+      const fwdHeaders = typeof body.headers === "object" && body.headers ? body.headers : {};
+      const payload = body.payload || {};
+
+      let parsedUrl = null;
+      try {
+        parsedUrl = new URL(endpoint);
+      } catch (_) {
+        sendJson(req, res, 400, { error: "Invalid courier API endpoint URL." });
+        return;
+      }
+      if (!["https:", "http:"].includes(parsedUrl.protocol)) {
+        sendJson(req, res, 400, { error: "Only HTTP/HTTPS courier endpoints are permitted." });
+        return;
+      }
+      const hn = parsedUrl.hostname.toLowerCase();
+      if (
+        hn === "localhost" ||
+        hn === "0.0.0.0" ||
+        hn === "::1" ||
+        hn === "[::1]" ||
+        /^127\./.test(hn) ||
+        /^10\./.test(hn) ||
+        /^192\.168\./.test(hn) ||
+        /^169\.254\./.test(hn) ||
+        /^172\.(1[6-9]|2\d|3[01])\./.test(hn)
+      ) {
+        sendJson(req, res, 400, { error: "Private or local network addresses are blocked." });
+        return;
+      }
+
+      const safeHeaders = {};
+      for (const [k, v] of Object.entries(fwdHeaders)) {
+        if (/^[A-Za-z0-9_-]{1,64}$/.test(k) && typeof v === "string" && v.length <= 2048) {
+          safeHeaders[k] = v;
+        }
+      }
+      if (!safeHeaders["Content-Type"] && method === "POST") {
+        safeHeaders["Content-Type"] = "application/json";
+      }
+
+      const upRes = await fetch(parsedUrl.toString(), {
+        method,
+        headers: safeHeaders,
+        body: method === "GET" ? undefined : JSON.stringify(payload),
+      });
+      const upstreamText = await upRes.text();
+      let upstreamJson = null;
+      try {
+        upstreamJson = JSON.parse(upstreamText);
+      } catch (_) {}
+
+      sendJson(req, res, 200, {
+        ok: true,
+        upstreamStatus: upRes.status,
+        upstreamJson,
+        upstreamText: upstreamText.slice(0, 8000),
+      });
+      return;
     }
 
     if (pathname === "/api/deploy-github" && req.method === "POST") {

@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=28";
+} from "./store-service.js?v=29";
 
 import {
   PBKDF2_ITERATIONS,
@@ -46,7 +46,19 @@ import {
   getAuditLog,
   clearAuditLog,
   evaluatePasswordStrength,
-} from "./security-vault.js?v=28";
+} from "./security-vault.js?v=29";
+
+import {
+  COURIER_PRESETS,
+  DEFAULT_CUSTOM_JSON_TEMPLATE,
+  getSavedCouriers,
+  saveCouriersList,
+  getDefaultCourier,
+  bookParcelOneClick,
+  openPrintableCodLabel,
+  buildCustomerTrackingWaUrl,
+  getShipmentsHistory,
+} from "./courier-service.js?v=29";
 
 const ui = {
   activeTab: "dashboard",
@@ -222,6 +234,10 @@ const TAB_TITLES = {
     "WhatsApp & Promotions",
     "Share collection links to WhatsApp Status, configure Buy Now & store announcement promos",
   ],
+  couriers: [
+    "Courier Connect & 1-Click Parcel Booking",
+    "Link PostEx, Leopards, Trax, TCS, M&P, CallCourier or ANY custom courier — book COD parcels & print 4×6 labels in 1 click",
+  ],
   security: [
     "Security",
     "Seller Dashboard Password protection — manage & update your dashboard access password",
@@ -312,6 +328,11 @@ function updateShellBadges() {
 
   const domEl = document.getElementById("sidebar-domain");
   if (domEl) domEl.textContent = storeState.storeInfo?.domain || "azeemfashion.github.io";
+
+  const courCntEl = document.getElementById("nav-courier-count");
+  if (courCntEl) {
+    courCntEl.textContent = String(getSavedCouriers(storeState.storeInfo).length);
+  }
 
   const syncBadge = document.getElementById("sync-status-badge");
   if (syncBadge) {
@@ -644,6 +665,7 @@ function renderActiveTab() {
   if (ui.activeTab === "dashboard") renderDashboardTab(root);
   else if (ui.activeTab === "products") renderProductsTab(root);
   else if (ui.activeTab === "orders") renderOrdersTab(root);
+  else if (ui.activeTab === "couriers") renderCouriersTab(root);
   else if (ui.activeTab === "collections") renderCollectionsTab(root);
   else if (ui.activeTab === "inventory") renderInventoryTab(root);
   else if (ui.activeTab === "customers") renderCustomersTab(root);
@@ -1856,7 +1878,7 @@ function renderOrdersTab(root) {
                         class="s-input"
                         style="flex:1;padding:6px 10px;font-size:0.77rem;"
                         placeholder="Rider / Leopard / TCS Tracking #..."
-                        value="${esc(o.trackingNote || "")}"
+                        value="${esc(o.courierCn || o.trackingNote || "")}"
                         data-tracking-input="${esc(o.orderId)}"
                       />
                       <button type="button" class="s-btn-outline" style="padding:6px 11px;font-size:0.74rem;" data-save-tracking="${esc(
@@ -1864,6 +1886,60 @@ function renderOrdersTab(root) {
                       )}">
                         Save
                       </button>
+                    </div>
+
+                    <!-- 1-CLICK COURIER PARCEL BOOKING BOX -->
+                    <div style="margin-top:10px;padding:10px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);">
+                      ${
+                        o.courierCn
+                          ? `<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;">
+                              <span style="font-size:0.78rem;font-weight:700;color:#10b981;">
+                                🚚 ${esc(o.courierName || "Courier")} · CN: <code>${esc(o.courierCn)}</code>
+                              </span>
+                              <div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                ${
+                                  o.courierTrackingUrl
+                                    ? `<a href="${esc(o.courierTrackingUrl)}" target="_blank" rel="noopener noreferrer" class="s-btn-outline" style="padding:4px 9px;font-size:0.72rem;">🔍 Track</a>`
+                                    : ""
+                                }
+                                <button type="button" class="s-btn-outline" style="padding:4px 9px;font-size:0.72rem;" data-print-cod-label="${esc(
+                                  o.orderId
+                                )}">🖨️ 4×6 COD Label</button>
+                                <a href="${esc(
+                                  buildCustomerTrackingWaUrl(o, storeState.storeInfo)
+                                )}" target="_blank" rel="noopener noreferrer" class="s-btn-wa" style="padding:4px 9px;font-size:0.72rem;">💬 Send CN</a>
+                              </div>
+                            </div>`
+                          : `<div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                              <select class="s-select" style="flex:1;min-width:135px;padding:5px 8px;font-size:0.76rem;" data-order-courier-sel="${esc(
+                                o.orderId
+                              )}">
+                                ${getSavedCouriers(storeState.storeInfo)
+                                  .map(
+                                    (c) =>
+                                      `<option value="${esc(c.id)}" ${
+                                        c.isDefault ? "selected" : ""
+                                      }>${esc(c.logoEmoji || "🚚")} ${esc(c.name)}</option>`
+                                  )
+                                  .join("")}
+                              </select>
+                              <input
+                                type="number"
+                                step="0.1"
+                                min="0.1"
+                                value="${esc(o.parcelWeightKg || 0.5)}"
+                                class="s-input"
+                                style="width:68px;padding:5px 7px;font-size:0.76rem;"
+                                title="Weight in KG"
+                                data-order-weight-inp="${esc(o.orderId)}"
+                              />
+                              <button type="button" class="s-btn-gold" style="padding:6px 12px;font-size:0.75rem;" data-oneclick-book="${esc(
+                                o.orderId
+                              )}">
+                                📦 1-Click Book Parcel
+                              </button>
+                            </div>`
+                      }
                     </div>
                   </div>
 
@@ -2012,6 +2088,53 @@ function renderOrdersTab(root) {
           x.orderId === btn.getAttribute("data-print-order")
       );
       if (order) printOrderInvoice(order);
+    });
+  });
+
+  root.querySelectorAll("[data-print-cod-label]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const oid = btn.getAttribute("data-print-cod-label");
+      const order = storeState.orders.find((x) => x.orderId === oid || x.id === oid);
+      if (order) {
+        const cour = getSavedCouriers(storeState.storeInfo).find((c) => c.id === order.courierId);
+        openPrintableCodLabel(order, storeState.storeInfo, cour);
+      }
+    });
+  });
+
+  root.querySelectorAll("[data-oneclick-book]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const oid = btn.getAttribute("data-oneclick-book");
+      const order = storeState.orders.find((x) => x.orderId === oid || x.id === oid);
+      if (!order) return;
+      const sel = root.querySelector(`[data-order-courier-sel="${CSS.escape(oid)}"]`);
+      const wInp = root.querySelector(`[data-order-weight-inp="${CSS.escape(oid)}"]`);
+      const couriers = getSavedCouriers(storeState.storeInfo);
+      const courier = couriers.find((c) => c.id === sel?.value) || getDefaultCourier(storeState.storeInfo);
+      const weightKg = Number(wInp?.value || courier?.defaultWeightKg || 0.5);
+
+      btn.disabled = true;
+      btn.textContent = "⏳ Booking...";
+      try {
+        const res = await bookParcelOneClick({ courier, order, weightKg });
+        await updateOrderRecord(order.orderId, {
+          status: "Dispatched",
+          trackingNote: `${res.courierName}: ${res.cnNumber}`,
+          courierId: res.courierId,
+          courierName: res.courierName,
+          courierCn: res.cnNumber,
+          courierTrackingUrl: res.trackingUrl || "",
+          parcelWeightKg: res.weightKg,
+        });
+        storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+        showToast(`✅ Booked! ${res.courierName} CN: ${res.cnNumber}`);
+        renderOrdersTab(root);
+        updateShellBadges();
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "📦 1-Click Book Parcel";
+        alert("Parcel Booking Error: " + (err.message || err));
+      }
     });
   });
 
@@ -5198,6 +5321,7 @@ function renderStoreHubTab(root) {
   const custCount = getMergedCustomers().length;
 
   const tiles = [
+    { ico: "🚚", title: "Courier Connect", sub: "1-Click COD Parcel Booking & 4×6 Labels", tab: "couriers" },
     { ico: "🔒", title: "Security", sub: "Seller Dashboard Password & lock", tab: "security" },
     { ico: "🎨", title: "Online Store · Themes", sub: "Live Customize Studio & 5 Couture Themes", tab: "theme" },
     { ico: "🗂️", title: `Collections (${colCount})`, sub: "Manage all 13 signature collections", tab: "collections" },
@@ -5229,6 +5353,842 @@ function renderStoreHubTab(root) {
 
   root.querySelectorAll("[data-hub-tab]").forEach((b) => {
     b.addEventListener("click", () => switchTab(b.getAttribute("data-hub-tab")));
+  });
+}
+
+// ==========================================================================
+// COURIER CONNECT TAB — UNIVERSAL PAKISTAN + CUSTOM COURIER 1-CLICK BOOKING
+// ==========================================================================
+let editingCourierId = "";
+let selectedCourierPresetId = "postex";
+let lastQuickBookedOrder = null;
+
+function renderCouriersTab(root) {
+  const sInfo = storeState.storeInfo || {};
+  const couriers = getSavedCouriers(sInfo);
+  const defaultCourier = getDefaultCourier(sInfo);
+  const allOrders = storeState.orders || [];
+  const unbookedOrders = allOrders.filter(
+    (o) => !o.courierCn && o.status !== "Cancelled" && o.status !== "Delivered"
+  );
+  const bookedOrders = allOrders.filter((o) => Boolean(o.courierCn));
+  const shipmentsHistory = getShipmentsHistory();
+
+  const editingCourier = editingCourierId
+    ? couriers.find((c) => c.id === editingCourierId) || null
+    : null;
+  const activePreset =
+    COURIER_PRESETS.find(
+      (p) => p.presetId === (editingCourier?.presetId || selectedCourierPresetId)
+    ) || COURIER_PRESETS[0];
+
+  const formVals = editingCourier
+    ? { ...editingCourier }
+    : {
+        presetId: activePreset.presetId,
+        name: activePreset.presetId === "custom" ? "" : activePreset.name,
+        logoEmoji: activePreset.logoEmoji || "🚚",
+        mode: activePreset.presetId === "custom" ? "cod-slip" : "live-api",
+        apiEndpoint: activePreset.apiEndpoint || "",
+        httpMethod: activePreset.httpMethod || "POST",
+        authType: activePreset.authType || "header-bearer",
+        authHeaderName: activePreset.authHeaderName || "Authorization",
+        apiKey: "",
+        apiSecret: "",
+        accountCode: "",
+        originCity: "Karachi",
+        defaultWeightKg: 0.5,
+        trackingUrlTemplate: activePreset.trackingUrlTemplate || "",
+        customJsonTemplate: DEFAULT_CUSTOM_JSON_TEMPLATE,
+      };
+
+  root.innerHTML = `
+    <!-- TOP KPI SUMMARY -->
+    <div class="sp-metrics-card" style="margin-bottom:16px;">
+      <div class="sp-metrics-tabs" style="border-bottom:none;">
+        <div class="sp-metric-tab" style="cursor:default;">
+          <span class="sp-metric-label">Connected Couriers</span>
+          <div class="sp-metric-val">${couriers.length}</div>
+          <div class="sp-metric-sub">AES-256-GCM encrypted vault</div>
+        </div>
+        <div class="sp-metric-tab" style="cursor:default;">
+          <span class="sp-metric-label">Default Active Courier</span>
+          <div class="sp-metric-val" style="font-size:1rem;">${esc(
+            `${defaultCourier?.logoEmoji || "🚚"} ${defaultCourier?.name || "None"}`
+          )}</div>
+          <div class="sp-metric-sub">${
+            defaultCourier?.mode === "live-api" && defaultCourier?.apiKey
+              ? "🟢 Live REST API Ready"
+              : "🖨️ Instant COD Slip Mode"
+          }</div>
+        </div>
+        <div class="sp-metric-tab" style="cursor:default;">
+          <span class="sp-metric-label">Orders Ready to Book</span>
+          <div class="sp-metric-val">${unbookedOrders.length}</div>
+          <div class="sp-metric-sub">1-click CN dispatch queue</div>
+        </div>
+        <div class="sp-metric-tab" style="cursor:default;">
+          <span class="sp-metric-label">Booked Parcels</span>
+          <div class="sp-metric-val">${Math.max(bookedOrders.length, shipmentsHistory.length)}</div>
+          <div class="sp-metric-sub">4×6 barcode labels ready</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="dash-two-col" style="align-items:start;">
+      <!-- LEFT: ADD / CONNECT ANY COURIER (PRESETS + UNIVERSAL CUSTOM API) -->
+      <div class="s-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h3 class="s-panel-title">
+            ${editingCourier ? `✏️ Edit Courier: ${esc(editingCourier.name)}` : "1. Connect Any Courier (API or COD Slip)"}
+          </h3>
+          <span class="sp-badge active">🔒 AES-256 Vault</span>
+        </div>
+        <p style="font-size:0.79rem;color:var(--s-muted);margin-bottom:12px;">
+          Select any Pakistani courier below or click <strong>➕ Custom Courier</strong> to connect <em>any</em> courier company in Pakistan. API keys are encrypted with your Seller Password.
+        </p>
+
+        <!-- 10 ONE-CLICK PRESET CHIPS -->
+        <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px;">
+          ${COURIER_PRESETS.map(
+            (p) => `
+              <button
+                type="button"
+                class="${
+                  p.presetId === formVals.presetId ? "s-btn-gold" : "s-btn-outline"
+                }"
+                style="padding:5px 10px;font-size:0.74rem;"
+                data-courier-preset="${esc(p.presetId)}"
+              >
+                ${esc(p.logoEmoji)} ${esc(p.name)}
+              </button>
+            `
+          ).join("")}
+        </div>
+
+        <div style="padding:9px 11px;border-radius:8px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.75rem;color:var(--s-muted);margin-bottom:12px;">
+          💡 <strong>${esc(activePreset.name)}:</strong> ${esc(activePreset.helpHint)}
+        </div>
+
+        <form id="courier-config-form" autocomplete="off">
+          <div class="form-grid-2">
+            <div class="s-field">
+              <label>Courier Company Name *</label>
+              <input type="text" id="cf-name" class="s-input" required placeholder="e.g. PostEx / Leopards / Swyft" value="${esc(
+                formVals.name
+              )}" />
+            </div>
+            <div class="s-field">
+              <label>Booking Connection Mode</label>
+              <select id="cf-mode" class="s-select">
+                <option value="live-api" ${
+                  formVals.mode === "live-api" ? "selected" : ""
+                }>🌐 Live Courier API (Auto CN Number)</option>
+                <option value="cod-slip" ${
+                  formVals.mode === "cod-slip" ? "selected" : ""
+                }>🖨️ Instant COD Barcode Slip + CSV (No API Key)</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="cf-api-fields-wrap" style="${
+            formVals.mode === "cod-slip" ? "display:none;" : ""
+          }">
+            <div class="s-field">
+              <label>Courier Booking API Endpoint URL</label>
+              <input type="url" id="cf-endpoint" class="s-input" placeholder="https://api.postex.pk/services/integration/api/order/v3/create-order" value="${esc(
+                formVals.apiEndpoint
+              )}" />
+            </div>
+
+            <div class="form-grid-2">
+              <div class="s-field">
+                <label>${esc(activePreset.keyLabel || "API Key / Token")}</label>
+                <div class="pw-input-wrap">
+                  <input type="password" id="cf-apikey" class="s-input" style="padding-right:36px;" placeholder="Paste Courier API Token / Key" value="${esc(
+                    formVals.apiKey || ""
+                  )}" autocomplete="new-password" />
+                  <button type="button" class="pw-eye-btn" data-pw-toggle="cf-apikey">👁️</button>
+                </div>
+              </div>
+              <div class="s-field">
+                <label>${esc(activePreset.secretLabel || "API Password / Pickup Code")}</label>
+                <div class="pw-input-wrap">
+                  <input type="password" id="cf-apisecret" class="s-input" style="padding-right:36px;" placeholder="Optional secret or pickup code" value="${esc(
+                    formVals.apiSecret || ""
+                  )}" autocomplete="new-password" />
+                  <button type="button" class="pw-eye-btn" data-pw-toggle="cf-apisecret">👁️</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="s-field">
+                <label>${esc(activePreset.accountLabel || "Account / Cost Center Code")}</label>
+                <input type="text" id="cf-account" class="s-input" placeholder="e.g. 789 or Account #" value="${esc(
+                  formVals.accountCode || ""
+                )}" />
+              </div>
+              <div class="s-field">
+                <label>Auth Header Format</label>
+                <select id="cf-authtype" class="s-select">
+                  <option value="header-token" ${
+                    formVals.authType === "header-token" ? "selected" : ""
+                  }>Header: token</option>
+                  <option value="header-bearer" ${
+                    formVals.authType === "header-bearer" ? "selected" : ""
+                  }>Header: Authorization Bearer</option>
+                  <option value="header-auth" ${
+                    formVals.authType === "header-auth" ? "selected" : ""
+                  }>Header: Authorization (Raw Key)</option>
+                  <option value="header-custom" ${
+                    formVals.authType === "header-custom" ? "selected" : ""
+                  }>Header: X-IBM-Client-Id / X-API-Key</option>
+                  <option value="body-keys" ${
+                    formVals.authType === "body-keys" ? "selected" : ""
+                  }>JSON Body Credentials (Leopards/M&amp;P)</option>
+                </select>
+              </div>
+            </div>
+
+            ${
+              formVals.presetId === "custom"
+                ? `<details style="margin-bottom:10px;padding:10px;border-radius:8px;background:var(--s-surface-2);border:1px solid var(--s-border);">
+                    <summary style="cursor:pointer;font-size:0.76rem;font-weight:700;">⚙️ Custom API JSON Payload Template (Advanced)</summary>
+                    <textarea id="cf-json-tpl" class="s-textarea" rows="6" style="margin-top:8px;font-family:monospace;font-size:0.73rem;">${esc(
+                      formVals.customJsonTemplate || DEFAULT_CUSTOM_JSON_TEMPLATE
+                    )}</textarea>
+                  </details>`
+                : ""
+            }
+          </div>
+
+          <div class="form-grid-3">
+            <div class="s-field">
+              <label>Origin City</label>
+              <input type="text" id="cf-origin" class="s-input" value="${esc(
+                formVals.originCity || "Karachi"
+              )}" />
+            </div>
+            <div class="s-field">
+              <label>Default Weight (KG)</label>
+              <input type="number" step="0.1" min="0.1" id="cf-weight" class="s-input" value="${esc(
+                formVals.defaultWeightKg || 0.5
+              )}" />
+            </div>
+            <div class="s-field">
+              <label>Tracking URL (<code>{{cn}}</code>)</label>
+              <input type="text" id="cf-trackurl" class="s-input" placeholder="https://postex.pk/tracking?cn={{cn}}" value="${esc(
+                formVals.trackingUrlTemplate || ""
+              )}" />
+            </div>
+          </div>
+
+          <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;">
+            <button type="submit" class="s-btn-gold">
+              🔒 ${editingCourier ? "Update Courier" : "Save & Connect Courier"}
+            </button>
+            ${
+              editingCourier
+                ? `<button type="button" class="s-btn-outline" id="cf-cancel-edit-btn">Cancel Edit</button>`
+                : ""
+            }
+          </div>
+        </form>
+
+        <!-- SAVED COURIERS LIST -->
+        <div style="margin-top:18px;padding-top:14px;border-top:1px solid var(--s-border);">
+          <div style="font-size:0.76rem;font-weight:700;text-transform:uppercase;color:var(--s-muted);margin-bottom:8px;">
+            Saved Couriers (${couriers.length})
+          </div>
+          ${couriers
+            .map(
+              (c) => `
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;padding:9px 11px;border-radius:9px;background:var(--s-surface-2);border:1px solid var(--s-border);margin-bottom:7px;">
+                <div>
+                  <div style="font-weight:700;font-size:0.83rem;">
+                    ${esc(c.logoEmoji || "🚚")} ${esc(c.name)}
+                    ${
+                      c.isDefault
+                        ? `<span class="sp-badge active" style="margin-left:6px;">⭐ Default</span>`
+                        : ""
+                    }
+                  </div>
+                  <div style="font-size:0.72rem;color:var(--s-muted);margin-top:2px;">
+                    ${
+                      c.mode === "live-api" && c.apiKey
+                        ? `🟢 Live API (${esc(c.originCity || "Karachi")} · ${esc(
+                            c.defaultWeightKg || 0.5
+                          )} KG)`
+                        : `🖨️ Instant COD Barcode Slip (${esc(c.originCity || "Karachi")})`
+                    }
+                  </div>
+                </div>
+                <div style="display:flex;gap:5px;flex-wrap:wrap;">
+                  ${
+                    !c.isDefault
+                      ? `<button type="button" class="s-btn-outline" style="padding:4px 8px;font-size:0.72rem;" data-courier-setdefault="${esc(
+                          c.id
+                        )}">Set Default</button>`
+                      : ""
+                  }
+                  <button type="button" class="s-btn-outline" style="padding:4px 8px;font-size:0.72rem;" data-courier-edit="${esc(
+                    c.id
+                  )}">✏️ Edit</button>
+                  ${
+                    couriers.length > 1
+                      ? `<button type="button" class="s-btn-danger" style="padding:4px 8px;font-size:0.72rem;" data-courier-del="${esc(
+                          c.id
+                        )}">🗑️</button>`
+                      : ""
+                  }
+                </div>
+              </div>
+            `
+            )
+            .join("")}
+        </div>
+      </div>
+
+      <!-- RIGHT: INSTANT 1-CLICK PARCEL BOOKER (WHATSAPP / WALK-IN / DIRECT ORDERS) -->
+      <div class="s-panel">
+        <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px;">
+          <h3 class="s-panel-title">2. Instant 1-Click Parcel Booking (WhatsApp Orders)</h3>
+          <span class="sp-badge active">⚡ 1-Click Dispatch</span>
+        </div>
+        <p style="font-size:0.79rem;color:var(--s-muted);margin-bottom:12px;">
+          Jab WhatsApp par customer naam, phone aur address bheje, yahan daal kar <strong>1-Click Book Parcel</strong> dabayein — Order bhi save ho jayega, CN Tracking # bhi ban jayega aur 4×6 COD Slip bhi print ho jayegi!
+        </p>
+
+        <datalist id="pk-cities-list">
+          <option value="Karachi"></option>
+          <option value="Lahore"></option>
+          <option value="Islamabad"></option>
+          <option value="Rawalpindi"></option>
+          <option value="Faisalabad"></option>
+          <option value="Multan"></option>
+          <option value="Peshawar"></option>
+          <option value="Hyderabad"></option>
+          <option value="Quetta"></option>
+          <option value="Sialkot"></option>
+          <option value="Gujranwala"></option>
+          <option value="Bahawalpur"></option>
+          <option value="Sargodha"></option>
+          <option value="Sukkur"></option>
+          <option value="Abbottabad"></option>
+        </datalist>
+
+        <form id="quick-parcel-book-form" autocomplete="off">
+          <div class="form-grid-2">
+            <div class="s-field">
+              <label>Customer Name *</label>
+              <input type="text" id="qb-name" class="s-input" required placeholder="e.g. Ayesha Khan" />
+            </div>
+            <div class="s-field">
+              <label>Mobile Number *</label>
+              <input type="tel" id="qb-phone" class="s-input" required placeholder="03xx-xxxxxxx" />
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="s-field">
+              <label>Destination City *</label>
+              <input type="text" id="qb-city" list="pk-cities-list" class="s-input" required value="Karachi" placeholder="Karachi / Lahore / Islamabad" />
+            </div>
+            <div class="s-field">
+              <label>COD Amount to Collect (PKR) *</label>
+              <input type="number" id="qb-cod" class="s-input" required min="0" placeholder="e.g. 4250" />
+            </div>
+          </div>
+
+          <div class="s-field">
+            <label>Complete Delivery Address *</label>
+            <input type="text" id="qb-address" class="s-input" required placeholder="House / Flat #, Block, Area, Nearby Landmark" />
+          </div>
+
+          <div class="form-grid-3">
+            <div class="s-field" style="grid-column: span 2;">
+              <label>Suit / Parcel Description</label>
+              <input type="text" id="qb-item" class="s-input" placeholder="e.g. 1x Farshi Shalwar Suit (Size M)" value="1x Azeem Fashion Stitched Suit" />
+            </div>
+            <div class="s-field">
+              <label>Weight (KG)</label>
+              <input type="number" step="0.1" min="0.1" id="qb-weight" class="s-input" value="${esc(
+                defaultCourier?.defaultWeightKg || 0.5
+              )}" />
+            </div>
+          </div>
+
+          <div class="s-field">
+            <label>Select Courier to Book With</label>
+            <select id="qb-courier" class="s-select">
+              ${couriers
+                .map(
+                  (c) =>
+                    `<option value="${esc(c.id)}" ${c.isDefault ? "selected" : ""}>${esc(
+                      c.logoEmoji || "🚚"
+                    )} ${esc(c.name)} (${
+                      c.mode === "live-api" && c.apiKey ? "Live API" : "Instant COD Slip"
+                    })</option>`
+                )
+                .join("")}
+            </select>
+          </div>
+
+          <button type="submit" id="qb-submit-btn" class="s-btn-gold" style="width:100%;padding:11px;font-size:0.88rem;margin-top:4px;">
+            🚀 1-Click Book Parcel &amp; Generate CN
+          </button>
+        </form>
+
+        ${
+          lastQuickBookedOrder
+            ? `<div style="margin-top:14px;padding:12px;border-radius:10px;background:var(--s-accent-emerald-bg);border:1px solid rgba(16,185,129,0.35);">
+                <div style="font-weight:800;font-size:0.86rem;color:var(--s-accent-emerald-ink);margin-bottom:4px;">
+                  ✅ Parcel Booked! ${esc(lastQuickBookedOrder.courierName)} · CN: <code>${esc(
+                lastQuickBookedOrder.courierCn
+              )}</code>
+                </div>
+                <div style="font-size:0.76rem;color:var(--s-muted);margin-bottom:8px;">
+                  ${esc(lastQuickBookedOrder.customer?.name)} (${esc(
+                lastQuickBookedOrder.customer?.city
+              )}) · COD ${formatPKR(lastQuickBookedOrder.total)}
+                  ${
+                    lastQuickBookedOrder.warning
+                      ? `<div style="margin-top:4px;color:#d68910;">ℹ️ ${esc(
+                          lastQuickBookedOrder.warning
+                        )}</div>`
+                      : ""
+                  }
+                </div>
+                <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                  <button type="button" class="s-btn-gold" id="qb-print-last-btn" style="padding:6px 12px;font-size:0.76rem;">
+                    🖨️ Print 4×6 COD Label
+                  </button>
+                  <a href="${esc(
+                    buildCustomerTrackingWaUrl(lastQuickBookedOrder, sInfo)
+                  )}" target="_blank" rel="noopener noreferrer" class="s-btn-wa" style="padding:6px 12px;font-size:0.76rem;">
+                    💬 Send Tracking on WhatsApp
+                  </a>
+                </div>
+              </div>`
+            : ""
+        }
+      </div>
+    </div>
+
+    <!-- BOTTOM PANEL: PENDING STORE ORDERS QUEUE + BULK BOOKING + CSV EXPORT -->
+    <div class="s-panel" style="margin-top:16px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;">
+        <div>
+          <h3 class="s-panel-title">3. Store Orders Dispatch Queue &amp; Booked Manifest</h3>
+          <p style="font-size:0.78rem;color:var(--s-muted);">
+            Book website orders individually in 1 click, bulk-book all pending orders at once, or download a Courier Bulk Upload CSV sheet.
+          </p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          ${
+            unbookedOrders.length > 0
+              ? `<button type="button" class="s-btn-gold" id="bulk-book-all-btn">
+                  📦 1-Click Book All (${unbookedOrders.length}) Pending Orders
+                </button>`
+              : ""
+          }
+          <button type="button" class="s-btn-outline" id="export-courier-csv-btn">
+            ⬇ Download Courier Portal CSV
+          </button>
+        </div>
+      </div>
+
+      ${
+        allOrders.length === 0 && shipmentsHistory.length === 0
+          ? `<div style="padding:22px;text-align:center;color:var(--s-muted);font-size:0.84rem;background:var(--s-surface-2);border-radius:10px;">
+              No store orders yet — use Box 2 above to book any WhatsApp parcel in 1 click, or incoming website orders will appear here automatically!
+            </div>`
+          : `<div style="overflow-x:auto;">
+              <table class="s-table">
+                <thead>
+                  <tr>
+                    <th>Order</th>
+                    <th>Customer &amp; City</th>
+                    <th>COD Amount</th>
+                    <th>Courier &amp; CN Status</th>
+                    <th>1-Click Action</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  ${allOrders
+                    .slice(0, 30)
+                    .map(
+                      (o) => `
+                      <tr>
+                        <td><strong>#${esc(o.orderId)}</strong><div style="font-size:0.7rem;color:var(--s-muted);">${esc(
+                        o.status
+                      )}</div></td>
+                        <td>
+                          <strong>${esc(o.customer?.name || "-")}</strong>
+                          <div style="font-size:0.72rem;color:var(--s-muted);">${esc(
+                            o.customer?.phone || ""
+                          )} · ${esc(o.customer?.city || "")}</div>
+                        </td>
+                        <td><strong>${formatPKR(o.total)}</strong></td>
+                        <td>
+                          ${
+                            o.courierCn
+                              ? `<span class="sp-badge active">🚚 ${esc(
+                                  o.courierName || "Booked"
+                                )} · ${esc(o.courierCn)}</span>`
+                              : `<span class="sp-badge amber">⏳ Unbooked</span>`
+                          }
+                        </td>
+                        <td>
+                          ${
+                            o.courierCn
+                              ? `<div style="display:flex;gap:6px;flex-wrap:wrap;">
+                                  <button type="button" class="s-btn-outline" style="padding:4px 9px;font-size:0.72rem;" data-manifest-print="${esc(
+                                    o.orderId
+                                  )}">🖨️ Label</button>
+                                  <a href="${esc(
+                                    buildCustomerTrackingWaUrl(o, sInfo)
+                                  )}" target="_blank" rel="noopener noreferrer" class="s-btn-wa" style="padding:4px 9px;font-size:0.72rem;">💬 WhatsApp CN</a>
+                                </div>`
+                              : `<button type="button" class="s-btn-gold" style="padding:5px 11px;font-size:0.74rem;" data-queue-book="${esc(
+                                  o.orderId
+                                )}">📦 1-Click Book (${esc(defaultCourier?.name || "Courier")})</button>`
+                          }
+                        </td>
+                      </tr>
+                    `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>`
+      }
+    </div>
+  `;
+
+  // Preset selector chips
+  root.querySelectorAll("[data-courier-preset]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      editingCourierId = "";
+      selectedCourierPresetId = btn.getAttribute("data-courier-preset") || "postex";
+      renderCouriersTab(root);
+    });
+  });
+
+  // Toggle API fields visibility based on mode
+  document.getElementById("cf-mode")?.addEventListener("change", (e) => {
+    const wrap = document.getElementById("cf-api-fields-wrap");
+    if (wrap) wrap.style.display = e.target.value === "cod-slip" ? "none" : "";
+  });
+
+  // Password eye toggles inside Courier Connect
+  root.querySelectorAll("[data-pw-toggle]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const inp = document.getElementById(btn.getAttribute("data-pw-toggle"));
+      if (inp) inp.type = inp.type === "password" ? "text" : "password";
+    });
+  });
+
+  document.getElementById("cf-cancel-edit-btn")?.addEventListener("click", () => {
+    editingCourierId = "";
+    renderCouriersTab(root);
+  });
+
+  // Save / Update Courier in AES-256-GCM Vault
+  document.getElementById("courier-config-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("cf-name")?.value.trim();
+    if (!name) return;
+    const mode = document.getElementById("cf-mode")?.value || "live-api";
+    const apiEndpoint = document.getElementById("cf-endpoint")?.value.trim() || "";
+    const apiKey = document.getElementById("cf-apikey")?.value.trim() || "";
+    const apiSecret = document.getElementById("cf-apisecret")?.value.trim() || "";
+    const accountCode = document.getElementById("cf-account")?.value.trim() || "";
+    const authType = document.getElementById("cf-authtype")?.value || "header-bearer";
+    const originCity = document.getElementById("cf-origin")?.value.trim() || "Karachi";
+    const defaultWeightKg = Math.max(
+      0.1,
+      Number(document.getElementById("cf-weight")?.value || 0.5)
+    );
+    const trackingUrlTemplate = document.getElementById("cf-trackurl")?.value.trim() || "";
+    const customJsonTemplate =
+      document.getElementById("cf-json-tpl")?.value || DEFAULT_CUSTOM_JSON_TEMPLATE;
+
+    const currentList = getSavedCouriers(sInfo);
+    const newEntry = {
+      id: editingCourier ? editingCourier.id : `cour-${Date.now()}`,
+      presetId: activePreset.presetId,
+      name,
+      logoEmoji: activePreset.logoEmoji || "🚚",
+      mode,
+      isDefault: editingCourier ? Boolean(editingCourier.isDefault) : true,
+      enabled: true,
+      apiEndpoint,
+      httpMethod: "POST",
+      authType,
+      authHeaderName: activePreset.authHeaderName || "Authorization",
+      apiKey,
+      apiSecret,
+      accountCode,
+      originCity,
+      shipperName: sInfo.name || "Azeem Fashion",
+      shipperPhone: sInfo.phoneLocal || "0331-2206617",
+      shipperAddress:
+        sInfo.addressLine || "Basera Shopping Mall, Block 17 Main Gulistan-e-Johar, Karachi",
+      defaultWeightKg,
+      trackingUrlTemplate,
+      customJsonTemplate,
+      updatedAt: Date.now(),
+    };
+
+    let updatedList;
+    if (editingCourier) {
+      updatedList = currentList.map((c) => (c.id === editingCourier.id ? newEntry : c));
+    } else {
+      updatedList = currentList.map((c) => ({ ...c, isDefault: false }));
+      updatedList.unshift(newEntry);
+    }
+
+    await saveCouriersList(updatedList);
+    editingCourierId = "";
+    updateShellBadges();
+    showToast(`✅ ${name} encrypted & saved in Courier Connect!`);
+    renderCouriersTab(root);
+  });
+
+  // Saved Courier Actions: Set Default / Edit / Delete
+  root.querySelectorAll("[data-courier-setdefault]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const cid = btn.getAttribute("data-courier-setdefault");
+      const next = getSavedCouriers(sInfo).map((c) => ({ ...c, isDefault: c.id === cid }));
+      await saveCouriersList(next);
+      showToast("⭐ Default Courier updated!");
+      renderCouriersTab(root);
+    });
+  });
+
+  root.querySelectorAll("[data-courier-edit]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      editingCourierId = btn.getAttribute("data-courier-edit") || "";
+      renderCouriersTab(root);
+    });
+  });
+
+  root.querySelectorAll("[data-courier-del]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const cid = btn.getAttribute("data-courier-del");
+      if (!confirm("Remove this courier profile?")) return;
+      const next = getSavedCouriers(sInfo).filter((c) => c.id !== cid);
+      await saveCouriersList(next);
+      editingCourierId = "";
+      updateShellBadges();
+      showToast("Removed courier profile");
+      renderCouriersTab(root);
+    });
+  });
+
+  // Box 2: Instant 1-Click Parcel Booker (WhatsApp / Walk-in)
+  document.getElementById("quick-parcel-book-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const name = document.getElementById("qb-name")?.value.trim();
+    const phone = document.getElementById("qb-phone")?.value.trim();
+    const city = document.getElementById("qb-city")?.value.trim() || "Karachi";
+    const cod = Math.max(0, Math.round(Number(document.getElementById("qb-cod")?.value || 0)));
+    const address = document.getElementById("qb-address")?.value.trim();
+    const itemDesc =
+      document.getElementById("qb-item")?.value.trim() || "1x Azeem Fashion Stitched Suit";
+    const weightKg = Math.max(0.1, Number(document.getElementById("qb-weight")?.value || 0.5));
+    const courierId = document.getElementById("qb-courier")?.value;
+    const courier = couriers.find((c) => c.id === courierId) || defaultCourier;
+
+    const btn = document.getElementById("qb-submit-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = "⏳ Booking Parcel...";
+    }
+
+    try {
+      const created = await createOrder({
+        customer: { name, phone, city, address, notes: "Booked via 1-Click Courier Connect" },
+        items: [
+          {
+            id: "AF-PARCEL",
+            title: itemDesc,
+            size: "Standard",
+            qty: 1,
+            price: cod,
+            image: "./images/farshi-black-gold.jpg",
+          },
+        ],
+        subtotal: cod,
+        deliveryFee: 0,
+        total: cod,
+        paymentMethod: "Cash on Delivery (COD)",
+      });
+      const orderObj = created?.order || {
+        orderId: `AF-${Date.now().toString().slice(-6)}`,
+        customer: { name, phone, city, address },
+        items: [{ id: "AF-PARCEL", title: itemDesc, size: "Standard", qty: 1, price: cod }],
+        subtotal: cod,
+        deliveryFee: 0,
+        total: cod,
+      };
+
+      const booked = await bookParcelOneClick({ courier, order: orderObj, weightKg });
+      await updateOrderRecord(orderObj.orderId, {
+        status: "Dispatched",
+        trackingNote: `${booked.courierName}: ${booked.cnNumber}`,
+        courierId: booked.courierId,
+        courierName: booked.courierName,
+        courierCn: booked.cnNumber,
+        courierTrackingUrl: booked.trackingUrl || "",
+        parcelWeightKg: booked.weightKg,
+      });
+
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      lastQuickBookedOrder = {
+        ...orderObj,
+        courierId: booked.courierId,
+        courierName: booked.courierName,
+        courierCn: booked.cnNumber,
+        courierTrackingUrl: booked.trackingUrl || "",
+        parcelWeightKg: booked.weightKg,
+        warning: booked.warning || "",
+      };
+      showToast(`✅ Parcel Booked! CN: ${booked.cnNumber}`);
+      updateShellBadges();
+      renderCouriersTab(root);
+    } catch (err) {
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = "🚀 1-Click Book Parcel & Generate CN";
+      }
+      alert("Parcel Booking Error: " + (err.message || err));
+    }
+  });
+
+  document.getElementById("qb-print-last-btn")?.addEventListener("click", () => {
+    if (lastQuickBookedOrder) {
+      const cour = couriers.find((c) => c.id === lastQuickBookedOrder.courierId);
+      openPrintableCodLabel(lastQuickBookedOrder, sInfo, cour);
+    }
+  });
+
+  // Box 3: Single Order 1-Click Book from Queue
+  root.querySelectorAll("[data-queue-book]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const oid = btn.getAttribute("data-queue-book");
+      const order = allOrders.find((o) => o.orderId === oid);
+      if (!order) return;
+      btn.disabled = true;
+      btn.textContent = "⏳ Booking...";
+      try {
+        const res = await bookParcelOneClick({
+          courier: defaultCourier,
+          order,
+          weightKg: defaultCourier?.defaultWeightKg || 0.5,
+        });
+        await updateOrderRecord(order.orderId, {
+          status: "Dispatched",
+          trackingNote: `${res.courierName}: ${res.cnNumber}`,
+          courierId: res.courierId,
+          courierName: res.courierName,
+          courierCn: res.cnNumber,
+          courierTrackingUrl: res.trackingUrl || "",
+          parcelWeightKg: res.weightKg,
+        });
+        storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+        showToast(`✅ Booked #${order.orderId} → CN: ${res.cnNumber}`);
+        updateShellBadges();
+        renderCouriersTab(root);
+      } catch (err) {
+        btn.disabled = false;
+        btn.textContent = "📦 1-Click Book";
+        alert("Booking Error: " + (err.message || err));
+      }
+    });
+  });
+
+  // Bulk 1-Click Book ALL Pending Orders
+  document.getElementById("bulk-book-all-btn")?.addEventListener("click", async () => {
+    if (!unbookedOrders.length) return;
+    const btn = document.getElementById("bulk-book-all-btn");
+    if (btn) {
+      btn.disabled = true;
+      btn.textContent = `⏳ Booking ${unbookedOrders.length} Parcels...`;
+    }
+    let okCount = 0;
+    for (const order of unbookedOrders) {
+      try {
+        const res = await bookParcelOneClick({
+          courier: defaultCourier,
+          order,
+          weightKg: defaultCourier?.defaultWeightKg || 0.5,
+        });
+        await updateOrderRecord(order.orderId, {
+          status: "Dispatched",
+          trackingNote: `${res.courierName}: ${res.cnNumber}`,
+          courierId: res.courierId,
+          courierName: res.courierName,
+          courierCn: res.cnNumber,
+          courierTrackingUrl: res.trackingUrl || "",
+          parcelWeightKg: res.weightKg,
+        });
+        okCount++;
+      } catch (_) {}
+    }
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`✅ Bulk Booked ${okCount} parcel(s) with ${defaultCourier?.name}!`);
+    updateShellBadges();
+    renderCouriersTab(root);
+  });
+
+  // Print 4x6 label from Manifest
+  root.querySelectorAll("[data-manifest-print]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const oid = btn.getAttribute("data-manifest-print");
+      const order = allOrders.find((o) => o.orderId === oid);
+      if (order) {
+        const cour = couriers.find((c) => c.id === order.courierId);
+        openPrintableCodLabel(order, sInfo, cour);
+      }
+    });
+  });
+
+  // Export Universal Courier Portal Bulk Upload CSV
+  document.getElementById("export-courier-csv-btn")?.addEventListener("click", () => {
+    const rowsSource = allOrders.length ? allOrders : shipmentsHistory;
+    downloadCsv(
+      `azeem-fashion-courier-sheet-${new Date().toISOString().slice(0, 10)}.csv`,
+      [
+        "OrderRef",
+        "ConsigneeName",
+        "ConsigneePhone",
+        "DestinationCity",
+        "DeliveryAddress",
+        "COD_Amount_PKR",
+        "Weight_KG",
+        "Pieces",
+        "ProductDetails",
+        "Courier",
+        "Tracking_CN",
+      ],
+      rowsSource.map((o) => [
+        o.orderId || "",
+        o.customer?.name || o.customerName || "",
+        o.customer?.phone || o.phone || "",
+        o.customer?.city || o.city || "Karachi",
+        o.customer?.address || o.address || "",
+        Math.round(Number(o.total ?? o.codAmount ?? 0)),
+        o.parcelWeightKg || o.weightKg || 0.5,
+        (o.items || []).reduce((s, x) => s + Number(x.qty || 1), 0) || o.pieces || 1,
+        o.itemsSummary ||
+          (o.items || []).map((i) => `${i.qty || 1}x ${i.title} (${i.size || "Std"})`).join(" | "),
+        o.courierName || defaultCourier?.name || "",
+        o.courierCn || o.cnNumber || "",
+      ])
+    );
   });
 }
 

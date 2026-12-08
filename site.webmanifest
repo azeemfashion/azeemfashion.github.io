@@ -1,0 +1,32 @@
+{
+  "name": "Azeem Fashion",
+  "short_name": "Azeem Fashion",
+  "description": "Azeem Fashion — The Smart Choice. Luxury Women's Fashion Boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi.",
+  "start_url": "https://azeemfashion.github.io/",
+  "scope": "https://azeemfashion.github.io/",
+  "display": "browser",
+  "background_color": "#070709",
+  "theme_color": "#070709",
+  "icons": [
+    {
+      "src": "https://azeemfashion.github.io/favicon-48x48.png?v=2",
+      "sizes": "48x48",
+      "type": "image/png"
+    },
+    {
+      "src": "https://azeemfashion.github.io/favicon-96x96.png?v=2",
+      "sizes": "96x96",
+      "type": "image/png"
+    },
+    {
+      "src": "https://azeemfashion.github.io/favicon-192x192.png?v=2",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "https://azeemfashion.github.io/images/brand-logo-512.png?v=2",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

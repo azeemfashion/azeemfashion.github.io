@@ -9,7 +9,7 @@
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="application-name" content="Azeem Fashion" />
@@ -25,7 +25,7 @@
       href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/seller.css?v=28" />
+    <link rel="stylesheet" href="./css/seller.css?v=29" />
   </head>
   <body class="seller-locked">
     <!-- MANDATORY SELLER DASHBOARD PASSWORD LOCK OVERLAY (ASKS ON EVERY LINK OPEN) -->
@@ -269,6 +269,14 @@
             <span class="s-pill-count alert" id="nav-order-count">0</span>
           </button>
 
+          <button type="button" class="s-nav-btn" data-tab="couriers">
+            <span class="s-nav-btn-left">
+              <span class="s-nav-ico">🚚</span>
+              <span>Courier Connect</span>
+            </span>
+            <span class="s-pill-count" id="nav-courier-count">1</span>
+          </button>
+
           <div class="s-nav-group">
             <button type="button" class="s-nav-btn" data-tab="products">
               <span class="s-nav-btn-left">
@@ -464,6 +472,6 @@
     <!-- TOAST -->
     <div class="s-toast" id="s-toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/seller.js?v=28"></script>
+    <script type="module" src="./js/seller.js?v=29"></script>
   </body>
 </html>

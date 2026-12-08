@@ -533,11 +533,12 @@ for (const col of COLLECTIONS) {
     <meta name="twitter:image" content="${escHtml(coverUrl)}" />
     <meta name="application-name" content="Azeem Fashion" />
     <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
-    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
-    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
+    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png?v=2" />
+    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -736,11 +737,12 @@ for (const prod of PRODUCTS) {
     <meta name="twitter:image" content="${escHtml(ogThumbUrl)}" />
     <meta name="application-name" content="Azeem Fashion" />
     <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
-    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
-    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
+    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png?v=2" />
+    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png?v=2" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -817,23 +819,23 @@ for (const col of COLLECTIONS) {
   featuredProducts.push(...colItems.slice(0, 2));
 }
 
+const websiteNameSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_ORIGIN}/#website`,
+  name: "Azeem Fashion",
+  alternateName: [
+    "Azeem Fashions",
+    "Azeem Fashion Karachi",
+  ],
+  url: `${SITE_ORIGIN}/`,
+};
+
 const homeGraph = {
   "@context": "https://schema.org",
   "@graph": [
     {
-      "@type": "WebSite",
-      "@id": `${SITE_ORIGIN}/#website`,
-      url: `${SITE_ORIGIN}/`,
-      name: "Azeem Fashion",
-      alternateName: [
-        "Azeem Fashion Karachi",
-        "Azeem Fashions",
-      ],
-      inLanguage: "en-PK",
-      publisher: { "@id": `${SITE_ORIGIN}/#store` },
-    },
-    {
-      "@type": ["ClothingStore", "LocalBusiness", "BoutiqueStore"],
+      "@type": ["ClothingStore", "OnlineStore", "Organization"],
       "@id": `${SITE_ORIGIN}/#store`,
       name: "Azeem Fashion",
       alternateName: [
@@ -851,18 +853,23 @@ const homeGraph = {
       currenciesAccepted: "PKR",
       paymentAccepted: "Cash, Cash on Delivery (COD), Bank Transfer, Easypaisa, JazzCash",
       image: [
-        `${SITE_ORIGIN}/images/hero-banner-1.jpg`,
-        `${SITE_ORIGIN}/images/premium-boutique-racks.jpg`,
-        `${SITE_ORIGIN}/images/premium-boutique-display.jpg`,
+        `${SITE_ORIGIN}/images/hero-banner-1.jpg?v=2`,
+        `${SITE_ORIGIN}/images/premium-boutique-racks.jpg?v=2`,
+        `${SITE_ORIGIN}/images/premium-boutique-display.jpg?v=2`,
       ],
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_ORIGIN}/images/brand-logo-512.png`,
+        url: `${SITE_ORIGIN}/images/brand-logo-512.png?v=2`,
         width: 512,
         height: 512,
       },
       hasMap: STORE_INFO.googleMapsShortUrl,
-      sameAs: [STORE_INFO.googleMapsShortUrl, STORE_INFO.googleMapsDirectUrl, `https://wa.me/${STORE_INFO.whatsappNumber}`],
+      sameAs: [
+        STORE_INFO.googleMapsShortUrl,
+        STORE_INFO.googleMapsDirectUrl,
+        "https://github.com/azeemfashion/azeemfashion.github.io",
+        `https://wa.me/${STORE_INFO.whatsappNumber}`,
+      ],
       address: {
         "@type": "PostalAddress",
         streetAddress: "Basera Shopping Mall, Chowrangi Street, Block 17 Main Gulistan-e-Johar",
@@ -1042,6 +1049,15 @@ const newIndexHead = `<head>
       name="description"
       content="Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections."
     />
+    <script type="application/ld+json" id="af-website-name-schema">
+${JSON.stringify(websiteNameSchema, null, 2)}
+    </script>
+    <meta itemprop="name" content="Azeem Fashion" />
+    <meta
+      itemprop="description"
+      content="Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections."
+    />
+    <meta itemprop="image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
     <meta name="keywords" content="${escHtml(masterKeywords)}" />
     <meta name="author" content="Azeem Fashion" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1065,31 +1081,37 @@ const newIndexHead = `<head>
     <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();});</script>
     <meta property="og:site_name" content="Azeem Fashion" />
     <meta property="og:locale" content="en_PK" />
-    <meta property="og:title" content="Azeem Fashion — The Smart Choice | Luxury Couture Karachi" />
+    <meta property="og:title" content="Azeem Fashion" />
     <meta
       property="og:description"
       content="Explore 13 signature collections & 106 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, kurtis, coat sets, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
-    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
+    <meta property="og:image:secure_url" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Azeem Fashion — Luxury Women's Boutique Karachi" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Azeem Fashion — The Smart Choice | Luxury Couture Karachi" />
+    <meta name="twitter:title" content="Azeem Fashion" />
     <meta
       name="twitter:description"
       content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched collections with Cash on Delivery across Pakistan."
     />
-    <meta name="twitter:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg" />
+    <meta name="twitter:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
 
     <!-- Bespoke 24K Gold Royal Crown Crest Favicon (No Letters) -->
     <meta name="application-name" content="Azeem Fashion" />
     <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
-    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
-    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
-    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
-    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico" />
-    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png" />
+    <link rel="icon" href="https://azeemfashion.github.io/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png?v=2" />
+    <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png?v=2" />
+    <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png?v=2" />
+    <link rel="shortcut icon" href="https://azeemfashion.github.io/favicon.ico?v=2" />
+    <link rel="apple-touch-icon" sizes="180x180" href="https://azeemfashion.github.io/apple-touch-icon.png?v=2" />
+    <link rel="manifest" href="https://azeemfashion.github.io/site.webmanifest?v=2" />
 
     <link
       rel="preload"
