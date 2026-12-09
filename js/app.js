@@ -11,7 +11,7 @@ import {
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=28";
+} from "./store-service.js?v=32";
 import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=28";
 
 let isPageLoadedReady = document.readyState === "complete";

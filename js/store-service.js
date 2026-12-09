@@ -754,9 +754,9 @@ export function buildProductDeepLink(
     PRODUCTS.find((p) => p.id.toLowerCase() === rawId.toLowerCase());
 
   if (staticProd) {
-    // Undecorated short /d/<slug>/ endpoint (<1.8KB HTML + 1200x630 wide full-dress OG image)
-    // Guarantees WhatsApp FULL-WIDTH Large Dress Preview Banner & opens exact product on tap!
-    return `${base}/d/${toShortShareSlug(staticProd)}/`;
+    // Undecorated short /s/<slug>/ endpoint (<1.8KB HTML + 1200x1200 full-bleed square OG image)
+    // Guarantees WhatsApp FULL-SIZE 1:1 Square Dress Preview Card & opens exact product on tap!
+    return `${base}/s/${toShortShareSlug(staticProd)}/`;
   }
 
   const params = new URLSearchParams();

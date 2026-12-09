@@ -138,10 +138,23 @@ function buildShippingAndReturnSchema(storeInfo) {
   };
 }
 
+function toShortShareSlugRuntime(prod) {
+  const words = String(prod?.title || "dress")
+    .toLowerCase()
+    .replace(/&/g, " ")
+    .replace(/[^a-z0-9]+/g, " ")
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .join("-");
+  return `${String(prod?.id || "item").toLowerCase()}${words ? `-${words}` : ""}`;
+}
+
 export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   if (!activeCol || typeof document === "undefined") return;
   const cleanName = String(activeCol.name || "").replace(/\s*\(All Colors\)/i, "");
   const canonical = getCollectionCanonicalUrl(activeCol.id);
+  const ogSquareUrl = `${SITE_ORIGIN}/images/og/col-${encodeURIComponent(activeCol.id)}.jpg?v=3`;
   const coverUrl = toAbsoluteImageUrl(activeCol.cover || items[0]?.image);
   const prices = items.map((p) => Number(p.price || 0)).filter((n) => n > 0);
   const minPrice = prices.length ? Math.min(...prices) : 1250;
@@ -174,13 +187,17 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   upsertMeta("property", "og:title", `${cleanName} Collection (${items.length} Designs) — Azeem Fashion Karachi`);
   upsertMeta("property", "og:description", desc);
   upsertMeta("property", "og:url", canonical);
-  upsertMeta("property", "og:image", coverUrl);
+  upsertMeta("property", "og:image", ogSquareUrl);
+  upsertMeta("property", "og:image:secure_url", ogSquareUrl);
+  upsertMeta("property", "og:image:type", "image/jpeg");
+  upsertMeta("property", "og:image:width", "1200");
+  upsertMeta("property", "og:image:height", "1200");
   upsertMeta("property", "og:image:alt", `${cleanName} — Azeem Fashion Luxury Couture Karachi`);
 
   upsertMeta("name", "twitter:card", "summary_large_image");
   upsertMeta("name", "twitter:title", `${cleanName} (${items.length} Designs) — Azeem Fashion`);
   upsertMeta("name", "twitter:description", desc);
-  upsertMeta("name", "twitter:image", coverUrl);
+  upsertMeta("name", "twitter:image", ogSquareUrl);
 
   const merchantExtras = buildShippingAndReturnSchema(storeInfo);
 
@@ -305,13 +322,21 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
   upsertMeta("name", "keywords", keywords);
   upsertMeta("name", "robots", "index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1");
 
+  const ogProdSquareUrl = prod.id
+    ? `${SITE_ORIGIN}/images/og/${toShortShareSlugRuntime(prod)}.jpg?v=3`
+    : imgUrl;
+
   upsertMeta("property", "og:type", "product");
   upsertMeta("property", "og:site_name", "Azeem Fashion");
   upsertMeta("property", "og:locale", "en_PK");
   upsertMeta("property", "og:title", `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`);
   upsertMeta("property", "og:description", desc);
   upsertMeta("property", "og:url", canonical);
-  upsertMeta("property", "og:image", imgUrl);
+  upsertMeta("property", "og:image", ogProdSquareUrl);
+  upsertMeta("property", "og:image:secure_url", ogProdSquareUrl);
+  upsertMeta("property", "og:image:type", "image/jpeg");
+  upsertMeta("property", "og:image:width", "1200");
+  upsertMeta("property", "og:image:height", "1200");
   upsertMeta("property", "og:image:alt", `${prod.title} — ${colName} at Azeem Fashion Karachi`);
   upsertMeta("property", "product:price:amount", String(priceNum));
   upsertMeta("property", "product:price:currency", "PKR");
@@ -320,7 +345,7 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
   upsertMeta("name", "twitter:card", "summary_large_image");
   upsertMeta("name", "twitter:title", `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`);
   upsertMeta("name", "twitter:description", desc);
-  upsertMeta("name", "twitter:image", imgUrl);
+  upsertMeta("name", "twitter:image", ogProdSquareUrl);
 
   const merchantExtras = buildShippingAndReturnSchema(storeInfo);
 

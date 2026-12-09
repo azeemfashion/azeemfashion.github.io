@@ -490,8 +490,10 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=28"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=32"></script>`
   );
+
+  const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -525,12 +527,16 @@ for (const col of COLLECTIONS) {
     <meta property="og:title" content="${escHtml(pageTitle)}" />
     <meta property="og:description" content="${escHtml(pageDesc)}" />
     <meta property="og:url" content="${escHtml(canonical)}" />
-    <meta property="og:image" content="${escHtml(coverUrl)}" />
+    <meta property="og:image" content="${escHtml(ogColSquareUrl)}" />
+    <meta property="og:image:secure_url" content="${escHtml(ogColSquareUrl)}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="${escHtml(`${cName} — Azeem Fashion Karachi`)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escHtml(pageDesc)}" />
-    <meta name="twitter:image" content="${escHtml(coverUrl)}" />
+    <meta name="twitter:image" content="${escHtml(ogColSquareUrl)}" />
     <meta name="application-name" content="Azeem Fashion" />
     <meta name="apple-mobile-web-app-title" content="Azeem Fashion" />
     <link rel="icon" href="https://azeemfashion.github.io/favicon.ico?v=2" sizes="48x48" />
@@ -684,11 +690,12 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=28"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=32"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
-  const ogThumbUrl = `${SITE_ORIGIN}/images/og/${shortShareSlug}.jpg`;
+  const ogThumbUrl = `${SITE_ORIGIN}/images/og/${shortShareSlug}.jpg?v=3`;
+  const shortShareUrlS = `${SITE_ORIGIN}/s/${shortShareSlug}/`;
   const shortShareUrlD = `${SITE_ORIGIN}/d/${shortShareSlug}/`;
   const shortShareUrlP = `${SITE_ORIGIN}/p/${shortShareSlug}/`;
   const shortOgTitle = `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")}`;
@@ -709,7 +716,7 @@ for (const prod of PRODUCTS) {
     <meta property="og:image:secure_url" content="${escHtml(ogThumbUrl)}" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="${escHtml(`${prod.title} — Azeem Fashion`)}" />
     <base href="../../" />
     <meta name="description" content="${escHtml(pageDesc)}" />
@@ -785,7 +792,7 @@ ${safeJsonLd(schemaObj)}
 <meta property="og:image:secure_url" content="${escHtml(ogThumbUrl)}" />
 <meta property="og:image:type" content="image/jpeg" />
 <meta property="og:image:width" content="1200" />
-<meta property="og:image:height" content="630" />
+<meta property="og:image:height" content="1200" />
 <meta property="og:image:alt" content="${escHtml(`${prod.title} — Azeem Fashion`)}" />
 <meta name="twitter:card" content="summary_large_image" />
 <meta name="twitter:title" content="${escHtml(shortOgTitle)}" />
@@ -797,6 +804,10 @@ ${safeJsonLd(schemaObj)}
 <body style="background:#070709;color:#d4af37;font-family:sans-serif;display:flex;align-items:center;justify-content:center;min-height:100vh;margin:0"><a href="${escHtml(canonical)}" style="color:#d4af37;text-decoration:none">Opening ${escHtml(prod.title)}…</a></body>
 </html>
 `;
+
+  const sDir = path.join(ROOT, "s", shortShareSlug);
+  fs.mkdirSync(sDir, { recursive: true });
+  fs.writeFileSync(path.join(sDir, "index.html"), makeWaCardHtml(shortShareUrlS), "utf8");
 
   const dDir = path.join(ROOT, "d", shortShareSlug);
   fs.mkdirSync(dDir, { recursive: true });
@@ -1088,11 +1099,11 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
-    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
-    <meta property="og:image:secure_url" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
+    <meta property="og:image:secure_url" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
+    <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="Azeem Fashion — Luxury Women's Boutique Karachi" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Azeem Fashion" />
@@ -1100,7 +1111,7 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       name="twitter:description"
       content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched collections with Cash on Delivery across Pakistan."
     />
-    <meta name="twitter:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
+    <meta name="twitter:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
 
     <!-- Bespoke 24K Gold Royal Crown Crest Favicon (No Letters) -->
     <meta name="application-name" content="Azeem Fashion" />
@@ -1121,9 +1132,9 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=28" />
+    <link rel="modulepreload" href="./js/app.js?v=32" />
     <link rel="modulepreload" href="./js/catalog.js" />
-    <link rel="modulepreload" href="./js/store-service.js?v=28" />
+    <link rel="modulepreload" href="./js/store-service.js?v=32" />
     <link rel="modulepreload" href="./js/perf-media.js?v=28" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1210,7 +1221,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=28"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=32"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
