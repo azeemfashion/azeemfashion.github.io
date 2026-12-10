@@ -1014,6 +1014,38 @@ const homeGraph = {
             text: "All Azeem Fashion ready-to-wear suits, Farshi shalwar dresses, kaftans, maxis, coat sets, kurtis, tops, jeans, and trousers are available in stitched sizes Small (S), Medium (M), Large (L), and Extra Large (XL).",
           },
         },
+        {
+          "@type": "Question",
+          name: "What is the price of stitched Lawn 2 Pcs, 3 Pcs Suits, and Farshi Shalwar Suits at Azeem Fashion?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "At Azeem Fashion Karachi, stitched Trousers start from Rs. 1,250, Ladies Kurtis & Tops from Rs. 1,950, Lawn 2 Pcs & Coat Sets from Rs. 2,950, Jorgat Long Maxis & Kaftans from Rs. 3,950, and luxury embroidered 3 Pcs & Farshi Shalwar Suits up to Rs. 8,950.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "How can I order Azeem Fashion dresses online on WhatsApp?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Open any dress on https://azeemfashion.github.io/, select your size (S, M, L, XL) and color, and tap Order on WhatsApp (+92 331 2206617) or Cash on Delivery Checkout for instant confirmation.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Which boutique in Basera Shopping Mall Gulistan-e-Johar has stitched Farshi Shalwar suits and Kaftans?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Azeem Fashion at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi stocks ready-to-wear Farshi Shalwar Vala Suits, Embroidered & Printed Kaftans, Jorgat Long Maxis, Lawn 2 Pcs & 3 Pcs Suits.",
+          },
+        },
+        {
+          "@type": "Question",
+          name: "Can I exchange a dress size at Azeem Fashion?",
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: "Yes, Azeem Fashion offers a 7-day easy size exchange policy on unused stitched outfits with original tags across Karachi and Pakistan.",
+          },
+        },
       ],
     },
   ],
