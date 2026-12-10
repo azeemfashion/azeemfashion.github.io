@@ -11,9 +11,10 @@ const LOCKOUT_STORAGE_KEY = "af_sec_guard_v1";
 const AUDIT_LOG_KEY = "af_sec_audit_v1";
 const IDLE_PREF_KEY = "af_sec_idle_mins";
 
-export const PBKDF2_ITERATIONS = 210000;
+export const PBKDF2_ITERATIONS = 600000;
+const LEGACY_DEFAULT_ITERATIONS = 210000;
 
-// Salted PBKDF2-HMAC-SHA256 (210,000 iterations) default verifier
+// Salted PBKDF2-HMAC-SHA256 initial verifier (auto-upgrades to 600,000 rounds on unlock)
 const DEFAULT_SALT_HEX = "a94f71c83e12d05b98e47a11c3609f2d";
 const DEFAULT_HASH_HEX = "f75b4e4e6db7e230835c553f9934bfdfdeb4a08af33651f844f6e30a598a7fa9";
 
@@ -451,7 +452,7 @@ export function getEffectiveVaultRecord(cloudSecurityMeta = null) {
   return {
     v: 2,
     alg: "PBKDF2-SHA256",
-    iter: PBKDF2_ITERATIONS,
+    iter: LEGACY_DEFAULT_ITERATIONS,
     pwSalt: DEFAULT_SALT_HEX,
     pwHash: DEFAULT_HASH_HEX,
     isDefaultPassword: true,
@@ -611,10 +612,22 @@ export async function verifyAndUnlockVault({
   const enteredPin = String(twoFactorPin || "").trim();
   if (!enteredPw) {
     await minDelay();
-    return { ok: false, error: "Please enter your Seller Dashboard password." };
+    return { ok: false, error: "Incorrect email or password." };
   }
 
   const rec = getEffectiveVaultRecord(cloudSecurityMeta);
+  const requireTwoFactor = Boolean(rec.twoFactorEnabled && rec.pinSalt && rec.pinHash);
+
+  // Ask for 2FA PIN BEFORE revealing whether primary password matched (prevents stage enumeration!)
+  if (requireTwoFactor && !enteredPin) {
+    await minDelay();
+    return {
+      ok: false,
+      needsTwoFactor: true,
+      error: "Enter your 2-Step Security PIN to complete verification.",
+    };
+  }
+
   let passwordMatched = false;
 
   // 1. Check legacy SHA-256 hash if user previously changed password in v1-v22
@@ -623,11 +636,12 @@ export async function verifyAndUnlockVault({
     const targetLegacy = legacyLocalHash || legacyCloudSha256;
     if (constantTimeEqual(legacySha256Hex(enteredPw), targetLegacy)) {
       passwordMatched = true;
-      // Immediately upgrade to PBKDF2-SHA256 (210,000 rounds + random 128-bit salt)
+      // Immediately upgrade to PBKDF2-SHA256 (600,000 rounds + random 128-bit salt)
       const newSalt = randomHex(16);
       const newHash = await derivePbkdf2Hex(enteredPw, newSalt, PBKDF2_ITERATIONS);
       const upgraded = {
         ...rec,
+        iter: PBKDF2_ITERATIONS,
         pwSalt: newSalt,
         pwHash: newHash,
         isDefaultPassword: enteredPw === "1234",
@@ -636,65 +650,47 @@ export async function verifyAndUnlockVault({
       writeLocalVaultRecord(upgraded);
       localStorage.removeItem("af_admin_pw_hash");
       localStorage.removeItem("af_admin_pw_updated_at");
-      appendAuditEvent("Upgraded Legacy Hash to PBKDF2-SHA256 (210k)", "success");
+      appendAuditEvent("Upgraded Legacy Hash to PBKDF2-SHA256 (600k)", "success");
     }
   }
 
-  // 2. Verify PBKDF2-HMAC-SHA256 (210,000 iterations)
+  // 2. Verify PBKDF2-HMAC-SHA256 (supports 210k & OWASP 600k rounds)
   if (!passwordMatched) {
     const candidateHash = await derivePbkdf2Hex(
       enteredPw,
       rec.pwSalt,
-      Number(rec.iter) || PBKDF2_ITERATIONS
+      Number(rec.iter) || LEGACY_DEFAULT_ITERATIONS
     );
     passwordMatched = constantTimeEqual(candidateHash, rec.pwHash);
   }
 
-  if (!passwordMatched) {
-    const nextLock = recordFailedAttempt("Incorrect Seller Password");
+  // 3. Verify 2-Step Verification PIN in constant flow if enabled
+  let pinMatched = true;
+  if (requireTwoFactor) {
+    const candidatePinHash = await derivePbkdf2Hex(
+      enteredPin,
+      rec.pinSalt,
+      Number(rec.iter) || LEGACY_DEFAULT_ITERATIONS
+    );
+    pinMatched = constantTimeEqual(candidatePinHash, rec.pinHash);
+  }
+
+  // Generic uniform failure response — NEVER reveal whether email, password, or 2FA PIN failed!
+  if (!passwordMatched || !pinMatched) {
+    const nextLock = recordFailedAttempt("Invalid credentials");
     await minDelay();
     return {
       ok: false,
+      needsTwoFactor: requireTwoFactor,
       locked: nextLock.locked,
       remainingSec: nextLock.remainingSec,
       error: nextLock.locked
-        ? `Security Lockout Active — wait ${nextLock.remainingSec}s before trying again.`
-        : `Incorrect password (${nextLock.attemptsLeftBeforeLock} attempt${
-            nextLock.attemptsLeftBeforeLock === 1 ? "" : "s"
-          } left before lockout).`,
+        ? `Too many failed attempts. Locked for ${nextLock.remainingSec}s.`
+        : "Incorrect email or password.",
     };
   }
 
-  // 3. Verify 2-Step Verification PIN if enabled
   const freshRec = getEffectiveVaultRecord(cloudSecurityMeta);
-  if (freshRec.twoFactorEnabled && freshRec.pinSalt && freshRec.pinHash) {
-    if (!enteredPin) {
-      await minDelay();
-      return {
-        ok: false,
-        needsTwoFactor: true,
-        error: "Enter your 2-Step Security PIN to complete verification.",
-      };
-    }
-    const candidatePinHash = await derivePbkdf2Hex(
-      enteredPin,
-      freshRec.pinSalt,
-      Number(freshRec.iter) || PBKDF2_ITERATIONS
-    );
-    if (!constantTimeEqual(candidatePinHash, freshRec.pinHash)) {
-      const nextLock = recordFailedAttempt("Incorrect 2-Step Security PIN");
-      await minDelay();
-      return {
-        ok: false,
-        needsTwoFactor: true,
-        locked: nextLock.locked,
-        remainingSec: nextLock.remainingSec,
-        error: nextLock.locked
-          ? `Security Lockout Active — wait ${nextLock.remainingSec}s.`
-          : "Incorrect 2-Step Security PIN — access denied.",
-      };
-    }
-  }
 
   // Verified! Unlock RAM session & decrypt AES-256-GCM vault
   resetFailedAttempts();

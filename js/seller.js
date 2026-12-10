@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=29";
+} from "./store-service.js?v=33";
 
 import {
   PBKDF2_ITERATIONS,
@@ -46,7 +46,7 @@ import {
   getAuditLog,
   clearAuditLog,
   evaluatePasswordStrength,
-} from "./security-vault.js?v=29";
+} from "./security-vault.js?v=33";
 
 import {
   COURIER_PRESETS,
@@ -58,7 +58,7 @@ import {
   openPrintableCodLabel,
   buildCustomerTrackingWaUrl,
   getShipmentsHistory,
-} from "./courier-service.js?v=29";
+} from "./courier-service.js?v=33";
 
 const ui = {
   activeTab: "dashboard",
@@ -7259,10 +7259,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
       if (errEl) {
         errEl.style.display = "block";
-        errEl.textContent = result.error || "Incorrect credentials.";
+        errEl.textContent = result.error || "Incorrect email or password.";
       }
       if (result.locked) updateLockoutBannerUI();
-      showToast(result.error || "Access denied.");
+      showToast(result.error || "Incorrect email or password.");
       return;
     }
 

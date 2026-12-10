@@ -31,15 +31,34 @@ fs.mkdirSync(DATA_DIR, { recursive: true });
 fs.mkdirSync(UPLOADS_DIR, { recursive: true });
 
 // ============================================================================
-// CRYPTOGRAPHIC AUTH & BRUTE-FORCE RATE LIMITER
+// CRYPTOGRAPHIC AUTH (MEMORY-HARD SCRYPT / PBKDF2-600K + OIDC JWT) & RATE LIMITER
 // ============================================================================
-const PBKDF2_ITERATIONS = 210000;
+const PBKDF2_ITERATIONS = 600000;
+const SCRYPT_PARAMS = { N: 16384, r: 8, p: 1, maxmem: 32 * 1024 * 1024 };
 const DEFAULT_SALT_HEX = "a94f71c83e12d05b98e47a11c3609f2d";
 const DEFAULT_HASH_HEX = "f75b4e4e6db7e230835c553f9934bfdfdeb4a08af33651f844f6e30a598a7fa9";
 
 const adminSessions = new Map(); // token -> { createdAt, lastSeenAt, ip }
 const loginAttemptsByIp = new Map(); // ip -> { fails, lockedUntil }
 const orderRateByIp = new Map(); // ip -> number[]
+const apiBurstByIp = new Map(); // ip -> number[]
+const courierRateByIp = new Map(); // ip -> number[]
+
+// Optional Clerk / Firebase Auth / Auth0 OIDC RS256 JWT Verification (env-configured)
+const OIDC_ISSUER = String(process.env.AUTH_ISSUER || "").trim().replace(/\/+$/, "");
+const OIDC_AUDIENCE = String(process.env.AUTH_AUDIENCE || "").trim();
+const OIDC_JWKS_URL = String(
+  process.env.AUTH_JWKS_URL ||
+    (OIDC_ISSUER ? `${OIDC_ISSUER}/.well-known/jwks.json` : "")
+).trim();
+const oidcJwkCache = { fetchedAt: 0, keysByKid: new Map() };
+
+const ALLOWED_PAYMENT_METHODS = new Set([
+  "Cash on Delivery (COD)",
+  "WhatsApp Direct Order",
+  "Bank Transfer / JazzCash / EasyPaisa",
+  "Store Pickup (Basera Mall)",
+]);
 
 const SESSION_IDLE_MS = 30 * 60 * 1000; // 30 min idle
 const SESSION_MAX_MS = 8 * 60 * 60 * 1000; // 8 hours max
@@ -89,6 +108,121 @@ function derivePbkdf2HexNode(secret, saltHex, iterations = PBKDF2_ITERATIONS) {
     .toString("hex");
 }
 
+// Memory-hard scrypt KDF (RFC 7914 — GPU/ASIC-resistant class alongside Argon2id & Bcrypt)
+function hashSecretScrypt(secret, saltHex = crypto.randomBytes(16).toString("hex")) {
+  const key = crypto.scryptSync(
+    String(secret || ""),
+    Buffer.from(saltHex, "hex"),
+    64,
+    SCRYPT_PARAMS
+  );
+  return {
+    saltHex,
+    scryptHash: `scrypt$${SCRYPT_PARAMS.N}$${SCRYPT_PARAMS.r}$${SCRYPT_PARAMS.p}$${saltHex}$${key.toString("hex")}`,
+  };
+}
+
+function verifyServerSecret(secret, storedHash, fallbackSaltHex = "", fallbackIter = 210000) {
+  const raw = String(storedHash || "");
+  if (raw.startsWith("scrypt$")) {
+    const parts = raw.split("$");
+    if (parts.length === 6) {
+      const [, nStr, rStr, pStr, sHex, expectedHex] = parts;
+      const derived = crypto
+        .scryptSync(String(secret || ""), Buffer.from(sHex, "hex"), 64, {
+          N: Number(nStr) || 16384,
+          r: Number(rStr) || 8,
+          p: Number(pStr) || 1,
+          maxmem: 64 * 1024 * 1024,
+        })
+        .toString("hex");
+      return { ok: timingSafeHexEqual(derived, expectedHex), needsUpgrade: false };
+    }
+    return { ok: false, needsUpgrade: false };
+  }
+  const candidate = derivePbkdf2HexNode(secret, fallbackSaltHex, Number(fallbackIter) || 210000);
+  const ok = timingSafeHexEqual(candidate, raw);
+  return { ok, needsUpgrade: ok };
+}
+
+function isSafeAssetUrl(val) {
+  const s = String(val || "").trim();
+  if (!s) return true;
+  if (/^(javascript|vbscript|file):/i.test(s)) return false;
+  if (/^data:/i.test(s) && !/^data:image\/(jpeg|jpg|png|webp|gif);base64,/i.test(s)) return false;
+  return s.length <= 500;
+}
+
+function checkWindowRateLimit(map, key, limit, windowMs) {
+  const now = Date.now();
+  if (map.size > 4000) {
+    for (const [k, arr] of map.entries()) {
+      const active = arr.filter((t) => now - t < windowMs);
+      if (active.length) map.set(k, active);
+      else map.delete(k);
+    }
+  }
+  const recent = (map.get(key) || []).filter((t) => now - t < windowMs);
+  if (recent.length >= limit) {
+    const retrySec = Math.max(1, Math.ceil((windowMs - (now - recent[0])) / 1000));
+    return { allowed: false, retrySec };
+  }
+  recent.push(now);
+  map.set(key, recent);
+  return { allowed: true, retrySec: 0 };
+}
+
+async function ensureOidcJwksLoaded() {
+  if (!OIDC_JWKS_URL) return;
+  const now = Date.now();
+  if (oidcJwkCache.keysByKid.size > 0 && now - oidcJwkCache.fetchedAt < 60 * 60 * 1000) return;
+  try {
+    const res = await fetch(OIDC_JWKS_URL, { headers: { Accept: "application/json" } });
+    if (!res.ok) return;
+    const data = await res.json();
+    if (Array.isArray(data?.keys)) {
+      const next = new Map();
+      for (const jwk of data.keys) {
+        if (jwk.kid && jwk.kty === "RSA") {
+          next.set(jwk.kid, crypto.createPublicKey({ key: jwk, format: "jwk" }));
+        }
+      }
+      oidcJwkCache.keysByKid = next;
+      oidcJwkCache.fetchedAt = now;
+    }
+  } catch (_) {}
+}
+
+function verifyExternalOidcJwtSync(jwtToken) {
+  if (!OIDC_ISSUER || oidcJwkCache.keysByKid.size === 0) return false;
+  const parts = String(jwtToken || "").split(".");
+  if (parts.length !== 3) return false;
+  try {
+    const header = JSON.parse(Buffer.from(parts[0], "base64url").toString("utf8"));
+    const payload = JSON.parse(Buffer.from(parts[1], "base64url").toString("utf8"));
+    if (header.alg !== "RS256" || !header.kid) return false;
+    const pubKey = oidcJwkCache.keysByKid.get(header.kid);
+    if (!pubKey) return false;
+    const sigOk = crypto.verify(
+      "RSA-SHA256",
+      Buffer.from(`${parts[0]}.${parts[1]}`),
+      pubKey,
+      Buffer.from(parts[2], "base64url")
+    );
+    if (!sigOk) return false;
+    const nowSec = Math.floor(Date.now() / 1000);
+    if (payload.exp && Number(payload.exp) < nowSec) return false;
+    if (String(payload.iss || "").replace(/\/+$/, "") !== OIDC_ISSUER) return false;
+    if (OIDC_AUDIENCE) {
+      const audList = Array.isArray(payload.aud) ? payload.aud : [payload.aud];
+      if (!audList.includes(OIDC_AUDIENCE)) return false;
+    }
+    return true;
+  } catch (_) {
+    return false;
+  }
+}
+
 function sanitizeText(val, maxLen = 400) {
   return String(val ?? "")
     .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F<>]/g, "")
@@ -134,7 +268,11 @@ function isAdminAuthenticated(req) {
   const auth = String(req.headers.authorization || "");
   if (!auth.startsWith("Bearer ")) return false;
   const token = auth.slice(7).trim();
-  if (!token || token.length < 48) return false;
+  if (!token) return false;
+  if (token.split(".").length === 3 && verifyExternalOidcJwtSync(token)) {
+    return true;
+  }
+  if (token.length < 48) return false;
   const sess = adminSessions.get(token);
   if (!sess) return false;
   const now = Date.now();
@@ -475,8 +613,26 @@ const server = http.createServer(async (req, res) => {
     const urlObj = new URL(req.url || "/", "http://localhost");
     const pathname = decodeURIComponent(urlObj.pathname);
 
+    if (pathname.startsWith("/api/") && pathname !== "/api/events") {
+      const ip = getClientIp(req);
+      const burst = checkWindowRateLimit(apiBurstByIp, ip, 120, 60 * 1000);
+      if (!burst.allowed) {
+        res.writeHead(429, {
+          ...buildCorsHeaders(req, true),
+          "Content-Type": "application/json; charset=utf-8",
+          "Retry-After": String(burst.retrySec),
+        });
+        res.end(JSON.stringify({ error: "Too many requests. Please try again shortly." }));
+        return;
+      }
+      const authHdr = String(req.headers.authorization || "");
+      if (OIDC_JWKS_URL && authHdr.startsWith("Bearer ") && authHdr.slice(7).trim().split(".").length === 3) {
+        await ensureOidcJwksLoaded();
+      }
+    }
+
     // ========================================================================
-    // ADMIN AUTHENTICATION ENDPOINTS (PBKDF2-SHA256 210k + RATE LIMIT)
+    // ADMIN AUTHENTICATION ENDPOINTS (MEMORY-HARD SCRYPT + LOCKOUT + GENERIC ERRORS)
     // ========================================================================
     if (pathname === "/api/auth/meta" && req.method === "GET") {
       sendJson(req, res, 200, {
@@ -502,28 +658,61 @@ const server = http.createServer(async (req, res) => {
       const pw = String(body.password || "").trim();
       const pin = String(body.twoFactorPin || "").trim();
       const sec = db.adminSecurity || buildInitialDb().adminSecurity;
+      const require2Fa = Boolean(sec.twoFactorEnabled && (sec.pinScrypt || (sec.pinSalt && sec.pinHash)));
 
-      const candidateHash = derivePbkdf2HexNode(pw, sec.pwSalt, Number(sec.iter) || PBKDF2_ITERATIONS);
-      const pwOk = timingSafeHexEqual(candidateHash, sec.pwHash);
-
-      let pinOk = true;
-      if (pwOk && sec.twoFactorEnabled && sec.pinSalt && sec.pinHash) {
-        if (!pin) {
-          sendJson(req, res, 401, { needsTwoFactor: true, error: "2-Step Security PIN required." });
-          return;
-        }
-        const pinCandidate = derivePbkdf2HexNode(pin, sec.pinSalt, Number(sec.iter) || PBKDF2_ITERATIONS);
-        pinOk = timingSafeHexEqual(pinCandidate, sec.pinHash);
+      // Ask for 2FA BEFORE revealing whether primary password matched (prevents stage enumeration!)
+      if (require2Fa && !pin) {
+        sendJson(req, res, 401, { needsTwoFactor: true, error: "Enter your 2-Step Security PIN." });
+        return;
       }
 
-      if (!pwOk || !pinOk) {
+      const pwCheck = verifyServerSecret(
+        pw,
+        sec.pwScrypt || sec.pwHash,
+        sec.pwSalt,
+        Number(sec.iter) || 210000
+      );
+
+      let pinOk = true;
+      let pinNeedsUpgrade = false;
+      if (require2Fa) {
+        const pinCheck = verifyServerSecret(
+          pin,
+          sec.pinScrypt || sec.pinHash,
+          sec.pinSalt,
+          Number(sec.iter) || 210000
+        );
+        pinOk = pinCheck.ok;
+        pinNeedsUpgrade = pinCheck.needsUpgrade;
+      }
+
+      if (!pwCheck.ok || !pinOk) {
         guard.fails += 1;
         if (guard.fails >= 10) guard.lockedUntil = now + 15 * 60 * 1000;
         else if (guard.fails >= 8) guard.lockedUntil = now + 5 * 60 * 1000;
         else if (guard.fails >= 5) guard.lockedUntil = now + 60 * 1000;
         loginAttemptsByIp.set(ip, guard);
-        sendJson(req, res, 401, { error: "Invalid credentials." });
+        // Generic anti-enumeration response — never reveal which credential field failed!
+        sendJson(req, res, 401, { error: "Incorrect email or password." });
         return;
+      }
+
+      // Transparent auto-upgrade of server verifier to memory-hard scrypt on successful login
+      let upgradedDb = false;
+      if (pwCheck.needsUpgrade && pw) {
+        const up = hashSecretScrypt(pw);
+        sec.pwScrypt = up.scryptHash;
+        sec.kdf = "scrypt";
+        upgradedDb = true;
+      }
+      if (pinNeedsUpgrade && pin) {
+        const upPin = hashSecretScrypt(pin);
+        sec.pinScrypt = upPin.scryptHash;
+        upgradedDb = true;
+      }
+      if (upgradedDb) {
+        db.adminSecurity = sec;
+        persistDb();
       }
 
       loginAttemptsByIp.delete(ip);
@@ -601,49 +790,91 @@ const server = http.createServer(async (req, res) => {
       return;
     }
 
-    // Create Order (Customer Storefront COD OR Authenticated Seller Manual Order)
+    // Create Order (Strict Server-Side Validation Gate + Generic Payment/Order Error Responses)
     if (pathname === "/api/orders" && req.method === "POST") {
       const isAdmin = isAdminAuthenticated(req);
       if (!isAdmin) {
         const ip = getClientIp(req);
-        const now = Date.now();
-        const recent = (orderRateByIp.get(ip) || []).filter((t) => now - t < 10 * 60 * 1000);
-        if (recent.length >= 12) {
-          sendJson(req, res, 429, { error: "Order rate limit reached. Please try again shortly." }, false);
+        const lim = checkWindowRateLimit(orderRateByIp, ip, 12, 10 * 60 * 1000);
+        if (!lim.allowed) {
+          sendJson(req, res, 429, { error: "Too many requests. Please try again shortly." }, false);
           return;
         }
-        recent.push(now);
-        orderRateByIp.set(ip, recent);
       }
 
       const body = await readJsonBody(req, 128 * 1024);
       const rawItems = Array.isArray(body.items) ? body.items.slice(0, 30) : [];
-      const sanitizedItems = rawItems.map((it) => {
-        const prodId = sanitizeText(it.id, 64);
+      if (rawItems.length === 0) {
+        sendJson(req, res, 400, { error: "Unable to process order. Please review your details and try again." }, isAdmin);
+        return;
+      }
+
+      const custName = sanitizeText(body.customer?.name || "", 120);
+      const custPhone = sanitizeText(body.customer?.phone || "", 40);
+      const phoneDigits = custPhone.replace(/\D/g, "");
+      const cityClean = sanitizeText(body.customer?.city || "Karachi", 80);
+      const custAddress = sanitizeText(body.customer?.address || "", 400);
+      const rawPay = sanitizeText(body.customer?.paymentMethod || "Cash on Delivery (COD)", 80);
+      const payClean = ALLOWED_PAYMENT_METHODS.has(rawPay) ? rawPay : "Cash on Delivery (COD)";
+      const isPickup = payClean.toLowerCase().includes("pickup");
+
+      // Strict Server-Side Customer & Payment Validation Gate for public storefront orders
+      if (!isAdmin) {
+        if (
+          custName.length < 2 ||
+          phoneDigits.length < 10 ||
+          phoneDigits.length > 15 ||
+          (!isPickup && custAddress.length < 4)
+        ) {
+          sendJson(
+            req,
+            res,
+            400,
+            { error: "Unable to process order or payment details. Please check your information and try again." },
+            false
+          );
+          return;
+        }
+      }
+
+      const sanitizedItems = [];
+      for (const it of rawItems) {
+        const prodId = sanitizeText(it?.id, 64);
         const catalogMatch = db.products.find((p) => p.id === prodId);
-        const unitPrice = !isAdmin && catalogMatch
-          ? Math.max(0, Number(catalogMatch.price) || 0)
-          : Math.max(0, Number(it.price) || 0);
-        const qty = Math.min(50, Math.max(1, Math.floor(Number(it.qty) || 1)));
-        return {
-          id: prodId,
-          title: sanitizeText(catalogMatch?.title || it.title || "Item", 180),
-          collectionName: sanitizeText(catalogMatch?.collectionName || it.collectionName || "", 120),
-          craftLabel: sanitizeText(it.craftLabel || catalogMatch?.craftLabel || "", 120),
-          size: sanitizeText(it.size || "M", 16),
-          color: sanitizeText(it.color || "", 60),
+        // Never allow fake product IDs, out-of-stock items, or client-supplied prices from public callers!
+        if (!isAdmin && (!catalogMatch || catalogMatch.inStock === false)) {
+          sendJson(
+            req,
+            res,
+            400,
+            { error: "Unable to process order or payment details. Please refresh and try again." },
+            false
+          );
+          return;
+        }
+        const unitPrice = !isAdmin
+          ? Math.max(1, Number(catalogMatch.price) || 0)
+          : Math.min(500000, Math.max(0, Number(it?.price ?? catalogMatch?.price) || 0));
+        const qty = Math.min(50, Math.max(1, Math.floor(Number(it?.qty) || 1)));
+        sanitizedItems.push({
+          id: prodId || "CUSTOM-ITEM",
+          title: sanitizeText(catalogMatch?.title || it?.title || "Item", 180),
+          collectionName: sanitizeText(catalogMatch?.collectionName || it?.collectionName || "", 120),
+          craftLabel: sanitizeText(it?.craftLabel || catalogMatch?.craftLabel || "", 120),
+          size: sanitizeText(it?.size || "M", 16),
+          color: sanitizeText(it?.color || "", 60),
           qty,
           price: unitPrice,
-          image: sanitizeText(catalogMatch?.image || it.image || "", 260),
-        };
-      });
+          image: isSafeAssetUrl(catalogMatch?.image || it?.image)
+            ? sanitizeText(catalogMatch?.image || it?.image || "", 260)
+            : "",
+        });
+      }
 
       const computedSubtotal = sanitizedItems.reduce((s, it) => s + it.price * it.qty, 0);
-      const cityClean = sanitizeText(body.customer?.city || "Karachi", 80);
-      const payClean = sanitizeText(body.customer?.paymentMethod || "Cash on Delivery (COD)", 80);
       const freeMin = Number(db.storeInfo?.freeDeliveryThreshold ?? 8000);
       const computedDelivery =
-        payClean.toLowerCase().includes("pickup") || (freeMin > 0 && computedSubtotal >= freeMin)
+        isPickup || (freeMin > 0 && computedSubtotal >= freeMin)
           ? 0
           : cityClean.toLowerCase() === "karachi"
           ? Number(db.storeInfo?.deliveryKarachi ?? 250)
@@ -668,10 +899,10 @@ const server = http.createServer(async (req, res) => {
         status: isAdmin ? sanitizeText(body.status || "New", 40) : "New",
         source: sanitizeText(body.source || `Website (${db.storeInfo.domain || "azeemfashions.com"})`, 120),
         customer: {
-          name: sanitizeText(body.customer?.name || "Customer", 120),
-          phone: sanitizeText(body.customer?.phone || "", 40),
+          name: custName || "Customer",
+          phone: custPhone,
           city: cityClean,
-          address: sanitizeText(body.customer?.address || "", 400),
+          address: custAddress,
           paymentMethod: payClean,
           notes: sanitizeText(body.customer?.notes || "", 400),
         },
@@ -938,6 +1169,12 @@ const server = http.createServer(async (req, res) => {
 
     if (pathname === "/api/courier/book" && req.method === "POST") {
       if (!requireAdminAuth(req, res)) return;
+      const ip = getClientIp(req);
+      const cLim = checkWindowRateLimit(courierRateByIp, ip, 25, 5 * 60 * 1000);
+      if (!cLim.allowed) {
+        sendJson(req, res, 429, { error: "Courier booking rate limit reached. Please wait briefly." });
+        return;
+      }
       const body = await readJsonBody(req, 64 * 1024);
       const endpoint = String(body.endpoint || "").trim();
       const method = String(body.method || "POST").toUpperCase() === "GET" ? "GET" : "POST";

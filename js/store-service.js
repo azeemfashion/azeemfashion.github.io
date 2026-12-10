@@ -1002,7 +1002,27 @@ export function buildCustomerReplyWhatsAppUrl(order, templateType = "confirm", s
 export async function createOrder(orderInput) {
   const state = await loadStoreState({ includeOrders: true });
   const storeInfo = state.storeInfo || STORE_INFO;
-  const subtotal = (orderInput.items || []).reduce(
+  const catalogList = Array.isArray(state.products) && state.products.length ? state.products : PRODUCTS;
+
+  const rawItems = Array.isArray(orderInput?.items) ? orderInput.items.slice(0, 30) : [];
+  if (rawItems.length === 0) {
+    throw new Error("Unable to process order or payment details. Please check your information and try again.");
+  }
+
+  // Enforce canonical catalog pricing & sanitize item fields even in static mode
+  const verifiedItems = rawItems.map((it) => {
+    const match = catalogList.find((p) => String(p.id) === String(it?.id || ""));
+    const unitPrice = match ? Math.max(1, Number(match.price) || 0) : Math.max(1, Number(it?.price) || 0);
+    const qty = Math.min(50, Math.max(1, Math.floor(Number(it?.qty) || 1)));
+    return {
+      ...it,
+      title: String(match?.title || it?.title || "Item").replace(/[<>]/g, "").slice(0, 180),
+      qty,
+      price: unitPrice,
+    };
+  });
+
+  const subtotal = verifiedItems.reduce(
     (sum, it) => sum + Number(it.price) * Number(it.qty || 1),
     0
   );
@@ -1020,7 +1040,7 @@ export async function createOrder(orderInput) {
     createdAt: new Date().toISOString(),
     createdAtPKT: formatPKTDateTime(new Date()),
     customer: orderInput.customer,
-    items: orderInput.items,
+    items: verifiedItems,
     subtotal,
     deliveryFee,
     total,
