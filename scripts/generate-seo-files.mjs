@@ -834,12 +834,13 @@ const websiteNameSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
-  name: "Azeem Fashion",
-  alternateName: [
+  "name": "Azeem Fashion",
+  "alternateName": [
     "Azeem Fashions",
     "Azeem Fashion Karachi",
+    "azeemfashion.github.io",
   ],
-  url: `${SITE_ORIGIN}/`,
+  "url": `${SITE_ORIGIN}/`,
 };
 
 const homeGraph = {
