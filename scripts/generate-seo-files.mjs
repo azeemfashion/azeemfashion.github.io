@@ -835,11 +835,7 @@ const websiteNameSchema = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   "name": "Azeem Fashion",
-  "alternateName": [
-    "Azeem Fashion Karachi",
-    "Azeem Fashions",
-    "azeemfashion.github.io",
-  ],
+  "alternateName": "azeemfashion.github.io",
   "url": `${SITE_ORIGIN}/`,
   "publisher": {
     "@id": `${SITE_ORIGIN}/#store`,
@@ -853,12 +849,6 @@ const homeGraph = {
       "@type": ["ClothingStore", "OnlineStore", "Organization"],
       "@id": `${SITE_ORIGIN}/#store`,
       name: "Azeem Fashion",
-      alternateName: [
-        "Azeem Fashions",
-        "Azeem Fashion Karachi",
-        "Azeem Fashion Gulistan-e-Johar",
-        "Azeem Fashion Basera Shopping Mall",
-      ],
       slogan: "The Smart Choice",
       description:
         "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 13 signature collections & 106 stitched designs including Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxis, Tops, High-Waist Jeans & 5-Color Trousers.",
