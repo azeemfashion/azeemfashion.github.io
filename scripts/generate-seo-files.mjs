@@ -836,11 +836,14 @@ const websiteNameSchema = {
   "@id": `${SITE_ORIGIN}/#website`,
   "name": "Azeem Fashion",
   "alternateName": [
-    "Azeem Fashions",
     "Azeem Fashion Karachi",
+    "Azeem Fashions",
     "azeemfashion.github.io",
   ],
   "url": `${SITE_ORIGIN}/`,
+  "publisher": {
+    "@id": `${SITE_ORIGIN}/#store`,
+  },
 };
 
 const homeGraph = {
@@ -879,7 +882,6 @@ const homeGraph = {
       sameAs: [
         STORE_INFO.googleMapsShortUrl,
         STORE_INFO.googleMapsDirectUrl,
-        "https://github.com/azeemfashion/azeemfashion.github.io",
         `https://wa.me/${STORE_INFO.whatsappNumber}`,
       ],
       address: {
