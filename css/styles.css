@@ -2604,6 +2604,107 @@ body.theme-light-mode .io-field textarea {
   pointer-events: none;
 }
 
+.pdp-angle-counter {
+  position: absolute;
+  bottom: 12px;
+  left: 12px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(8, 8, 12, 0.82);
+  border: 1px solid var(--border-gold-mid);
+  color: var(--gold-light);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  pointer-events: none;
+}
+
+.pdp-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  background: rgba(8, 8, 12, 0.78);
+  border: 1px solid var(--border-gold-mid);
+  color: var(--gold-light);
+  font-size: 1.35rem;
+  line-height: 1;
+  display: grid;
+  place-items: center;
+  cursor: pointer;
+  z-index: 3;
+  transition: var(--transition);
+}
+
+.pdp-gallery-arrow:hover {
+  background: var(--gold-primary);
+  color: #09090d;
+}
+
+.pdp-gallery-arrow--prev {
+  left: 10px;
+}
+
+.pdp-gallery-arrow--next {
+  right: 10px;
+}
+
+.pdp-angle-thumbs {
+  display: flex;
+  gap: 8px;
+  margin-top: 10px;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 4px;
+  scrollbar-width: none;
+}
+
+.pdp-angle-thumbs::-webkit-scrollbar {
+  display: none;
+}
+
+.pdp-angle-thumb-btn {
+  flex: 0 0 68px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--bg-card);
+  border: 1.5px solid var(--border-gold-subtle);
+  border-radius: 10px;
+  padding: 3px;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.pdp-angle-thumb-btn:hover {
+  border-color: var(--gold-champagne);
+}
+
+.pdp-angle-thumb-btn.active {
+  border-color: var(--gold-primary);
+  background: rgba(212, 175, 55, 0.14);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.22);
+}
+
+.pdp-angle-thumb-btn img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  object-position: top center;
+  border-radius: 7px;
+  display: block;
+}
+
+.pdp-angle-thumb-caption {
+  font-size: 0.6rem;
+  font-weight: 700;
+  color: var(--text-ivory);
+  margin-top: 4px;
+  white-space: nowrap;
+}
+
 .pdp-eyebrow-row {
   display: flex;
   justify-content: space-between;

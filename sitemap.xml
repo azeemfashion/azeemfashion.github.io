@@ -102,7 +102,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/collections/farshi-shalwar-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-black-gold.jpg</image:loc>
-      <image:title>Farshi Shalwar Vala Suit Collection — Azeem Fashion Karachi</image:title>
+      <image:title>Farshi Shalwar Dress Collection — Azeem Fashion Karachi</image:title>
       <image:caption>Regal heritage Farshi shalwar suits with zardozi &amp; gotta work</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -143,7 +143,7 @@
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/collections/jorgat-long-maxi/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/collections/jorgat-long-maxi/" />
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/gmap-maxi-black.jpg</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-crimson-gold-couture.jpg</image:loc>
       <image:title>Jorgat Long Maxi Collection — Azeem Fashion Karachi</image:title>
       <image:caption>Pure flowing georgette kalidar &amp; embroidered floor-length maxis</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -157,7 +157,7 @@
     <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/collections/lawn-long-maxi-3pcs/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/collections/lawn-long-maxi-3pcs/" />
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/gmap-lawnmaxi-crimson.jpg</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm09-p1.jpg</image:loc>
       <image:title>Lawn Long Maxi 3 Pcs Collection — Azeem Fashion Karachi</image:title>
       <image:caption>Full-ghera printed &amp; embroidered 3-piece breathable lawn long maxis</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -354,7 +354,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-09-paisley-chikankari-and-white-farshi-shalwar-3-pcs-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-3pc-seagreen.jpg?v=3</image:loc>
-      <image:title>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Farshi Shalwar Vala Suit | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:title>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Farshi Shalwar Dress | Rs. 2,850 | Azeem Fashion</image:title>
       <image:caption>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit (Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar &amp; Printed Dupatta (3 Pcs)) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -430,20 +430,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-3p-01-royal-sapphire-and-ivory-heritage-embroidered-long-maxi-3-pcs/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-3p-01-royal-sapphire-and-ivory-heritage-embroidered-long-maxi-3-pcs/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-3p-01-royal-sapphire-and-ivory-heritage-embroidered-long-maxi-3-pcs/" />
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/gmap-3pc-royal-blue.jpg</image:loc>
-      <image:title>Royal Sapphire &amp; Ivory Heritage Embroidered Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 5,450 | Azeem Fashion</image:title>
-      <image:caption>Royal Sapphire &amp; Ivory Heritage Embroidered Long Maxi 3 Pcs (Festive Lawn Long Maxi, Cambric Trouser &amp; Silk-Voile Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
     <loc>https://azeemfashion.github.io/products/af-3p-02-ivory-cream-and-deep-emerald-zari-embroidered-3-pcs-suit/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -494,7 +480,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-01-shahi-black-and-24k-gold-zardozi-farshi-shalwar-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-black-gold.jpg</image:loc>
-      <image:title>Shahi Black &amp; 24K Gold Zardozi Farshi Shalwar Suit — Farshi Shalwar Vala Suit | Rs. 7,950 | Azeem Fashion</image:title>
+      <image:title>Shahi Black &amp; 24K Gold Zardozi Farshi Shalwar Suit — Farshi Shalwar Dress | Rs. 7,950 | Azeem Fashion</image:title>
       <image:caption>Shahi Black &amp; 24K Gold Zardozi Farshi Shalwar Suit (Pure Raw Silk Kameez + Trailing Farshi Shalwar + Organza Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -508,7 +494,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-02-nawab-heritage-cotton-silk-farshi-shalwar-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-cotton-baroque.jpg</image:loc>
-      <image:title>Nawab Heritage Cotton-Silk Farshi Shalwar Suit — Farshi Shalwar Vala Suit | Rs. 6,450 | Azeem Fashion</image:title>
+      <image:title>Nawab Heritage Cotton-Silk Farshi Shalwar Suit — Farshi Shalwar Dress | Rs. 6,450 | Azeem Fashion</image:title>
       <image:caption>Nawab Heritage Cotton-Silk Farshi Shalwar Suit (Cotton-Silk Kameez &amp; Authentic Wide Farshi Shalwar) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -522,7 +508,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-03-saffron-marigold-embroidered-farshi-cut-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-orange-emb.jpg</image:loc>
-      <image:title>Saffron Marigold Embroidered Farshi Cut Suit — Farshi Shalwar Vala Suit | Rs. 5,850 | Azeem Fashion</image:title>
+      <image:title>Saffron Marigold Embroidered Farshi Cut Suit — Farshi Shalwar Dress | Rs. 5,850 | Azeem Fashion</image:title>
       <image:caption>Saffron Marigold Embroidered Farshi Cut Suit (Festive Textured Lawn-Silk 3pc) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -598,20 +584,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-01-midnight-rose-kalidar-flared-jorgat-long-maxi/</loc>
-    <lastmod>2026-12-05</lastmod>
-    <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-jm-01-midnight-rose-kalidar-flared-jorgat-long-maxi/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-jm-01-midnight-rose-kalidar-flared-jorgat-long-maxi/" />
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/gmap-maxi-black.jpg</image:loc>
-      <image:title>Midnight Rose Kalidar Flared Jorgat Long Maxi — Jorgat Long Maxi | Rs. 5,450 | Azeem Fashion</image:title>
-      <image:caption>Midnight Rose Kalidar Flared Jorgat Long Maxi (Pure Flowing Georgette (Jorgat) with Matching Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
     <loc>https://azeemfashion.github.io/products/af-jm-02-pearl-ivory-cutwork-sleeve-jorgat-long-maxi/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
@@ -654,16 +626,114 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-lm-01-crimson-palm-botanical-full-ghera-lawn-long-maxi-3pcs/</loc>
+    <loc>https://azeemfashion.github.io/products/af-lm-09-midnight-crimson-rose-and-pistachio-border-lawn-long-maxi-3-pcs/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-01-crimson-palm-botanical-full-ghera-lawn-long-maxi-3pcs/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-01-crimson-palm-botanical-full-ghera-lawn-long-maxi-3pcs/" />
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-09-midnight-crimson-rose-and-pistachio-border-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-09-midnight-crimson-rose-and-pistachio-border-lawn-long-maxi-3-pcs/" />
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/gmap-lawnmaxi-crimson.jpg</image:loc>
-      <image:title>Crimson Palm Botanical Full-Ghera Lawn Long Maxi 3pcs — Lawn Long Maxi 3pcs | Rs. 5,250 | Azeem Fashion</image:title>
-      <image:caption>Crimson Palm Botanical Full-Ghera Lawn Long Maxi 3pcs (Premium Summer Lawn Maxi + Cambric Trouser + Printed Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm09-p1.jpg</image:loc>
+      <image:title>Midnight Crimson Rose &amp; Pistachio Border Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Midnight Crimson Rose &amp; Pistachio Border Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Flared Long Maxi + Matching Trouser + Printed Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-lm-10-taupe-and-deep-plum-mughal-medallion-tassel-lawn-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-10-taupe-and-deep-plum-mughal-medallion-tassel-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-10-taupe-and-deep-plum-mughal-medallion-tassel-lawn-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm10-p1.jpg</image:loc>
+      <image:title>Taupe &amp; Deep Plum Mughal Medallion Tassel Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Taupe &amp; Deep Plum Mughal Medallion Tassel Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-lm-11-ivory-noir-botanical-and-crimson-contrast-dupatta-lawn-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-11-ivory-noir-botanical-and-crimson-contrast-dupatta-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-11-ivory-noir-botanical-and-crimson-contrast-dupatta-lawn-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm11-p1.jpg</image:loc>
+      <image:title>Ivory Noir Botanical &amp; Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Ivory Noir Botanical &amp; Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-lm-12-crimson-maroon-palm-and-cobalt-floral-cuff-lawn-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-12-crimson-maroon-palm-and-cobalt-floral-cuff-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-12-crimson-maroon-palm-and-cobalt-floral-cuff-lawn-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm12-p1.jpg</image:loc>
+      <image:title>Crimson Maroon Palm &amp; Cobalt Floral Cuff Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Crimson Maroon Palm &amp; Cobalt Floral Cuff Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-lm-13-ivory-and-ruby-pink-mughal-scallop-paisley-lawn-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-13-ivory-and-ruby-pink-mughal-scallop-paisley-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-13-ivory-and-ruby-pink-mughal-scallop-paisley-lawn-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm13-p1.jpg</image:loc>
+      <image:title>Ivory &amp; Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Ivory &amp; Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Bordered Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-lm-14-pearl-ivory-crimson-bouquet-and-emerald-teal-border-lawn-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-14-pearl-ivory-crimson-bouquet-and-emerald-teal-border-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-14-pearl-ivory-crimson-bouquet-and-emerald-teal-border-lawn-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm14-p1.jpg</image:loc>
+      <image:title>Pearl Ivory Crimson Bouquet &amp; Emerald-Teal Border Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Pearl Ivory Crimson Bouquet &amp; Emerald-Teal Border Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Flared Maxi + Matching Trouser + Printed Maroon Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-lm-15-jet-black-and-white-floral-jaal-paisley-band-lawn-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-lm-15-jet-black-and-white-floral-jaal-paisley-band-lawn-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-lm-15-jet-black-and-white-floral-jaal-paisley-band-lawn-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm15-p1.jpg</image:loc>
+      <image:title>Jet-Black &amp; White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 2,850 | Azeem Fashion</image:title>
+      <image:caption>Jet-Black &amp; White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs (100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-3p-01-royal-sapphire-and-ivory-heritage-embroidered-long-maxi-3-pcs/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-3p-01-royal-sapphire-and-ivory-heritage-embroidered-long-maxi-3-pcs/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-3p-01-royal-sapphire-and-ivory-heritage-embroidered-long-maxi-3-pcs/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/gmap-3pc-royal-blue.jpg</image:loc>
+      <image:title>Royal Sapphire &amp; Ivory Heritage Embroidered Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Rs. 5,450 | Azeem Fashion</image:title>
+      <image:caption>Royal Sapphire &amp; Ivory Heritage Embroidered Long Maxi 3 Pcs (Festive Lawn Long Maxi, Cambric Trouser &amp; Silk-Voile Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -1236,7 +1306,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-04-royal-plum-silk-tilla-border-farshi-shalwar-3pcs/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-plum-silk.jpg</image:loc>
-      <image:title>Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs — Farshi Shalwar Suit | Rs. 7,250 | Azeem Fashion</image:title>
+      <image:title>Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs — Farshi Shalwar Dress | Rs. 7,250 | Azeem Fashion</image:title>
       <image:caption>Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs (Pure Katan Silk Shirt, Farshi Shalwar &amp; Organza Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -1250,7 +1320,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-05-ice-celadon-mirror-and-sequin-silk-farshi-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-ice-sequin.jpg</image:loc>
-      <image:title>Ice Celadon Mirror &amp; Sequin Silk Farshi Suit — Farshi Shalwar Suit | Rs. 7,450 | Azeem Fashion</image:title>
+      <image:title>Ice Celadon Mirror &amp; Sequin Silk Farshi Suit — Farshi Shalwar Dress | Rs. 7,450 | Azeem Fashion</image:title>
       <image:caption>Ice Celadon Mirror &amp; Sequin Silk Farshi Suit (Tissue Raw Silk Shirt + Wide Farshi + Dupatta) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -1264,7 +1334,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-06-seafoam-shimmer-minimalist-royal-farshi-3pcs/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-mint-silk.jpg</image:loc>
-      <image:title>Seafoam Shimmer Minimalist Royal Farshi 3pcs — Farshi Shalwar Suit | Rs. 6,750 | Azeem Fashion</image:title>
+      <image:title>Seafoam Shimmer Minimalist Royal Farshi 3pcs — Farshi Shalwar Dress | Rs. 6,750 | Azeem Fashion</image:title>
       <image:caption>Seafoam Shimmer Minimalist Royal Farshi 3pcs (Pure Shimmer Raw Silk 3-Piece) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -1278,7 +1348,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-07-ivory-pearl-angrakha-and-wide-farshi-palazzo-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/farshi-ivory-angrakha.jpg</image:loc>
-      <image:title>Ivory Pearl Angrakha &amp; Wide Farshi Palazzo Suit — Farshi Shalwar Suit | Rs. 6,950 | Azeem Fashion</image:title>
+      <image:title>Ivory Pearl Angrakha &amp; Wide Farshi Palazzo Suit — Farshi Shalwar Dress | Rs. 6,950 | Azeem Fashion</image:title>
       <image:caption>Ivory Pearl Angrakha &amp; Wide Farshi Palazzo Suit (Pure Chanderi Silk &amp; Crinkle Chiffon) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
@@ -1292,7 +1362,7 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-fs-08-crimson-velvet-touch-zardozi-heirloom-farshi-suit/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/3pc-maroon-zari.jpg</image:loc>
-      <image:title>Crimson Velvet-Touch Zardozi Heirloom Farshi Suit — Farshi Shalwar Suit | Rs. 7,850 | Azeem Fashion</image:title>
+      <image:title>Crimson Velvet-Touch Zardozi Heirloom Farshi Suit — Farshi Shalwar Dress | Rs. 7,850 | Azeem Fashion</image:title>
       <image:caption>Crimson Velvet-Touch Zardozi Heirloom Farshi Suit (Heavy Raw Silk &amp; Organza 3pc) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>

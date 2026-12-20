@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=41";
+} from "./catalog.js?v=46";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,9 +12,9 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=32";
+} from "./store-service.js?v=33";
 import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=36";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=32";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=33";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
 
 scheduleStorefrontVisitorTracking("product");
@@ -31,6 +31,7 @@ const state = {
   requestedColor: "",
   productId: "",
   colorIndex: 0,
+  galleryIndex: 0,
   selectedColorName: "",
   selectedImage: "",
   selectedSize: "M",
@@ -159,9 +160,14 @@ function applyProductDefaults(prod, preferredSize = "", preferredColor = "") {
     if (found >= 0) cIdx = found;
   }
   state.colorIndex = cIdx;
+  state.galleryIndex = 0;
   const cObj = prod.colors && prod.colors[cIdx] ? prod.colors[cIdx] : null;
   state.selectedColorName = cObj ? cObj.name : preferredColor || "Signature Shade";
-  state.selectedImage = (cObj && cObj.image) || prod.image;
+  if (Array.isArray(prod.gallery) && prod.gallery.length && (!prod.colors || prod.colors.length <= 1)) {
+    state.selectedImage = prod.gallery[0]?.image || prod.image;
+  } else {
+    state.selectedImage = (cObj && cObj.image) || prod.image;
+  }
 }
 
 function syncUrlBar() {
@@ -262,11 +268,98 @@ function renderProductPage() {
   const skuEl = document.getElementById("pdp-sku-code");
   if (skuEl) skuEl.textContent = `SKU: ${p.id}`;
 
-  // Main Image (uses applyResponsiveAttrsToElement so srcset + src both update cleanly on color change)
+  // Main Image + Multi-Angle Thumbnail Gallery (for single-color multi-angle lookbooks)
+  const galleryItems =
+    Array.isArray(p.gallery) && p.gallery.length > 1
+      ? p.gallery.map((g, idx) =>
+          typeof g === "string" ? { label: `Angle ${idx + 1}`, image: g } : { label: g.label || `Angle ${idx + 1}`, image: g.image }
+        )
+      : [];
+
+  if (galleryItems.length > 1) {
+    if (state.galleryIndex < 0 || state.galleryIndex >= galleryItems.length) {
+      state.galleryIndex = 0;
+    }
+    state.selectedImage = galleryItems[state.galleryIndex]?.image || p.image;
+  }
+
   const mainImg = document.getElementById("pdp-main-img");
   if (mainImg) {
     applyResponsiveAttrsToElement(mainImg, state.selectedImage || p.image, { eager: true });
-    mainImg.alt = `${p.title} (${state.selectedColorName || "Signature Shade"}) — Azeem Fashion`;
+    mainImg.alt = `${p.title} (${
+      galleryItems.length > 1
+        ? galleryItems[state.galleryIndex]?.label || `Angle ${state.galleryIndex + 1}`
+        : state.selectedColorName || "Signature Shade"
+    }) — Azeem Fashion`;
+  }
+
+  // Render Multi-Angle Thumbnail Strip & Prev/Next Arrows under Main Photo
+  const angleThumbsEl = document.getElementById("pdp-angle-thumbs");
+  const angleCounterEl = document.getElementById("pdp-angle-counter");
+  const prevArrowEl = document.getElementById("pdp-gallery-prev");
+  const nextArrowEl = document.getElementById("pdp-gallery-next");
+
+  if (galleryItems.length > 1) {
+    if (angleCounterEl) {
+      angleCounterEl.hidden = false;
+      angleCounterEl.style.display = "";
+      angleCounterEl.textContent = `${state.galleryIndex + 1} / ${galleryItems.length}`;
+    }
+    if (prevArrowEl) {
+      prevArrowEl.hidden = false;
+      prevArrowEl.style.display = "grid";
+    }
+    if (nextArrowEl) {
+      nextArrowEl.hidden = false;
+      nextArrowEl.style.display = "grid";
+    }
+    if (angleThumbsEl) {
+      angleThumbsEl.hidden = false;
+      angleThumbsEl.style.display = "flex";
+      angleThumbsEl.innerHTML = galleryItems
+        .map(
+          (g, idx) => `
+            <button
+              type="button"
+              class="pdp-angle-thumb-btn ${idx === state.galleryIndex ? "active" : ""}"
+              data-angle-idx="${idx}"
+              title="${g.label} — ${p.title}"
+            >
+              <img ${responsiveImgAttrs(g.image, { sizes: "76px" })} alt="${p.title} — ${g.label}" />
+              <span class="pdp-angle-thumb-caption">${g.label}</span>
+            </button>
+          `
+        )
+        .join("");
+
+      angleThumbsEl.querySelectorAll("[data-angle-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-angle-idx"));
+          if (Number.isNaN(idx) || !galleryItems[idx]) return;
+          state.galleryIndex = idx;
+          state.selectedImage = galleryItems[idx].image;
+          renderProductPage();
+        });
+      });
+    }
+  } else {
+    if (angleCounterEl) {
+      angleCounterEl.hidden = true;
+      angleCounterEl.style.display = "none";
+    }
+    if (prevArrowEl) {
+      prevArrowEl.hidden = true;
+      prevArrowEl.style.display = "none";
+    }
+    if (nextArrowEl) {
+      nextArrowEl.hidden = true;
+      nextArrowEl.style.display = "none";
+    }
+    if (angleThumbsEl) {
+      angleThumbsEl.hidden = true;
+      angleThumbsEl.style.display = "none";
+      angleThumbsEl.innerHTML = "";
+    }
   }
 
   const stockPill = document.getElementById("pdp-stock-pill");
@@ -305,6 +398,8 @@ function renderProductPage() {
     if (colorOptions.length > 1) {
       designSectionEl.hidden = false;
       designSectionEl.style.display = "";
+      const headLabelEl = designSectionEl.querySelector(".pdp-selector-label");
+      if (headLabelEl) headLabelEl.textContent = "Available Shades:";
       if (designLabelEl) {
         designLabelEl.textContent = `${state.selectedColorName || colorOptions[0].name} (${state.colorIndex + 1} of ${colorOptions.length})`;
       }
@@ -335,6 +430,43 @@ function renderProductPage() {
             state.selectedColorName = opt.name;
             state.selectedImage = opt.image || p.image;
             syncUrlBar();
+            renderProductPage();
+          });
+        });
+      }
+    } else if (galleryItems.length > 1) {
+      designSectionEl.hidden = false;
+      designSectionEl.style.display = "";
+      const headLabelEl = designSectionEl.querySelector(".pdp-selector-label");
+      if (headLabelEl) headLabelEl.textContent = "Lookbook Angles:";
+      if (designLabelEl) {
+        designLabelEl.textContent = `${galleryItems[state.galleryIndex]?.label || `Angle ${state.galleryIndex + 1}`} (${state.galleryIndex + 1} of ${galleryItems.length})`;
+      }
+      if (designsStrip) {
+        designsStrip.innerHTML = galleryItems
+          .map(
+            (g, idx) => `
+              <button
+                type="button"
+                class="pdp-design-card ${idx === state.galleryIndex ? "active" : ""}"
+                data-select-angle-card="${idx}"
+                title="${g.label} — ${p.title}"
+              >
+                <div class="pdp-design-thumb">
+                  <img ${responsiveImgAttrs(g.image, { sizes: "96px" })} alt="${p.title} — ${g.label}" />
+                </div>
+                <span class="pdp-design-caption">${g.label}</span>
+              </button>
+            `
+          )
+          .join("");
+
+        designsStrip.querySelectorAll("[data-select-angle-card]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.getAttribute("data-select-angle-card"));
+            if (Number.isNaN(idx) || !galleryItems[idx]) return;
+            state.galleryIndex = idx;
+            state.selectedImage = galleryItems[idx].image;
             renderProductPage();
           });
         });
@@ -970,9 +1102,29 @@ function initProductEvents() {
     openCartDrawer();
   });
 
-  // Full-screen zoom lightbox
+  // Full-screen zoom lightbox + Prev/Next angle arrows
+  document.getElementById("pdp-gallery-prev")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const p = getCurrentProduct();
+    if (!p || !Array.isArray(p.gallery) || p.gallery.length <= 1) return;
+    state.galleryIndex = (state.galleryIndex - 1 + p.gallery.length) % p.gallery.length;
+    const g = p.gallery[state.galleryIndex];
+    state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
+    renderProductPage();
+  });
+
+  document.getElementById("pdp-gallery-next")?.addEventListener("click", (e) => {
+    e.stopPropagation();
+    const p = getCurrentProduct();
+    if (!p || !Array.isArray(p.gallery) || p.gallery.length <= 1) return;
+    state.galleryIndex = (state.galleryIndex + 1) % p.gallery.length;
+    const g = p.gallery[state.galleryIndex];
+    state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
+    renderProductPage();
+  });
+
   document.getElementById("pdp-zoom-trigger")?.addEventListener("click", (e) => {
-    if (e.target.closest("#pdp-wish-btn")) return;
+    if (e.target.closest("#pdp-wish-btn") || e.target.closest(".pdp-gallery-arrow")) return;
     const lb = document.getElementById("pdp-lightbox");
     const lbImg = document.getElementById("pdp-lightbox-img");
     const p = getCurrentProduct();
@@ -1009,20 +1161,29 @@ function mergeProductsWithDefaults(liveProducts) {
     if (!byId.has(key)) {
       merged.unshift(defProd);
     } else {
-      // Ensure newly added multi-color images & updated catalog specs stay synced
+      // Ensure newly added multi-color images, multi-angle galleries & updated catalog specs stay synced
       const existing = byId.get(key);
-      if (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key)) {
+      if (
+        ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key) ||
+        /^af-lm-(09|1[0-9])$/.test(key)
+      ) {
         Object.assign(existing, {
           collectionId: defProd.collectionId,
           collectionName: defProd.collectionName,
           title: defProd.title,
+          price: defProd.price,
+          comparePrice: defProd.comparePrice,
           craftLabel: defProd.craftLabel,
           fabric: defProd.fabric,
           description: defProd.description,
           alsoInCollections: defProd.alsoInCollections,
           colors: defProd.colors,
+          gallery: defProd.gallery,
           image: defProd.image,
         });
+      } else if (Array.isArray(defProd.gallery) && defProd.gallery.length > 1) {
+        existing.gallery = defProd.gallery;
+        existing.image = defProd.image;
       } else if (
         Array.isArray(defProd.colors) &&
         defProd.colors.length > 1 &&
@@ -1044,7 +1205,13 @@ function hydrateFromState(s) {
   const prevColor = state.selectedColorName || state.requestedColor;
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
-  if (Array.isArray(s.collections) && s.collections.length) COLLECTIONS = s.collections;
+  if (Array.isArray(s.collections) && s.collections.length) {
+    const defColMap = new Map(DEFAULT_COLLECTIONS.map((c) => [c.id, c]));
+    COLLECTIONS = s.collections.map((c) => {
+      const dc = defColMap.get(c.id);
+      return dc ? { ...c, name: dc.name, urduHint: dc.urduHint, cover: dc.cover } : c;
+    });
+  }
   if (Array.isArray(s.trouserVariants) && s.trouserVariants.length) {
     TROUSER_COLOR_VARIANTS = s.trouserVariants;
   }

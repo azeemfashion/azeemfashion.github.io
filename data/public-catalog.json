@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T21:50:48.971Z",
+  "updatedAt": "2026-12-20T22:57:28.397Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -272,12 +272,12 @@
     },
     {
       "id": "farshi-shalwar-suit",
-      "name": "Farshi Shalwar Vala Suit",
-      "urduHint": "فرشی شلوار والا سوٹ",
+      "name": "Farshi Shalwar Dress",
+      "urduHint": "فرشی شلوار ڈریس",
       "shortDesc": "Regal heritage Farshi shalwar suits with zardozi & gotta work",
       "cover": "./images/farshi-black-gold.jpg",
       "badge": "Royal Couture",
-      "searchTerms": "farshi shalwar vala suit royal bridal wedding"
+      "searchTerms": "farshi shalwar dress royal bridal wedding"
     },
     {
       "id": "kaftaan-printed-2pcs",
@@ -302,7 +302,7 @@
       "name": "Jorgat Long Maxi",
       "urduHint": "جارجٹ لانگ میکسی",
       "shortDesc": "Pure flowing georgette kalidar & embroidered floor-length maxis",
-      "cover": "./images/gmap-maxi-black.jpg",
+      "cover": "./images/maxi-crimson-gold-couture.jpg",
       "badge": "Store Favorite",
       "searchTerms": "jorgat georgette chiffon long maxi gown anarkali frock"
     },
@@ -311,7 +311,7 @@
       "name": "Lawn Long Maxi 3 Pcs",
       "urduHint": "لان لانگ میکسی 3 پیس",
       "shortDesc": "Full-ghera printed & embroidered 3-piece breathable lawn long maxis",
-      "cover": "./images/gmap-lawnmaxi-crimson.jpg",
+      "cover": "./images/maxi-lm09-p1.jpg",
       "badge": "Summer Couture",
       "searchTerms": "lawn long maxi 3pcs frock flared summer"
     },
@@ -401,196 +401,6 @@
     }
   ],
   "products": [
-    {
-      "id": "AF-FS-09",
-      "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Vala Suit",
-      "alsoInCollections": [
-        "3-pcs-suit"
-      ],
-      "title": "Paisley Chikankari & White Farshi Shalwar 3 Pcs Suit",
-      "price": 2850,
-      "comparePrice": 3450,
-      "craft": "embroidered",
-      "craftLabel": "Tonal Paisley Embroidery · Embroidered White Farshi Shalwar & Printed Dupatta",
-      "fabric": "Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar & Printed Dupatta (3 Pcs)",
-      "image": "./images/farshi-3pc-seagreen.jpg?v=3",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Sea Green",
-          "hex": "#3F7C7A",
-          "image": "./images/farshi-3pc-seagreen.jpg?v=3"
-        },
-        {
-          "name": "Pink",
-          "hex": "#CA6D86",
-          "image": "./images/farshi-3pc-pink.jpg?v=3"
-        },
-        {
-          "name": "Mehroon",
-          "hex": "#651826",
-          "image": "./images/farshi-3pc-maroon.jpg?v=3"
-        },
-        {
-          "name": "Light Blue Asmani",
-          "hex": "#6BA9CE",
-          "image": "./images/farshi-3pc-asmani.jpg?v=3"
-        },
-        {
-          "name": "Mustard",
-          "hex": "#BA8C1E",
-          "image": "./images/farshi-3pc-mustard.jpg?v=3"
-        }
-      ],
-      "isStorePhoto": false,
-      "featured": true,
-      "inStock": true,
-      "stockQty": 25,
-      "badge": "New Arrival · 5 Colors",
-      "description": "Graceful 3-piece Farshi Shalwar suit featuring tonal chikankari-paisley neckline & daman embroidery with hanging tassels and lattice cutwork cuffs, paired with a crisp white wide-leg Farshi shalwar adorned with matching paisley border embroidery and a matching floral & paisley printed dupatta. Available in 5 colors: Sea Green, Pink, Mehroon, Light Blue Asmani, and Mustard."
-    },
-    {
-      "id": "AF-3P-10",
-      "collectionId": "3-pcs-suit",
-      "collectionName": "3 Pcs Suit",
-      "alsoInCollections": [
-        "kaftaan-embroided-3pcs"
-      ],
-      "title": "Ivory Pastel Scallop Cotton Long Kaftaan 3 Pcs Suit",
-      "price": 2850,
-      "comparePrice": 3450,
-      "craft": "embroidered",
-      "craftLabel": "Long Kaftaan Style · Floral Embroidery & Printed Dupatta",
-      "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-      "image": "./images/kaftaan-3pc-ivory-pastel.jpg?v=2",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Ivory Pastel Floral",
-          "hex": "#F3EFE6",
-          "image": "./images/kaftaan-3pc-ivory-pastel.jpg?v=2"
-        }
-      ],
-      "isStorePhoto": false,
-      "featured": true,
-      "inStock": true,
-      "stockQty": 18,
-      "badge": "New Arrival",
-      "description": "Elegant 3-piece Pure Cotton Long Kaftaan style suit in soft ivory off-white, featuring delicate pastel pink, sky-blue, and mint floral neckline embroidery with front white tassel, pink scalloped side & daman borders, matching embroidered-hem cotton trouser, and a soft floral printed dupatta with scalloped border."
-    },
-    {
-      "id": "AF-3P-11",
-      "collectionId": "3-pcs-suit",
-      "collectionName": "3 Pcs Suit",
-      "alsoInCollections": [
-        "kaftaan-embroided-3pcs"
-      ],
-      "title": "Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit",
-      "price": 2850,
-      "comparePrice": 3450,
-      "craft": "embroidered",
-      "craftLabel": "Long Kaftaan Style · Botanical Embroidery & Printed Dupatta",
-      "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-      "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Jet Black Floral",
-          "hex": "#17171B",
-          "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3"
-        }
-      ],
-      "isStorePhoto": false,
-      "featured": true,
-      "inStock": true,
-      "stockQty": 18,
-      "badge": "New Arrival",
-      "description": "Statement 3-piece Pure Cotton Long Kaftaan style suit in rich jet black, adorned with crimson, blush-peach, ivory, and navy botanical vine embroidery along the scalloped daman and flared cuffs, paired with a matching pure cotton straight trouser and matching black floral printed dupatta."
-    },
-    {
-      "id": "AF-3P-12",
-      "collectionId": "3-pcs-suit",
-      "collectionName": "3 Pcs Suit",
-      "alsoInCollections": [
-        "kaftaan-embroided-3pcs"
-      ],
-      "title": "Cream Rose & Cobalt Tassel Cotton Long Kaftaan 3 Pcs Suit",
-      "price": 2850,
-      "comparePrice": 3450,
-      "craft": "embroidered",
-      "craftLabel": "Long Kaftaan Style · Rose Embroidery, Tassels & Printed Dupatta",
-      "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-      "image": "./images/kaftaan-3pc-cream-rose.jpg?v=2",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Cream Rose & Cobalt",
-          "hex": "#F0E9DC",
-          "image": "./images/kaftaan-3pc-cream-rose.jpg?v=2"
-        }
-      ],
-      "isStorePhoto": false,
-      "featured": true,
-      "inStock": true,
-      "stockQty": 18,
-      "badge": "New Arrival",
-      "description": "Graceful 3-piece Pure Cotton Long Kaftaan style suit in warm cream-ivory, featuring cobalt-blue and rose-pink floral embroidery on the neckline with hanging beaded white tassels, rose garland daman with lace trim, matching lace-hem cotton trouser, and a matching floral-border printed dupatta."
-    },
-    {
-      "id": "AF-3P-13",
-      "collectionId": "3-pcs-suit",
-      "collectionName": "3 Pcs Suit",
-      "alsoInCollections": [
-        "kaftaan-embroided-3pcs"
-      ],
-      "title": "Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit",
-      "price": 2850,
-      "comparePrice": 3450,
-      "craft": "embroidered",
-      "craftLabel": "Airline Long Kaftaan Style · Indigo Embroidery & Printed Dupatta",
-      "fabric": "Pure Soft Cotton Airline Shirt & Trouser with Printed Dupatta (3 Pcs)",
-      "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=2",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Lime & Indigo",
-          "hex": "#D6DF27",
-          "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=2"
-        }
-      ],
-      "isStorePhoto": false,
-      "featured": true,
-      "inStock": true,
-      "stockQty": 18,
-      "badge": "New Arrival",
-      "description": "Vibrant 3-piece Pure Cotton Airline Long Kaftaan style suit in fresh lime-chartreuse yellow, crafted with deep indigo-navy embroidered neckline and stacked white tassels, vertical panel lines, twin indigo paisley daman motifs, matching indigo-bordered cotton trouser, and a matching lime & indigo printed dupatta."
-    },
     {
       "id": "AF-KR-01",
       "collectionId": "ladies-kurti",
@@ -872,9 +682,202 @@
       "description": "Clean architectural silhouette coat set in neutral champagne stone, offering effortless modern sophistication."
     },
     {
+      "id": "AF-FS-09",
+      "collectionId": "farshi-shalwar-suit",
+      "collectionName": "Farshi Shalwar Dress",
+      "alsoInCollections": [
+        "3-pcs-suit"
+      ],
+      "title": "Paisley Chikankari & White Farshi Shalwar 3 Pcs Suit",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "embroidered",
+      "craftLabel": "Tonal Paisley Embroidery · Embroidered White Farshi Shalwar & Printed Dupatta",
+      "fabric": "Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar & Printed Dupatta (3 Pcs)",
+      "image": "./images/farshi-3pc-seagreen.jpg?v=3",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Sea Green",
+          "hex": "#3F7C7A",
+          "image": "./images/farshi-3pc-seagreen.jpg?v=3"
+        },
+        {
+          "name": "Pink",
+          "hex": "#CA6D86",
+          "image": "./images/farshi-3pc-pink.jpg?v=3"
+        },
+        {
+          "name": "Mehroon",
+          "hex": "#651826",
+          "image": "./images/farshi-3pc-maroon.jpg?v=3"
+        },
+        {
+          "name": "Light Blue Asmani",
+          "hex": "#6BA9CE",
+          "image": "./images/farshi-3pc-asmani.jpg?v=3"
+        },
+        {
+          "name": "Mustard",
+          "hex": "#BA8C1E",
+          "image": "./images/farshi-3pc-mustard.jpg?v=3"
+        }
+      ],
+      "isStorePhoto": false,
+      "featured": true,
+      "inStock": true,
+      "stockQty": 25,
+      "badge": "New Arrival · 5 Colors",
+      "description": "Graceful 3-piece Farshi Shalwar suit featuring tonal chikankari-paisley neckline & daman embroidery with hanging tassels and lattice cutwork cuffs, paired with a crisp white wide-leg Farshi shalwar adorned with matching paisley border embroidery and a matching floral & paisley printed dupatta. Available in 5 colors: Sea Green, Pink, Mehroon, Light Blue Asmani, and Mustard."
+    },
+    {
+      "id": "AF-3P-10",
+      "collectionId": "3-pcs-suit",
+      "collectionName": "3 Pcs Suit",
+      "alsoInCollections": [
+        "kaftaan-embroided-3pcs"
+      ],
+      "title": "Ivory Pastel Scallop Cotton Long Kaftaan 3 Pcs Suit",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "embroidered",
+      "craftLabel": "Long Kaftaan Style · Floral Embroidery & Printed Dupatta",
+      "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
+      "image": "./images/kaftaan-3pc-ivory-pastel.jpg?v=2",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Ivory Pastel Floral",
+          "hex": "#F3EFE6",
+          "image": "./images/kaftaan-3pc-ivory-pastel.jpg?v=2"
+        }
+      ],
+      "isStorePhoto": false,
+      "featured": true,
+      "inStock": true,
+      "stockQty": 18,
+      "badge": "New Arrival",
+      "description": "Elegant 3-piece Pure Cotton Long Kaftaan style suit in soft ivory off-white, featuring delicate pastel pink, sky-blue, and mint floral neckline embroidery with front white tassel, pink scalloped side & daman borders, matching embroidered-hem cotton trouser, and a soft floral printed dupatta with scalloped border."
+    },
+    {
+      "id": "AF-3P-11",
+      "collectionId": "3-pcs-suit",
+      "collectionName": "3 Pcs Suit",
+      "alsoInCollections": [
+        "kaftaan-embroided-3pcs"
+      ],
+      "title": "Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "embroidered",
+      "craftLabel": "Long Kaftaan Style · Botanical Embroidery & Printed Dupatta",
+      "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
+      "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Jet Black Floral",
+          "hex": "#17171B",
+          "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3"
+        }
+      ],
+      "isStorePhoto": false,
+      "featured": true,
+      "inStock": true,
+      "stockQty": 18,
+      "badge": "New Arrival",
+      "description": "Statement 3-piece Pure Cotton Long Kaftaan style suit in rich jet black, adorned with crimson, blush-peach, ivory, and navy botanical vine embroidery along the scalloped daman and flared cuffs, paired with a matching pure cotton straight trouser and matching black floral printed dupatta."
+    },
+    {
+      "id": "AF-3P-12",
+      "collectionId": "3-pcs-suit",
+      "collectionName": "3 Pcs Suit",
+      "alsoInCollections": [
+        "kaftaan-embroided-3pcs"
+      ],
+      "title": "Cream Rose & Cobalt Tassel Cotton Long Kaftaan 3 Pcs Suit",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "embroidered",
+      "craftLabel": "Long Kaftaan Style · Rose Embroidery, Tassels & Printed Dupatta",
+      "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
+      "image": "./images/kaftaan-3pc-cream-rose.jpg?v=2",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Cream Rose & Cobalt",
+          "hex": "#F0E9DC",
+          "image": "./images/kaftaan-3pc-cream-rose.jpg?v=2"
+        }
+      ],
+      "isStorePhoto": false,
+      "featured": true,
+      "inStock": true,
+      "stockQty": 18,
+      "badge": "New Arrival",
+      "description": "Graceful 3-piece Pure Cotton Long Kaftaan style suit in warm cream-ivory, featuring cobalt-blue and rose-pink floral embroidery on the neckline with hanging beaded white tassels, rose garland daman with lace trim, matching lace-hem cotton trouser, and a matching floral-border printed dupatta."
+    },
+    {
+      "id": "AF-3P-13",
+      "collectionId": "3-pcs-suit",
+      "collectionName": "3 Pcs Suit",
+      "alsoInCollections": [
+        "kaftaan-embroided-3pcs"
+      ],
+      "title": "Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "embroidered",
+      "craftLabel": "Airline Long Kaftaan Style · Indigo Embroidery & Printed Dupatta",
+      "fabric": "Pure Soft Cotton Airline Shirt & Trouser with Printed Dupatta (3 Pcs)",
+      "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=2",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Lime & Indigo",
+          "hex": "#D6DF27",
+          "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=2"
+        }
+      ],
+      "isStorePhoto": false,
+      "featured": true,
+      "inStock": true,
+      "stockQty": 18,
+      "badge": "New Arrival",
+      "description": "Vibrant 3-piece Pure Cotton Airline Long Kaftaan style suit in fresh lime-chartreuse yellow, crafted with deep indigo-navy embroidered neckline and stacked white tassels, vertical panel lines, twin indigo paisley daman motifs, matching indigo-bordered cotton trouser, and a matching lime & indigo printed dupatta."
+    },
+    {
       "id": "AF-3P-09",
       "collectionId": "3-pcs-suit",
       "collectionName": "3 Pcs Suit",
+      "alsoInCollections": [
+        "kaftaan-embroided-3pcs"
+      ],
       "title": "Ivory Tassel Cotton Long Kaftaan 3 Pcs Suit",
       "price": 3250,
       "comparePrice": 3950,
@@ -925,38 +928,7 @@
       "inStock": true,
       "stockQty": 24,
       "badge": "New Arrival · 6 Colors",
-      "description": "Signature 3-piece Pure Cotton Long Kaftaan style suit featuring intricate ivory-white floral and geometric resham threadwork along the neckline accented with three hanging white tassels, central botanical motif, wide embroidered kaftaan borders & sleeves, paired with a matching pure cotton trouser and sheer botanical embroidered dupatta. Available in 6 rich shades.",
-      "alsoInCollections": [
-        "kaftaan-embroided-3pcs"
-      ]
-    },
-    {
-      "id": "AF-3P-01",
-      "collectionId": "lawn-long-maxi-3pcs",
-      "collectionName": "Lawn Long Maxi 3 Pcs",
-      "title": "Royal Sapphire & Ivory Heritage Embroidered Long Maxi 3 Pcs",
-      "price": 5450,
-      "comparePrice": 6450,
-      "craft": "embroidered",
-      "craftLabel": "Zari & Resham Neckline + Printed Dupatta",
-      "fabric": "Festive Lawn Long Maxi, Cambric Trouser & Silk-Voile Dupatta",
-      "image": "./images/gmap-3pc-royal-blue.jpg",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Royal Blue & Ivory",
-          "hex": "#223A82"
-        }
-      ],
-      "isStorePhoto": true,
-      "featured": true,
-      "badge": "In-Store Upload",
-      "description": "Authentic store favorite from our Basera Mall boutique — intricate sapphire-blue & gold cuff/neckline work paired with a grand botanical dupatta."
+      "description": "Signature 3-piece Pure Cotton Long Kaftaan style suit featuring intricate ivory-white floral and geometric resham threadwork along the neckline accented with three hanging white tassels, central botanical motif, wide embroidered kaftaan borders & sleeves, paired with a matching pure cotton trouser and sheer botanical embroidered dupatta. Available in 6 rich shades."
     },
     {
       "id": "AF-3P-02",
@@ -1045,7 +1017,7 @@
     {
       "id": "AF-FS-01",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Vala Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Shahi Black & 24K Gold Zardozi Farshi Shalwar Suit",
       "price": 7950,
       "comparePrice": 9500,
@@ -1068,12 +1040,12 @@
       "isStorePhoto": false,
       "featured": true,
       "badge": "Crown Jewel",
-      "description": "Showstopping royal Farshi shalwar vala suit in deep obsidian silk encrusted with antique 24K gold tilla, scallop-edged kameez, and grand trailing Farshi flare."
+      "description": "Showstopping royal Farshi shalwar dress in deep obsidian silk encrusted with antique 24K gold tilla, scallop-edged kameez, and grand trailing Farshi flare."
     },
     {
       "id": "AF-FS-02",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Vala Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Nawab Heritage Cotton-Silk Farshi Shalwar Suit",
       "price": 6450,
       "comparePrice": 7600,
@@ -1101,7 +1073,7 @@
     {
       "id": "AF-FS-03",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Vala Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Saffron Marigold Embroidered Farshi Cut Suit",
       "price": 5850,
       "comparePrice": 6800,
@@ -1257,34 +1229,6 @@
       "description": "Sophisticated black-on-black sequin and intricate cutwork lace 3-piece formal kaftan for weddings and formal dinners."
     },
     {
-      "id": "AF-JM-01",
-      "collectionId": "jorgat-long-maxi",
-      "collectionName": "Jorgat Long Maxi",
-      "title": "Midnight Rose Kalidar Flared Jorgat Long Maxi",
-      "price": 5450,
-      "comparePrice": 6500,
-      "craft": "printed",
-      "craftLabel": "Floral Kalidar Print + Heritage Border",
-      "fabric": "Pure Flowing Georgette (Jorgat) with Matching Dupatta",
-      "image": "./images/gmap-maxi-black.jpg",
-      "sizes": [
-        "S",
-        "M",
-        "L",
-        "XL"
-      ],
-      "colors": [
-        {
-          "name": "Black, Crimson & Pistachio",
-          "hex": "#1B191B"
-        }
-      ],
-      "isStorePhoto": true,
-      "featured": true,
-      "badge": "In-Store Upload",
-      "description": "Iconic Azeem Fashion showcase piece — dramatic full-length flared black georgette (jorgat) long maxi blooming with crimson roses and pistachio border."
-    },
-    {
       "id": "AF-JM-02",
       "collectionId": "jorgat-long-maxi",
       "collectionName": "Jorgat Long Maxi",
@@ -1369,16 +1313,187 @@
       "description": "Luxuriously flared georgette formal maxi crafted for wedding receptions, engagements, and festive evenings."
     },
     {
-      "id": "AF-LM-01",
+      "id": "AF-LM-09",
       "collectionId": "lawn-long-maxi-3pcs",
-      "collectionName": "Lawn Long Maxi 3pcs",
-      "title": "Crimson Palm Botanical Full-Ghera Lawn Long Maxi 3pcs",
-      "price": 5250,
-      "comparePrice": 6250,
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Midnight Crimson Rose & Pistachio Border Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
       "craft": "printed",
-      "craftLabel": "Full-Circle Ghera Botanical Print + Lace Neckline",
-      "fabric": "Premium Summer Lawn Maxi + Cambric Trouser + Printed Dupatta",
-      "image": "./images/gmap-lawnmaxi-crimson.jpg",
+      "craftLabel": "Pleated Kalidar Floral Print + Multi-Band Paisley & Pistachio Hem",
+      "fabric": "100% Pure Summer Lawn Flared Long Maxi + Matching Trouser + Printed Dupatta",
+      "image": "./images/maxi-lm09-p1.jpg",
+      "ogImage": "./images/og/af-lm-09-midnight-rose.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm09-p1.jpg"
+        },
+        {
+          "label": "Twirl Flare",
+          "image": "./images/maxi-lm09-p2.jpg"
+        },
+        {
+          "label": "Seated Ghera",
+          "image": "./images/maxi-lm09-p3.jpg"
+        },
+        {
+          "label": "Walking View",
+          "image": "./images/maxi-lm09-p4.jpg"
+        },
+        {
+          "label": "Close Detail",
+          "image": "./images/maxi-lm09-p5.jpg"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Black, Crimson & Pistachio",
+          "hex": "#1B191B",
+          "image": "./images/maxi-lm09-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Signature jet-black 3-piece pure summer lawn long maxi featuring rich crimson rose & cream wildflower kalidar panels, traditional 5-band paisley daman, contrast pistachio-sage hem & cuffs, matching trouser, and printed maroon-black dupatta."
+    },
+    {
+      "id": "AF-LM-10",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Taupe & Deep Plum Mughal Medallion Tassel Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Mughal Medallion Block Print + White Piping & Tassel Neckline",
+      "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
+      "image": "./images/maxi-lm10-p1.jpg",
+      "ogImage": "./images/og/af-lm-10-taupe-plum.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm10-p1.jpg"
+        },
+        {
+          "label": "Walking Flare",
+          "image": "./images/maxi-lm10-p2.jpg"
+        },
+        {
+          "label": "Close Portrait",
+          "image": "./images/maxi-lm10-p3.jpg"
+        },
+        {
+          "label": "Border Detail",
+          "image": "./images/maxi-lm10-p4.jpg"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Warm Taupe & Plum",
+          "hex": "#9E8473",
+          "image": "./images/maxi-lm10-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Graceful warm taupe-beige and deep-plum 3-piece pure lawn long maxi styled with a white tassel tie neckline, vertical white piping panels, olive-and-maroon geometric borders, matching diamond-printed straight trouser, and printed lawn dupatta."
+    },
+    {
+      "id": "AF-LM-11",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Ivory Noir Botanical & Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Fine Black Botanical Floral Print + Ajrak Hem & Contrast Crimson Dupatta",
+      "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
+      "image": "./images/maxi-lm11-p1.jpg",
+      "ogImage": "./images/og/af-lm-11-ivory-crimson.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm11-p1.jpg"
+        },
+        {
+          "label": "Twirl Flare",
+          "image": "./images/maxi-lm11-p2.jpg"
+        },
+        {
+          "label": "Close Portrait",
+          "image": "./images/maxi-lm11-p3.jpg"
+        },
+        {
+          "label": "Border Detail",
+          "image": "./images/maxi-lm11-p4.jpg"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Ivory, Black & Crimson",
+          "hex": "#8E2622",
+          "image": "./images/maxi-lm11-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Crisp ivory-white 3-piece pure summer lawn gathered long maxi adorned with fine black botanical florals, black lace-trimmed neckline & sleeves, maroon-green ajrak paisley hem border, matching trouser, and sheer rust-crimson dupatta with ivory floral pallu."
+    },
+    {
+      "id": "AF-LM-12",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Crimson Maroon Palm & Cobalt Floral Cuff Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Full-Circle Ghera Palm & Paisley Print + Contrast Royal-Blue Bell Cuffs",
+      "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
+      "image": "./images/maxi-lm12-p1.jpg",
+      "ogImage": "./images/og/af-lm-12-crimson-palm.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm12-p1.jpg"
+        },
+        {
+          "label": "Twirl Flare",
+          "image": "./images/maxi-lm12-p2.jpg"
+        },
+        {
+          "label": "360° Ghera",
+          "image": "./images/maxi-lm12-p3.jpg"
+        },
+        {
+          "label": "Walking View",
+          "image": "./images/maxi-lm12-p4.jpg"
+        },
+        {
+          "label": "Close Detail",
+          "image": "./images/maxi-lm12-p5.jpg"
+        }
+      ],
       "sizes": [
         "S",
         "M",
@@ -1388,13 +1503,186 @@
       "colors": [
         {
           "name": "Crimson Maroon & Royal Blue",
-          "hex": "#7C1829"
+          "hex": "#7C1829",
+          "image": "./images/maxi-lm12-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Sweeping full-ghera crimson-maroon 3-piece pure lawn long maxi detailed with crochet-trimmed square neckline, botanical palm & cobalt floral print, rust-gold paisley panels, contrast royal-blue floral bell cuffs, matching trouser, and printed dupatta."
+    },
+    {
+      "id": "AF-LM-13",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Ivory & Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Tiered Ruby Paisley Tapestry Print + Scalloped Lace Hem",
+      "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Bordered Dupatta",
+      "image": "./images/maxi-lm13-p1.jpg",
+      "ogImage": "./images/og/af-lm-13-ivory-ruby.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm13-p1.jpg"
+        },
+        {
+          "label": "Seated Ghera",
+          "image": "./images/maxi-lm13-p2.jpg"
+        },
+        {
+          "label": "Close Portrait",
+          "image": "./images/maxi-lm13-p3.jpg"
+        },
+        {
+          "label": "Paisley Detail",
+          "image": "./images/maxi-lm13-p4.jpg"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Ivory & Ruby Rose",
+          "hex": "#C84662",
+          "image": "./images/maxi-lm13-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Soft ivory-offwhite 3-piece pure lawn gathered long maxi featuring a geometric jaal bodice, tiered ruby-pink Mughal arches and grand paisley medallions finished with white scalloped lace hem, matching trouser, and ruby-bordered sheer ivory dupatta."
+    },
+    {
+      "id": "AF-LM-14",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Pearl Ivory Crimson Bouquet & Emerald-Teal Border Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Teal Paisley Medallions + Crimson Floral Bouquets & Teal-Black Border",
+      "fabric": "100% Pure Summer Lawn Flared Maxi + Matching Trouser + Printed Maroon Dupatta",
+      "image": "./images/maxi-lm14-p1.jpg",
+      "ogImage": "./images/og/af-lm-14-ivory-teal.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm14-p1.jpg"
+        },
+        {
+          "label": "Twirl Flare",
+          "image": "./images/maxi-lm14-p2.jpg"
+        },
+        {
+          "label": "Close Portrait",
+          "image": "./images/maxi-lm14-p3.jpg"
+        },
+        {
+          "label": "Border Detail",
+          "image": "./images/maxi-lm14-p4.jpg"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Pearl Ivory, Teal & Maroon",
+          "hex": "#145A64",
+          "image": "./images/maxi-lm14-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Crisp pearl-ivory 3-piece pure lawn gathered long maxi designed with a central emerald-teal paisley neckline motif, crimson floral bouquets, wide deep-teal & black geometric border on daman and cuffs, matching trouser, and contrast maroon printed dupatta."
+    },
+    {
+      "id": "AF-LM-15",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Jet-Black & White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Monochrome White Floral Jaal + Contrast White Paisley Cuff & Daman Band",
+      "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
+      "image": "./images/maxi-lm15-p1.jpg",
+      "ogImage": "./images/og/af-lm-15-noir-paisley.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-lm15-p1.jpg"
+        },
+        {
+          "label": "Seated Ghera",
+          "image": "./images/maxi-lm15-p2.jpg"
+        },
+        {
+          "label": "Close Portrait",
+          "image": "./images/maxi-lm15-p3.jpg"
+        },
+        {
+          "label": "Paisley Border",
+          "image": "./images/maxi-lm15-p4.jpg"
+        }
+      ],
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Jet Black & Crisp White",
+          "hex": "#151619",
+          "image": "./images/maxi-lm15-p1.jpg"
+        }
+      ],
+      "isStorePhoto": true,
+      "featured": true,
+      "badge": "New Arrival",
+      "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta."
+    },
+    {
+      "id": "AF-3P-01",
+      "collectionId": "lawn-long-maxi-3pcs",
+      "collectionName": "Lawn Long Maxi 3 Pcs",
+      "title": "Royal Sapphire & Ivory Heritage Embroidered Long Maxi 3 Pcs",
+      "price": 5450,
+      "comparePrice": 6450,
+      "craft": "embroidered",
+      "craftLabel": "Zari & Resham Neckline + Printed Dupatta",
+      "fabric": "Festive Lawn Long Maxi, Cambric Trouser & Silk-Voile Dupatta",
+      "image": "./images/gmap-3pc-royal-blue.jpg",
+      "sizes": [
+        "S",
+        "M",
+        "L",
+        "XL"
+      ],
+      "colors": [
+        {
+          "name": "Royal Blue & Ivory",
+          "hex": "#223A82"
         }
       ],
       "isStorePhoto": true,
       "featured": true,
       "badge": "In-Store Upload",
-      "description": "Directly from Azeem Fashion's Google Maps lookbook — sweeping full-ghera crimson maroon lawn 3-piece long maxi with contrast cobalt bell cuffs and rich floral border."
+      "description": "Authentic store favorite from our Basera Mall boutique — intricate sapphire-blue & gold cuff/neckline work paired with a grand botanical dupatta."
     },
     {
       "id": "AF-LM-02",
@@ -2630,7 +2918,7 @@
     {
       "id": "AF-FS-04",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs",
       "price": 7250,
       "comparePrice": 8600,
@@ -2658,7 +2946,7 @@
     {
       "id": "AF-FS-05",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Ice Celadon Mirror & Sequin Silk Farshi Suit",
       "price": 7450,
       "comparePrice": 8900,
@@ -2686,7 +2974,7 @@
     {
       "id": "AF-FS-06",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Seafoam Shimmer Minimalist Royal Farshi 3pcs",
       "price": 6750,
       "comparePrice": 7950,
@@ -2714,7 +3002,7 @@
     {
       "id": "AF-FS-07",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Ivory Pearl Angrakha & Wide Farshi Palazzo Suit",
       "price": 6950,
       "comparePrice": 8250,
@@ -2742,7 +3030,7 @@
     {
       "id": "AF-FS-08",
       "collectionId": "farshi-shalwar-suit",
-      "collectionName": "Farshi Shalwar Suit",
+      "collectionName": "Farshi Shalwar Dress",
       "title": "Crimson Velvet-Touch Zardozi Heirloom Farshi Suit",
       "price": 7850,
       "comparePrice": 9200,

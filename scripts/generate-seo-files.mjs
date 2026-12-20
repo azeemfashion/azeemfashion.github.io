@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=41"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=46"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -559,7 +559,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=28" />
+    <link rel="stylesheet" href="./css/styles.css?v=29" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=41"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=46"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -764,7 +764,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=28" />
+    <link rel="stylesheet" href="./css/styles.css?v=29" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -987,7 +987,7 @@ const homeGraph = {
           name: "What women's clothing collections are available at Azeem Fashion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion offers 13 stitched women's collections (106+ designs): Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets (Co-ord Sets), Ladies Kurtis, Farshi Shalwar Vala Suits, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, Western & Fusion Tops, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
+            text: "Azeem Fashion offers 13 stitched women's collections (106+ designs): Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets (Co-ord Sets), Ladies Kurtis, Farshi Shalwar Dresses, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, Western & Fusion Tops, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
           },
         },
         {
@@ -1027,7 +1027,7 @@ const homeGraph = {
           name: "Which boutique in Basera Shopping Mall Gulistan-e-Johar has stitched Farshi Shalwar suits and Kaftans?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi stocks ready-to-wear Farshi Shalwar Vala Suits, Embroidered & Printed Kaftans, Jorgat Long Maxis, Lawn 2 Pcs & 3 Pcs Suits.",
+            text: "Azeem Fashion at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi stocks ready-to-wear Farshi Shalwar Dresses, Embroidered & Printed Kaftans, Jorgat Long Maxis, Lawn 2 Pcs & 3 Pcs Suits.",
           },
         },
         {
@@ -1056,7 +1056,7 @@ const masterKeywords = [
   "Co-ord sets Karachi",
   "Ladies Kurti stitched online",
   "Farshi Shalwar Suit",
-  "Farshi Shalwar Vala Suit Karachi",
+  "Farshi Shalwar Dress Karachi",
   "Kaftaan Printed 2 Pcs",
   "Embroidered Kaftan 3 Pcs Pakistan",
   "Jorgat Long Maxi",
@@ -1067,7 +1067,7 @@ const masterKeywords = [
   "Ladies Cambric Chickenkari Trousers",
   "Pakistani ready to wear luxury pret online",
   "Cash on Delivery ladies dresses Karachi Pakistan",
-  "فرشی شلوار والا سوٹ",
+  "فرشی شلوار ڈریس",
   "لان 2 پیس",
   "لان 3 پیس",
   "جارجٹ لانگ میکسی",
@@ -1156,9 +1156,9 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=41" />
-    <link rel="modulepreload" href="./js/catalog.js?v=41" />
-    <link rel="modulepreload" href="./js/store-service.js?v=32" />
+    <link rel="modulepreload" href="./js/app.js?v=46" />
+    <link rel="modulepreload" href="./js/catalog.js?v=46" />
+    <link rel="modulepreload" href="./js/store-service.js?v=33" />
     <link rel="modulepreload" href="./js/perf-media.js?v=36" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1176,7 +1176,7 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=28" />
+    <link rel="stylesheet" href="./css/styles.css?v=29" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1245,7 +1245,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=41"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=46"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

@@ -8,17 +8,17 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=41";
+} from "./catalog.js?v=46";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=32";
+} from "./store-service.js?v=33";
 import { responsiveImgAttrs } from "./perf-media.js?v=36";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=32";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=33";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
 
 scheduleStorefrontVisitorTracking("collection");
@@ -280,21 +280,30 @@ function hydrateState(s) {
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
   if (Array.isArray(s.collections) && s.collections.length) {
-    const orderMap = new Map(DEFAULT_COLLECTIONS.map((c, idx) => [c.id, idx]));
-    COLLECTIONS = [...s.collections].sort(
-      (a, b) => (orderMap.get(a.id) ?? 999) - (orderMap.get(b.id) ?? 999)
-    );
+    const defColMap = new Map(DEFAULT_COLLECTIONS.map((c, idx) => [c.id, { ...c, _idx: idx }]));
+    COLLECTIONS = s.collections
+      .map((c) => {
+        const dc = defColMap.get(c.id);
+        return dc ? { ...c, name: dc.name, urduHint: dc.urduHint, cover: dc.cover } : c;
+      })
+      .sort((a, b) => (defColMap.get(a.id)?._idx ?? 999) - (defColMap.get(b.id)?._idx ?? 999));
   }
   if (Array.isArray(s.products) && s.products.length) {
     const defById = new Map(DEFAULT_PRODUCTS.map((dp) => [String(dp.id || "").toLowerCase(), dp]));
-    const synced = s.products.map((p) => {
-      const k = String(p.id || "").toLowerCase();
-      const dp = defById.get(k);
-      if (dp && ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k)) {
-        return { ...p, ...dp };
-      }
-      return p;
-    });
+    const synced = s.products
+      .filter((p) => !["af-lm-01", "af-jm-01"].includes(String(p.id || "").toLowerCase()))
+      .map((p) => {
+        const k = String(p.id || "").toLowerCase();
+        const dp = defById.get(k);
+        if (
+          dp &&
+          (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k) ||
+            /^af-lm-(09|1[0-5])$/.test(k))
+        ) {
+          return { ...p, ...dp };
+        }
+        return p;
+      });
     const existingIds = new Set(synced.map((p) => String(p.id || "").toLowerCase()));
     const addedDefaults = DEFAULT_PRODUCTS.filter(
       (dp) => !existingIds.has(String(dp.id || "").toLowerCase())

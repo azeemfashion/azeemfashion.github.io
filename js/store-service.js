@@ -50,7 +50,7 @@ export function createDefaultState() {
           {
             id: "AF-FRS-01",
             title: "Shahi Noir & 24K Gold Zardozi Farshi Shalwar Suit",
-            collectionName: "Farshi Shalwar Vala Suit",
+            collectionName: "Farshi Shalwar Dress",
             craftLabel: "Heavy Zardozi, Tilla & Gotta Work",
             size: "M",
             color: "Noir & 24K Gold",

@@ -18,7 +18,7 @@ export const COLLECTION_SEO_KEYWORDS = {
   "ladies-kurti":
     "Ladies Kurti, stitched kurti Karachi, embroidered lawn kurti Pakistan, daily wear cotton cambric tunic, zari threadwork single shirt women, designer kurtis Gulistan-e-Johar Karachi, Azeem Fashion kurti, لیڈیز کُرتی",
   "farshi-shalwar-suit":
-    "Farshi Shalwar Suit, Farshi Shalwar Vala Suit, farshi shalwar wala dress Pakistan, bridal wedding farshi shalwar zardozi suit Karachi, royal heritage Pakistani formal dress, gotta zari farshi suit online, Azeem Fashion farshi suit, فرشی شلوار والا سوٹ",
+    "Farshi Shalwar Suit, Farshi Shalwar Dress, farshi shalwar dress Pakistan, bridal wedding farshi shalwar zardozi suit Karachi, royal heritage Pakistani formal dress, gotta zari farshi suit online, Azeem Fashion farshi suit, فرشی شلوار ڈریس",
   "kaftaan-printed-2pcs":
     "Kaftaan Printed 2 Pcs, printed kaftan with trouser Pakistan, silk digital print kaftan dress Karachi, resort luxury modest kaftan 2 piece, flowing printed kaftaan women, Azeem Fashion kaftan, کافتان پرنٹڈ",
   "kaftaan-embroided-3pcs":
