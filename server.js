@@ -928,6 +928,76 @@ const server = http.createServer(async (req, res) => {
     }
 
     // ========================================================================
+    // STOREFRONT VISITOR ANALYTICS (PKT DAILY, 2H BUCKETS & LIVE HEARTBEAT)
+    // ========================================================================
+    if (pathname === "/api/analytics/visit" && req.method === "POST") {
+      const body = await readJsonBody(req);
+      const dateKey = String(body.dateKey || "").trim();
+      const bucket2h = String(body.bucket2h || "").trim();
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(dateKey) || !/^(00|02|04|06|08|10|12|14|16|18|20|22)$/.test(bucket2h)) {
+        sendJson(req, res, 400, { error: "Invalid analytics bucket" }, false);
+        return;
+      }
+      if (!db.analytics || typeof db.analytics !== "object") {
+        db.analytics = { days: {}, pageviews: {}, hours2: {}, allTime: 0, liveSlots: {} };
+      }
+      db.analytics.days = db.analytics.days || {};
+      db.analytics.pageviews = db.analytics.pageviews || {};
+      db.analytics.hours2 = db.analytics.hours2 || {};
+      db.analytics.liveSlots = db.analytics.liveSlots || {};
+
+      if (body.isNewSession) {
+        db.analytics.days[dateKey] = Number(db.analytics.days[dateKey] || 0) + 1;
+        const hrKey = `${dateKey}-${bucket2h}`;
+        db.analytics.hours2[hrKey] = Number(db.analytics.hours2[hrKey] || 0) + 1;
+        db.analytics.allTime = Number(db.analytics.allTime || 0) + 1;
+      }
+      if (body.countPageview !== false) {
+        db.analytics.pageviews[dateKey] = Number(db.analytics.pageviews[dateKey] || 0) + 1;
+      }
+
+      const clientFp = crypto
+        .createHash("sha256")
+        .update(`${getClientIp(req)}|${String(req.headers["user-agent"] || "").slice(0, 80)}`)
+        .digest("hex")
+        .slice(0, 16);
+      const nowMs = Date.now();
+      db.analytics.liveSlots[clientFp] = nowMs;
+      for (const [k, ts] of Object.entries(db.analytics.liveSlots)) {
+        if (nowMs - Number(ts || 0) > 5 * 60 * 1000) delete db.analytics.liveSlots[k];
+      }
+
+      persistDb();
+      broadcastUpdate("visitor-activity");
+      sendJson(req, res, 200, { ok: true }, false);
+      return;
+    }
+
+    if (pathname === "/api/analytics/summary" && req.method === "GET") {
+      const analytics = db.analytics || { days: {}, pageviews: {}, hours2: {}, allTime: 0, liveSlots: {} };
+      const nowMs = Date.now();
+      let liveVisitors = 0;
+      for (const [k, ts] of Object.entries(analytics.liveSlots || {})) {
+        if (nowMs - Number(ts || 0) <= 5 * 60 * 1000) liveVisitors += 1;
+        else delete analytics.liveSlots[k];
+      }
+      sendJson(
+        req,
+        res,
+        200,
+        {
+          days: analytics.days || {},
+          pageviews: analytics.pageviews || {},
+          hours2: analytics.hours2 || {},
+          allTime: Number(analytics.allTime || 0),
+          liveVisitors,
+        },
+        false
+      );
+      return;
+    }
+
+    // ========================================================================
     // PROTECTED ADMIN REST API ENDPOINTS (REQUIRE VALID BEARER SESSION)
     // ========================================================================
     if (pathname === "/api/admin/state" && req.method === "GET") {

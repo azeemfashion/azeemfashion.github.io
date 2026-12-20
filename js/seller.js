@@ -60,9 +60,20 @@ import {
   getShipmentsHistory,
 } from "./courier-service.js?v=33";
 
+import {
+  loadVisitorAnalyticsReport,
+  extractOrderPKTParts,
+  getPKTParts,
+  getRecentPKTDays,
+} from "./visitor-analytics.js?v=34";
+
 const ui = {
   activeTab: "dashboard",
-  homeMetricTab: "sales",
+  homeMetricTab: "sessions",
+  homeDateRange: "today",
+  homeRangeMenuOpen: false,
+  visitorReport: null,
+  visitorLoading: false,
   setupOpen: false,
   prodTab: "all",
   prodSearch: "",
@@ -85,6 +96,97 @@ const ui = {
 let storeState = null;
 let liveSubUnsubscribe = null;
 let lockoutCountdownTimer = null;
+let visitorRefreshTimer = null;
+
+function formatShopifyPKR(amount) {
+  const n = Math.round(Number(amount || 0));
+  return `PKR${n.toLocaleString("en-PK")}`;
+}
+
+function computeDeltaInfo(currVal, prevVal) {
+  const c = Number(currVal || 0);
+  const p = Number(prevVal || 0);
+  if (c === 0 && p === 0) return { text: "", cls: "flat" };
+  if (p === 0 && c > 0) return { text: `+${Math.min(999, c * 100)}%`, cls: "up" };
+  const pct = Math.round(((c - p) / p) * 100);
+  if (pct > 0) return { text: `+${pct}%`, cls: "up" };
+  if (pct < 0) return { text: `${pct}%`, cls: "down" };
+  return { text: "0%", cls: "flat" };
+}
+
+function buildSmoothSvgPath(values, maxVal, width = 620, height = 136, padTop = 10, padBottom = 8) {
+  const list = Array.isArray(values) && values.length ? values : [0, 0];
+  const pts = list.map((v, idx) => {
+    const x = list.length === 1 ? width / 2 : (idx / (list.length - 1)) * width;
+    const ratio = Math.min(1, Math.max(0, Number(v || 0) / Math.max(1, maxVal)));
+    const usableH = height - padTop - padBottom;
+    const y = padTop + usableH * (1 - ratio);
+    return { x: Number(x.toFixed(1)), y: Number(y.toFixed(1)) };
+  });
+  if (pts.length < 2) return `M0,${height - padBottom} L${width},${height - padBottom}`;
+
+  let d = `M${pts[0].x},${pts[0].y}`;
+  for (let i = 0; i < pts.length - 1; i++) {
+    const p0 = pts[i === 0 ? i : i - 1];
+    const p1 = pts[i];
+    const p2 = pts[i + 1];
+    const p3 = pts[i + 2 < pts.length ? i + 2 : i + 1];
+    const cp1x = Number((p1.x + (p2.x - p0.x) / 6).toFixed(1));
+    const cp1y = Number(
+      Math.min(height - padBottom, Math.max(padTop, p1.y + (p2.y - p0.y) / 6)).toFixed(1)
+    );
+    const cp2x = Number((p2.x - (p3.x - p1.x) / 6).toFixed(1));
+    const cp2y = Number(
+      Math.min(height - padBottom, Math.max(padTop, p2.y - (p3.y - p1.y) / 6)).toFixed(1)
+    );
+    d += ` C${cp1x},${cp1y} ${cp2x},${cp2y} ${p2.x},${p2.y}`;
+  }
+  return d;
+}
+
+function computeOrdersByDateMap(orders) {
+  const byDate = {};
+  const byHour2 = {};
+  (orders || []).forEach((o) => {
+    if (o.status === "Cancelled") return;
+    const parts = extractOrderPKTParts(o);
+    if (!parts) return;
+    if (!byDate[parts.dateKey]) byDate[parts.dateKey] = { count: 0, sales: 0 };
+    byDate[parts.dateKey].count += 1;
+    byDate[parts.dateKey].sales += Number(o.total || 0);
+
+    const hKey = `${parts.dateKey}-${parts.bucket2h}`;
+    if (!byHour2[hKey]) byHour2[hKey] = { count: 0, sales: 0 };
+    byHour2[hKey].count += 1;
+    byHour2[hKey].sales += Number(o.total || 0);
+  });
+  return { byDate, byHour2 };
+}
+
+async function refreshVisitorAnalytics(force = false) {
+  if (ui.visitorLoading) return;
+  ui.visitorLoading = true;
+  try {
+    const report = await loadVisitorAnalyticsReport({ daysCount: 30, forceRefresh: force });
+    ui.visitorReport = report;
+  } catch (_) {
+    // Keep fallback report if offline
+  } finally {
+    ui.visitorLoading = false;
+    if (ui.unlocked && isVaultUnlocked() && (ui.activeTab === "dashboard" || ui.activeTab === "analytics")) {
+      renderActiveTab();
+    }
+  }
+}
+
+function startVisitorLiveRefreshLoop() {
+  if (visitorRefreshTimer) clearInterval(visitorRefreshTimer);
+  visitorRefreshTimer = setInterval(() => {
+    if (ui.unlocked && isVaultUnlocked() && document.visibilityState !== "hidden") {
+      refreshVisitorAnalytics(true);
+    }
+  }, 45000);
+}
 
 function esc(str) {
   return String(str ?? "")
@@ -679,19 +781,28 @@ function renderActiveTab() {
 }
 
 // ==========================================================================
-// TAB 1: SHOPIFY HOME FEED (METRICS, SPARKLINE, TO-DO PILLS & SETUP GUIDE)
+// TAB 1: SHOPIFY HOME FEED (DARK HERO SESSIONS ANALYTICS, ACTIVITY & DAILY LOG)
 // ==========================================================================
 function renderDashboardTab(root) {
   const products = storeState.products || [];
   const collections = storeState.collections || [];
   const orders = storeState.orders || [];
 
+  if (!ui.visitorReport && !ui.visitorLoading) {
+    refreshVisitorAnalytics(false);
+  }
+
   const activeOrders = orders.filter((o) => o.status !== "Cancelled");
-  const totalRevenue = activeOrders.reduce((s, o) => s + Number(o.total || 0), 0);
+  const totalRevenueAll = activeOrders.reduce((s, o) => s + Number(o.total || 0), 0);
   const newOrdersCount = orders.filter((o) => o.status === "New").length;
+  const unfulfilledCount = orders.filter(
+    (o) => o.status === "New" || o.status === "Confirmed" || o.status === "Packed"
+  ).length;
+  const pendingCodCount = orders.filter(
+    (o) => o.status !== "Delivered" && o.status !== "Cancelled"
+  ).length;
   const inStockCount = products.filter((p) => p.inStock !== false).length;
   const outStockCount = products.length - inStockCount;
-  const catalogRetailValue = products.reduce((s, p) => s + Number(p.price || 0), 0);
   const hasGhToken = hasEncryptedGitHubToken();
 
   const maxColCount = Math.max(
@@ -699,73 +810,435 @@ function renderDashboardTab(root) {
     ...collections.map((c) => products.filter((p) => p.collectionId === c.id).length)
   );
 
-  const sparkCurves = {
-    sales: "M0,62 C60,58 110,44 170,46 C230,48 280,22 350,26 C420,30 470,12 540,15 C590,17 640,8 700,10",
-    orders: "M0,58 C70,52 130,36 200,40 C260,44 330,18 400,24 C470,28 530,14 600,16 C650,18 680,10 700,12",
-    products: "M0,50 C90,48 180,38 270,32 C360,26 450,20 540,14 C610,11 660,10 700,10",
-    catalogValue: "M0,54 C85,49 175,40 265,35 C355,28 455,21 555,15 C625,12 670,10 700,9",
+  // Build 30-day fallback structure if report is still fetching on first frame
+  const fallbackDays = getRecentPKTDays(30).map((d) => ({ ...d, sessions: 0, pageviews: 0 }));
+  const report = ui.visitorReport || {
+    pktNow: getPKTParts(new Date()),
+    cloudConnected: false,
+    liveVisitors: 0,
+    allTimeSessions: 0,
+    days: fallbackDays,
+    todaySeries: Array.from({ length: 12 }, (_, i) => ({
+      bucket: String(i * 2).padStart(2, "0"),
+      label: `${i * 2}:00`,
+      value: 0,
+    })),
+    yesterdaySeries: Array.from({ length: 12 }, (_, i) => ({
+      bucket: String(i * 2).padStart(2, "0"),
+      label: `${i * 2}:00`,
+      value: 0,
+    })),
   };
-  const curve = sparkCurves[ui.homeMetricTab] || sparkCurves.sales;
+
+  const { byDate: ordersByDate, byHour2: ordersByHour2 } = computeOrdersByDateMap(orders);
+  const days30 = report.days.length >= 30 ? report.days : [
+    ...report.days,
+    ...fallbackDays.slice(report.days.length),
+  ];
+  const todayObj = days30[0];
+  const yesterdayObj = days30[1] || todayObj;
+
+  const sumRange = (arr, fn) => arr.reduce((acc, item) => acc + Number(fn(item) || 0), 0);
+
+  let rangeLabel = "Today";
+  let compLabel = "Yesterday";
+  let currSessions = 0;
+  let prevSessions = 0;
+  let currSales = 0;
+  let prevSales = 0;
+  let currOrders = 0;
+  let prevOrders = 0;
+  let chartCurr = [];
+  let chartPrev = [];
+  let xAxisLabels = ["10:00 AM", "8:00 PM"];
+
+  const bucketCodes = ["00", "02", "04", "06", "08", "10", "12", "14", "16", "18", "20", "22"];
+  const metricMode = ui.homeMetricTab || "sessions";
+
+  if (ui.homeDateRange === "yesterday") {
+    rangeLabel = "Yesterday";
+    compLabel = "Day before";
+    const dayBeforeObj = days30[2] || yesterdayObj;
+    currSessions = yesterdayObj.sessions;
+    prevSessions = dayBeforeObj.sessions;
+    currOrders = ordersByDate[yesterdayObj.dateKey]?.count || 0;
+    prevOrders = ordersByDate[dayBeforeObj.dateKey]?.count || 0;
+    currSales = ordersByDate[yesterdayObj.dateKey]?.sales || 0;
+    prevSales = ordersByDate[dayBeforeObj.dateKey]?.sales || 0;
+
+    chartCurr = bucketCodes.map((b, i) => {
+      if (metricMode === "sales") return ordersByHour2[`${yesterdayObj.dateKey}-${b}`]?.sales || 0;
+      if (metricMode === "orders") return ordersByHour2[`${yesterdayObj.dateKey}-${b}`]?.count || 0;
+      return report.yesterdaySeries[i]?.value || 0;
+    });
+    chartPrev = bucketCodes.map((b) => {
+      if (metricMode === "sales") return ordersByHour2[`${dayBeforeObj.dateKey}-${b}`]?.sales || 0;
+      if (metricMode === "orders") return ordersByHour2[`${dayBeforeObj.dateKey}-${b}`]?.count || 0;
+      return Math.round((dayBeforeObj.sessions || 0) / 12);
+    });
+    xAxisLabels = ["10:00 AM", "8:00 PM"];
+  } else if (ui.homeDateRange === "7d") {
+    rangeLabel = "Last 7 days";
+    compLabel = "Previous 7 days";
+    const cur7 = days30.slice(0, 7);
+    const prv7 = days30.slice(7, 14);
+    currSessions = sumRange(cur7, (d) => d.sessions);
+    prevSessions = sumRange(prv7, (d) => d.sessions);
+    currOrders = sumRange(cur7, (d) => ordersByDate[d.dateKey]?.count || 0);
+    prevOrders = sumRange(prv7, (d) => ordersByDate[d.dateKey]?.count || 0);
+    currSales = sumRange(cur7, (d) => ordersByDate[d.dateKey]?.sales || 0);
+    prevSales = sumRange(prv7, (d) => ordersByDate[d.dateKey]?.sales || 0);
+
+    const cur7Asc = [...cur7].reverse();
+    const prv7Asc = [...prv7].reverse();
+    chartCurr = cur7Asc.map((d) => {
+      if (metricMode === "sales") return ordersByDate[d.dateKey]?.sales || 0;
+      if (metricMode === "orders") return ordersByDate[d.dateKey]?.count || 0;
+      return d.sessions;
+    });
+    chartPrev = prv7Asc.map((d) => {
+      if (metricMode === "sales") return ordersByDate[d.dateKey]?.sales || 0;
+      if (metricMode === "orders") return ordersByDate[d.dateKey]?.count || 0;
+      return d.sessions;
+    });
+    xAxisLabels = [cur7Asc[1]?.shortDate || "", cur7Asc[4]?.shortDate || "", "Today"];
+  } else if (ui.homeDateRange === "30d") {
+    rangeLabel = "Last 30 days";
+    compLabel = "15d trend";
+    const cur30 = days30.slice(0, 30);
+    const cur15 = days30.slice(0, 15);
+    const prv15 = days30.slice(15, 30);
+    currSessions = sumRange(cur30, (d) => d.sessions);
+    prevSessions = sumRange(prv15, (d) => d.sessions);
+    currOrders = sumRange(cur30, (d) => ordersByDate[d.dateKey]?.count || 0);
+    prevOrders = sumRange(prv15, (d) => ordersByDate[d.dateKey]?.count || 0);
+    currSales = sumRange(cur30, (d) => ordersByDate[d.dateKey]?.sales || 0);
+    prevSales = sumRange(prv15, (d) => ordersByDate[d.dateKey]?.sales || 0);
+
+    const cur15Asc = [...cur15].reverse();
+    const prv15Asc = [...prv15].reverse();
+    chartCurr = cur15Asc.map((d) => {
+      if (metricMode === "sales") return ordersByDate[d.dateKey]?.sales || 0;
+      if (metricMode === "orders") return ordersByDate[d.dateKey]?.count || 0;
+      return d.sessions;
+    });
+    chartPrev = prv15Asc.map((d) => {
+      if (metricMode === "sales") return ordersByDate[d.dateKey]?.sales || 0;
+      if (metricMode === "orders") return ordersByDate[d.dateKey]?.count || 0;
+      return d.sessions;
+    });
+    xAxisLabels = [cur15Asc[2]?.shortDate || "", cur15Asc[8]?.shortDate || "", "Today"];
+  } else if (ui.homeDateRange === "all") {
+    rangeLabel = "All time";
+    compLabel = "Last 15 days";
+    currSessions = Math.max(report.allTimeSessions, sumRange(days30, (d) => d.sessions));
+    prevSessions = sumRange(days30.slice(15, 30), (d) => d.sessions);
+    currOrders = activeOrders.length;
+    prevOrders = sumRange(days30.slice(15, 30), (d) => ordersByDate[d.dateKey]?.count || 0);
+    currSales = totalRevenueAll;
+    prevSales = sumRange(days30.slice(15, 30), (d) => ordersByDate[d.dateKey]?.sales || 0);
+
+    const cur15Asc = [...days30.slice(0, 15)].reverse();
+    const prv15Asc = [...days30.slice(15, 30)].reverse();
+    chartCurr = cur15Asc.map((d) => {
+      if (metricMode === "sales") return ordersByDate[d.dateKey]?.sales || 0;
+      if (metricMode === "orders") return ordersByDate[d.dateKey]?.count || 0;
+      return d.sessions;
+    });
+    chartPrev = prv15Asc.map((d) => {
+      if (metricMode === "sales") return ordersByDate[d.dateKey]?.sales || 0;
+      if (metricMode === "orders") return ordersByDate[d.dateKey]?.count || 0;
+      return d.sessions;
+    });
+    xAxisLabels = [cur15Asc[0]?.shortDate || "", cur15Asc[7]?.shortDate || "", "Today"];
+  } else {
+    // Default: Today vs Yesterday (matches Shopify Mobile Home 1:1)
+    rangeLabel = "Today";
+    compLabel = "Yesterday";
+    currSessions = todayObj.sessions;
+    prevSessions = yesterdayObj.sessions;
+    currOrders = ordersByDate[todayObj.dateKey]?.count || 0;
+    prevOrders = ordersByDate[yesterdayObj.dateKey]?.count || 0;
+    currSales = ordersByDate[todayObj.dateKey]?.sales || 0;
+    prevSales = ordersByDate[yesterdayObj.dateKey]?.sales || 0;
+
+    chartCurr = bucketCodes.map((b, i) => {
+      if (metricMode === "sales") return ordersByHour2[`${todayObj.dateKey}-${b}`]?.sales || 0;
+      if (metricMode === "orders") return ordersByHour2[`${todayObj.dateKey}-${b}`]?.count || 0;
+      return report.todaySeries[i]?.value || 0;
+    });
+    chartPrev = bucketCodes.map((b, i) => {
+      if (metricMode === "sales") return ordersByHour2[`${yesterdayObj.dateKey}-${b}`]?.sales || 0;
+      if (metricMode === "orders") return ordersByHour2[`${yesterdayObj.dateKey}-${b}`]?.count || 0;
+      return report.yesterdaySeries[i]?.value || 0;
+    });
+    xAxisLabels = ["10:00 AM", "8:00 PM"];
+  }
+
+  const sesDelta = computeDeltaInfo(currSessions, prevSessions);
+  const salesDelta = computeDeltaInfo(currSales, prevSales);
+  const ordDelta = computeDeltaInfo(currOrders, prevOrders);
+
+  const rawMax = Math.max(0, ...chartCurr, ...chartPrev);
+  let yMax = 6;
+  if (metricMode === "sales") {
+    yMax = rawMax <= 0 ? 6000 : Math.ceil(rawMax / 3000) * 3000;
+  } else if (rawMax > 6) {
+    yMax = Math.ceil(rawMax / 3) * 3;
+  }
+  const formatYTick = (v) => {
+    if (metricMode === "sales" && v >= 1000) return `${Math.round(v / 1000)}k`;
+    return String(Math.round(v));
+  };
+  const yTicks = [yMax, (yMax * 2) / 3, yMax / 3, 0].map(formatYTick);
+
+  const solidPath = buildSmoothSvgPath(chartCurr, yMax, 620, 140, 10, 8);
+  const dashedPath = buildSmoothSvgPath(chartPrev, yMax, 620, 140, 10, 8);
+
+  const dailyRows14 = days30.slice(0, 14);
+  const maxDailySessions = Math.max(1, ...dailyRows14.map((d) => d.sessions));
 
   root.innerHTML = `
-    <div class="sp-home-channel-bar">
-      <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;">
-        <span class="sp-channel-pill">📅 All time · Live</span>
-        <span class="sp-channel-pill">
-          <span class="s-live-dot"></span>
-          <span>Online Store · ${esc(storeState.storeInfo?.domain || "azeemfashion.github.io")}</span>
-        </span>
-        <span class="sp-channel-pill">💬 WhatsApp: ${esc(storeState.storeInfo?.phoneLocal || "0331-2206617")}</span>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" class="s-btn-outline" id="dash-open-customizer">🎨 Customize theme</button>
-        <button type="button" class="s-btn-outline" id="dash-manual-order">+ Create order</button>
-      </div>
+    <div class="sp-sh-home-wrap">
+      <!-- SHOPIFY OBSIDIAN DARK HERO ANALYTICS CARD -->
+      <section class="sp-sh-hero-card" aria-label="Storefront Live Visitors and Sales Analytics">
+        <div class="sp-sh-metric-strip">
+          <button type="button" class="sp-sh-metric-pill is-live-pill ${metricMode === "live" ? "active" : ""}" data-hm-tab="live">
+            <span class="sp-sh-metric-title">Live</span>
+            <div class="sp-sh-metric-val-row">
+              <span class="sp-sh-live-radar" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+                  <circle class="radar-ring" cx="12" cy="12" r="9.5" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="1.5 3.2" stroke-linecap="round" opacity="0.88" />
+                  <circle cx="12" cy="12" r="6.2" stroke="#22c55e" stroke-width="1.1" stroke-dasharray="1.2 2.8" opacity="0.55" />
+                  <circle class="radar-core" cx="12" cy="12" r="3.4" fill="#22c55e" />
+                </svg>
+              </span>
+              <span class="sp-sh-metric-num">${report.liveVisitors}</span>
+            </div>
+          </button>
+
+          <button type="button" class="sp-sh-metric-pill ${metricMode === "sessions" ? "active" : ""}" data-hm-tab="sessions">
+            <span class="sp-sh-metric-title">Sessions</span>
+            <div class="sp-sh-metric-val-row">
+              <span class="sp-sh-metric-num">${currSessions.toLocaleString("en-PK")}</span>
+              ${sesDelta.text ? `<span class="sp-sh-delta ${sesDelta.cls}">${esc(sesDelta.text)}</span>` : ""}
+            </div>
+          </button>
+
+          <button type="button" class="sp-sh-metric-pill ${metricMode === "sales" ? "active" : ""}" data-hm-tab="sales">
+            <span class="sp-sh-metric-title">Total sales</span>
+            <div class="sp-sh-metric-val-row">
+              <span class="sp-sh-metric-num">${esc(formatShopifyPKR(currSales))}</span>
+              ${salesDelta.text ? `<span class="sp-sh-delta ${salesDelta.cls}">${esc(salesDelta.text)}</span>` : ""}
+            </div>
+          </button>
+
+          <button type="button" class="sp-sh-metric-pill ${metricMode === "orders" ? "active" : ""}" data-hm-tab="orders">
+            <span class="sp-sh-metric-title">Orders</span>
+            <div class="sp-sh-metric-val-row">
+              <span class="sp-sh-metric-num">${currOrders}</span>
+              ${ordDelta.text ? `<span class="sp-sh-delta ${ordDelta.cls}">${esc(ordDelta.text)}</span>` : ""}
+            </div>
+          </button>
+        </div>
+
+        <div class="sp-sh-notice-row">
+          <div class="sp-sh-notice-left">
+            <span class="sp-sh-status-dot ${ui.visitorLoading ? "syncing" : ""}"></span>
+            <span>
+              ${
+                ui.visitorLoading
+                  ? "Syncing live visitor sessions from azeemfashion.github.io…"
+                  : `Live PKT tracking · ${esc(report.pktNow.fullDate)} · All-time visits: ${report.allTimeSessions.toLocaleString("en-PK")}`
+              }
+            </span>
+          </div>
+          <button type="button" class="sp-sh-refresh-btn" id="dash-refresh-visitors" title="Refresh live visitor count">
+            ${ui.visitorLoading ? "Syncing…" : "↻ Live sync"}
+          </button>
+        </div>
+
+        <div class="sp-sh-chart-wrap">
+          <div class="sp-sh-chart-grid">
+            <div class="sp-sh-yaxis">
+              <span>${esc(yTicks[0])}</span>
+              <span>${esc(yTicks[1])}</span>
+              <span>${esc(yTicks[2])}</span>
+              <span>${esc(yTicks[3])}</span>
+            </div>
+            <div class="sp-sh-svg-box">
+              <svg viewBox="0 0 620 140" width="100%" height="148" preserveAspectRatio="none" style="display:block;overflow:visible;">
+                <defs>
+                  <linearGradient id="spHeroGlowGrad" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.22" />
+                    <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
+                  </linearGradient>
+                </defs>
+                <line x1="0" y1="10" x2="620" y2="10" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                <line x1="0" y1="51" x2="620" y2="51" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                <line x1="0" y1="91" x2="620" y2="91" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
+                <line x1="0" y1="132" x2="620" y2="132" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+
+                <path d="${dashedPath}" fill="none" stroke="rgba(147, 197, 253, 0.62)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+                <path d="${solidPath} L620,132 L0,132 Z" fill="url(#spHeroGlowGrad)" />
+                <path d="${solidPath}" fill="none" stroke="#38bdf8" stroke-width="2.7" stroke-linecap="round" />
+              </svg>
+              <div class="sp-sh-xaxis">
+                ${xAxisLabels.map((lbl) => `<span>${esc(lbl)}</span>`).join("")}
+              </div>
+            </div>
+          </div>
+          <div class="sp-sh-legend-mini">
+            <span class="sp-sh-legend-item"><span class="sp-sh-line-solid"></span> ${esc(rangeLabel)}</span>
+            <span class="sp-sh-legend-item"><span class="sp-sh-line-dashed"></span> ${esc(compLabel)}</span>
+          </div>
+        </div>
+
+        <div class="sp-sh-bottom-bar">
+          <button type="button" class="sp-sh-pill-btn" id="dash-toggle-range-menu">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="4" width="18" height="18" rx="3" />
+              <line x1="16" y1="2" x2="16" y2="6" />
+              <line x1="8" y1="2" x2="8" y2="6" />
+              <line x1="3" y1="10" x2="21" y2="10" />
+            </svg>
+            <span>${esc(rangeLabel)}</span>
+            <span style="font-size:0.7rem;opacity:0.75;">▾</span>
+          </button>
+
+          <button type="button" class="sp-sh-pill-btn" id="dash-view-visitor-report">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <line x1="18" y1="20" x2="18" y2="10" />
+              <line x1="12" y1="20" x2="12" y2="4" />
+              <line x1="6" y1="20" x2="6" y2="14" />
+            </svg>
+            <span>View report</span>
+          </button>
+        </div>
+
+        ${
+          ui.homeRangeMenuOpen
+            ? `<div class="sp-sh-range-menu" role="listbox" aria-label="Select visitor date range">
+                ${[
+                  { id: "today", label: "Today" },
+                  { id: "yesterday", label: "Yesterday" },
+                  { id: "7d", label: "Last 7 days" },
+                  { id: "30d", label: "Last 30 days" },
+                  { id: "all", label: "All time" },
+                ]
+                  .map(
+                    (opt) => `
+                    <button type="button" class="sp-sh-range-opt ${ui.homeDateRange === opt.id ? "active" : ""}" data-hm-range="${opt.id}">
+                      ${esc(opt.label)}
+                    </button>
+                  `
+                  )
+                  .join("")}
+              </div>`
+            : ""
+        }
+      </section>
+
+      <!-- SHOPIFY WHITE ACTIVITY SHEET ("Hey there! Here's your activity") -->
+      <section class="sp-sh-activity-sheet" aria-label="Store Activity Quick Cards">
+        <h2 class="sp-sh-greeting">Hey there! Here's your activity</h2>
+        <div class="sp-sh-activity-grid">
+          <button type="button" class="sp-sh-act-card" id="dash-act-fulfill">
+            <span class="sp-sh-act-label">Fulfill orders</span>
+            <div class="sp-sh-act-bottom">
+              <span class="sp-sh-act-num">${unfulfilledCount}</span>
+              <span class="sp-sh-act-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="22 12 16 12 14 15 10 15 8 12 2 12" />
+                  <path d="M5.45 5.11L2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z" />
+                </svg>
+              </span>
+            </div>
+          </button>
+
+          <button type="button" class="sp-sh-act-card" id="dash-act-capture">
+            <span class="sp-sh-act-label">Capture payments</span>
+            <div class="sp-sh-act-bottom">
+              <span class="sp-sh-act-num">${pendingCodCount}</span>
+              <span class="sp-sh-act-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="2" y="5" width="20" height="14" rx="2" />
+                  <line x1="2" y1="10" x2="22" y2="10" />
+                </svg>
+              </span>
+            </div>
+          </button>
+        </div>
+      </section>
     </div>
 
-    <div class="sp-metrics-card">
-      <div class="sp-metrics-tabs">
-        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "sales" ? "active" : ""}" data-hm-tab="sales">
-          <span class="sp-metric-label">Total sales</span>
-          <div class="sp-metric-val">${formatPKR(totalRevenue)}</div>
-          <div class="sp-metric-sub">↗ ${activeOrders.length} active orders</div>
-        </button>
-
-        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "orders" ? "active" : ""}" data-hm-tab="orders">
-          <span class="sp-metric-label">Orders</span>
-          <div class="sp-metric-val">${orders.length}</div>
-          <div class="sp-metric-sub">${newOrdersCount > 0 ? `${newOrdersCount} unfulfilled (New)` : "All fulfilled"}</div>
-        </button>
-
-        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "products" ? "active" : ""}" data-hm-tab="products">
-          <span class="sp-metric-label">Active products</span>
-          <div class="sp-metric-val">${inStockCount} <span style="font-size:0.85rem;color:var(--s-muted);font-weight:500;">/ ${products.length}</span></div>
-          <div class="sp-metric-sub">Across ${collections.length} collections</div>
-        </button>
-
-        <button type="button" class="sp-metric-tab ${ui.homeMetricTab === "catalogValue" ? "active" : ""}" data-hm-tab="catalogValue">
-          <span class="sp-metric-label">Catalog unit sum</span>
-          <div class="sp-metric-val">${formatPKR(catalogRetailValue)}</div>
-          <div class="sp-metric-sub">Avg ${formatPKR(Math.round(catalogRetailValue / Math.max(1, products.length)))} / suit</div>
-        </button>
+    <!-- DAY-BY-DAY VISITORS BOX ("KIS DIN KITNE VISITORS AAYE") -->
+    <div class="s-panel no-pad sp-daily-visitors-panel" id="dash-daily-visitors-box">
+      <div class="s-panel-header" style="padding:16px 18px 10px;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h3 class="s-panel-title">📅 Daily Store Visitors — Kis Din Kitne Visitors Aaye</h3>
+          <div style="font-size:0.76rem;color:var(--s-muted);margin-top:2px;">
+            Real-time daily customer sessions on <strong>${esc(storeState.storeInfo?.domain || "azeemfashion.github.io")}</strong> (Pakistan Time · PKT)
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" class="s-btn-outline" id="dash-export-visitors-csv">📥 Export CSV</button>
+          <button type="button" class="s-btn-outline" data-jump-tab="analytics">📊 Full 30-Day Report →</button>
+        </div>
       </div>
 
-      <div class="sp-chart-area">
-        <svg viewBox="0 0 700 78" width="100%" height="78" preserveAspectRatio="none" style="display:block;">
-          <defs>
-            <linearGradient id="spChartGrad" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0%" stop-color="#005bd3" stop-opacity="0.22"/>
-              <stop offset="100%" stop-color="#005bd3" stop-opacity="0.0"/>
-            </linearGradient>
-          </defs>
-          <line x1="0" y1="20" x2="700" y2="20" stroke="var(--s-border)" stroke-dasharray="3 3" />
-          <line x1="0" y1="48" x2="700" y2="48" stroke="var(--s-border)" stroke-dasharray="3 3" />
-          <path d="${curve} L700,78 L0,78 Z" fill="url(#spChartGrad)" />
-          <path d="${curve}" fill="none" stroke="#005bd3" stroke-width="2.4" stroke-linecap="round" />
-        </svg>
-        <div style="display:flex;justify-content:space-between;font-size:0.7rem;color:var(--s-muted);margin-top:4px;">
-          <span>Mon</span><span>Tue</span><span>Wed</span><span>Thu</span><span>Fri</span><span>Sat</span><span>Today (Live)</span>
-        </div>
+      <div class="s-table-wrap">
+        <table class="s-table">
+          <thead>
+            <tr>
+              <th>Date (PKT)</th>
+              <th>Visitors (Sessions)</th>
+              <th>Traffic Share</th>
+              <th>Page Views</th>
+              <th>Orders</th>
+              <th>Day Sales</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${dailyRows14
+              .map((d) => {
+                const dayOrd = ordersByDate[d.dateKey]?.count || 0;
+                const daySales = ordersByDate[d.dateKey]?.sales || 0;
+                const barPct = d.sessions > 0 ? Math.max(8, Math.round((d.sessions / maxDailySessions) * 100)) : 0;
+                return `
+                  <tr>
+                    <td>
+                      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                        <strong>${esc(d.fullDate)}</strong>
+                        ${
+                          d.offsetDays === 0
+                            ? `<span class="sp-dv-today-pill">● Today</span>`
+                            : d.offsetDays === 1
+                            ? `<span class="sp-badge">Yesterday</span>`
+                            : ""
+                        }
+                      </div>
+                    </td>
+                    <td>
+                      <strong style="font-size:0.95rem;">${d.sessions.toLocaleString("en-PK")}</strong>
+                      <span style="font-size:0.74rem;color:var(--s-muted);"> visitor${d.sessions === 1 ? "" : "s"}</span>
+                    </td>
+                    <td>
+                      <div class="sp-dv-bar-wrap">
+                        <div class="sp-dv-bar-track">
+                          <div class="sp-dv-bar-fill" style="width:${barPct}%;"></div>
+                        </div>
+                      </div>
+                    </td>
+                    <td style="color:var(--s-muted);font-weight:600;">${d.pageviews.toLocaleString("en-PK")}</td>
+                    <td>${dayOrd > 0 ? `<strong>${dayOrd}</strong>` : `<span style="color:var(--s-muted);">0</span>`}</td>
+                    <td>${daySales > 0 ? `<strong>${formatPKR(daySales)}</strong>` : `<span style="color:var(--s-muted);">Rs. 0</span>`}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -918,20 +1391,65 @@ function renderDashboardTab(root) {
     });
   });
 
+  document.getElementById("dash-toggle-range-menu")?.addEventListener("click", () => {
+    ui.homeRangeMenuOpen = !ui.homeRangeMenuOpen;
+    renderDashboardTab(root);
+  });
+
+  root.querySelectorAll("[data-hm-range]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      ui.homeDateRange = btn.getAttribute("data-hm-range");
+      ui.homeRangeMenuOpen = false;
+      renderDashboardTab(root);
+    });
+  });
+
+  document.getElementById("dash-refresh-visitors")?.addEventListener("click", async () => {
+    await refreshVisitorAnalytics(true);
+    showToast("✅ Live visitor sessions synced!");
+  });
+
+  document.getElementById("dash-view-visitor-report")?.addEventListener("click", () => {
+    switchTab("analytics");
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  });
+
+  document.getElementById("dash-act-fulfill")?.addEventListener("click", () => {
+    ui.orderStatusFilter = newOrdersCount > 0 ? "New" : "all";
+    switchTab("orders");
+  });
+
+  document.getElementById("dash-act-capture")?.addEventListener("click", () => {
+    ui.orderStatusFilter = "all";
+    switchTab("orders");
+  });
+
+  document.getElementById("dash-export-visitors-csv")?.addEventListener("click", () => {
+    const csvRows = days30.map((d) => [
+      d.dateKey,
+      d.fullDate,
+      d.sessions,
+      d.pageviews,
+      ordersByDate[d.dateKey]?.count || 0,
+      ordersByDate[d.dateKey]?.sales || 0,
+    ]);
+    downloadCsv(
+      `azeem-fashion-daily-visitors-${report.pktNow.dateKey}.csv`,
+      ["Date_PKT", "Day", "Visitors_Sessions", "Page_Views", "Orders", "Sales_PKR"],
+      csvRows
+    );
+    showToast("📥 Exported 30-day daily visitors CSV!");
+  });
+
   document.getElementById("toggle-setup-guide")?.addEventListener("click", () => {
     ui.setupOpen = !ui.setupOpen;
     renderDashboardTab(root);
   });
 
-  document.getElementById("dash-open-customizer")?.addEventListener("click", () => {
-    switchTab("theme");
-    openShopifyCustomizer();
-  });
   document.getElementById("dash-todo-customize")?.addEventListener("click", () => {
     switchTab("theme");
     openShopifyCustomizer();
   });
-  document.getElementById("dash-manual-order")?.addEventListener("click", () => openManualOrderModal());
 
   root.querySelectorAll("[data-jump-tab]").forEach((b) => {
     b.addEventListener("click", () => switchTab(b.getAttribute("data-jump-tab")));
@@ -2940,6 +3458,29 @@ function renderAnalyticsTab(root) {
   const collections = storeState.collections || [];
   const orders = (storeState.orders || []).filter((o) => o.status !== "Cancelled");
 
+  if (!ui.visitorReport && !ui.visitorLoading) {
+    refreshVisitorAnalytics(false);
+  }
+
+  const fallbackDays = getRecentPKTDays(30).map((d) => ({ ...d, sessions: 0, pageviews: 0 }));
+  const report = ui.visitorReport || {
+    pktNow: getPKTParts(new Date()),
+    liveVisitors: 0,
+    allTimeSessions: 0,
+    days: fallbackDays,
+    todaySeries: [],
+  };
+  const days30 = report.days.length >= 30 ? report.days : [
+    ...report.days,
+    ...fallbackDays.slice(report.days.length),
+  ];
+  const { byDate: ordersByDate } = computeOrdersByDateMap(orders);
+
+  const todaySessions = days30[0]?.sessions || 0;
+  const last7Sessions = days30.slice(0, 7).reduce((s, d) => s + d.sessions, 0);
+  const last30Sessions = days30.reduce((s, d) => s + d.sessions, 0);
+  const maxDaySes = Math.max(1, ...days30.map((d) => d.sessions));
+
   const totalSales = orders.reduce((s, o) => s + Number(o.total || 0), 0);
   const aov = orders.length ? Math.round(totalSales / orders.length) : 0;
   const avgPrice = products.length
@@ -2955,26 +3496,84 @@ function renderAnalyticsTab(root) {
   const tierLuxury = products.filter((p) => Number(p.price) >= 5000).length;
 
   root.innerHTML = `
+    <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:14px;">
+      <div>
+        <h2 style="margin:0;font-size:1.14rem;font-weight:800;">📊 Storefront Visitors &amp; Sales Analytics (PKT)</h2>
+        <div style="font-size:0.78rem;color:var(--s-muted);">Day-by-day customer sessions on ${esc(storeState.storeInfo?.domain || "azeemfashion.github.io")}</div>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" class="s-btn-outline" id="an-refresh-visitors">${ui.visitorLoading ? "Syncing…" : "↻ Sync Live Visitors"}</button>
+        <button type="button" class="s-btn-outline" id="an-export-csv">📥 Export 30-Day Visitors CSV</button>
+        <button type="button" class="s-btn-outline" id="an-back-home">← Back to Home</button>
+      </div>
+    </div>
+
     <div class="kpi-grid">
+      <div class="kpi-card">
+        <div class="kpi-label">🟢 Live visitors now</div>
+        <div class="kpi-value">${report.liveVisitors}</div>
+        <div class="kpi-sub">Active in last 5 minutes</div>
+      </div>
+      <div class="kpi-card">
+        <div class="kpi-label">Today's sessions</div>
+        <div class="kpi-value">${todaySessions.toLocaleString("en-PK")}</div>
+        <div class="kpi-sub">7d: ${last7Sessions.toLocaleString("en-PK")} · 30d: ${last30Sessions.toLocaleString("en-PK")}</div>
+      </div>
       <div class="kpi-card">
         <div class="kpi-label">Gross order sales</div>
         <div class="kpi-value">${formatPKR(totalSales)}</div>
-        <div class="kpi-sub">Across ${orders.length} active orders</div>
+        <div class="kpi-sub">Across ${orders.length} active orders (AOV ${formatPKR(aov)})</div>
       </div>
       <div class="kpi-card">
-        <div class="kpi-label">Average order value</div>
-        <div class="kpi-value">${formatPKR(aov)}</div>
-        <div class="kpi-sub">Per customer checkout</div>
+        <div class="kpi-label">All-time store visits</div>
+        <div class="kpi-value">${Math.max(report.allTimeSessions, last30Sessions).toLocaleString("en-PK")}</div>
+        <div class="kpi-sub">Avg catalog suit: ${formatPKR(avgPrice)}</div>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Average product price</div>
-        <div class="kpi-value">${formatPKR(avgPrice)}</div>
-        <div class="kpi-sub">Across ${products.length} listed outfits</div>
+    </div>
+
+    <div class="s-panel no-pad" style="margin-bottom:16px;">
+      <div class="s-panel-header" style="padding:16px 18px 8px;">
+        <h3 class="s-panel-title">📅 Full 30-Day Visitor Log — Kis Din Kitne Visitors Aaye</h3>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Google Maps rating</div>
-        <div class="kpi-value">4.6 ★</div>
-        <div class="kpi-sub">Basera Shopping Mall, Karachi</div>
+      <div class="s-table-wrap">
+        <table class="s-table">
+          <thead>
+            <tr>
+              <th>Date (PKT)</th>
+              <th>Visitors (Sessions)</th>
+              <th>Traffic Volume</th>
+              <th>Page Views</th>
+              <th>Orders</th>
+              <th>Sales (PKR)</th>
+            </tr>
+          </thead>
+          <tbody>
+            ${days30
+              .map((d) => {
+                const dayOrd = ordersByDate[d.dateKey]?.count || 0;
+                const daySales = ordersByDate[d.dateKey]?.sales || 0;
+                const pct = d.sessions > 0 ? Math.max(8, Math.round((d.sessions / maxDaySes) * 100)) : 0;
+                return `
+                  <tr>
+                    <td>
+                      <strong>${esc(d.fullDate)}</strong>
+                      ${d.offsetDays === 0 ? ` <span class="sp-dv-today-pill">● Today</span>` : ""}
+                    </td>
+                    <td><strong>${d.sessions.toLocaleString("en-PK")}</strong></td>
+                    <td>
+                      <div class="sp-dv-bar-wrap">
+                        <div class="sp-dv-bar-track"><div class="sp-dv-bar-fill" style="width:${pct}%;"></div></div>
+                      </div>
+                    </td>
+                    <td>${d.pageviews.toLocaleString("en-PK")}</td>
+                    <td>${dayOrd}</td>
+                    <td>${formatPKR(daySales)}</td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
       </div>
     </div>
 
@@ -3059,6 +3658,32 @@ function renderAnalyticsTab(root) {
       </div>
     </div>
   `;
+
+  document.getElementById("an-refresh-visitors")?.addEventListener("click", async () => {
+    await refreshVisitorAnalytics(true);
+    showToast("✅ 30-day visitor report synced!");
+  });
+
+  document.getElementById("an-export-csv")?.addEventListener("click", () => {
+    const csvRows = days30.map((d) => [
+      d.dateKey,
+      d.fullDate,
+      d.sessions,
+      d.pageviews,
+      ordersByDate[d.dateKey]?.count || 0,
+      ordersByDate[d.dateKey]?.sales || 0,
+    ]);
+    downloadCsv(
+      `azeem-fashion-30d-visitors-${report.pktNow.dateKey}.csv`,
+      ["Date_PKT", "Day", "Visitors_Sessions", "Page_Views", "Orders", "Sales_PKR"],
+      csvRows
+    );
+    showToast("📥 Exported 30-day visitor report CSV!");
+  });
+
+  document.getElementById("an-back-home")?.addEventListener("click", () => {
+    switchTab("dashboard");
+  });
 }
 
 // ==========================================================================
@@ -7299,6 +7924,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     }
     checkPinLock();
     renderActiveTab();
+    refreshVisitorAnalytics(true);
+    startVisitorLiveRefreshLoop();
 
     if (typeof liveSubUnsubscribe === "function") liveSubUnsubscribe();
     liveSubUnsubscribe = subscribeToLiveUpdates(

@@ -15,6 +15,9 @@ import {
 } from "./store-service.js?v=32";
 import { responsiveImgAttrs } from "./perf-media.js?v=28";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=32";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
+
+scheduleStorefrontVisitorTracking("product");
 
 let STORE_INFO = { ...DEFAULT_STORE_INFO };
 let COLLECTIONS = [...DEFAULT_COLLECTIONS];

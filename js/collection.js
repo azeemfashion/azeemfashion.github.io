@@ -19,6 +19,9 @@ import {
 import { responsiveImgAttrs } from "./perf-media.js?v=28";
 
 import { updateCollectionSeoHead } from "./seo-runtime.js?v=32";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
+
+scheduleStorefrontVisitorTracking("collection");
 
 let STORE_INFO = { ...DEFAULT_STORE_INFO };
 let COLLECTIONS = [...DEFAULT_COLLECTIONS];

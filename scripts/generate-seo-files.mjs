@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=32"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=34"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -509,7 +509,7 @@ for (const col of COLLECTIONS) {
         <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=32"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=34"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -699,7 +699,7 @@ for (const prod of PRODUCTS) {
   const shortShareUrlD = `${SITE_ORIGIN}/d/${shortShareSlug}/`;
   const shortShareUrlP = `${SITE_ORIGIN}/p/${shortShareSlug}/`;
   const shortOgTitle = `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")}`;
-  const shortOgDesc = `${cName} • Azeem Fashion Karachi • Tap to open dress`.slice(0, 78);
+  const shortOgDesc = `${cName} • Azeem Fashion • Tap to open dress`.slice(0, 78);
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -726,7 +726,7 @@ for (const prod of PRODUCTS) {
         <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
@@ -1101,7 +1101,7 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
         <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
@@ -1157,7 +1157,7 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=32" />
+    <link rel="modulepreload" href="./js/app.js?v=34" />
     <link rel="modulepreload" href="./js/catalog.js" />
     <link rel="modulepreload" href="./js/store-service.js?v=32" />
     <link rel="modulepreload" href="./js/perf-media.js?v=28" />
@@ -1246,7 +1246,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=32"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=34"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

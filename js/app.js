@@ -13,6 +13,7 @@ import {
   formatPKR,
 } from "./store-service.js?v=32";
 import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=28";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -34,6 +35,8 @@ window.addEventListener(
   },
   { once: true }
 );
+
+runAfterPageSettled(() => scheduleStorefrontVisitorTracking("home"), 1200);
 
 // ==========================================================================
 // DYNAMIC STORE DATA (SYNCED WITH SELLER DASHBOARD)

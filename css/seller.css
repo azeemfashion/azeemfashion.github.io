@@ -2771,3 +2771,489 @@ body.admin-dark .sh-preview-stage {
 [hidden] {
   display: none !important;
 }
+
+/* ==========================================================================
+   SHOPIFY HOME DARK HERO ANALYTICS + ACTIVITY SHEET + DAILY VISITORS LOG
+   ========================================================================== */
+.sp-sh-home-wrap {
+  margin-bottom: 16px;
+}
+
+.sp-sh-hero-card {
+  background: radial-gradient(circle at 75% 0%, rgba(56, 189, 248, 0.08), transparent 48%), #09090b;
+  color: #f4f4f5;
+  border-radius: 22px 22px 0 0;
+  padding: 18px 18px 22px;
+  border: 1px solid #1f1f24;
+  border-bottom: none;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.22);
+  position: relative;
+}
+
+.sp-sh-metric-strip {
+  display: flex;
+  align-items: stretch;
+  gap: 8px;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  padding-bottom: 4px;
+}
+
+.sp-sh-metric-strip::-webkit-scrollbar {
+  display: none;
+}
+
+.sp-sh-metric-pill {
+  appearance: none;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: 15px;
+  padding: 9px 12px;
+  color: #e4e4e7;
+  text-align: left;
+  cursor: pointer;
+  flex: 1 0 auto;
+  min-width: 0;
+  transition: background 0.16s ease, border-color 0.16s ease, transform 0.12s ease;
+}
+
+.sp-sh-metric-pill.is-live-pill {
+  flex: 0 0 auto;
+  min-width: 68px;
+}
+
+.sp-sh-metric-pill:hover {
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.sp-sh-metric-pill.active {
+  background: #232329;
+  border-color: rgba(255, 255, 255, 0.08);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.sp-sh-metric-title {
+  display: block;
+  font-size: 0.82rem;
+  font-weight: 500;
+  color: #d4d4d8;
+  margin-bottom: 5px;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+}
+
+.sp-sh-metric-val-row {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.sp-sh-metric-num {
+  font-size: 1.42rem;
+  font-weight: 700;
+  color: #ffffff;
+  letter-spacing: -0.025em;
+  line-height: 1.15;
+}
+
+.sp-sh-delta {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+.sp-sh-delta.up {
+  color: #22c55e;
+}
+
+.sp-sh-delta.down {
+  color: #f87171;
+}
+
+.sp-sh-delta.flat {
+  color: #a1a1aa;
+}
+
+/* Iconic Shopify Live Dotted Ring Radar */
+.sp-sh-live-radar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  position: relative;
+  vertical-align: middle;
+  margin-right: 2px;
+}
+
+@keyframes spRadarSpin {
+  0% {
+    transform: rotate(0deg);
+  }
+  100% {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spRadarPulse {
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.22);
+    opacity: 0.78;
+  }
+}
+
+.sp-sh-live-radar .radar-ring {
+  transform-origin: 12px 12px;
+  animation: spRadarSpin 18s linear infinite;
+}
+
+.sp-sh-live-radar .radar-core {
+  transform-origin: 12px 12px;
+  animation: spRadarPulse 2.2s ease-in-out infinite;
+}
+
+.sp-sh-notice-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 2px 14px;
+  font-size: 0.81rem;
+  color: #a1a1aa;
+}
+
+.sp-sh-notice-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.sp-sh-status-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #22c55e;
+  box-shadow: 0 0 8px rgba(34, 197, 94, 0.7);
+  flex-shrink: 0;
+}
+
+.sp-sh-status-dot.syncing {
+  background: #eab308;
+  box-shadow: 0 0 8px rgba(234, 179, 8, 0.7);
+}
+
+.sp-sh-refresh-btn {
+  appearance: none;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #d4d4d8;
+  border-radius: 999px;
+  padding: 3px 10px;
+  font-size: 0.72rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.sp-sh-refresh-btn:hover {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+/* Chart Area */
+.sp-sh-chart-wrap {
+  padding: 6px 2px 2px;
+  position: relative;
+}
+
+.sp-sh-chart-grid {
+  display: grid;
+  grid-template-columns: 34px minmax(0, 1fr);
+  gap: 8px;
+  align-items: stretch;
+}
+
+.sp-sh-yaxis {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  font-size: 0.74rem;
+  color: #a1a1aa;
+  padding: 2px 0 24px;
+  text-align: left;
+  user-select: none;
+}
+
+.sp-sh-svg-box {
+  min-width: 0;
+}
+
+.sp-sh-xaxis {
+  display: flex;
+  justify-content: space-around;
+  font-size: 0.75rem;
+  color: #a1a1aa;
+  margin-top: 8px;
+  letter-spacing: -0.01em;
+}
+
+.sp-sh-legend-mini {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 14px;
+  font-size: 0.71rem;
+  color: #a1a1aa;
+  margin-top: 6px;
+}
+
+.sp-sh-legend-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-sh-line-solid {
+  width: 16px;
+  height: 2.5px;
+  background: #38bdf8;
+  border-radius: 2px;
+}
+
+.sp-sh-line-dashed {
+  width: 16px;
+  height: 0;
+  border-top: 2px dashed rgba(147, 197, 253, 0.7);
+}
+
+/* Bottom Pills inside Obsidian Hero (Today + View report) */
+.sp-sh-bottom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-top: 16px;
+  position: relative;
+  flex-wrap: wrap;
+}
+
+.sp-sh-pill-btn {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #1f2025;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: #f4f4f5;
+  padding: 9px 15px;
+  border-radius: 12px;
+  font-size: 0.84rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s ease, border-color 0.15s ease;
+}
+
+.sp-sh-pill-btn:hover {
+  background: #2a2b32;
+  border-color: rgba(255, 255, 255, 0.16);
+}
+
+.sp-sh-range-menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 12px;
+  padding: 10px;
+  border-radius: 14px;
+  background: #16171b;
+  border: 1px solid rgba(255, 255, 255, 0.09);
+}
+
+.sp-sh-range-opt {
+  appearance: none;
+  background: #22232a;
+  border: 1px solid transparent;
+  color: #d4d4d8;
+  padding: 7px 12px;
+  border-radius: 10px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-sh-range-opt.active {
+  background: #38bdf8;
+  color: #06131f;
+  font-weight: 700;
+}
+
+/* White Rounded Bottom Sheet ("Hey there! Here's your activity") */
+.sp-sh-activity-sheet {
+  background: var(--s-surface, #ffffff);
+  color: var(--s-text, #18181b);
+  border: 1px solid var(--s-border, #e4e4e7);
+  border-radius: 22px;
+  margin-top: -12px;
+  padding: 20px 18px;
+  position: relative;
+  z-index: 2;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.06);
+}
+
+.sp-sh-greeting {
+  font-size: 1.06rem;
+  font-weight: 700;
+  letter-spacing: -0.015em;
+  margin: 0 0 14px;
+  color: var(--s-text, #18181b);
+}
+
+.sp-sh-activity-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.sp-sh-act-card {
+  appearance: none;
+  background: var(--s-surface, #ffffff);
+  border: 1px solid var(--s-border, #e4e4e7);
+  border-radius: 16px;
+  padding: 14px 16px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+  transition: border-color 0.15s ease, transform 0.12s ease, box-shadow 0.15s ease;
+  color: var(--s-text, #18181b);
+}
+
+.sp-sh-act-card:hover {
+  border-color: #a1a1aa;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+}
+
+.sp-sh-act-label {
+  font-size: 0.84rem;
+  font-weight: 500;
+  color: var(--s-muted, #52525b);
+}
+
+.sp-sh-act-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.sp-sh-act-num {
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--s-text, #18181b);
+}
+
+.sp-sh-act-icon {
+  color: var(--s-muted, #52525b);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Daily Visitors Breakdown Table Card ("Kis Din Kitne Visitors Aaye") */
+.sp-daily-visitors-panel {
+  margin-bottom: 16px;
+}
+
+.sp-dv-bar-wrap {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 120px;
+}
+
+.sp-dv-bar-track {
+  flex: 1;
+  height: 8px;
+  background: rgba(56, 189, 248, 0.13);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.sp-dv-bar-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #0284c7, #38bdf8);
+  border-radius: 999px;
+  min-width: 3px;
+}
+
+.sp-dv-today-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 8px;
+  border-radius: 999px;
+  font-size: 0.68rem;
+  font-weight: 700;
+  background: rgba(34, 197, 94, 0.14);
+  color: #15803d;
+}
+
+body.admin-dark .sp-dv-today-pill {
+  color: #4ade80;
+}
+
+@media (max-width: 680px) {
+  .sp-sh-hero-card {
+    margin-left: -12px;
+    margin-right: -12px;
+    margin-top: -12px;
+    border-radius: 0;
+    border-left: none;
+    border-right: none;
+    padding: 16px 14px 24px;
+  }
+
+  .sp-sh-activity-sheet {
+    margin-left: -12px;
+    margin-right: -12px;
+    border-radius: 22px 22px 16px 16px;
+    padding: 18px 14px;
+  }
+
+  .sp-sh-metric-pill {
+    padding: 9px 12px;
+    min-width: 102px;
+  }
+
+  .sp-sh-metric-pill.is-live-pill {
+    min-width: 72px;
+  }
+
+  .sp-sh-metric-num {
+    font-size: 1.28rem;
+  }
+
+  .sp-sh-act-card {
+    padding: 12px 13px;
+  }
+
+  .sp-sh-act-num {
+    font-size: 1.32rem;
+  }
+}
+
