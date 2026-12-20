@@ -477,6 +477,34 @@ export const PRODUCTS = [
 
   // ==================== 4. 3 PCS SUIT ====================
   {
+    id: "AF-3P-09",
+    collectionId: "3-pcs-suit",
+    collectionName: "3 Pcs Suit",
+    title: "Ivory Tassel & Resham Embroidered 3 Pcs Suit",
+    price: 3250,
+    comparePrice: 3950,
+    craft: "embroidered",
+    craftLabel: "Ivory Resham Embroidery, 3-Tassel Neckline & Organza Dupatta",
+    fabric: "Premium Stitched Lawn-Cambric Shirt, Straight Trouser & Sheer Botanical Organza Dupatta",
+    image: "./images/3pc-tassel-rose.jpg",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Tea Rose Pink", hex: "#B87378", image: "./images/3pc-tassel-rose.jpg" },
+      { name: "Jet Black", hex: "#18181C", image: "./images/3pc-tassel-black.jpg" },
+      { name: "Zinc Teal", hex: "#0E5A6A", image: "./images/3pc-tassel-zinc.jpg" },
+      { name: "Dark Bottle Green", hex: "#13442F", image: "./images/3pc-tassel-darkgreen.jpg" },
+      { name: "Mehndi Green", hex: "#505E25", image: "./images/3pc-tassel-mehndi.jpg" },
+      { name: "Deep Maroon", hex: "#5C1B29", image: "./images/3pc-tassel-maroon.jpg" },
+    ],
+    isStorePhoto: false,
+    featured: true,
+    inStock: true,
+    stockQty: 24,
+    badge: "New Arrival · 6 Colors",
+    description:
+      "Signature 3-piece stitched embroidered suit featuring intricate ivory-white floral and geometric resham threadwork along the neckline accented with three hanging white tassels, central botanical motif, wide embroidered daman & cuff borders, matching straight trouser, and sheer botanical organza dupatta. Available in 6 rich shades.",
+  },
+  {
     id: "AF-3P-01",
     collectionId: "3-pcs-suit",
     collectionName: "3 Pcs Suit",

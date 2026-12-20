@@ -1035,6 +1035,7 @@ const server = http.createServer(async (req, res) => {
             ? body.colors.slice(0, 12).map((c) => ({
                 name: sanitizeText(c?.name || "Classic", 48),
                 hex: /^#[0-9a-fA-F]{3,8}$/.test(String(c?.hex || "")) ? c.hex : "#D4AF37",
+                ...(c?.image ? { image: sanitizeText(c.image, 300) } : {}),
               }))
             : [{ name: "Signature Gold", hex: "#D4AF37" }],
         isStorePhoto: Boolean(body.isStorePhoto),

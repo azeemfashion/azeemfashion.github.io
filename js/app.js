@@ -12,7 +12,7 @@ import {
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
 } from "./store-service.js?v=32";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=28";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=35";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
 
 let isPageLoadedReady = document.readyState === "complete";

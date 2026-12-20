@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=34"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=35"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=34"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=35"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1157,10 +1157,10 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=34" />
+    <link rel="modulepreload" href="./js/app.js?v=35" />
     <link rel="modulepreload" href="./js/catalog.js" />
     <link rel="modulepreload" href="./js/store-service.js?v=32" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=28" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=35" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1246,7 +1246,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=34"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=35"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

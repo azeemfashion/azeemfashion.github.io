@@ -13,7 +13,7 @@ import {
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
 } from "./store-service.js?v=32";
-import { responsiveImgAttrs } from "./perf-media.js?v=28";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=35";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=32";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";
 
@@ -26,6 +26,9 @@ let PRODUCTS = [...DEFAULT_PRODUCTS];
 let ACTIVE_THEME = { ...DEFAULT_THEME };
 
 const state = {
+  requestedId: "",
+  requestedSlug: "",
+  requestedColor: "",
   productId: "",
   colorIndex: 0,
   selectedColorName: "",
@@ -88,9 +91,28 @@ function logWhatsAppBuyClick(items) {
   } catch (_) {}
 }
 
+function findMatchingProduct(idCandidate, slugCandidate) {
+  const cleanId = String(idCandidate || "").trim().toLowerCase();
+  const cleanSlug = String(slugCandidate || "").trim().toLowerCase();
+  if (cleanId) {
+    const byId = PRODUCTS.find((p) => String(p.id || "").toLowerCase() === cleanId);
+    if (byId) return byId;
+  }
+  if (cleanSlug) {
+    const bySlug = PRODUCTS.find((p) => toProductSlug(p) === cleanSlug);
+    if (bySlug) return bySlug;
+    // Also support prefix match by SKU inside slug (e.g. af-3p-09-...)
+    const bySkuPrefix = PRODUCTS.find((p) =>
+      cleanSlug.startsWith(`${String(p.id || "").toLowerCase()}-`)
+    );
+    if (bySkuPrefix) return bySkuPrefix;
+  }
+  return null;
+}
+
 function getCurrentProduct() {
   return (
-    PRODUCTS.find((p) => p.id.toLowerCase() === String(state.productId).toLowerCase()) ||
+    findMatchingProduct(state.productId || state.requestedId, state.requestedSlug) ||
     PRODUCTS[0]
   );
 }
@@ -100,15 +122,17 @@ function parseInitialParams() {
   const pathSlugMatch = window.location.pathname.match(/\/products\/([^/]+)\/?$/i);
   const slugFromPath = pathSlugMatch ? decodeURIComponent(pathSlugMatch[1]).toLowerCase() : "";
   const rawId = params.get("id") || params.get("product") || window.__SEO_PRODUCT_ID__ || "";
-  const matched =
-    PRODUCTS.find((p) => p.id.toLowerCase() === rawId.toLowerCase()) ||
-    (slugFromPath && PRODUCTS.find((p) => toProductSlug(p) === slugFromPath)) ||
-    PRODUCTS[0];
+
+  state.requestedId = rawId;
+  state.requestedSlug = slugFromPath;
+  state.requestedColor = params.get("color") || "";
+
+  const matched = findMatchingProduct(rawId, slugFromPath) || PRODUCTS[0];
 
   state.productId = matched ? matched.id : "";
   state.qty = Math.max(1, Number(params.get("qty") || 1));
 
-  applyProductDefaults(matched, params.get("size") || "", params.get("color") || "");
+  applyProductDefaults(matched, params.get("size") || "", state.requestedColor);
 }
 
 function getCleanSizes(prod) {
@@ -160,59 +184,31 @@ function buildColorOptionsForProduct(prod) {
   const options = [];
   const seenNames = new Set();
 
-  // 1. If Trouser collection, include all 5 signature Trouser colors first
-  if (prod.collectionId === "trouser" && TROUSER_COLOR_VARIANTS.length) {
-    TROUSER_COLOR_VARIANTS.forEach((tv) => {
-      const key = tv.colorName.toLowerCase();
-      seenNames.add(key);
-      options.push({
-        type: "trouser-variant",
-        productId: tv.productId,
-        name: tv.colorName,
-        hex: tv.hex || "#d4af37",
-        image: tv.image,
-        active:
-          prod.id === tv.productId ||
-          String(state.selectedColorName).toLowerCase() === key,
-      });
-    });
-  }
+  // Strictly ONLY this exact product's own color variants (never mix other dresses!)
+  const ownColors =
+    Array.isArray(prod?.colors) && prod.colors.length
+      ? prod.colors
+      : [{ name: "Signature Shade", hex: "#d4af37", image: prod?.image }];
 
-  // 2. Current product's own color swatches
-  (prod.colors || []).forEach((c, idx) => {
-    const key = String(c.name || "").toLowerCase();
+  ownColors.forEach((c, idx) => {
+    const rawName = String(c?.name || `Shade ${idx + 1}`).trim();
+    const key = rawName.toLowerCase();
     if (seenNames.has(key)) return;
     seenNames.add(key);
     options.push({
       type: "own",
       colorIndex: idx,
       productId: prod.id,
-      name: c.name,
-      hex: c.hex || "#d4af37",
-      image: c.image || prod.image,
-      active: idx === state.colorIndex && state.productId === prod.id,
+      name: rawName,
+      hex: c?.hex || "#d4af37",
+      image: c?.image || prod.image,
+      active: idx === state.colorIndex,
     });
   });
 
-  // 3. Sibling colorways in the same collection so customers can switch shades right here too
-  const siblings = PRODUCTS.filter(
-    (s) => s.collectionId === prod.collectionId && s.id !== prod.id
-  );
-  siblings.forEach((sib) => {
-    const firstCol = sib.colors && sib.colors[0];
-    if (!firstCol) return;
-    const key = String(firstCol.name || "").toLowerCase();
-    if (seenNames.has(key)) return;
-    seenNames.add(key);
-    options.push({
-      type: "sibling",
-      productId: sib.id,
-      name: firstCol.name,
-      hex: firstCol.hex || "#d4af37",
-      image: firstCol.image || sib.image,
-      active: false,
-    });
-  });
+  if (options.length && !options.some((o) => o.active)) {
+    options[0].active = true;
+  }
 
   return options;
 }
@@ -239,7 +235,9 @@ function renderProductPage() {
   const collectionTitle = colObj ? colObj.name : p.collectionName || "Signature Collection";
   const siblings = PRODUCTS.filter((x) => x.collectionId === p.collectionId);
   const designNumber = Math.max(1, siblings.findIndex((x) => x.id === p.id) + 1);
-  const designShortLabel = `Design ${designNumber} — ${p.title}`;
+  const designShortLabel = state.selectedColorName
+    ? `${p.title} (${state.selectedColorName})`
+    : p.title;
 
   // Breadcrumb & Back links -> dedicated Collection Page!
   const colUrl = `./collection.html?id=${encodeURIComponent(p.collectionId)}`;
@@ -264,11 +262,11 @@ function renderProductPage() {
   const skuEl = document.getElementById("pdp-sku-code");
   if (skuEl) skuEl.textContent = `SKU: ${p.id}`;
 
-  // Main Image
+  // Main Image (uses applyResponsiveAttrsToElement so srcset + src both update cleanly on color change)
   const mainImg = document.getElementById("pdp-main-img");
   if (mainImg) {
-    mainImg.src = state.selectedImage || p.image;
-    mainImg.alt = `${p.title} — Azeem Fashion`;
+    applyResponsiveAttrsToElement(mainImg, state.selectedImage || p.image, { eager: true });
+    mainImg.alt = `${p.title} (${state.selectedColorName || "Signature Shade"}) — Azeem Fashion`;
   }
 
   const stockPill = document.getElementById("pdp-stock-pill");
@@ -296,53 +294,63 @@ function renderProductPage() {
   document.getElementById("pdp-description").textContent =
     p.description || `${p.craftLabel || ""} crafted in ${p.fabric || "luxury fabric"}.`;
 
-  // 1. SELECT DESIGN THUMBNAIL STRIP
+  // Build ONLY this exact dress's color options
+  const colorOptions = buildColorOptionsForProduct(p);
+
+  // 1. COLOR PHOTO THUMBNAIL STRIP (ONLY shown when THIS SAME DRESS has multiple color photos; NEVER shows other dresses!)
+  const designSectionEl = document.getElementById("pdp-design-section");
   const designLabelEl = document.getElementById("pdp-active-design-label");
   const designsStrip = document.getElementById("pdp-designs-strip");
-  if (designLabelEl) {
-    designLabelEl.textContent = `Design ${designNumber} of ${siblings.length}`;
-  }
-  if (designsStrip) {
-    designsStrip.innerHTML = siblings
-      .map((item, idx) => {
-        const active = item.id === p.id;
-        return `
-          <button
-            type="button"
-            class="pdp-design-card ${active ? "active" : ""}"
-            data-select-design="${item.id}"
-            title="${item.title}"
-          >
-            <div class="pdp-design-thumb">
-              <img ${responsiveImgAttrs(item.image, { sizes: "96px" })} alt="${item.title}" />
-            </div>
-            <span class="pdp-design-caption">Design ${idx + 1}</span>
-            <span class="pdp-design-price">${formatPKR(item.price)}</span>
-          </button>
-        `;
-      })
-      .join("");
+  if (designSectionEl) {
+    if (colorOptions.length > 1) {
+      designSectionEl.hidden = false;
+      designSectionEl.style.display = "";
+      if (designLabelEl) {
+        designLabelEl.textContent = `${state.selectedColorName || colorOptions[0].name} (${state.colorIndex + 1} of ${colorOptions.length})`;
+      }
+      if (designsStrip) {
+        designsStrip.innerHTML = colorOptions
+          .map(
+            (opt, idx) => `
+              <button
+                type="button"
+                class="pdp-design-card ${opt.active ? "active" : ""}"
+                data-select-shade-thumb="${idx}"
+                title="${opt.name} — ${p.title}"
+              >
+                <div class="pdp-design-thumb">
+                  <img ${responsiveImgAttrs(opt.image || p.image, { sizes: "96px" })} alt="${p.title} — ${opt.name}" />
+                </div>
+                <span class="pdp-design-caption">${opt.name}</span>
+              </button>
+            `
+          )
+          .join("");
 
-    designsStrip.querySelectorAll("[data-select-design]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const nextId = btn.getAttribute("data-select-design");
-        if (nextId === p.id) return;
-        const nextProd = PRODUCTS.find((x) => x.id === nextId);
-        if (!nextProd) return;
-        state.productId = nextProd.id;
-        applyProductDefaults(nextProd, state.selectedSize, "");
-        syncUrlBar();
-        renderProductPage();
-      });
-    });
+        designsStrip.querySelectorAll("[data-select-shade-thumb]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const opt = colorOptions[Number(btn.getAttribute("data-select-shade-thumb"))];
+            if (!opt) return;
+            state.colorIndex = opt.colorIndex;
+            state.selectedColorName = opt.name;
+            state.selectedImage = opt.image || p.image;
+            syncUrlBar();
+            renderProductPage();
+          });
+        });
+      }
+    } else {
+      designSectionEl.hidden = true;
+      designSectionEl.style.display = "none";
+      if (designsStrip) designsStrip.innerHTML = "";
+    }
   }
 
-  // 2. SELECT COLOR SWATCHES
+  // 2. SELECT COLOR SWATCHES (Strictly ONLY this dress's own colors)
   const colorLabelEl = document.getElementById("pdp-active-color-label");
   const colorSwatchesEl = document.getElementById("pdp-color-swatches");
-  const colorOptions = buildColorOptionsForProduct(p);
   if (colorLabelEl) {
-    colorLabelEl.textContent = state.selectedColorName || "Signature Shade";
+    colorLabelEl.textContent = state.selectedColorName || colorOptions[0]?.name || "Signature Shade";
   }
   if (colorSwatchesEl) {
     colorSwatchesEl.innerHTML = colorOptions
@@ -364,23 +372,11 @@ function renderProductPage() {
       btn.addEventListener("click", () => {
         const opt = colorOptions[Number(btn.getAttribute("data-color-opt"))];
         if (!opt) return;
-        if (opt.type === "own") {
-          state.colorIndex = opt.colorIndex;
-          state.selectedColorName = opt.name;
-          state.selectedImage = opt.image || p.image;
-          syncUrlBar();
-          renderProductPage();
-        } else {
-          const targetProd = PRODUCTS.find((x) => x.id === opt.productId);
-          if (targetProd) {
-            state.productId = targetProd.id;
-            applyProductDefaults(targetProd, state.selectedSize, opt.name);
-            if (opt.image) state.selectedImage = opt.image;
-            state.selectedColorName = opt.name;
-            syncUrlBar();
-            renderProductPage();
-          }
-        }
+        state.colorIndex = opt.colorIndex;
+        state.selectedColorName = opt.name;
+        state.selectedImage = opt.image || p.image;
+        syncUrlBar();
+        renderProductPage();
       });
     });
   }
@@ -1004,20 +1000,50 @@ function initProductEvents() {
   });
 }
 
+function mergeProductsWithDefaults(liveProducts) {
+  if (!Array.isArray(liveProducts) || !liveProducts.length) return [...DEFAULT_PRODUCTS];
+  const byId = new Map(liveProducts.map((p) => [String(p.id || "").toLowerCase(), p]));
+  const merged = [...liveProducts];
+  DEFAULT_PRODUCTS.forEach((defProd) => {
+    const key = String(defProd.id || "").toLowerCase();
+    if (!byId.has(key)) {
+      merged.unshift(defProd);
+    } else {
+      // Ensure newly added multi-color images on factory items stay synced if saved record only had old 1-color entry
+      const existing = byId.get(key);
+      if (
+        Array.isArray(defProd.colors) &&
+        defProd.colors.length > 1 &&
+        (!Array.isArray(existing.colors) || existing.colors.length < defProd.colors.length)
+      ) {
+        existing.colors = defProd.colors;
+        existing.image = defProd.image;
+      }
+    }
+  });
+  return merged;
+}
+
 function hydrateFromState(s) {
   if (!s) return;
-  const prevId = state.productId;
   const prevSize = state.selectedSize;
-  const prevColor = state.selectedColorName;
+  const prevColor = state.selectedColorName || state.requestedColor;
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
   if (Array.isArray(s.collections) && s.collections.length) COLLECTIONS = s.collections;
   if (Array.isArray(s.trouserVariants) && s.trouserVariants.length) {
     TROUSER_COLOR_VARIANTS = s.trouserVariants;
   }
-  if (Array.isArray(s.products) && s.products.length) PRODUCTS = s.products;
+  if (Array.isArray(s.products) && s.products.length) {
+    PRODUCTS = mergeProductsWithDefaults(s.products);
+  }
 
-  const matched = PRODUCTS.find((p) => p.id.toLowerCase() === String(prevId).toLowerCase()) || PRODUCTS[0];
+  // Always prioritize the URL's requestedId / requestedSlug so async state never switches to a wrong product!
+  const matched =
+    findMatchingProduct(state.requestedId || state.productId, state.requestedSlug) ||
+    findMatchingProduct(state.productId, "") ||
+    PRODUCTS[0];
+
   if (matched) {
     state.productId = matched.id;
     applyProductDefaults(matched, prevSize, prevColor);

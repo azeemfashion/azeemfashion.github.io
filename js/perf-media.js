@@ -1,5 +1,11 @@
 // Responsive WebP Media Helper (Zero Visual Change, 80%+ Mobile Bandwidth Reduction)
 const WEBP_READY_SET = new Set([
+  "3pc-tassel-rose.jpg",
+  "3pc-tassel-black.jpg",
+  "3pc-tassel-zinc.jpg",
+  "3pc-tassel-darkgreen.jpg",
+  "3pc-tassel-mehndi.jpg",
+  "3pc-tassel-maroon.jpg",
   "3pc-black-gold-formal.jpg",
   "3pc-champagne-organza.jpg",
   "3pc-maroon-zari.jpg",
