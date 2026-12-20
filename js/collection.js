@@ -16,7 +16,7 @@ import {
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
 } from "./store-service.js?v=32";
-import { responsiveImgAttrs } from "./perf-media.js?v=35";
+import { responsiveImgAttrs } from "./perf-media.js?v=36";
 
 import { updateCollectionSeoHead } from "./seo-runtime.js?v=32";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=34";

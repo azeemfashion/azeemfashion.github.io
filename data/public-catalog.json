@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T20:31:16.774Z",
+  "updatedAt": "2026-12-20T20:46:36.537Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -691,7 +691,7 @@
       "craft": "embroidered",
       "craftLabel": "Ivory Resham Embroidery, 3-Tassel Neckline & Organza Dupatta",
       "fabric": "Premium Stitched Lawn-Cambric Shirt, Straight Trouser & Sheer Botanical Organza Dupatta",
-      "image": "./images/3pc-tassel-rose.jpg",
+      "image": "./images/3pc-tassel-rose.jpg?v=2",
       "sizes": [
         "S",
         "M",
@@ -702,32 +702,32 @@
         {
           "name": "Tea Rose Pink",
           "hex": "#B87378",
-          "image": "./images/3pc-tassel-rose.jpg"
+          "image": "./images/3pc-tassel-rose.jpg?v=2"
         },
         {
           "name": "Jet Black",
           "hex": "#18181C",
-          "image": "./images/3pc-tassel-black.jpg"
+          "image": "./images/3pc-tassel-black.jpg?v=2"
         },
         {
           "name": "Zinc Teal",
           "hex": "#0E5A6A",
-          "image": "./images/3pc-tassel-zinc.jpg"
+          "image": "./images/3pc-tassel-zinc.jpg?v=2"
         },
         {
           "name": "Dark Bottle Green",
           "hex": "#13442F",
-          "image": "./images/3pc-tassel-darkgreen.jpg"
+          "image": "./images/3pc-tassel-darkgreen.jpg?v=2"
         },
         {
           "name": "Mehndi Green",
           "hex": "#505E25",
-          "image": "./images/3pc-tassel-mehndi.jpg"
+          "image": "./images/3pc-tassel-mehndi.jpg?v=2"
         },
         {
           "name": "Deep Maroon",
           "hex": "#5C1B29",
-          "image": "./images/3pc-tassel-maroon.jpg"
+          "image": "./images/3pc-tassel-maroon.jpg?v=2"
         }
       ],
       "isStorePhoto": false,
