@@ -835,7 +835,6 @@ const websiteNameSchema = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   "name": "Azeem Fashion",
-  "alternateName": "azeemfashion.github.io",
   "url": `${SITE_ORIGIN}/`,
   "publisher": {
     "@id": `${SITE_ORIGIN}/#store`,
@@ -1080,10 +1079,10 @@ const newIndexHead = `<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="JmM536lAP9zKHXVksYm3RTjhD-hTZB3letaVHSWC1pM" />
-    <title>Azeem Fashion — The Smart Choice | Luxury Couture Karachi</title>
+    <title>Azeem Fashion</title>
     <meta
       name="description"
-      content="Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections."
+      content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched designer collections with Cash on Delivery across Pakistan."
     />
     <script type="application/ld+json" id="af-website-name-schema">
 ${JSON.stringify(websiteNameSchema, null, 2)}

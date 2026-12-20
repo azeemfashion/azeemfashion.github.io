@@ -3,7 +3,7 @@
 
 export const STORE_INFO = {
   name: "Azeem Fashion",
-  legalName: "Azeem Fashions",
+  legalName: "Azeem Fashion",
   tagline: "The Smart Choice",
   domain: "azeemfashion.github.io",
   adminPasswordHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
@@ -2613,7 +2613,7 @@ export const DEFAULT_THEME = {
   socialInstagram: "",
   socialFacebook: "",
   socialTiktok: "",
-  seoTitle: "Azeem Fashion — The Smart Choice | Luxury Couture Karachi",
+  seoTitle: "Azeem Fashion",
   seoDescription:
     "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections.",
   customCss: "",
