@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=37";
+} from "./catalog.js?v=38";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -1284,7 +1284,13 @@ function hydrateFromState(s) {
   if (Array.isArray(s.trouserVariants) && s.trouserVariants.length) {
     TROUSER_COLOR_VARIANTS = s.trouserVariants;
   }
-  if (Array.isArray(s.products)) PRODUCTS = s.products;
+  if (Array.isArray(s.products)) {
+    const existingIds = new Set(s.products.map((p) => String(p.id || "").toLowerCase()));
+    const addedDefaults = DEFAULT_PRODUCTS.filter(
+      (dp) => !existingIds.has(String(dp.id || "").toLowerCase())
+    );
+    PRODUCTS = addedDefaults.length ? [...addedDefaults, ...s.products] : s.products;
+  }
   const nextSig = computeRenderSignature();
   if (nextSig !== lastRenderedSignature) {
     renderEntireStorefront();

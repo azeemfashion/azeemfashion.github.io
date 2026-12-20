@@ -8,7 +8,7 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=37";
+} from "./catalog.js?v=38";
 
 import {
   loadStoreState,
@@ -280,7 +280,13 @@ function hydrateState(s) {
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
   if (Array.isArray(s.collections) && s.collections.length) COLLECTIONS = s.collections;
-  if (Array.isArray(s.products) && s.products.length) PRODUCTS = s.products;
+  if (Array.isArray(s.products) && s.products.length) {
+    const existingIds = new Set(s.products.map((p) => String(p.id || "").toLowerCase()));
+    const addedDefaults = DEFAULT_PRODUCTS.filter(
+      (dp) => !existingIds.has(String(dp.id || "").toLowerCase())
+    );
+    PRODUCTS = addedDefaults.length ? [...addedDefaults, ...s.products] : s.products;
+  }
   parseCollectionIdFromUrl();
   renderCollectionPage();
   updateCartUI();
