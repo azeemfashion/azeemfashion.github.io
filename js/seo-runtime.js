@@ -157,7 +157,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   const ogSquareUrl = `${SITE_ORIGIN}/images/og/col-${encodeURIComponent(activeCol.id)}.jpg?v=3`;
   const coverUrl = toAbsoluteImageUrl(activeCol.cover || items[0]?.image);
   const prices = items.map((p) => Number(p.price || 0)).filter((n) => n > 0);
-  const minPrice = prices.length ? Math.min(...prices) : 1250;
+  const minPrice = prices.length ? Math.min(...prices) : 799;
   const maxPrice = prices.length ? Math.max(...prices) : 8950;
 
   const desc = `Shop ${cleanName} (${items.length} stitched luxury designs from Rs. ${minPrice.toLocaleString(

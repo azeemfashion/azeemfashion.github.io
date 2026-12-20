@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T23:04:34.974Z",
+  "updatedAt": "2026-12-20T23:20:32.564Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -351,7 +351,7 @@
       "borderHex": "#D4AF37",
       "image": "./images/trouser-black.jpg",
       "productId": "AF-TR-01",
-      "price": 1250,
+      "price": 799,
       "fabric": "Fine Dyed Cambric Cotton",
       "detail": "Knife pintuck ankle pleats with delicate black crochet lace border"
     },
@@ -362,7 +362,7 @@
       "borderHex": "#D4AF37",
       "image": "./images/trouser-white.jpg",
       "productId": "AF-TR-02",
-      "price": 1350,
+      "price": 799,
       "fabric": "Pure Lawn-Cambric Schiffli",
       "detail": "Intricate chickenkari floral cutwork & scalloped ankle hem"
     },
@@ -373,7 +373,7 @@
       "borderHex": "#E59EB0",
       "image": "./images/trouser-pink.jpg",
       "productId": "AF-TR-03",
-      "price": 1250,
+      "price": 799,
       "fabric": "Soft Mercerized Cambric",
       "detail": "Horizontal pintuck cuff with pearl-accented side ankle slit"
     },
@@ -384,7 +384,7 @@
       "borderHex": "#9B4F8C",
       "image": "./images/trouser-purple.jpg",
       "productId": "AF-TR-04",
-      "price": 1350,
+      "price": 799,
       "fabric": "Silk-Touch Festive Cambric",
       "detail": "Pintuck tucks accented with metallic antique gold gotta & lace edging"
     },
@@ -395,7 +395,7 @@
       "borderHex": "#D93843",
       "image": "./images/trouser-red.jpg",
       "productId": "AF-TR-05",
-      "price": 1350,
+      "price": 799,
       "fabric": "Festive Silk-Cambric",
       "detail": "Rich crimson red tailored cut with pintucks & gold lace cuff trim"
     }
@@ -1322,28 +1322,28 @@
       "craft": "printed",
       "craftLabel": "Pleated Kalidar Floral Print + Multi-Band Paisley & Pistachio Hem",
       "fabric": "100% Pure Summer Lawn Flared Long Maxi + Matching Trouser + Printed Dupatta",
-      "image": "./images/maxi-lm09-p1.jpg",
+      "image": "./images/maxi-lm09-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-09-midnight-rose.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm09-p1.jpg"
+          "image": "./images/maxi-lm09-p1.jpg?v=2"
         },
         {
-          "label": "Twirl Flare",
-          "image": "./images/maxi-lm09-p2.jpg"
+          "label": "Full Flare",
+          "image": "./images/maxi-lm09-p2.jpg?v=2"
         },
         {
           "label": "Seated Ghera",
-          "image": "./images/maxi-lm09-p3.jpg"
+          "image": "./images/maxi-lm09-p3.jpg?v=2"
         },
         {
           "label": "Walking View",
-          "image": "./images/maxi-lm09-p4.jpg"
+          "image": "./images/maxi-lm09-p4.jpg?v=2"
         },
         {
           "label": "Close Detail",
-          "image": "./images/maxi-lm09-p5.jpg"
+          "image": "./images/maxi-lm09-p5.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1356,7 +1356,7 @@
         {
           "name": "Black, Crimson & Pistachio",
           "hex": "#1B191B",
-          "image": "./images/maxi-lm09-p1.jpg"
+          "image": "./images/maxi-lm09-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1374,24 +1374,24 @@
       "craft": "printed",
       "craftLabel": "Mughal Medallion Block Print + White Piping & Tassel Neckline",
       "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
-      "image": "./images/maxi-lm10-p1.jpg",
+      "image": "./images/maxi-lm10-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-10-taupe-plum.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm10-p1.jpg"
+          "image": "./images/maxi-lm10-p1.jpg?v=2"
         },
         {
-          "label": "Walking Flare",
-          "image": "./images/maxi-lm10-p2.jpg"
+          "label": "Seated View",
+          "image": "./images/maxi-lm10-p2.jpg?v=2"
         },
         {
           "label": "Close Portrait",
-          "image": "./images/maxi-lm10-p3.jpg"
+          "image": "./images/maxi-lm10-p3.jpg?v=2"
         },
         {
           "label": "Border Detail",
-          "image": "./images/maxi-lm10-p4.jpg"
+          "image": "./images/maxi-lm10-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1404,7 +1404,7 @@
         {
           "name": "Warm Taupe & Plum",
           "hex": "#9E8473",
-          "image": "./images/maxi-lm10-p1.jpg"
+          "image": "./images/maxi-lm10-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1422,24 +1422,24 @@
       "craft": "printed",
       "craftLabel": "Fine Black Botanical Floral Print + Ajrak Hem & Contrast Crimson Dupatta",
       "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
-      "image": "./images/maxi-lm11-p1.jpg",
+      "image": "./images/maxi-lm11-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-11-ivory-crimson.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm11-p1.jpg"
+          "image": "./images/maxi-lm11-p1.jpg?v=2"
         },
         {
-          "label": "Twirl Flare",
-          "image": "./images/maxi-lm11-p2.jpg"
+          "label": "Seated View",
+          "image": "./images/maxi-lm11-p2.jpg?v=2"
         },
         {
           "label": "Close Portrait",
-          "image": "./images/maxi-lm11-p3.jpg"
+          "image": "./images/maxi-lm11-p3.jpg?v=2"
         },
         {
           "label": "Border Detail",
-          "image": "./images/maxi-lm11-p4.jpg"
+          "image": "./images/maxi-lm11-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1452,7 +1452,7 @@
         {
           "name": "Ivory, Black & Crimson",
           "hex": "#8E2622",
-          "image": "./images/maxi-lm11-p1.jpg"
+          "image": "./images/maxi-lm11-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1470,28 +1470,28 @@
       "craft": "printed",
       "craftLabel": "Full-Circle Ghera Palm & Paisley Print + Contrast Royal-Blue Bell Cuffs",
       "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
-      "image": "./images/maxi-lm12-p1.jpg",
+      "image": "./images/maxi-lm12-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-12-crimson-palm.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm12-p1.jpg"
+          "image": "./images/maxi-lm12-p1.jpg?v=2"
         },
         {
-          "label": "Twirl Flare",
-          "image": "./images/maxi-lm12-p2.jpg"
+          "label": "Full Flare",
+          "image": "./images/maxi-lm12-p2.jpg?v=2"
         },
         {
-          "label": "360° Ghera",
-          "image": "./images/maxi-lm12-p3.jpg"
+          "label": "Seated Ghera",
+          "image": "./images/maxi-lm12-p3.jpg?v=2"
         },
         {
           "label": "Walking View",
-          "image": "./images/maxi-lm12-p4.jpg"
+          "image": "./images/maxi-lm12-p4.jpg?v=2"
         },
         {
           "label": "Close Detail",
-          "image": "./images/maxi-lm12-p5.jpg"
+          "image": "./images/maxi-lm12-p5.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1504,7 +1504,7 @@
         {
           "name": "Crimson Maroon & Royal Blue",
           "hex": "#7C1829",
-          "image": "./images/maxi-lm12-p1.jpg"
+          "image": "./images/maxi-lm12-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1522,24 +1522,24 @@
       "craft": "printed",
       "craftLabel": "Tiered Ruby Paisley Tapestry Print + Scalloped Lace Hem",
       "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Bordered Dupatta",
-      "image": "./images/maxi-lm13-p1.jpg",
+      "image": "./images/maxi-lm13-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-13-ivory-ruby.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm13-p1.jpg"
+          "image": "./images/maxi-lm13-p1.jpg?v=2"
         },
         {
           "label": "Seated Ghera",
-          "image": "./images/maxi-lm13-p2.jpg"
+          "image": "./images/maxi-lm13-p2.jpg?v=2"
         },
         {
           "label": "Close Portrait",
-          "image": "./images/maxi-lm13-p3.jpg"
+          "image": "./images/maxi-lm13-p3.jpg?v=2"
         },
         {
           "label": "Paisley Detail",
-          "image": "./images/maxi-lm13-p4.jpg"
+          "image": "./images/maxi-lm13-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1552,7 +1552,7 @@
         {
           "name": "Ivory & Ruby Rose",
           "hex": "#C84662",
-          "image": "./images/maxi-lm13-p1.jpg"
+          "image": "./images/maxi-lm13-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1570,24 +1570,24 @@
       "craft": "printed",
       "craftLabel": "Teal Paisley Medallions + Crimson Floral Bouquets & Teal-Black Border",
       "fabric": "100% Pure Summer Lawn Flared Maxi + Matching Trouser + Printed Maroon Dupatta",
-      "image": "./images/maxi-lm14-p1.jpg",
+      "image": "./images/maxi-lm14-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-14-ivory-teal.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm14-p1.jpg"
+          "image": "./images/maxi-lm14-p1.jpg?v=2"
         },
         {
-          "label": "Twirl Flare",
-          "image": "./images/maxi-lm14-p2.jpg"
+          "label": "Seated View",
+          "image": "./images/maxi-lm14-p2.jpg?v=2"
         },
         {
           "label": "Close Portrait",
-          "image": "./images/maxi-lm14-p3.jpg"
+          "image": "./images/maxi-lm14-p3.jpg?v=2"
         },
         {
           "label": "Border Detail",
-          "image": "./images/maxi-lm14-p4.jpg"
+          "image": "./images/maxi-lm14-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1600,7 +1600,7 @@
         {
           "name": "Pearl Ivory, Teal & Maroon",
           "hex": "#145A64",
-          "image": "./images/maxi-lm14-p1.jpg"
+          "image": "./images/maxi-lm14-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1618,24 +1618,24 @@
       "craft": "printed",
       "craftLabel": "Monochrome White Floral Jaal + Contrast White Paisley Cuff & Daman Band",
       "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
-      "image": "./images/maxi-lm15-p1.jpg",
+      "image": "./images/maxi-lm15-p1.jpg?v=2",
       "ogImage": "./images/og/af-lm-15-noir-paisley.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-lm15-p1.jpg"
+          "image": "./images/maxi-lm15-p1.jpg?v=2"
         },
         {
-          "label": "Seated Ghera",
-          "image": "./images/maxi-lm15-p2.jpg"
+          "label": "3/4 View",
+          "image": "./images/maxi-lm15-p2.jpg?v=2"
         },
         {
           "label": "Close Portrait",
-          "image": "./images/maxi-lm15-p3.jpg"
+          "image": "./images/maxi-lm15-p3.jpg?v=2"
         },
         {
           "label": "Paisley Border",
-          "image": "./images/maxi-lm15-p4.jpg"
+          "image": "./images/maxi-lm15-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1648,7 +1648,7 @@
         {
           "name": "Jet Black & Crisp White",
           "hex": "#151619",
-          "image": "./images/maxi-lm15-p1.jpg"
+          "image": "./images/maxi-lm15-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1666,28 +1666,28 @@
       "craft": "printed",
       "craftLabel": "Royal Cobalt Chevron & Medallion Print + Tassel Neckline & Gold Cuff Band",
       "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
-      "image": "./images/maxi-af3p01-p1.jpg",
+      "image": "./images/maxi-af3p01-p1.jpg?v=2",
       "ogImage": "./images/og/af-3p-01-royal-sapphire.jpg",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/maxi-af3p01-p1.jpg"
+          "image": "./images/maxi-af3p01-p1.jpg?v=2"
         },
         {
           "label": "Seated View",
-          "image": "./images/maxi-af3p01-p2.jpg"
+          "image": "./images/maxi-af3p01-p2.jpg?v=2"
         },
         {
-          "label": "Twirl Flare",
-          "image": "./images/maxi-af3p01-p3.jpg"
+          "label": "Dupatta View",
+          "image": "./images/maxi-af3p01-p3.jpg?v=2"
         },
         {
-          "label": "Side Walk",
-          "image": "./images/maxi-af3p01-p4.jpg"
+          "label": "Walking View",
+          "image": "./images/maxi-af3p01-p4.jpg?v=2"
         },
         {
           "label": "Close Detail",
-          "image": "./images/maxi-af3p01-p5.jpg"
+          "image": "./images/maxi-af3p01-p5.jpg?v=2"
         }
       ],
       "sizes": [
@@ -1700,7 +1700,7 @@
         {
           "name": "Royal Cobalt & Crisp White",
           "hex": "#223A82",
-          "image": "./images/maxi-af3p01-p1.jpg"
+          "image": "./images/maxi-af3p01-p1.jpg?v=2"
         }
       ],
       "isStorePhoto": true,
@@ -1741,8 +1741,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "High-Waist Wide-Leg Dark Indigo Denim Jeans",
-      "price": 2750,
-      "comparePrice": 3300,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "High-Rise Wide-Leg Tailored Cut",
       "fabric": "Premium Comfort-Stretch Dark Indigo Denim",
@@ -1771,8 +1771,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Vintage Ice-Blue Relaxed Palazzo Denim Jeans",
-      "price": 2950,
-      "comparePrice": 3500,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Relaxed Baggy / Palazzo Fit",
       "fabric": "100% Breathable Washed Denim",
@@ -1801,8 +1801,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Classic Straight-Fit Mid-Indigo Ladies Jeans",
-      "price": 2650,
-      "comparePrice": 3150,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Tailored Straight Ankle Fit",
       "fabric": "Stretch Denim",
@@ -1831,8 +1831,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Jet Black Pintuck & Lace-Hem Tailored Trouser",
-      "price": 1250,
-      "comparePrice": 1550,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Pintuck Pleats & Lace Cuff",
       "fabric": "Fine Non-See-Through Cambric Cotton",
@@ -1880,8 +1880,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Pearl White Chickenkari Scallop-Hem Trouser",
-      "price": 1350,
-      "comparePrice": 1650,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Schiffli Chickenkari Cutwork",
       "fabric": "Pure Mercerized Cotton Cambric",
@@ -1929,8 +1929,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Blush Rose Pink Pearl-Slit Cambric Trouser",
-      "price": 1250,
-      "comparePrice": 1550,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Pintuck & Pearl Button Slit",
       "fabric": "Soft Dyed Cambric Cotton",
@@ -1978,8 +1978,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Royal Plum Purple Gold-Lace Silk-Cambric Trouser",
-      "price": 1350,
-      "comparePrice": 1650,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Pintuck & Gold Gotta Lace",
       "fabric": "Silk-Touch Festive Cambric",
@@ -2027,8 +2027,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Ruby Crimson Red Festive Gold-Trim Trouser",
-      "price": 1350,
-      "comparePrice": 1650,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Pintuck & Gold Lace Edging",
       "fabric": "Festive Silk-Cambric",
@@ -3801,8 +3801,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Raw Midnight Rinse Contrast-Stitch Wide-Leg Jeans",
-      "price": 2990,
-      "comparePrice": 3590,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Gold Tobacco Topstitch & Full-Length Wide Cut",
       "fabric": "Heavyweight Premium Stretch Denim",
@@ -3831,8 +3831,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans",
-      "price": 2850,
-      "comparePrice": 3450,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Modest Relaxed Wide-Leg Silhouette",
       "fabric": "Soft Washed 100% Cotton Denim",
@@ -3861,8 +3861,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Heritage Mid-Blue Relaxed Straight-Wide Denim Jeans",
-      "price": 2790,
-      "comparePrice": 3350,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Structured High Waist & Relaxed Leg",
       "fabric": "Comfort-Stretch Cotton Denim",
@@ -3891,8 +3891,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Royal Indigo Tailored Pleated-Front Trouser Jeans",
-      "price": 3150,
-      "comparePrice": 3750,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Tailored Trouser Drape in Soft Denim",
       "fabric": "Tencel-Blend Luxe Drape Denim",
@@ -3921,8 +3921,8 @@
       "collectionId": "jeans",
       "collectionName": "Jeans",
       "title": "Signature Dark-Wash High-Waist Bootcut Ladies Jeans",
-      "price": 2690,
-      "comparePrice": 3250,
+      "price": 1499,
+      "comparePrice": 1999,
       "craft": "western",
       "craftLabel": "Classic Slim-Bootcut Stretch Fit",
       "fabric": "4-Way Stretch Indigo Denim",
@@ -3955,8 +3955,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Pearl White Zari-Border Wide-Leg Palazzo Trouser",
-      "price": 1490,
-      "comparePrice": 1850,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Subtle Tilla Hem & Relaxed Palazzo Flare",
       "fabric": "Pure Mercerized Cotton-Silk Cambric",
@@ -4004,8 +4004,8 @@
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
       "title": "Scalloped Cutwork Criss-Cross Ankle Designer Trouser",
-      "price": 1550,
-      "comparePrice": 1950,
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
       "craftLabel": "Hand-Finished Criss-Cross Cutwork & Scallop Hem",
       "fabric": "Premium Non-See-Through Cambric",
@@ -4057,12 +4057,12 @@
       "id": "AF-TR-08",
       "collectionId": "trouser",
       "collectionName": "Trouser (All Colors)",
-      "title": "Complete 5-Color Trouser Bundle (Black, White, Pink, Purple & Red)",
-      "price": 5950,
-      "comparePrice": 6750,
+      "title": "Signature Tailored Pintuck Cambric Trouser (All 5 Colors)",
+      "price": 799,
+      "comparePrice": 1099,
       "craft": "embroidered",
-      "craftLabel": "All 5 Signature Colors Pack (Save Rs. 800)",
-      "fabric": "5x Pure Cambric Tailored Trousers",
+      "craftLabel": "Tailored Straight Cut · Pintuck & Lace Cuff",
+      "fabric": "Pure Non-See-Through Cambric Cotton",
       "image": "./images/trouser-black.jpg",
       "sizes": [
         "S",
@@ -4071,11 +4071,6 @@
         "XL"
       ],
       "colors": [
-        {
-          "name": "All 5 Colors Bundle",
-          "hex": "#D4AF37",
-          "image": "./images/trouser-black.jpg"
-        },
         {
           "name": "Black",
           "hex": "#141418",
@@ -4104,8 +4099,8 @@
       ],
       "isStorePhoto": false,
       "featured": true,
-      "badge": "5-Pack Value Deal",
-      "description": "Get all 5 signature Azeem Fashion tailored cambric trousers — Black, White, Pink, Purple, and Red — in one discounted bundle!"
+      "badge": "5 Colors Available",
+      "description": "Signature Azeem Fashion tailored straight-cut cambric trouser — select any of our 5 essential shades: Black, White, Pink, Purple, or Red."
     }
   ]
 }

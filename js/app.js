@@ -1290,7 +1290,7 @@ function hydrateFromState(s) {
       .sort((a, b) => (defColMap.get(a.id)?._idx ?? 999) - (defColMap.get(b.id)?._idx ?? 999));
   }
   if (Array.isArray(s.trouserVariants) && s.trouserVariants.length) {
-    TROUSER_COLOR_VARIANTS = s.trouserVariants;
+    TROUSER_COLOR_VARIANTS = [...DEFAULT_TROUSERS];
   }
   if (Array.isArray(s.products)) {
     const defById = new Map(DEFAULT_PRODUCTS.map((dp) => [String(dp.id || "").toLowerCase(), dp]));
@@ -1302,7 +1302,8 @@ function hydrateFromState(s) {
         if (
           dp &&
           (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k) ||
-            /^af-lm-(09|1[0-5])$/.test(k))
+            /^af-lm-(09|1[0-5])$/.test(k) ||
+            /^af-(jn|tr)-0[1-8]$/.test(k))
         ) {
           return { ...p, ...dp };
         }

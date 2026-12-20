@@ -298,7 +298,8 @@ function hydrateState(s) {
         if (
           dp &&
           (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k) ||
-            /^af-lm-(09|1[0-5])$/.test(k))
+            /^af-lm-(09|1[0-5])$/.test(k) ||
+            /^af-(jn|tr)-0[1-8]$/.test(k))
         ) {
           return { ...p, ...dp };
         }

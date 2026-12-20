@@ -386,7 +386,7 @@ for (const col of COLLECTIONS) {
   const canonical = getCollectionCanonicalUrl(col.id);
   const coverUrl = toAbsoluteImageUrl(col.cover || items[0]?.image);
   const prices = items.map((p) => Number(p.price || 0)).filter((n) => n > 0);
-  const minPrice = prices.length ? Math.min(...prices) : 1250;
+  const minPrice = prices.length ? Math.min(...prices) : 799;
   const maxPrice = prices.length ? Math.max(...prices) : 8950;
 
   const pageTitle = `${cName} (${items.length} Stitched Designs) — Azeem Fashion | Luxury Couture Karachi`;
@@ -1011,7 +1011,7 @@ const homeGraph = {
           name: "What is the price of stitched Lawn 2 Pcs, 3 Pcs Suits, and Farshi Shalwar Suits at Azeem Fashion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "At Azeem Fashion Karachi, stitched Trousers start from Rs. 1,250, Ladies Kurtis & Tops from Rs. 1,950, Lawn 2 Pcs & Coat Sets from Rs. 2,950, Jorgat Long Maxis & Kaftans from Rs. 3,950, and luxury embroidered 3 Pcs & Farshi Shalwar Suits up to Rs. 8,950.",
+            text: "At Azeem Fashion Karachi, stitched Trousers start from Rs. 799, Jeans at Rs. 1,499, Ladies Kurtis & Tops from Rs. 1,950, Lawn 2 Pcs & Coat Sets from Rs. 2,950, Jorgat Long Maxis & Kaftans from Rs. 3,950, and luxury embroidered 3 Pcs & Farshi Shalwar Suits up to Rs. 8,950.",
           },
         },
         {

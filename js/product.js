@@ -1165,7 +1165,8 @@ function mergeProductsWithDefaults(liveProducts) {
       const existing = byId.get(key);
       if (
         ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key) ||
-        /^af-lm-(09|1[0-9])$/.test(key)
+        /^af-lm-(09|1[0-9])$/.test(key) ||
+        /^af-(jn|tr)-0[1-8]$/.test(key)
       ) {
         Object.assign(existing, {
           collectionId: defProd.collectionId,
@@ -1175,6 +1176,7 @@ function mergeProductsWithDefaults(liveProducts) {
           comparePrice: defProd.comparePrice,
           craftLabel: defProd.craftLabel,
           fabric: defProd.fabric,
+          badge: defProd.badge,
           description: defProd.description,
           alsoInCollections: defProd.alsoInCollections,
           colors: defProd.colors,
@@ -1213,7 +1215,7 @@ function hydrateFromState(s) {
     });
   }
   if (Array.isArray(s.trouserVariants) && s.trouserVariants.length) {
-    TROUSER_COLOR_VARIANTS = s.trouserVariants;
+    TROUSER_COLOR_VARIANTS = [...DEFAULT_TROUSERS];
   }
   if (Array.isArray(s.products) && s.products.length) {
     PRODUCTS = mergeProductsWithDefaults(s.products);
