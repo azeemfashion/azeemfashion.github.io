@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T22:57:28.397Z",
+  "updatedAt": "2026-12-20T23:04:34.974Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -1660,13 +1660,36 @@
       "id": "AF-3P-01",
       "collectionId": "lawn-long-maxi-3pcs",
       "collectionName": "Lawn Long Maxi 3 Pcs",
-      "title": "Royal Sapphire & Ivory Heritage Embroidered Long Maxi 3 Pcs",
-      "price": 5450,
-      "comparePrice": 6450,
-      "craft": "embroidered",
-      "craftLabel": "Zari & Resham Neckline + Printed Dupatta",
-      "fabric": "Festive Lawn Long Maxi, Cambric Trouser & Silk-Voile Dupatta",
-      "image": "./images/gmap-3pc-royal-blue.jpg",
+      "title": "Royal Cobalt & Ivory Chevron Tassel Lawn Long Maxi 3 Pcs",
+      "price": 2850,
+      "comparePrice": 3450,
+      "craft": "printed",
+      "craftLabel": "Royal Cobalt Chevron & Medallion Print + Tassel Neckline & Gold Cuff Band",
+      "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
+      "image": "./images/maxi-af3p01-p1.jpg",
+      "ogImage": "./images/og/af-3p-01-royal-sapphire.jpg",
+      "gallery": [
+        {
+          "label": "Front View",
+          "image": "./images/maxi-af3p01-p1.jpg"
+        },
+        {
+          "label": "Seated View",
+          "image": "./images/maxi-af3p01-p2.jpg"
+        },
+        {
+          "label": "Twirl Flare",
+          "image": "./images/maxi-af3p01-p3.jpg"
+        },
+        {
+          "label": "Side Walk",
+          "image": "./images/maxi-af3p01-p4.jpg"
+        },
+        {
+          "label": "Close Detail",
+          "image": "./images/maxi-af3p01-p5.jpg"
+        }
+      ],
       "sizes": [
         "S",
         "M",
@@ -1675,14 +1698,15 @@
       ],
       "colors": [
         {
-          "name": "Royal Blue & Ivory",
-          "hex": "#223A82"
+          "name": "Royal Cobalt & Crisp White",
+          "hex": "#223A82",
+          "image": "./images/maxi-af3p01-p1.jpg"
         }
       ],
       "isStorePhoto": true,
       "featured": true,
-      "badge": "In-Store Upload",
-      "description": "Authentic store favorite from our Basera Mall boutique — intricate sapphire-blue & gold cuff/neckline work paired with a grand botanical dupatta."
+      "badge": "New Arrival",
+      "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta."
     },
     {
       "id": "AF-LM-02",

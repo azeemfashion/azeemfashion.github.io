@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=46";
+} from "./catalog.js?v=47";
 import {
   loadStoreState,
   subscribeToLiveUpdates,

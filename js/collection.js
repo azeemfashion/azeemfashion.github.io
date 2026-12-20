@@ -8,7 +8,7 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=46";
+} from "./catalog.js?v=47";
 
 import {
   loadStoreState,
