@@ -97,8 +97,17 @@ export const STORE_INFO = {
   ],
 };
 
-// All 13 Signature Collections (Ordered starting with 2 Pcs & 3 Pcs Sections)
+// All 13 Signature Collections (Ordered starting with 3 Pcs Suit #1 first on Homepage)
 export const COLLECTIONS = [
+  {
+    id: "3-pcs-suit",
+    name: "3 Pcs Suit",
+    urduHint: "تھری پیس سوٹ • Festive & Formal",
+    shortDesc: "Luxury zari, tilla & resham embroidered 3-piece formal & cotton kaftaan suits",
+    cover: "./images/3pc-tassel-rose.jpg?v=2",
+    badge: "Signature",
+    searchTerms: "3 pcs suit three piece formal festive embroidered",
+  },
   {
     id: "lawn-2pcs",
     name: "Lawn 2 Pcs",
@@ -107,15 +116,6 @@ export const COLLECTIONS = [
     cover: "./images/lawn2pc-emerald-floral.jpg",
     badge: "Daily Pret",
     searchTerms: "lawn 2pcs two piece summer printed shirt trouser",
-  },
-  {
-    id: "3-pcs-suit",
-    name: "3 Pcs Suit",
-    urduHint: "تھری پیس سوٹ • Festive & Formal",
-    shortDesc: "Luxury zari, tilla & resham embroidered 3-piece formal suits",
-    cover: "./images/premium-3pc-cream-emerald.jpg",
-    badge: "Signature",
-    searchTerms: "3 pcs suit three piece formal festive embroidered",
   },
   {
     id: "lawn-3pcs",
@@ -511,10 +511,10 @@ export const PRODUCTS = [
     craft: "embroidered",
     craftLabel: "Long Kaftaan Style · Botanical Embroidery & Printed Dupatta",
     fabric: "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-    image: "./images/kaftaan-3pc-black-botanical.jpg?v=2",
+    image: "./images/kaftaan-3pc-black-botanical.jpg?v=3",
     sizes: ["S", "M", "L", "XL"],
     colors: [
-      { name: "Jet Black Floral", hex: "#17171B", image: "./images/kaftaan-3pc-black-botanical.jpg?v=2" },
+      { name: "Jet Black Floral", hex: "#17171B", image: "./images/kaftaan-3pc-black-botanical.jpg?v=3" },
     ],
     isStorePhoto: false,
     featured: true,
@@ -603,14 +603,14 @@ export const PRODUCTS = [
   },
   {
     id: "AF-3P-01",
-    collectionId: "3-pcs-suit",
-    collectionName: "3 Pcs Suit",
-    title: "Royal Sapphire & Ivory Heritage Embroidered 3 Pcs Suit",
+    collectionId: "lawn-long-maxi-3pcs",
+    collectionName: "Lawn Long Maxi 3 Pcs",
+    title: "Royal Sapphire & Ivory Heritage Embroidered Long Maxi 3 Pcs",
     price: 5450,
     comparePrice: 6450,
     craft: "embroidered",
     craftLabel: "Zari & Resham Neckline + Printed Dupatta",
-    fabric: "Festive Lawn Shirt, Cambric Trouser & Silk-Voile Dupatta",
+    fabric: "Festive Lawn Long Maxi, Cambric Trouser & Silk-Voile Dupatta",
     image: "./images/gmap-3pc-royal-blue.jpg",
     sizes: ["S", "M", "L", "XL"],
     colors: [{ name: "Royal Blue & Ivory", hex: "#223A82" }],
