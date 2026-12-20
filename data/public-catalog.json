@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T21:46:04.314Z",
+  "updatedAt": "2026-12-20T21:50:48.971Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -412,9 +412,9 @@
       "price": 2850,
       "comparePrice": 3450,
       "craft": "embroidered",
-      "craftLabel": "Tonal Paisley Embroidery · Embroidered White Farshi Shalwar & Check Dupatta",
-      "fabric": "Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar & Checkered Dupatta (3 Pcs)",
-      "image": "./images/farshi-3pc-seagreen.jpg?v=2",
+      "craftLabel": "Tonal Paisley Embroidery · Embroidered White Farshi Shalwar & Printed Dupatta",
+      "fabric": "Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar & Printed Dupatta (3 Pcs)",
+      "image": "./images/farshi-3pc-seagreen.jpg?v=3",
       "sizes": [
         "S",
         "M",
@@ -425,27 +425,27 @@
         {
           "name": "Sea Green",
           "hex": "#3F7C7A",
-          "image": "./images/farshi-3pc-seagreen.jpg?v=2"
+          "image": "./images/farshi-3pc-seagreen.jpg?v=3"
         },
         {
           "name": "Pink",
           "hex": "#CA6D86",
-          "image": "./images/farshi-3pc-pink.jpg?v=2"
+          "image": "./images/farshi-3pc-pink.jpg?v=3"
         },
         {
           "name": "Mehroon",
           "hex": "#651826",
-          "image": "./images/farshi-3pc-maroon.jpg?v=2"
+          "image": "./images/farshi-3pc-maroon.jpg?v=3"
         },
         {
           "name": "Light Blue Asmani",
           "hex": "#6BA9CE",
-          "image": "./images/farshi-3pc-asmani.jpg?v=2"
+          "image": "./images/farshi-3pc-asmani.jpg?v=3"
         },
         {
           "name": "Mustard",
           "hex": "#BA8C1E",
-          "image": "./images/farshi-3pc-mustard.jpg?v=2"
+          "image": "./images/farshi-3pc-mustard.jpg?v=3"
         }
       ],
       "isStorePhoto": false,
@@ -453,7 +453,7 @@
       "inStock": true,
       "stockQty": 25,
       "badge": "New Arrival · 5 Colors",
-      "description": "Graceful 3-piece Farshi Shalwar suit featuring tonal chikankari-paisley neckline & daman embroidery with hanging tassels and lattice cutwork cuffs, paired with a crisp white wide-leg Farshi shalwar adorned with matching paisley border embroidery and a coordinated checkered dupatta. Available in 5 colors: Sea Green, Pink, Mehroon, Light Blue Asmani, and Mustard."
+      "description": "Graceful 3-piece Farshi Shalwar suit featuring tonal chikankari-paisley neckline & daman embroidery with hanging tassels and lattice cutwork cuffs, paired with a crisp white wide-leg Farshi shalwar adorned with matching paisley border embroidery and a matching floral & paisley printed dupatta. Available in 5 colors: Sea Green, Pink, Mehroon, Light Blue Asmani, and Mustard."
     },
     {
       "id": "AF-3P-10",
