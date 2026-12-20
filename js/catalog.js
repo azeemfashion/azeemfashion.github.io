@@ -480,12 +480,13 @@ export const PRODUCTS = [
     id: "AF-3P-09",
     collectionId: "3-pcs-suit",
     collectionName: "3 Pcs Suit",
-    title: "Ivory Tassel & Resham Embroidered 3 Pcs Suit",
+    alsoInCollections: ["kaftaan-embroided-3pcs"],
+    title: "Ivory Tassel Cotton Long Kaftaan 3 Pcs Suit",
     price: 3250,
     comparePrice: 3950,
     craft: "embroidered",
-    craftLabel: "Ivory Resham Embroidery, 3-Tassel Neckline & Organza Dupatta",
-    fabric: "Premium Stitched Lawn-Cambric Shirt, Straight Trouser & Sheer Botanical Organza Dupatta",
+    craftLabel: "Long Kaftaan Style · Ivory Resham & 3-Tassel Embroidery",
+    fabric: "Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser & Embroidered Dupatta (3 Pcs)",
     image: "./images/3pc-tassel-rose.jpg?v=2",
     sizes: ["S", "M", "L", "XL"],
     colors: [
@@ -502,7 +503,7 @@ export const PRODUCTS = [
     stockQty: 24,
     badge: "New Arrival · 6 Colors",
     description:
-      "Signature 3-piece stitched embroidered suit featuring intricate ivory-white floral and geometric resham threadwork along the neckline accented with three hanging white tassels, central botanical motif, wide embroidered daman & cuff borders, matching straight trouser, and sheer botanical organza dupatta. Available in 6 rich shades.",
+      "Signature 3-piece Pure Cotton Long Kaftaan style suit featuring intricate ivory-white floral and geometric resham threadwork along the neckline accented with three hanging white tassels, central botanical motif, wide embroidered kaftaan borders & sleeves, paired with a matching pure cotton trouser and sheer botanical embroidered dupatta. Available in 6 rich shades.",
   },
   {
     id: "AF-3P-01",

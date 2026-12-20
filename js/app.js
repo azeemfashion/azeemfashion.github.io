@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js";
+} from "./catalog.js?v=37";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -732,8 +732,12 @@ function renderCategoryPills() {
     </button>
   `;
 
+  const matchesCol = (p, colId) =>
+    p.collectionId === colId ||
+    (Array.isArray(p.alsoInCollections) && p.alsoInCollections.includes(colId));
+
   const colPills = COLLECTIONS.map((col) => {
-    const count = PRODUCTS.filter((p) => p.collectionId === col.id).length;
+    const count = PRODUCTS.filter((p) => matchesCol(p, col.id)).length;
     return `
       <button type="button" class="cat-pill ${
         state.activeCollection === col.id ? "active" : ""
@@ -767,7 +771,12 @@ function getFilteredProducts() {
   const q = state.searchQuery.trim().toLowerCase();
 
   let list = PRODUCTS.filter((p) => {
-    if (state.activeCollection !== "all" && p.collectionId !== state.activeCollection) return false;
+    if (
+      state.activeCollection !== "all" &&
+      p.collectionId !== state.activeCollection &&
+      !(Array.isArray(p.alsoInCollections) && p.alsoInCollections.includes(state.activeCollection))
+    )
+      return false;
     if (state.activeCraft === "printed" && p.craft !== "printed") return false;
     if (state.activeCraft === "embroidered" && p.craft !== "embroidered") return false;
     if (state.activeCraft === "western" && p.craft !== "western") return false;
@@ -845,7 +854,11 @@ function renderCatalog() {
   // Render dedicated Category-by-Category Sections:
   // Default formula: 6 products + 1 big single spotlight product below them + compact "View All" button -> collection.html
   const sectionsHtml = COLLECTIONS.map((col) => {
-    const colItems = PRODUCTS.filter((p) => p.collectionId === col.id);
+    const colItems = PRODUCTS.filter(
+      (p) =>
+        p.collectionId === col.id ||
+        (Array.isArray(p.alsoInCollections) && p.alsoInCollections.includes(col.id))
+    );
     if (!colItems.length) return "";
 
     const cleanName = String(col.name || "").replace(/\s*\(All Colors\)/i, "");

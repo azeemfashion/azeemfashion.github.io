@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js";
+} from "./catalog.js?v=37";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -1009,9 +1009,19 @@ function mergeProductsWithDefaults(liveProducts) {
     if (!byId.has(key)) {
       merged.unshift(defProd);
     } else {
-      // Ensure newly added multi-color images on factory items stay synced if saved record only had old 1-color entry
+      // Ensure newly added multi-color images & updated catalog specs stay synced
       const existing = byId.get(key);
-      if (
+      if (key === "af-3p-09") {
+        Object.assign(existing, {
+          title: defProd.title,
+          craftLabel: defProd.craftLabel,
+          fabric: defProd.fabric,
+          description: defProd.description,
+          alsoInCollections: defProd.alsoInCollections,
+          colors: defProd.colors,
+          image: defProd.image,
+        });
+      } else if (
         Array.isArray(defProd.colors) &&
         defProd.colors.length > 1 &&
         (!Array.isArray(existing.colors) ||

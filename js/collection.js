@@ -8,7 +8,7 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js";
+} from "./catalog.js?v=37";
 
 import {
   loadStoreState,
@@ -77,7 +77,11 @@ function renderCollectionPage() {
   if (!activeCol) return;
 
   const cleanName = String(activeCol.name || "").replace(/\s*\(All Colors\)/i, "");
-  const items = PRODUCTS.filter((p) => p.collectionId === activeCol.id);
+  const items = PRODUCTS.filter(
+    (p) =>
+      p.collectionId === activeCol.id ||
+      (Array.isArray(p.alsoInCollections) && p.alsoInCollections.includes(activeCol.id))
+  );
 
   document.title = `${cleanName} (${items.length} Designs) — ${
     STORE_INFO.name || "Azeem Fashion"
