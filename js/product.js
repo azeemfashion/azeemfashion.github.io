@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=39";
+} from "./catalog.js?v=40";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -1011,7 +1011,7 @@ function mergeProductsWithDefaults(liveProducts) {
     } else {
       // Ensure newly added multi-color images & updated catalog specs stay synced
       const existing = byId.get(key);
-      if (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13"].includes(key)) {
+      if (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key)) {
         Object.assign(existing, {
           collectionId: defProd.collectionId,
           collectionName: defProd.collectionName,

@@ -477,6 +477,34 @@ export const PRODUCTS = [
 
   // ==================== 4. 3 PCS SUIT ====================
   {
+    id: "AF-FS-09",
+    collectionId: "farshi-shalwar-suit",
+    collectionName: "Farshi Shalwar Vala Suit",
+    alsoInCollections: ["3-pcs-suit"],
+    title: "Paisley Chikankari & White Farshi Shalwar 3 Pcs Suit",
+    price: 2850,
+    comparePrice: 3450,
+    craft: "embroidered",
+    craftLabel: "Tonal Paisley Embroidery · Embroidered White Farshi Shalwar & Check Dupatta",
+    fabric: "Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar & Checkered Dupatta (3 Pcs)",
+    image: "./images/farshi-3pc-seagreen.jpg?v=2",
+    sizes: ["S", "M", "L", "XL"],
+    colors: [
+      { name: "Sea Green", hex: "#3F7C7A", image: "./images/farshi-3pc-seagreen.jpg?v=2" },
+      { name: "Pink", hex: "#CA6D86", image: "./images/farshi-3pc-pink.jpg?v=2" },
+      { name: "Mehroon", hex: "#651826", image: "./images/farshi-3pc-maroon.jpg?v=2" },
+      { name: "Light Blue Asmani", hex: "#6BA9CE", image: "./images/farshi-3pc-asmani.jpg?v=2" },
+      { name: "Mustard", hex: "#BA8C1E", image: "./images/farshi-3pc-mustard.jpg?v=2" },
+    ],
+    isStorePhoto: false,
+    featured: true,
+    inStock: true,
+    stockQty: 25,
+    badge: "New Arrival · 5 Colors",
+    description:
+      "Graceful 3-piece Farshi Shalwar suit featuring tonal chikankari-paisley neckline & daman embroidery with hanging tassels and lattice cutwork cuffs, paired with a crisp white wide-leg Farshi shalwar adorned with matching paisley border embroidery and a coordinated checkered dupatta. Available in 5 colors: Sea Green, Pink, Mehroon, Light Blue Asmani, and Mustard.",
+  },
+  {
     id: "AF-3P-10",
     collectionId: "3-pcs-suit",
     collectionName: "3 Pcs Suit",

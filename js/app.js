@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=39";
+} from "./catalog.js?v=40";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -1294,7 +1294,7 @@ function hydrateFromState(s) {
     const synced = s.products.map((p) => {
       const k = String(p.id || "").toLowerCase();
       const dp = defById.get(k);
-      if (dp && ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13"].includes(k)) {
+      if (dp && ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k)) {
         return { ...p, ...dp };
       }
       return p;
