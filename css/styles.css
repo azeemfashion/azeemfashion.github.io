@@ -2556,6 +2556,17 @@ body.theme-light-mode .io-field textarea {
   aspect-ratio: 3 / 4;
   box-shadow: var(--shadow-card), var(--shadow-gold);
   cursor: zoom-in;
+  touch-action: pan-y pinch-zoom;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.pdp-main-media.is-color-swipeable {
+  cursor: grab;
+}
+
+.pdp-main-media.is-color-swipeable:active {
+  cursor: grabbing;
 }
 
 .pdp-main-media img {
@@ -2564,6 +2575,38 @@ body.theme-light-mode .io-field textarea {
   object-fit: cover;
   object-position: top center;
   display: block;
+  -webkit-user-drag: none;
+  will-change: transform, opacity;
+}
+
+@keyframes pdpColorSlideNext {
+  0% {
+    opacity: 0.45;
+    transform: translateX(26px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+@keyframes pdpColorSlidePrev {
+  0% {
+    opacity: 0.45;
+    transform: translateX(-26px) scale(0.992);
+  }
+  100% {
+    opacity: 1;
+    transform: translateX(0) scale(1);
+  }
+}
+
+.pdp-main-media img.pdp-img-slide-next {
+  animation: pdpColorSlideNext 240ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.pdp-main-media img.pdp-img-slide-prev {
+  animation: pdpColorSlidePrev 240ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pdp-stock-pill {
@@ -2670,17 +2713,45 @@ body.theme-light-mode .io-field textarea {
 }
 
 .pdp-angle-thumbs {
-  display: flex;
-  gap: 8px;
-  margin-top: 10px;
-  overflow-x: auto;
-  -webkit-overflow-scrolling: touch;
-  padding-bottom: 4px;
-  scrollbar-width: none;
+  display: none !important;
 }
 
-.pdp-angle-thumbs::-webkit-scrollbar {
-  display: none;
+.pdp-swipe-color-dots {
+  position: absolute;
+  bottom: 12px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 10px;
+  border-radius: 999px;
+  background: rgba(8, 8, 12, 0.82);
+  border: 1px solid var(--border-gold-mid);
+  backdrop-filter: blur(6px);
+  z-index: 3;
+}
+
+.pdp-swipe-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 255, 255, 0.65);
+  padding: 0;
+  cursor: pointer;
+  transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+}
+
+.pdp-swipe-dot.active {
+  transform: scale(1.28);
+  border-color: var(--gold-light);
+  box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.45);
+}
+
+@media (max-width: 560px) {
+  .pdp-main-media.is-color-swipeable .pdp-zoom-hint {
+    display: none;
+  }
 }
 
 .pdp-angle-thumb-btn {

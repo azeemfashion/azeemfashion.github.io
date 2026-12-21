@@ -4,16 +4,16 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=62";
+} from "./catalog.js?v=63";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=62";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=62";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=62";
+} from "./store-service.js?v=63";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=63";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];

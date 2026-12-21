@@ -61,7 +61,7 @@
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=30" />
+    <link rel="stylesheet" href="./css/styles.css?v=31" />
     <script type="application/ld+json" id="af-dynamic-schema">
 {
   "@context": "https://schema.org",
@@ -281,22 +281,22 @@
 
         <!-- Product Detail 2-Column Showcase -->
         <section class="pdp-showcase-grid" id="pdp-showcase">
-          <!-- Left: High-Res Visual Showcase -->
+          <!-- Left: High-Res Visual Showcase (Swipe Left/Right to Change Dress Color) -->
           <div class="pdp-gallery-col">
             <div class="pdp-main-media" id="pdp-zoom-trigger">
-              <img id="pdp-main-img" src="" alt="Azeem Fashion Outfit" />
+              <img id="pdp-main-img" src="" alt="Azeem Fashion Outfit" draggable="false" />
               <span class="pdp-stock-pill" id="pdp-stock-pill">In Stock</span>
               <span class="pdp-angle-counter" id="pdp-angle-counter" hidden style="display:none;">1 / 5</span>
-              <button type="button" class="pdp-gallery-arrow pdp-gallery-arrow--prev" id="pdp-gallery-prev" aria-label="Previous Angle" hidden style="display:none;">‹</button>
-              <button type="button" class="pdp-gallery-arrow pdp-gallery-arrow--next" id="pdp-gallery-next" aria-label="Next Angle" hidden style="display:none;">›</button>
+              <button type="button" class="pdp-gallery-arrow pdp-gallery-arrow--prev" id="pdp-gallery-prev" aria-label="Previous Color" hidden style="display:none;">‹</button>
+              <button type="button" class="pdp-gallery-arrow pdp-gallery-arrow--next" id="pdp-gallery-next" aria-label="Next Color" hidden style="display:none;">›</button>
+              <div class="pdp-swipe-color-dots" id="pdp-swipe-color-dots" hidden style="display:none;" aria-label="Dress Colors"></div>
               <button type="button" class="pdp-wish-fab" id="pdp-wish-btn" aria-label="Save to Wishlist">
                 <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
                   <path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"/>
                 </svg>
               </button>
-              <span class="pdp-zoom-hint">Tap photo to zoom</span>
+              <span class="pdp-zoom-hint" id="pdp-zoom-hint">Tap photo to zoom</span>
             </div>
-            <div class="pdp-angle-thumbs" id="pdp-angle-thumbs" hidden style="display:none;" aria-label="Product Angles"></div>
           </div>
 
           <!-- Right: Complete Details + Design / Color / Size Selection + Gold Buy Now -->
@@ -538,6 +538,6 @@
       </article>
     </noscript>
     <script>window.__SEO_PRODUCT_ID__ = "AF-3P-10";</script>
-    <script type="module" src="./js/product.js?v=62"></script>
+    <script type="module" src="./js/product.js?v=63"></script>
   </body>
 </html>

@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=62";
+} from "./catalog.js?v=63";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,10 +12,10 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=62";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=62";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=62";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=62";
+} from "./store-service.js?v=63";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=63";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=63";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -32,6 +32,7 @@ const state = {
   productId: "",
   colorIndex: 0,
   galleryIndex: 0,
+  lastSwipeDir: 0,
   selectedColorName: "",
   selectedImage: "",
   selectedSize: "M",
@@ -163,11 +164,7 @@ function applyProductDefaults(prod, preferredSize = "", preferredColor = "") {
   state.galleryIndex = 0;
   const cObj = prod.colors && prod.colors[cIdx] ? prod.colors[cIdx] : null;
   state.selectedColorName = cObj ? cObj.name : preferredColor || "Signature Shade";
-  if (Array.isArray(prod.gallery) && prod.gallery.length && (!prod.colors || prod.colors.length <= 1)) {
-    state.selectedImage = prod.gallery[0]?.image || prod.image;
-  } else {
-    state.selectedImage = (cObj && cObj.image) || prod.image;
-  }
+  state.selectedImage = (cObj && cObj.image) || prod.image;
 }
 
 function syncUrlBar() {
@@ -236,6 +233,43 @@ function getActiveGalleryItems(prod, colorOptions) {
   );
 }
 
+function preloadAdjacentColorImages(opts, activeIdx) {
+  if (!Array.isArray(opts) || opts.length <= 1) return;
+  const neighbors = [
+    opts[(activeIdx + 1) % opts.length],
+    opts[(activeIdx - 1 + opts.length) % opts.length],
+  ];
+  neighbors.forEach((opt) => {
+    if (opt && opt.image) {
+      const pre = new Image();
+      pre.src = opt.image;
+    }
+  });
+}
+
+function stepProductColor(direction = 1) {
+  const p = getCurrentProduct();
+  if (!p) return false;
+  const opts = buildColorOptionsForProduct(p);
+  if (opts.length <= 1) return false;
+  const step = direction >= 0 ? 1 : -1;
+  const nextIdx = (state.colorIndex + step + opts.length) % opts.length;
+  state.colorIndex = opts[nextIdx].colorIndex;
+  state.galleryIndex = 0;
+  state.lastSwipeDir = step;
+  state.selectedColorName = opts[nextIdx].name;
+  state.selectedImage = opts[nextIdx].image || p.image;
+  syncUrlBar();
+  renderProductPage();
+
+  const lb = document.getElementById("pdp-lightbox");
+  const lbImg = document.getElementById("pdp-lightbox-img");
+  if (lb && !lb.hidden && lbImg) {
+    lbImg.src = state.selectedImage || p.image;
+  }
+  return true;
+}
+
 function renderProductPage() {
   applyThemeToDocument(ACTIVE_THEME, document);
 
@@ -285,7 +319,7 @@ function renderProductPage() {
   const skuEl = document.getElementById("pdp-sku-code");
   if (skuEl) skuEl.textContent = `SKU: ${p.id}`;
 
-  // Build ONLY this exact dress's color options + active multi-angle gallery
+  // Build ONLY this exact dress's color options (Swipe Left/Right changes Dress Color; NO cropped angle cards)
   const colorOptions = buildColorOptionsForProduct(p);
   if (colorOptions.length > 0 && (state.colorIndex < 0 || state.colorIndex >= colorOptions.length)) {
     state.colorIndex = 0;
@@ -293,42 +327,53 @@ function renderProductPage() {
   const activeColorOpt = colorOptions[state.colorIndex] || colorOptions[0] || null;
   if (activeColorOpt) {
     state.selectedColorName = activeColorOpt.name;
+    state.selectedImage = activeColorOpt.image || p.image;
+  } else {
+    state.selectedImage = p.image;
   }
 
-  const galleryItems = getActiveGalleryItems(p, colorOptions);
-
-  if (galleryItems.length > 1) {
-    if (state.galleryIndex < 0 || state.galleryIndex >= galleryItems.length) {
-      state.galleryIndex = 0;
-    }
-    state.selectedImage = galleryItems[state.galleryIndex]?.image || activeColorOpt?.image || p.image;
-  } else if (activeColorOpt) {
-    state.selectedImage = activeColorOpt.image || p.image;
+  const mainMediaEl = document.getElementById("pdp-zoom-trigger");
+  if (mainMediaEl) {
+    mainMediaEl.classList.toggle("is-color-swipeable", colorOptions.length > 1);
   }
 
   const mainImg = document.getElementById("pdp-main-img");
   if (mainImg) {
+    mainImg.style.transform = "";
     applyResponsiveAttrsToElement(mainImg, state.selectedImage || p.image, { eager: true });
-    mainImg.alt = `${p.title} (${
-      state.selectedColorName ? `${state.selectedColorName} — ` : ""
-    }${
-      galleryItems.length > 1
-        ? galleryItems[state.galleryIndex]?.label || `Angle ${state.galleryIndex + 1}`
-        : "Front View"
-    }) — Azeem Fashion`;
+    mainImg.alt = `${p.title}${
+      state.selectedColorName ? ` (${state.selectedColorName})` : ""
+    } — Azeem Fashion`;
+    if (state.lastSwipeDir !== 0) {
+      const cls = state.lastSwipeDir > 0 ? "pdp-img-slide-next" : "pdp-img-slide-prev";
+      mainImg.classList.remove("pdp-img-slide-next", "pdp-img-slide-prev");
+      void mainImg.offsetWidth;
+      mainImg.classList.add(cls);
+      state.lastSwipeDir = 0;
+    }
   }
 
-  // Render Multi-Angle / Multi-Color Thumbnail Strip & Prev/Next Arrows under Main Photo
+  preloadAdjacentColorImages(colorOptions, state.colorIndex);
+
+  // Hide legacy multi-angle thumbnail strip; show Color Counter + Prev/Next Color Arrows + Color Dots when multiple colors exist
   const angleThumbsEl = document.getElementById("pdp-angle-thumbs");
+  if (angleThumbsEl) {
+    angleThumbsEl.hidden = true;
+    angleThumbsEl.style.display = "none";
+    angleThumbsEl.innerHTML = "";
+  }
+
   const angleCounterEl = document.getElementById("pdp-angle-counter");
   const prevArrowEl = document.getElementById("pdp-gallery-prev");
   const nextArrowEl = document.getElementById("pdp-gallery-next");
+  const swipeDotsEl = document.getElementById("pdp-swipe-color-dots");
+  const zoomHintEl = document.getElementById("pdp-zoom-hint");
 
-  if (galleryItems.length > 1) {
+  if (colorOptions.length > 1) {
     if (angleCounterEl) {
       angleCounterEl.hidden = false;
       angleCounterEl.style.display = "";
-      angleCounterEl.textContent = `${state.galleryIndex + 1} / ${galleryItems.length}`;
+      angleCounterEl.textContent = `${state.colorIndex + 1} / ${colorOptions.length} · ${state.selectedColorName}`;
     }
     if (prevArrowEl) {
       prevArrowEl.hidden = false;
@@ -338,74 +383,36 @@ function renderProductPage() {
       nextArrowEl.hidden = false;
       nextArrowEl.style.display = "grid";
     }
-    if (angleThumbsEl) {
-      angleThumbsEl.hidden = false;
-      angleThumbsEl.style.display = "flex";
-      angleThumbsEl.innerHTML = galleryItems
-        .map(
-          (g, idx) => `
-            <button
-              type="button"
-              class="pdp-angle-thumb-btn ${idx === state.galleryIndex ? "active" : ""}"
-              data-angle-idx="${idx}"
-              title="${g.label} — ${p.title}"
-            >
-              <img ${responsiveImgAttrs(g.image, { sizes: "76px" })} alt="${p.title} — ${g.label}" />
-              <span class="pdp-angle-thumb-caption">${g.label}</span>
-            </button>
-          `
-        )
-        .join("");
-
-      angleThumbsEl.querySelectorAll("[data-angle-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-angle-idx"));
-          if (Number.isNaN(idx) || !galleryItems[idx]) return;
-          state.galleryIndex = idx;
-          state.selectedImage = galleryItems[idx].image;
-          renderProductPage();
-        });
-      });
+    if (zoomHintEl) {
+      zoomHintEl.textContent = "⇆ Swipe to change color";
     }
-  } else if (colorOptions.length > 1) {
-    if (angleCounterEl) {
-      angleCounterEl.hidden = false;
-      angleCounterEl.style.display = "";
-      angleCounterEl.textContent = `${state.colorIndex + 1} / ${colorOptions.length}`;
-    }
-    if (prevArrowEl) {
-      prevArrowEl.hidden = false;
-      prevArrowEl.style.display = "grid";
-    }
-    if (nextArrowEl) {
-      nextArrowEl.hidden = false;
-      nextArrowEl.style.display = "grid";
-    }
-    if (angleThumbsEl) {
-      angleThumbsEl.hidden = false;
-      angleThumbsEl.style.display = "flex";
-      angleThumbsEl.innerHTML = colorOptions
+    if (swipeDotsEl) {
+      swipeDotsEl.hidden = false;
+      swipeDotsEl.style.display = "inline-flex";
+      swipeDotsEl.innerHTML = colorOptions
         .map(
           (opt, idx) => `
             <button
               type="button"
-              class="pdp-angle-thumb-btn ${idx === state.colorIndex ? "active" : ""}"
-              data-color-thumb-idx="${idx}"
-              title="${opt.name} — ${p.title}"
-            >
-              <img ${responsiveImgAttrs(opt.image || p.image, { sizes: "76px" })} alt="${p.title} — ${opt.name}" />
-              <span class="pdp-angle-thumb-caption">${opt.name}</span>
-            </button>
+              class="pdp-swipe-dot ${idx === state.colorIndex ? "active" : ""}"
+              data-swipe-color-dot="${idx}"
+              style="background:${opt.hex || "#d4af37"};"
+              aria-label="${opt.name}"
+              title="${opt.name}"
+            ></button>
           `
         )
         .join("");
 
-      angleThumbsEl.querySelectorAll("[data-color-thumb-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const idx = Number(btn.getAttribute("data-color-thumb-idx"));
+      swipeDotsEl.querySelectorAll("[data-swipe-color-dot]").forEach((dotBtn) => {
+        dotBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = Number(dotBtn.getAttribute("data-swipe-color-dot"));
           const opt = colorOptions[idx];
-          if (!opt) return;
+          if (!opt || idx === state.colorIndex) return;
+          state.lastSwipeDir = idx > state.colorIndex ? 1 : -1;
           state.colorIndex = opt.colorIndex;
+          state.galleryIndex = 0;
           state.selectedColorName = opt.name;
           state.selectedImage = opt.image || p.image;
           syncUrlBar();
@@ -426,10 +433,13 @@ function renderProductPage() {
       nextArrowEl.hidden = true;
       nextArrowEl.style.display = "none";
     }
-    if (angleThumbsEl) {
-      angleThumbsEl.hidden = true;
-      angleThumbsEl.style.display = "none";
-      angleThumbsEl.innerHTML = "";
+    if (zoomHintEl) {
+      zoomHintEl.textContent = "Tap photo to zoom";
+    }
+    if (swipeDotsEl) {
+      swipeDotsEl.hidden = true;
+      swipeDotsEl.style.display = "none";
+      swipeDotsEl.innerHTML = "";
     }
   }
 
@@ -494,6 +504,7 @@ function renderProductPage() {
           btn.addEventListener("click", () => {
             const opt = colorOptions[Number(btn.getAttribute("data-select-shade-thumb"))];
             if (!opt) return;
+            state.lastSwipeDir = opt.colorIndex >= state.colorIndex ? 1 : -1;
             state.colorIndex = opt.colorIndex;
             state.galleryIndex = 0;
             state.selectedColorName = opt.name;
@@ -502,43 +513,9 @@ function renderProductPage() {
             renderProductPage();
           });
         });
-      }
-    } else if (galleryItems.length > 1) {
-      designSectionEl.hidden = false;
-      designSectionEl.style.display = "";
-      const headLabelEl = designSectionEl.querySelector(".pdp-selector-label");
-      if (headLabelEl) headLabelEl.textContent = "Lookbook Angles:";
-      if (designLabelEl) {
-        designLabelEl.textContent = `${galleryItems[state.galleryIndex]?.label || `Angle ${state.galleryIndex + 1}`} (${state.galleryIndex + 1} of ${galleryItems.length})`;
-      }
-      if (designsStrip) {
-        designsStrip.innerHTML = galleryItems
-          .map(
-            (g, idx) => `
-              <button
-                type="button"
-                class="pdp-design-card ${idx === state.galleryIndex ? "active" : ""}"
-                data-select-angle-card="${idx}"
-                title="${g.label} — ${p.title}"
-              >
-                <div class="pdp-design-thumb">
-                  <img ${responsiveImgAttrs(g.image, { sizes: "96px" })} alt="${p.title} — ${g.label}" />
-                </div>
-                <span class="pdp-design-caption">${g.label}</span>
-              </button>
-            `
-          )
-          .join("");
 
-        designsStrip.querySelectorAll("[data-select-angle-card]").forEach((btn) => {
-          btn.addEventListener("click", () => {
-            const idx = Number(btn.getAttribute("data-select-angle-card"));
-            if (Number.isNaN(idx) || !galleryItems[idx]) return;
-            state.galleryIndex = idx;
-            state.selectedImage = galleryItems[idx].image;
-            renderProductPage();
-          });
-        });
+        const activeCard = designsStrip.querySelector(".pdp-design-card.active");
+        activeCard?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
       }
     } else {
       designSectionEl.hidden = true;
@@ -1169,61 +1146,184 @@ function initProductEvents() {
     openCartDrawer();
   });
 
-  // Full-screen zoom lightbox + Prev/Next angle or shade arrows
+  // Prev/Next Color Arrows + Smooth Touch/Mouse Swipe on Main Photo & Lightbox to Change Dress Color
   document.getElementById("pdp-gallery-prev")?.addEventListener("click", (e) => {
     e.stopPropagation();
-    const p = getCurrentProduct();
-    if (!p) return;
-    const opts = buildColorOptionsForProduct(p);
-    const activeGal = getActiveGalleryItems(p, opts);
-    if (activeGal.length > 1) {
-      state.galleryIndex = (state.galleryIndex - 1 + activeGal.length) % activeGal.length;
-      state.selectedImage = activeGal[state.galleryIndex]?.image || p.image;
-      renderProductPage();
-      return;
-    }
-    if (opts.length > 1) {
-      const nextIdx = (state.colorIndex - 1 + opts.length) % opts.length;
-      state.colorIndex = opts[nextIdx].colorIndex;
-      state.selectedColorName = opts[nextIdx].name;
-      state.selectedImage = opts[nextIdx].image || p.image;
-      syncUrlBar();
-      renderProductPage();
-    }
+    stepProductColor(-1);
   });
 
   document.getElementById("pdp-gallery-next")?.addEventListener("click", (e) => {
     e.stopPropagation();
-    const p = getCurrentProduct();
-    if (!p) return;
-    const opts = buildColorOptionsForProduct(p);
-    const activeGal = getActiveGalleryItems(p, opts);
-    if (activeGal.length > 1) {
-      state.galleryIndex = (state.galleryIndex + 1) % activeGal.length;
-      state.selectedImage = activeGal[state.galleryIndex]?.image || p.image;
-      renderProductPage();
-      return;
-    }
-    if (opts.length > 1) {
-      const nextIdx = (state.colorIndex + 1) % opts.length;
-      state.colorIndex = opts[nextIdx].colorIndex;
-      state.selectedColorName = opts[nextIdx].name;
-      state.selectedImage = opts[nextIdx].image || p.image;
-      syncUrlBar();
-      renderProductPage();
-    }
+    stepProductColor(1);
   });
 
-  document.getElementById("pdp-zoom-trigger")?.addEventListener("click", (e) => {
-    if (e.target.closest("#pdp-wish-btn") || e.target.closest(".pdp-gallery-arrow")) return;
-    const lb = document.getElementById("pdp-lightbox");
-    const lbImg = document.getElementById("pdp-lightbox-img");
-    const p = getCurrentProduct();
-    if (lb && lbImg && p) {
-      lbImg.src = state.selectedImage || p.image;
-      lb.hidden = false;
-    }
-  });
+  let suppressZoomClickUntil = 0;
+  const zoomTriggerEl = document.getElementById("pdp-zoom-trigger");
+
+  if (zoomTriggerEl) {
+    let startX = 0;
+    let startY = 0;
+    let deltaX = 0;
+    let isTracking = false;
+    let isHorizontalSwipe = false;
+
+    const beginSwipe = (x, y) => {
+      const p = getCurrentProduct();
+      if (!p || buildColorOptionsForProduct(p).length <= 1) {
+        isTracking = false;
+        return;
+      }
+      startX = x;
+      startY = y;
+      deltaX = 0;
+      isTracking = true;
+      isHorizontalSwipe = false;
+    };
+
+    const moveSwipe = (x, y) => {
+      if (!isTracking) return;
+      const dx = x - startX;
+      const dy = y - startY;
+      deltaX = dx;
+
+      if (!isHorizontalSwipe) {
+        if (Math.abs(dy) > 16 && Math.abs(dy) > Math.abs(dx)) {
+          // Vertical scroll gesture — let browser scroll naturally
+          isTracking = false;
+          const img = document.getElementById("pdp-main-img");
+          if (img) img.style.transform = "";
+          return;
+        }
+        if (Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(dy) * 1.1) {
+          isHorizontalSwipe = true;
+        }
+      }
+
+      if (isHorizontalSwipe) {
+        const img = document.getElementById("pdp-main-img");
+        if (img) {
+          const clamped = Math.max(-72, Math.min(72, dx * 0.32));
+          img.style.transform = `translateX(${clamped}px)`;
+        }
+      }
+    };
+
+    const finishSwipe = () => {
+      if (!isTracking) return;
+      isTracking = false;
+      const img = document.getElementById("pdp-main-img");
+      if (img) img.style.transform = "";
+
+      if (isHorizontalSwipe) {
+        suppressZoomClickUntil = Date.now() + 420;
+        if (Math.abs(deltaX) >= 34) {
+          // Swipe Left (deltaX < 0) -> Next Color (+1); Swipe Right (deltaX > 0) -> Previous Color (-1)
+          stepProductColor(deltaX < 0 ? 1 : -1);
+        }
+      }
+      isHorizontalSwipe = false;
+      deltaX = 0;
+    };
+
+    zoomTriggerEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (
+          e.target.closest("#pdp-wish-btn") ||
+          e.target.closest(".pdp-gallery-arrow") ||
+          e.target.closest(".pdp-swipe-color-dots")
+        ) {
+          return;
+        }
+        if (e.touches.length !== 1) return;
+        beginSwipe(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: true }
+    );
+
+    zoomTriggerEl.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!isTracking || e.touches.length !== 1) return;
+        moveSwipe(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: true }
+    );
+
+    zoomTriggerEl.addEventListener("touchend", finishSwipe, { passive: true });
+    zoomTriggerEl.addEventListener("touchcancel", finishSwipe, { passive: true });
+
+    // Desktop mouse drag support to swipe colors
+    zoomTriggerEl.addEventListener("mousedown", (e) => {
+      if (
+        e.button !== 0 ||
+        e.target.closest("#pdp-wish-btn") ||
+        e.target.closest(".pdp-gallery-arrow") ||
+        e.target.closest(".pdp-swipe-color-dots")
+      ) {
+        return;
+      }
+      beginSwipe(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isTracking) return;
+      moveSwipe(e.clientX, e.clientY);
+    });
+
+    window.addEventListener("mouseup", () => {
+      if (isTracking) finishSwipe();
+    });
+
+    zoomTriggerEl.addEventListener("click", (e) => {
+      if (Date.now() < suppressZoomClickUntil) return;
+      if (
+        e.target.closest("#pdp-wish-btn") ||
+        e.target.closest(".pdp-gallery-arrow") ||
+        e.target.closest(".pdp-swipe-color-dots")
+      ) {
+        return;
+      }
+      const lb = document.getElementById("pdp-lightbox");
+      const lbImg = document.getElementById("pdp-lightbox-img");
+      const p = getCurrentProduct();
+      if (lb && lbImg && p) {
+        lbImg.src = state.selectedImage || p.image;
+        lb.hidden = false;
+      }
+    });
+  }
+
+  // Also allow swiping left/right inside the full-screen zoom Lightbox to change color
+  const lightboxEl = document.getElementById("pdp-lightbox");
+  if (lightboxEl) {
+    let lbStartX = 0;
+    let lbStartY = 0;
+    let lbActive = false;
+    lightboxEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        lbStartX = e.touches[0].clientX;
+        lbStartY = e.touches[0].clientY;
+        lbActive = true;
+      },
+      { passive: true }
+    );
+    lightboxEl.addEventListener(
+      "touchend",
+      (e) => {
+        if (!lbActive || !e.changedTouches.length) return;
+        lbActive = false;
+        const dx = e.changedTouches[0].clientX - lbStartX;
+        const dy = e.changedTouches[0].clientY - lbStartY;
+        if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy) * 1.15) {
+          stepProductColor(dx < 0 ? 1 : -1);
+        }
+      },
+      { passive: true }
+    );
+  }
 
   document.getElementById("pdp-lightbox-close")?.addEventListener("click", closeOverlays);
   document.getElementById("pdp-lightbox")?.addEventListener("click", (e) => {
@@ -1240,6 +1340,8 @@ function initProductEvents() {
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape") closeOverlays();
+    if (e.key === "ArrowLeft") stepProductColor(-1);
+    if (e.key === "ArrowRight") stepProductColor(1);
   });
 }
 
