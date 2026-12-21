@@ -4,16 +4,16 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=56";
+} from "./catalog.js?v=57";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=56";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=56";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=56";
+} from "./store-service.js?v=57";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=57";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=57";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -1304,6 +1304,7 @@ function hydrateFromState(s) {
         if (
           dp &&
           (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k) ||
+            /^af-jm-(09|1[0-2])$/.test(k) ||
             /^af-lm-(09|1[0-5])$/.test(k) ||
             /^af-l2-(09|1[0-6])$/.test(k) ||
             /^af-cs-(09|1[0-2])$/.test(k) ||

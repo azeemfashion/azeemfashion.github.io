@@ -175,10 +175,10 @@ export const COLLECTIONS = [
     id: "jorgat-long-maxi",
     name: "Jorgat Long Maxi",
     urduHint: "جارجٹ لانگ میکسی",
-    shortDesc: "Pure flowing georgette kalidar & embroidered floor-length maxis",
-    cover: "./images/col-circle-jorgat-long-maxi.jpg?v=1",
-    badge: "Store Favorite",
-    searchTerms: "jorgat georgette chiffon long maxi gown anarkali frock",
+    shortDesc: "Pure flowing georgette pearl-belt & embroidered floor-length maxis",
+    cover: "./images/col-circle-jorgat-long-maxi.jpg?v=2",
+    badge: "Rs. 1,850 Single Maxis",
+    searchTerms: "jorgat georgette chiffon long maxi gown anarkali frock single",
   },
   {
     id: "lawn-long-maxi-3pcs",
@@ -1149,6 +1149,202 @@ export const PRODUCTS = [
     "featured": false,
     "badge": "Evening Couture",
     "description": "Sophisticated black-on-black sequin and intricate cutwork lace 3-piece formal kaftan for weddings and formal dinners."
+  },
+  {
+    "id": "AF-JM-09",
+    "collectionId": "jorgat-long-maxi",
+    "collectionName": "Jorgat Long Maxi",
+    "title": "Ivory, Violet & Mustard Leaf Pearl-Belt Jorgat Long Maxi (1 Pc)",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
+    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
+    "image": "./images/jmaxi-af09-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/jmaxi-af09-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/jmaxi-af09-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Ivory Violet & Mustard",
+        "hex": "#8B75A1",
+        "image": "./images/jmaxi-af09-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/jmaxi-af09-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/jmaxi-af09-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 1 Pc Jorgat Maxi",
+    "description": "Graceful single 1-piece ivory, royal violet, and warm mustard autumn-leaf printed georgette floor-length maxi featuring a hand-applied white pearl-studded high waist belt, round scoop neckline, sheer flared bell sleeves, and full pleated ghera with soft inner lining (1 Pc Maxi Only — No Dupatta)."
+  },
+  {
+    "id": "AF-JM-10",
+    "collectionId": "jorgat-long-maxi",
+    "collectionName": "Jorgat Long Maxi",
+    "title": "Mint Aqua Rose & Fern Pearl-Belt Jorgat Long Maxi (1 Pc)",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
+    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
+    "image": "./images/jmaxi-af10-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/jmaxi-af10-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/jmaxi-af10-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Mint Aqua",
+        "hex": "#BCE4D8",
+        "image": "./images/jmaxi-af10-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/jmaxi-af10-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/jmaxi-af10-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 1 Pc Jorgat Maxi",
+    "description": "Refreshing single 1-piece pastel mint-aqua georgette floor-length maxi scattered with blush-pink roses, buttercup yellow blossoms, and sage fern leaves, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
+  },
+  {
+    "id": "AF-JM-11",
+    "collectionId": "jorgat-long-maxi",
+    "collectionName": "Jorgat Long Maxi",
+    "title": "Jet Black & White Wildflower Pearl-Belt Jorgat Long Maxi (1 Pc)",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
+    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
+    "image": "./images/jmaxi-af11-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/jmaxi-af11-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/jmaxi-af11-p2.jpg",
+        "label": "Close Detail"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & White",
+        "hex": "#1B1B1E",
+        "image": "./images/jmaxi-af11-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/jmaxi-af11-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/jmaxi-af11-p2.jpg",
+            "label": "Close Detail"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 1 Pc Jorgat Maxi",
+    "description": "Classic single 1-piece jet-black georgette floor-length maxi printed all over with crisp white five-petal wildflowers, accented with a pearl-studded waist belt, round neckline, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
+  },
+  {
+    "id": "AF-JM-12",
+    "collectionId": "jorgat-long-maxi",
+    "collectionName": "Jorgat Long Maxi",
+    "title": "Misty Grey & Apricot Floral Pearl-Belt Jorgat Long Maxi (1 Pc)",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
+    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
+    "image": "./images/jmaxi-af12-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/jmaxi-af12-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/jmaxi-af12-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Misty Grey & Apricot",
+        "hex": "#C8B8AD",
+        "image": "./images/jmaxi-af12-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/jmaxi-af12-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/jmaxi-af12-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 1 Pc Jorgat Maxi",
+    "description": "Dreamy single 1-piece misty dove-grey georgette floor-length maxi painted with soft apricot-peach and warm terracotta watercolor florals, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
   },
   {
     "id": "AF-JM-02",
