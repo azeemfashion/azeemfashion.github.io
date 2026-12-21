@@ -69,7 +69,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-cs-09-cherry-blossom-crinkle-korean-2-pcs-co-ord-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/coord-af09-cream.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-cream.jpg?v=3</image:loc>
       <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion Karachi</image:title>
       <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -96,7 +96,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-cs-12-contrast-rose-silhouette-crinkle-korean-2-pcs-co-ord-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/coord-af12-mistblue.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-mistblue.jpg?v=3</image:loc>
       <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion Karachi</image:title>
       <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set in Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -141,7 +141,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-13-lime-indigo-paisley-airline-cotton-long-kaftaan-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftaan-3pc-lime-indigo.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftaan-3pc-lime-indigo.jpg?v=4</image:loc>
       <image:title>Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
       <image:caption>Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit in Pure Soft Cotton Airline Shirt &amp; Trouser with Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -234,6 +234,69 @@
       <image:loc>https://azeemfashion.github.io/images/kaftan2p-af18-lavender-p1.jpg</image:loc>
       <image:title>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Kaftaan Printed 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs in Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-19-royal-prussian-blue-and-coral-peach-blooming-floral-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af19-p1.jpg?v=1</image:loc>
+      <image:title>Royal Prussian Blue &amp; Coral-Peach Blooming Floral Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Royal Prussian Blue &amp; Coral-Peach Blooming Floral Long Kaftaan-Style 2 Pcs Suit in Premium Digital Printed Lawn Long Straight Kameez + Matching Floral Printed Lawn Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-20-oat-cream-diagonal-geometric-and-polka-ring-printed-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af20-p1.jpg?v=1</image:loc>
+      <image:title>Oat-Cream Diagonal Geometric &amp; Polka-Ring Printed Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Oat-Cream Diagonal Geometric &amp; Polka-Ring Printed Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Dobby Lawn Long Straight Kameez + Polka-Ring &amp; Tribal Border Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-21-powder-ice-blue-and-mustard-cobalt-medallion-printed-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af21-p1.jpg?v=1</image:loc>
+      <image:title>Powder Ice-Blue &amp; Mustard-Cobalt Medallion Printed Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Powder Ice-Blue &amp; Mustard-Cobalt Medallion Printed Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Printed Lawn Long Straight Kameez + Matching Floral-Chevron Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-22-ecru-cream-and-charcoal-baroque-scrollwork-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af22-p1.jpg?v=1</image:loc>
+      <image:title>Ecru-Cream &amp; Charcoal Baroque Scrollwork Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Ecru-Cream &amp; Charcoal Baroque Scrollwork Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Dobby Lawn Long Straight Kameez + Charcoal Botanical Lotus Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-23-butter-cream-and-crimson-sage-kashmiri-chintz-floral-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af23-p1.jpg?v=1</image:loc>
+      <image:title>Butter-Cream &amp; Crimson-Sage Kashmiri Chintz Floral Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Butter-Cream &amp; Crimson-Sage Kashmiri Chintz Floral Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Dobby Lawn Long Straight Kameez + Matching Botanical Printed Wide Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-24-ivory-cream-to-espresso-chocolate-ombre-geometric-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af24-p1.jpg?v=1</image:loc>
+      <image:title>Ivory-Cream to Espresso-Chocolate Ombre Geometric Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory-Cream to Espresso-Chocolate Ombre Geometric Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Ombre Dobby Lawn Long Straight Kameez + Geometric Cross-Check Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kp-25-terracotta-rust-kashmiri-paisley-and-taupe-paisley-flame-trouser-long-kaftaan-style-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af25-p1.jpg?v=1</image:loc>
+      <image:title>Terracotta-Rust Kashmiri Paisley &amp; Taupe Paisley-Flame Trouser Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
+      <image:caption>Terracotta-Rust Kashmiri Paisley &amp; Taupe Paisley-Flame Trouser Long Kaftaan-Style 2 Pcs Suit in Digital Printed Kashmiri Paisley Lawn Long Straight Kameez + Taupe Paisley-Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -670,7 +733,7 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-04-spiced-rust-embroidered-khaddar-lawn-kurti/</loc>
+    <loc>https://azeemfashion.github.io/products/af-kr-09-spiced-rust-embroidered-khaddar-lawn-kurti/</loc>
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/kurti-khaddar-emb.jpg</image:loc>
       <image:title>Spiced Rust Embroidered Khaddar-Lawn Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>

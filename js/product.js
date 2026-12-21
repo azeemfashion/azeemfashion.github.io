@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=59";
+} from "./catalog.js?v=60";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,10 +12,10 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=59";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=59";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=59";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=59";
+} from "./store-service.js?v=60";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=60";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=60";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=60";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -208,6 +208,7 @@ function buildColorOptionsForProduct(prod) {
       name: rawName,
       hex: c?.hex || "#d4af37",
       image: c?.image || prod.image,
+      gallery: Array.isArray(c?.gallery) && c.gallery.length ? c.gallery : null,
       active: idx === state.colorIndex,
     });
   });
@@ -217,6 +218,22 @@ function buildColorOptionsForProduct(prod) {
   }
 
   return options;
+}
+
+function getActiveGalleryItems(prod, colorOptions) {
+  const opts = Array.isArray(colorOptions) ? colorOptions : buildColorOptionsForProduct(prod);
+  const activeOpt = opts[state.colorIndex] || opts[0] || null;
+  const rawGallery =
+    opts.length > 1 && Array.isArray(activeOpt?.gallery) && activeOpt.gallery.length > 1
+      ? activeOpt.gallery
+      : Array.isArray(prod?.gallery) && prod.gallery.length > 1
+      ? prod.gallery
+      : [];
+  return rawGallery.map((g, idx) =>
+    typeof g === "string"
+      ? { label: `Angle ${idx + 1}`, image: g }
+      : { label: g?.label || `Angle ${idx + 1}`, image: g?.image || prod.image }
+  );
 }
 
 function renderProductPage() {
@@ -268,44 +285,37 @@ function renderProductPage() {
   const skuEl = document.getElementById("pdp-sku-code");
   if (skuEl) skuEl.textContent = `SKU: ${p.id}`;
 
-  // Main Image + Multi-Angle Thumbnail Gallery (for single-color multi-angle lookbooks)
-  const galleryItems =
-    Array.isArray(p.gallery) && p.gallery.length > 1
-      ? p.gallery.map((g, idx) =>
-          typeof g === "string" ? { label: `Angle ${idx + 1}`, image: g } : { label: g.label || `Angle ${idx + 1}`, image: g.image }
-        )
-      : [];
+  // Build ONLY this exact dress's color options + active multi-angle gallery
+  const colorOptions = buildColorOptionsForProduct(p);
+  if (colorOptions.length > 0 && (state.colorIndex < 0 || state.colorIndex >= colorOptions.length)) {
+    state.colorIndex = 0;
+  }
+  const activeColorOpt = colorOptions[state.colorIndex] || colorOptions[0] || null;
+  if (activeColorOpt) {
+    state.selectedColorName = activeColorOpt.name;
+  }
+
+  const galleryItems = getActiveGalleryItems(p, colorOptions);
 
   if (galleryItems.length > 1) {
     if (state.galleryIndex < 0 || state.galleryIndex >= galleryItems.length) {
       state.galleryIndex = 0;
     }
-    state.selectedImage = galleryItems[state.galleryIndex]?.image || p.image;
+    state.selectedImage = galleryItems[state.galleryIndex]?.image || activeColorOpt?.image || p.image;
+  } else if (activeColorOpt) {
+    state.selectedImage = activeColorOpt.image || p.image;
   }
 
   const mainImg = document.getElementById("pdp-main-img");
   if (mainImg) {
     applyResponsiveAttrsToElement(mainImg, state.selectedImage || p.image, { eager: true });
     mainImg.alt = `${p.title} (${
+      state.selectedColorName ? `${state.selectedColorName} — ` : ""
+    }${
       galleryItems.length > 1
         ? galleryItems[state.galleryIndex]?.label || `Angle ${state.galleryIndex + 1}`
-        : state.selectedColorName || "Signature Shade"
+        : "Front View"
     }) — Azeem Fashion`;
-  }
-
-  // Build ONLY this exact dress's color options
-  const colorOptions = buildColorOptionsForProduct(p);
-  if (galleryItems.length <= 1 && colorOptions.length > 0) {
-    if (state.colorIndex < 0 || state.colorIndex >= colorOptions.length) {
-      state.colorIndex = 0;
-    }
-    const activeOpt = colorOptions[state.colorIndex] || colorOptions[0];
-    state.selectedColorName = activeOpt.name;
-    state.selectedImage = activeOpt.image || p.image;
-    if (mainImg) {
-      applyResponsiveAttrsToElement(mainImg, state.selectedImage, { eager: true });
-      mainImg.alt = `${p.title} (${state.selectedColorName}) — Azeem Fashion`;
-    }
   }
 
   // Render Multi-Angle / Multi-Color Thumbnail Strip & Prev/Next Arrows under Main Photo
@@ -485,6 +495,7 @@ function renderProductPage() {
             const opt = colorOptions[Number(btn.getAttribute("data-select-shade-thumb"))];
             if (!opt) return;
             state.colorIndex = opt.colorIndex;
+            state.galleryIndex = 0;
             state.selectedColorName = opt.name;
             state.selectedImage = opt.image || p.image;
             syncUrlBar();
@@ -563,6 +574,7 @@ function renderProductPage() {
         const opt = colorOptions[Number(btn.getAttribute("data-color-opt"))];
         if (!opt) return;
         state.colorIndex = opt.colorIndex;
+        state.galleryIndex = 0;
         state.selectedColorName = opt.name;
         state.selectedImage = opt.image || p.image;
         syncUrlBar();
@@ -1162,14 +1174,14 @@ function initProductEvents() {
     e.stopPropagation();
     const p = getCurrentProduct();
     if (!p) return;
-    if (Array.isArray(p.gallery) && p.gallery.length > 1) {
-      state.galleryIndex = (state.galleryIndex - 1 + p.gallery.length) % p.gallery.length;
-      const g = p.gallery[state.galleryIndex];
-      state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
+    const opts = buildColorOptionsForProduct(p);
+    const activeGal = getActiveGalleryItems(p, opts);
+    if (activeGal.length > 1) {
+      state.galleryIndex = (state.galleryIndex - 1 + activeGal.length) % activeGal.length;
+      state.selectedImage = activeGal[state.galleryIndex]?.image || p.image;
       renderProductPage();
       return;
     }
-    const opts = buildColorOptionsForProduct(p);
     if (opts.length > 1) {
       const nextIdx = (state.colorIndex - 1 + opts.length) % opts.length;
       state.colorIndex = opts[nextIdx].colorIndex;
@@ -1184,14 +1196,14 @@ function initProductEvents() {
     e.stopPropagation();
     const p = getCurrentProduct();
     if (!p) return;
-    if (Array.isArray(p.gallery) && p.gallery.length > 1) {
-      state.galleryIndex = (state.galleryIndex + 1) % p.gallery.length;
-      const g = p.gallery[state.galleryIndex];
-      state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
+    const opts = buildColorOptionsForProduct(p);
+    const activeGal = getActiveGalleryItems(p, opts);
+    if (activeGal.length > 1) {
+      state.galleryIndex = (state.galleryIndex + 1) % activeGal.length;
+      state.selectedImage = activeGal[state.galleryIndex]?.image || p.image;
       renderProductPage();
       return;
     }
-    const opts = buildColorOptionsForProduct(p);
     if (opts.length > 1) {
       const nextIdx = (state.colorIndex + 1) % opts.length;
       state.colorIndex = opts[nextIdx].colorIndex;
@@ -1251,7 +1263,7 @@ function mergeProductsWithDefaults(liveProducts) {
       if (
         ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key) ||
         /^af-jm-(09|1[0-2])$/.test(key) ||
-        /^af-kp-(09|1[0-8])$/.test(key) ||
+        /^af-kp-(09|1\d|2[0-5])$/.test(key) ||
         /^af-lm-(09|1[0-9])$/.test(key) ||
         /^af-l2-(09|1[0-6])$/.test(key) ||
         /^af-cs-(09|1[0-2])$/.test(key) ||
