@@ -159,6 +159,22 @@ const WEBP_READY_SET = new Set([
   "col-circle-top.jpg",
   "col-circle-jeans.jpg",
   "col-circle-trouser.jpg",
+  "lawn2pc-af09-p1.jpg",
+  "lawn2pc-af09-p2.jpg",
+  "lawn2pc-af10-p1.jpg",
+  "lawn2pc-af10-p2.jpg",
+  "lawn2pc-af11-p1.jpg",
+  "lawn2pc-af11-p2.jpg",
+  "lawn2pc-af12-p1.jpg",
+  "lawn2pc-af12-p2.jpg",
+  "lawn2pc-af13-p1.jpg",
+  "lawn2pc-af13-p2.jpg",
+  "lawn2pc-af14-p1.jpg",
+  "lawn2pc-af14-p2.jpg",
+  "lawn2pc-af15-p1.jpg",
+  "lawn2pc-af15-p2.jpg",
+  "lawn2pc-af16-p1.jpg",
+  "lawn2pc-af16-p2.jpg",
 ]);
 
 function extractKnownBase(src) {

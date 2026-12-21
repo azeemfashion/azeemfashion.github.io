@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=50"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=51"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=50"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=51"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -850,7 +850,7 @@ const homeGraph = {
       name: "Azeem Fashion",
       slogan: "The Smart Choice",
       description:
-        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 13 signature collections & 117 stitched designs including Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxis, Tops, High-Waist Jeans & 5-Color Trousers.",
+        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 13 signature collections & 125 stitched designs including Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxis, Tops, High-Waist Jeans & 5-Color Trousers.",
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
       priceRange: "PKR 799 - PKR 8,950",
@@ -1111,7 +1111,7 @@ const newIndexHead = `<head>
     <meta property="og:title" content="Azeem Fashion" />
     <meta
       property="og:description"
-      content="Explore 13 signature collections & 117 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, kurtis, coat sets, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
+      content="Explore 13 signature collections & 125 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, kurtis, coat sets, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
@@ -1148,10 +1148,10 @@ const newIndexHead = `<head>
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=50" />
-    <link rel="modulepreload" href="./js/catalog.js?v=50" />
+    <link rel="modulepreload" href="./js/app.js?v=51" />
+    <link rel="modulepreload" href="./js/catalog.js?v=51" />
     <link rel="modulepreload" href="./js/store-service.js?v=33" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=50" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=51" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1220,7 +1220,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
               )} — ${escHtml(c.shortDesc)}</a></li>`
           ).join("\n          ")}
         </ul>
-        <h2>All 117 Stitched Luxury Designs</h2>
+        <h2>All 125 Stitched Luxury Designs</h2>
         <ul>
           ${PRODUCTS.map(
             (p) =>
@@ -1237,7 +1237,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=50"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=51"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
