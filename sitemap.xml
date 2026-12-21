@@ -74,8 +74,8 @@
     <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/collections/coat-set/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/col-circle-coat-set.jpg?v=1</image:loc>
-      <image:title>Coat Set Collection — Azeem Fashion Karachi</image:title>
-      <image:caption>Trendy 2-piece matching printed &amp; tailored co-ord coat sets</image:caption>
+      <image:title>Co-Ord Set Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Trendy Korean-style crinkle 2-piece co-ord sets &amp; luxury tailored coat sets</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -300,6 +300,62 @@
       <image:loc>https://azeemfashion.github.io/images/top-sand-tunic.jpg</image:loc>
       <image:title>Textured Navy-Noir Short-Sleeve Chic Top — Top | Rs. 2,250 | Azeem Fashion</image:title>
       <image:caption>Textured Navy-Noir Short-Sleeve Chic Top (Soft Dobby Cotton-Viscose) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-cs-09-cherry-blossom-crinkle-korean-2-pcs-co-ord-set/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-cs-09-cherry-blossom-crinkle-korean-2-pcs-co-ord-set/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-cs-09-cherry-blossom-crinkle-korean-2-pcs-co-ord-set/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-cream.jpg?v=1</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Rs. 2,250 | Azeem Fashion</image:title>
+      <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set (Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs)) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-cs-10-rib-crinkle-solid-textured-korean-2-pcs-co-ord-set/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-cs-10-rib-crinkle-solid-textured-korean-2-pcs-co-ord-set/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-cs-10-rib-crinkle-solid-textured-korean-2-pcs-co-ord-set/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af10-crimson.jpg?v=1</image:loc>
+      <image:title>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set — Co-Ord Set | Rs. 2,250 | Azeem Fashion</image:title>
+      <image:caption>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set (Premium Vertical Bark-Crinkle Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs)) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-cs-11-contrast-wildflower-crinkle-korean-2-pcs-co-ord-set/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-cs-11-contrast-wildflower-crinkle-korean-2-pcs-co-ord-set/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-cs-11-contrast-wildflower-crinkle-korean-2-pcs-co-ord-set/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af11-navy.jpg?v=1</image:loc>
+      <image:title>Contrast Wildflower Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Rs. 2,250 | Azeem Fashion</image:title>
+      <image:caption>Contrast Wildflower Crinkle Korean 2 Pcs Co-Ord Set (Korean Crinkle-Textured Floral Tunic &amp; Inverse-Print Wide-Leg Trouser (2 Pcs)) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-cs-12-contrast-rose-silhouette-crinkle-korean-2-pcs-co-ord-set/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-cs-12-contrast-rose-silhouette-crinkle-korean-2-pcs-co-ord-set/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-cs-12-contrast-rose-silhouette-crinkle-korean-2-pcs-co-ord-set/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-mistblue.jpg?v=1</image:loc>
+      <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Rs. 2,250 | Azeem Fashion</image:title>
+      <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set (Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs)) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>

@@ -175,6 +175,22 @@ const WEBP_READY_SET = new Set([
   "lawn2pc-af15-p2.jpg",
   "lawn2pc-af16-p1.jpg",
   "lawn2pc-af16-p2.jpg",
+  "coord-af09-cream.jpg",
+  "coord-af09-mint.jpg",
+  "coord-af09-skyblue.jpg",
+  "coord-af09-pink.jpg",
+  "coord-af09-lilac.jpg",
+  "coord-af09-peach.jpg",
+  "coord-af10-crimson.jpg",
+  "coord-af10-maroon.jpg",
+  "coord-af10-denim.jpg",
+  "coord-af11-navy.jpg",
+  "coord-af11-charcoal.jpg",
+  "coord-af12-mistblue.jpg",
+  "coord-af12-peach.jpg",
+  "coord-af12-lilac.jpg",
+  "coord-af12-mustard.jpg",
+  "coord-af12-pink.jpg",
 ]);
 
 function extractKnownBase(src) {

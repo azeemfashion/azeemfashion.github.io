@@ -293,7 +293,22 @@ function renderProductPage() {
     }) — Azeem Fashion`;
   }
 
-  // Render Multi-Angle Thumbnail Strip & Prev/Next Arrows under Main Photo
+  // Build ONLY this exact dress's color options
+  const colorOptions = buildColorOptionsForProduct(p);
+  if (galleryItems.length <= 1 && colorOptions.length > 0) {
+    if (state.colorIndex < 0 || state.colorIndex >= colorOptions.length) {
+      state.colorIndex = 0;
+    }
+    const activeOpt = colorOptions[state.colorIndex] || colorOptions[0];
+    state.selectedColorName = activeOpt.name;
+    state.selectedImage = activeOpt.image || p.image;
+    if (mainImg) {
+      applyResponsiveAttrsToElement(mainImg, state.selectedImage, { eager: true });
+      mainImg.alt = `${p.title} (${state.selectedColorName}) — Azeem Fashion`;
+    }
+  }
+
+  // Render Multi-Angle / Multi-Color Thumbnail Strip & Prev/Next Arrows under Main Photo
   const angleThumbsEl = document.getElementById("pdp-angle-thumbs");
   const angleCounterEl = document.getElementById("pdp-angle-counter");
   const prevArrowEl = document.getElementById("pdp-gallery-prev");
@@ -342,6 +357,52 @@ function renderProductPage() {
         });
       });
     }
+  } else if (colorOptions.length > 1) {
+    if (angleCounterEl) {
+      angleCounterEl.hidden = false;
+      angleCounterEl.style.display = "";
+      angleCounterEl.textContent = `${state.colorIndex + 1} / ${colorOptions.length}`;
+    }
+    if (prevArrowEl) {
+      prevArrowEl.hidden = false;
+      prevArrowEl.style.display = "grid";
+    }
+    if (nextArrowEl) {
+      nextArrowEl.hidden = false;
+      nextArrowEl.style.display = "grid";
+    }
+    if (angleThumbsEl) {
+      angleThumbsEl.hidden = false;
+      angleThumbsEl.style.display = "flex";
+      angleThumbsEl.innerHTML = colorOptions
+        .map(
+          (opt, idx) => `
+            <button
+              type="button"
+              class="pdp-angle-thumb-btn ${idx === state.colorIndex ? "active" : ""}"
+              data-color-thumb-idx="${idx}"
+              title="${opt.name} — ${p.title}"
+            >
+              <img ${responsiveImgAttrs(opt.image || p.image, { sizes: "76px" })} alt="${p.title} — ${opt.name}" />
+              <span class="pdp-angle-thumb-caption">${opt.name}</span>
+            </button>
+          `
+        )
+        .join("");
+
+      angleThumbsEl.querySelectorAll("[data-color-thumb-idx]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-color-thumb-idx"));
+          const opt = colorOptions[idx];
+          if (!opt) return;
+          state.colorIndex = opt.colorIndex;
+          state.selectedColorName = opt.name;
+          state.selectedImage = opt.image || p.image;
+          syncUrlBar();
+          renderProductPage();
+        });
+      });
+    }
   } else {
     if (angleCounterEl) {
       angleCounterEl.hidden = true;
@@ -386,9 +447,6 @@ function renderProductPage() {
 
   document.getElementById("pdp-description").textContent =
     p.description || `${p.craftLabel || ""} crafted in ${p.fabric || "luxury fabric"}.`;
-
-  // Build ONLY this exact dress's color options
-  const colorOptions = buildColorOptionsForProduct(p);
 
   // 1. COLOR PHOTO THUMBNAIL STRIP (ONLY shown when THIS SAME DRESS has multiple color photos; NEVER shows other dresses!)
   const designSectionEl = document.getElementById("pdp-design-section");
@@ -1099,25 +1157,49 @@ function initProductEvents() {
     openCartDrawer();
   });
 
-  // Full-screen zoom lightbox + Prev/Next angle arrows
+  // Full-screen zoom lightbox + Prev/Next angle or shade arrows
   document.getElementById("pdp-gallery-prev")?.addEventListener("click", (e) => {
     e.stopPropagation();
     const p = getCurrentProduct();
-    if (!p || !Array.isArray(p.gallery) || p.gallery.length <= 1) return;
-    state.galleryIndex = (state.galleryIndex - 1 + p.gallery.length) % p.gallery.length;
-    const g = p.gallery[state.galleryIndex];
-    state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
-    renderProductPage();
+    if (!p) return;
+    if (Array.isArray(p.gallery) && p.gallery.length > 1) {
+      state.galleryIndex = (state.galleryIndex - 1 + p.gallery.length) % p.gallery.length;
+      const g = p.gallery[state.galleryIndex];
+      state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
+      renderProductPage();
+      return;
+    }
+    const opts = buildColorOptionsForProduct(p);
+    if (opts.length > 1) {
+      const nextIdx = (state.colorIndex - 1 + opts.length) % opts.length;
+      state.colorIndex = opts[nextIdx].colorIndex;
+      state.selectedColorName = opts[nextIdx].name;
+      state.selectedImage = opts[nextIdx].image || p.image;
+      syncUrlBar();
+      renderProductPage();
+    }
   });
 
   document.getElementById("pdp-gallery-next")?.addEventListener("click", (e) => {
     e.stopPropagation();
     const p = getCurrentProduct();
-    if (!p || !Array.isArray(p.gallery) || p.gallery.length <= 1) return;
-    state.galleryIndex = (state.galleryIndex + 1) % p.gallery.length;
-    const g = p.gallery[state.galleryIndex];
-    state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
-    renderProductPage();
+    if (!p) return;
+    if (Array.isArray(p.gallery) && p.gallery.length > 1) {
+      state.galleryIndex = (state.galleryIndex + 1) % p.gallery.length;
+      const g = p.gallery[state.galleryIndex];
+      state.selectedImage = (typeof g === "string" ? g : g?.image) || p.image;
+      renderProductPage();
+      return;
+    }
+    const opts = buildColorOptionsForProduct(p);
+    if (opts.length > 1) {
+      const nextIdx = (state.colorIndex + 1) % opts.length;
+      state.colorIndex = opts[nextIdx].colorIndex;
+      state.selectedColorName = opts[nextIdx].name;
+      state.selectedImage = opts[nextIdx].image || p.image;
+      syncUrlBar();
+      renderProductPage();
+    }
   });
 
   document.getElementById("pdp-zoom-trigger")?.addEventListener("click", (e) => {
@@ -1164,6 +1246,7 @@ function mergeProductsWithDefaults(liveProducts) {
         ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key) ||
         /^af-lm-(09|1[0-9])$/.test(key) ||
         /^af-l2-(09|1[0-6])$/.test(key) ||
+        /^af-cs-(09|1[0-2])$/.test(key) ||
         /^af-(jn|tr)-0[1-8]$/.test(key)
       ) {
         Object.assign(existing, {
