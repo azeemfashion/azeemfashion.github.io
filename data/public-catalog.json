@@ -1,11 +1,13 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T15:33:18.650Z",
+  "updatedAt": "2026-12-21T15:59:57.794Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
     "tagline": "The Smart Choice",
     "domain": "azeemfashion.github.io",
+    "adminPasswordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+    "adminPasswordUpdatedAt": 1,
     "phoneDisplay": "+92 331 2206617",
     "phoneLocal": "0331-2206617",
     "whatsappNumber": "923312206617",
@@ -230,7 +232,7 @@
       "name": "3 Pcs Suit",
       "urduHint": "تھری پیس سوٹ • Festive & Formal",
       "shortDesc": "Luxury zari, tilla & resham embroidered 3-piece formal & cotton kaftaan suits",
-      "cover": "./images/col-circle-3-pcs-suit.jpg?v=2",
+      "cover": "./images/col-circle-3-pcs-suit.jpg?v=3",
       "badge": "Signature",
       "searchTerms": "3 pcs suit three piece formal festive embroidered"
     },
@@ -275,7 +277,7 @@
       "name": "Farshi Shalwar Dress",
       "urduHint": "فرشی شلوار ڈریس",
       "shortDesc": "Regal heritage Farshi shalwar suits with zardozi & gotta work",
-      "cover": "./images/col-circle-farshi-shalwar-suit.jpg?v=1",
+      "cover": "./images/col-circle-farshi-shalwar-suit.jpg?v=2",
       "badge": "Royal Couture",
       "searchTerms": "farshi shalwar dress royal bridal wedding"
     },
@@ -798,7 +800,7 @@
       "craft": "embroidered",
       "craftLabel": "Tonal Paisley Embroidery · Embroidered White Farshi Shalwar & Printed Dupatta",
       "fabric": "Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar & Printed Dupatta (3 Pcs)",
-      "image": "./images/farshi-3pc-seagreen.jpg?v=3",
+      "image": "./images/farshi-af09-crimson.jpg?v=1",
       "sizes": [
         "S",
         "M",
@@ -807,37 +809,28 @@
       ],
       "colors": [
         {
-          "name": "Sea Green",
-          "hex": "#3F7C7A",
-          "image": "./images/farshi-3pc-seagreen.jpg?v=3"
+          "name": "Crimson Ruby Maroon",
+          "hex": "#8A1726",
+          "image": "./images/farshi-af09-crimson.jpg?v=1"
         },
         {
-          "name": "Pink",
-          "hex": "#CA6D86",
-          "image": "./images/farshi-3pc-pink.jpg?v=3"
+          "name": "Powder Ice Blue (Asmani)",
+          "hex": "#BDD3E4",
+          "image": "./images/farshi-af09-iceblue.jpg?v=1"
         },
         {
-          "name": "Mehroon",
-          "hex": "#651826",
-          "image": "./images/farshi-3pc-maroon.jpg?v=3"
-        },
-        {
-          "name": "Light Blue Asmani",
-          "hex": "#6BA9CE",
-          "image": "./images/farshi-3pc-asmani.jpg?v=3"
-        },
-        {
-          "name": "Mustard",
-          "hex": "#BA8C1E",
-          "image": "./images/farshi-3pc-mustard.jpg?v=3"
+          "name": "Dusty Tea-Rose Pink",
+          "hex": "#A84A52",
+          "image": "./images/farshi-af09-tearose.jpg?v=1"
         }
       ],
       "isStorePhoto": false,
       "featured": true,
       "inStock": true,
       "stockQty": 25,
-      "badge": "New Arrival · 5 Colors",
-      "description": "Graceful 3-piece Farshi Shalwar suit featuring tonal chikankari-paisley neckline & daman embroidery with hanging tassels and lattice cutwork cuffs, paired with a crisp white wide-leg Farshi shalwar adorned with matching paisley border embroidery and a matching floral & paisley printed dupatta. Available in 5 colors: Sea Green, Pink, Mehroon, Light Blue Asmani, and Mustard."
+      "badge": "3 Colors Available",
+      "description": "Signature 3-piece Farshi Shalwar suit featuring rectangular-placket paisley rosette chikankari cotton shirt, crisp white paisley-bordered wide-flared Farshi shalwar, and matching paisley dupatta — available in Crimson Ruby Maroon, Powder Ice Blue, and Dusty Tea-Rose Pink.",
+      "ogImage": "./images/og/af-fs-09-paisley-chikankari.jpg"
     },
     {
       "id": "AF-3P-10",
@@ -846,13 +839,13 @@
       "alsoInCollections": [
         "kaftaan-embroided-3pcs"
       ],
-      "title": "Ivory Pastel Scallop Cotton Long Kaftaan 3 Pcs Suit",
+      "title": "Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit",
       "price": 2850,
       "comparePrice": 3450,
       "craft": "embroidered",
       "craftLabel": "Long Kaftaan Style · Floral Embroidery & Printed Dupatta",
       "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-      "image": "./images/kaftaan-3pc-ivory-pastel.jpg?v=2",
+      "image": "./images/suit3p10-skyblue.jpg?v=1",
       "sizes": [
         "S",
         "M",
@@ -861,17 +854,33 @@
       ],
       "colors": [
         {
-          "name": "Ivory Pastel Floral",
-          "hex": "#F3EFE6",
-          "image": "./images/kaftaan-3pc-ivory-pastel.jpg?v=2"
+          "name": "Powder Sky Blue",
+          "hex": "#A4C2DC",
+          "image": "./images/suit3p10-skyblue.jpg?v=1"
+        },
+        {
+          "name": "Jet Black",
+          "hex": "#16161A",
+          "image": "./images/suit3p10-black.jpg?v=1"
+        },
+        {
+          "name": "Pastel Lemon Yellow",
+          "hex": "#E5DF9E",
+          "image": "./images/suit3p10-yellow.jpg?v=1"
+        },
+        {
+          "name": "Crisp Off-White Ivory",
+          "hex": "#EFECE4",
+          "image": "./images/suit3p10-ivory.jpg?v=1"
         }
       ],
       "isStorePhoto": false,
       "featured": true,
       "inStock": true,
       "stockQty": 18,
-      "badge": "New Arrival",
-      "description": "Elegant 3-piece Pure Cotton Long Kaftaan style suit in soft ivory off-white, featuring delicate pastel pink, sky-blue, and mint floral neckline embroidery with front white tassel, pink scalloped side & daman borders, matching embroidered-hem cotton trouser, and a soft floral printed dupatta with scalloped border."
+      "badge": "4 Colors Available",
+      "description": "Graceful 3-piece embroidered cotton suit featuring a V-slit tasseled neckline with symmetrical 5-petal floral & olive-leaf embroidery, scalloped floral daman & wide-leg trouser hem, and matching floral dupatta — available in 4 authentic colors.",
+      "ogImage": "./images/og/af-3p-10-floral-tassel.jpg"
     },
     {
       "id": "AF-3P-11",
@@ -914,13 +923,13 @@
       "alsoInCollections": [
         "kaftaan-embroided-3pcs"
       ],
-      "title": "Cream Rose & Cobalt Tassel Cotton Long Kaftaan 3 Pcs Suit",
+      "title": "Teardrop Scallop Placket & Pastel Rose Cotton 3 Pcs Suit",
       "price": 2850,
       "comparePrice": 3450,
       "craft": "embroidered",
       "craftLabel": "Long Kaftaan Style · Rose Embroidery, Tassels & Printed Dupatta",
       "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-      "image": "./images/kaftaan-3pc-cream-rose.jpg?v=2",
+      "image": "./images/suit3p12-skyblue.jpg?v=1",
       "sizes": [
         "S",
         "M",
@@ -929,17 +938,38 @@
       ],
       "colors": [
         {
-          "name": "Cream Rose & Cobalt",
-          "hex": "#F0E9DC",
-          "image": "./images/kaftaan-3pc-cream-rose.jpg?v=2"
+          "name": "Powder Sky Blue",
+          "hex": "#9FBAD6",
+          "image": "./images/suit3p12-skyblue.jpg?v=1"
+        },
+        {
+          "name": "Pastel Lemon Yellow",
+          "hex": "#E4DC99",
+          "image": "./images/suit3p12-yellow.jpg?v=1"
+        },
+        {
+          "name": "Blush Baby Pink",
+          "hex": "#E8B7C2",
+          "image": "./images/suit3p12-pink.jpg?v=1"
+        },
+        {
+          "name": "Pistachio Sage Green",
+          "hex": "#B5C8A6",
+          "image": "./images/suit3p12-sage.jpg?v=1"
+        },
+        {
+          "name": "Warm Fawn Beige",
+          "hex": "#D7BE96",
+          "image": "./images/suit3p12-beige.jpg?v=1"
         }
       ],
       "isStorePhoto": false,
       "featured": true,
       "inStock": true,
       "stockQty": 18,
-      "badge": "New Arrival",
-      "description": "Graceful 3-piece Pure Cotton Long Kaftaan style suit in warm cream-ivory, featuring cobalt-blue and rose-pink floral embroidery on the neckline with hanging beaded white tassels, rose garland daman with lace trim, matching lace-hem cotton trouser, and a matching floral-border printed dupatta."
+      "badge": "5 Colors Available",
+      "description": "Delicate 3-piece embroidered cotton suit styled with a double-teardrop scalloped loop placket, pastel rose & olive-leaf embroidery, matching wide-leg cotton trousers, and rose-embroidered scalloped dupatta — available in 5 refreshing pastel shades.",
+      "ogImage": "./images/og/af-3p-12-teardrop-scallop.jpg"
     },
     {
       "id": "AF-3P-13",
@@ -982,13 +1012,13 @@
       "alsoInCollections": [
         "kaftaan-embroided-3pcs"
       ],
-      "title": "Ivory Tassel Cotton Long Kaftaan 3 Pcs Suit",
+      "title": "Ivory Resham & 3-Tassel Embroidered Cotton 3 Pcs Suit",
       "price": 3250,
       "comparePrice": 3950,
       "craft": "embroidered",
       "craftLabel": "Long Kaftaan Style · Ivory Resham & 3-Tassel Embroidery",
       "fabric": "Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser & Embroidered Dupatta (3 Pcs)",
-      "image": "./images/3pc-tassel-rose.jpg?v=2",
+      "image": "./images/suit3p09-zinc.jpg?v=1",
       "sizes": [
         "S",
         "M",
@@ -997,42 +1027,38 @@
       ],
       "colors": [
         {
-          "name": "Tea Rose Pink",
-          "hex": "#B87378",
-          "image": "./images/3pc-tassel-rose.jpg?v=2"
+          "name": "Zinc Peacock Teal",
+          "hex": "#145773",
+          "image": "./images/suit3p09-zinc.jpg?v=1"
         },
         {
-          "name": "Jet Black",
-          "hex": "#18181C",
-          "image": "./images/3pc-tassel-black.jpg?v=2"
+          "name": "Dusty Peach-Rose Pink",
+          "hex": "#C88C84",
+          "image": "./images/suit3p09-peachrose.jpg?v=1"
         },
         {
-          "name": "Zinc Teal",
-          "hex": "#0E5A6A",
-          "image": "./images/3pc-tassel-zinc.jpg?v=2"
+          "name": "Dark Charcoal Slate",
+          "hex": "#2E3533",
+          "image": "./images/suit3p09-charcoal.jpg?v=1"
         },
         {
-          "name": "Dark Bottle Green",
-          "hex": "#13442F",
-          "image": "./images/3pc-tassel-darkgreen.jpg?v=2"
+          "name": "Dusty Mauve Lavender",
+          "hex": "#6F627E",
+          "image": "./images/suit3p09-mauve.jpg?v=1"
         },
         {
-          "name": "Mehndi Green",
-          "hex": "#505E25",
-          "image": "./images/3pc-tassel-mehndi.jpg?v=2"
-        },
-        {
-          "name": "Deep Maroon",
-          "hex": "#5C1B29",
-          "image": "./images/3pc-tassel-maroon.jpg?v=2"
+          "name": "Emerald Bottle Green",
+          "hex": "#1B5238",
+          "image": "./images/suit3p09-emerald.jpg?v=1"
         }
       ],
       "isStorePhoto": false,
       "featured": true,
       "inStock": true,
       "stockQty": 24,
-      "badge": "New Arrival · 6 Colors",
-      "description": "Signature 3-piece Pure Cotton Long Kaftaan style suit featuring intricate ivory-white floral and geometric resham threadwork along the neckline accented with three hanging white tassels, central botanical motif, wide embroidered kaftaan borders & sleeves, paired with a matching pure cotton trouser and sheer botanical embroidered dupatta. Available in 6 rich shades."
+      "badge": "5 Colors Available",
+      "description": "Statement 3-piece embroidered cotton suit adorned with heavy cream-ivory resham & tilla long neckline panel, 3 white hanging tassels, scalloped embroidered daman & cuffs, straight trousers, and printed-border dupatta — available in 5 rich shades.",
+      "ogImage": "./images/og/af-3p-09-ivory-resham.jpg"
     },
     {
       "id": "AF-FS-01",

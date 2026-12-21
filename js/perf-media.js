@@ -191,6 +191,23 @@ const WEBP_READY_SET = new Set([
   "coord-af12-lilac.jpg",
   "coord-af12-mustard.jpg",
   "coord-af12-pink.jpg",
+  "farshi-af09-crimson.jpg",
+  "farshi-af09-iceblue.jpg",
+  "farshi-af09-tearose.jpg",
+  "suit3p10-skyblue.jpg",
+  "suit3p10-black.jpg",
+  "suit3p10-yellow.jpg",
+  "suit3p10-ivory.jpg",
+  "suit3p12-skyblue.jpg",
+  "suit3p12-yellow.jpg",
+  "suit3p12-pink.jpg",
+  "suit3p12-sage.jpg",
+  "suit3p12-beige.jpg",
+  "suit3p09-zinc.jpg",
+  "suit3p09-peachrose.jpg",
+  "suit3p09-charcoal.jpg",
+  "suit3p09-mauve.jpg",
+  "suit3p09-emerald.jpg",
 ]);
 
 function extractKnownBase(src) {

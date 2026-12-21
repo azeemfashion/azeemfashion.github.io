@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=54";
+} from "./catalog.js?v=55";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,10 +12,10 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=54";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=54";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=54";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=54";
+} from "./store-service.js?v=55";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=55";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=55";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=55";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -1267,6 +1267,8 @@ function mergeProductsWithDefaults(liveProducts) {
           description: defProd.description,
           alsoInCollections: defProd.alsoInCollections,
           colors: defProd.colors,
+          image: defProd.image,
+          ogImage: defProd.ogImage,
           gallery: defProd.gallery,
           image: defProd.image,
         });

@@ -8,18 +8,18 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=54";
+} from "./catalog.js?v=55";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=54";
-import { responsiveImgAttrs } from "./perf-media.js?v=54";
+} from "./store-service.js?v=55";
+import { responsiveImgAttrs } from "./perf-media.js?v=55";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=54";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=54";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=55";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=55";
 
 scheduleStorefrontVisitorTracking("collection");
 
