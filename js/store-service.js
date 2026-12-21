@@ -13,6 +13,7 @@ import {
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
+const RETIRED_INITIAL_ID_RE = /^(af-jm-01|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8])$/i;
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -173,6 +174,11 @@ function readLocalState() {
     const raw = localStorage.getItem(LOCAL_DB_KEY);
     if (raw) {
       const parsed = JSON.parse(raw);
+      if (Array.isArray(parsed.products)) {
+        parsed.products = parsed.products.filter(
+          (p) => !RETIRED_INITIAL_ID_RE.test(String(p?.id || "").trim())
+        );
+      }
       const base = createDefaultState();
       return {
         ...base,

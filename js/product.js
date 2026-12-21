@@ -1233,8 +1233,14 @@ function initProductEvents() {
 
 function mergeProductsWithDefaults(liveProducts) {
   if (!Array.isArray(liveProducts) || !liveProducts.length) return [...DEFAULT_PRODUCTS];
-  const byId = new Map(liveProducts.map((p) => [String(p.id || "").toLowerCase(), p]));
-  const merged = [...liveProducts];
+  const filteredLive = liveProducts.filter(
+    (p) =>
+      !/^(af-jm-01|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8])$/i.test(
+        String(p?.id || "").trim()
+      )
+  );
+  const byId = new Map(filteredLive.map((p) => [String(p.id || "").toLowerCase(), p]));
+  const merged = [...filteredLive];
   DEFAULT_PRODUCTS.forEach((defProd) => {
     const key = String(defProd.id || "").toLowerCase();
     if (!byId.has(key)) {

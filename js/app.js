@@ -1292,7 +1292,12 @@ function hydrateFromState(s) {
   if (Array.isArray(s.products)) {
     const defById = new Map(DEFAULT_PRODUCTS.map((dp) => [String(dp.id || "").toLowerCase(), dp]));
     const synced = s.products
-      .filter((p) => !["af-lm-01", "af-jm-01"].includes(String(p.id || "").toLowerCase()))
+      .filter(
+        (p) =>
+          !/^(af-jm-01|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8])$/i.test(
+            String(p.id || "").trim()
+          )
+      )
       .map((p) => {
         const k = String(p.id || "").toLowerCase();
         const dp = defById.get(k);
