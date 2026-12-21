@@ -848,7 +848,7 @@ const homeGraph = {
       name: "Azeem Fashion",
       slogan: "The Smart Choice",
       description:
-        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 13 signature collections & 98 stitched designs including Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxis, Tops, High-Waist Jeans & 5-Color Trousers.",
+        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 11 signature collections & 103 stitched designs including 3 Pcs Formal Suits, Lawn 2 Pcs, Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & 5-Color Trousers.",
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
       priceRange: "PKR 799 - PKR 8,950",
@@ -985,7 +985,7 @@ const homeGraph = {
           name: "What women's clothing collections are available at Azeem Fashion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion offers 13 stitched women's collections (106+ designs): Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets (Co-ord Sets), Ladies Kurtis, Farshi Shalwar Dresses, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, Western & Fusion Tops, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
+            text: "Azeem Fashion offers 11 stitched women's collections (103 designs): 3 Pcs Formal Suits, Lawn 2 Pcs, Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Dresses, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
           },
         },
         {
@@ -1083,7 +1083,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
     </script>
     <meta
       name="description"
-      content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched designer collections with Cash on Delivery across Pakistan."
+      content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched designer collections with Cash on Delivery across Pakistan."
     />
 
     <meta name="keywords" content="${escHtml(masterKeywords)}" />
@@ -1112,7 +1112,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <meta property="og:title" content="Azeem Fashion" />
     <meta
       property="og:description"
-      content="Explore 13 signature collections & 98 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, kurtis, coat sets, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
+      content="Explore 11 signature collections & 103 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, ladies kurtis, co-ord sets, lawn 2pcs, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
@@ -1126,7 +1126,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <meta name="twitter:title" content="Azeem Fashion" />
     <meta
       name="twitter:description"
-      content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched collections with Cash on Delivery across Pakistan."
+      content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched collections with Cash on Delivery across Pakistan."
     />
     <meta name="twitter:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
 
@@ -1149,9 +1149,9 @@ ${safeJsonLd(websiteSiteNameSchema)}
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=67" />
-    <link rel="modulepreload" href="./js/catalog.js?v=61" />
-    <link rel="modulepreload" href="./js/store-service.js?v=33" />
+    <link rel="modulepreload" href="./js/app.js?v=68" />
+    <link rel="modulepreload" href="./js/catalog.js?v=64" />
+    <link rel="modulepreload" href="./js/store-service.js?v=64" />
     <link rel="modulepreload" href="./js/perf-media.js?v=61" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -1212,7 +1212,7 @@ indexHtml = indexHtml.replace(
 
 const homeNoscript = `<noscript id="af-seo-noscript-directory">
       <section aria-label="Azeem Fashion Complete Store Directory">
-        <h2>Azeem Fashion — 13 Signature Collections (Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi)</h2>
+        <h2>Azeem Fashion — 11 Signature Collections (Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi)</h2>
         <ul>
           ${COLLECTIONS.map(
             (c) =>
@@ -1221,7 +1221,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
               )} — ${escHtml(c.shortDesc)}</a></li>`
           ).join("\n          ")}
         </ul>
-        <h2>All 98 Stitched Luxury Designs</h2>
+        <h2>All 103 Stitched Luxury Designs</h2>
         <ul>
           ${PRODUCTS.map(
             (p) =>
@@ -1238,7 +1238,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=67"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=68"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

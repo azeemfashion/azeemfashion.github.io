@@ -11,8 +11,6 @@ export const COLLECTION_SEO_KEYWORDS = {
     "Lawn 2 Pcs, 2 piece lawn suit Pakistan, stitched lawn 2pcs Karachi, digital printed lawn shirt trouser, chickenkari schiffli lawn 2 piece, summer lawn suits online Pakistan, sasty achy lawn suit Karachi, Azeem Fashion lawn 2pcs, لان 2 پیس",
   "3-pcs-suit":
     "3 Pcs Suit, luxury 3 piece formal suit Pakistan, stitched 3pcs embroidered suit Karachi, zari zardozi tilla 3 piece dress, party wear Pakistani suits, wedding festive 3 piece suit Gulistan-e-Johar, Azeem Fashion 3 pcs suit, تھری پیس سوٹ",
-  "lawn-3pcs":
-    "Lawn 3 Pcs, summer 3 piece lawn suit Pakistan, stitched embroidered lawn 3pcs Karachi, chiffon dupatta lawn suit, printed lawn 3 piece collection 2026, ready to wear lawn suits Pakistan, Azeem Fashion lawn 3pcs, لان 3 پیس",
   "coat-set":
     "Coat Set, ladies co-ord set Pakistan, 2 piece coord set Karachi, western eastern fusion coat trouser set, stitched printed co-ords women, matching shirt trouser co-ord set Pakistan, Azeem Fashion coat set, کوٹ سیٹ, کو آرڈ سیٹ",
   "ladies-kurti":
@@ -27,8 +25,6 @@ export const COLLECTION_SEO_KEYWORDS = {
     "Jorgat Long Maxi, georgette long maxi dress Pakistan, floor length kalidar anarkali frock Karachi, chiffon georgette formal party wear maxi, embroidered black maroon maxi gown Pakistan, Azeem Fashion jorgat maxi, جارجٹ لانگ میکسی",
   "lawn-long-maxi-3pcs":
     "Lawn Long Maxi 3 Pcs, 3 piece lawn maxi frock Pakistan, summer flared full ghera lawn long dress Karachi, printed embroidered lawn anarkali suit with dupatta, breathable summer maxi suit, Azeem Fashion lawn maxi, لان لانگ میکسی",
-  top:
-    "Ladies Short Top, western peplum top Pakistan, modest fusion tunic blouse Karachi, stitched linen cotton tops for jeans women, stylish girls tops Gulistan-e-Johar Karachi, Azeem Fashion tops, ویسٹرن ٹاپس",
   jeans:
     "Ladies Jeans Karachi, high waist wide leg denim jeans women Pakistan, stretch palazzo straight fit ladies jeans, premium women denim pants online Pakistan, Basera Shopping Mall jeans boutique, Azeem Fashion jeans, لیڈیز ڈینم جینز",
   trouser:

@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=63";
+} from "./store-service.js?v=64";
 
 import {
   PBKDF2_ITERATIONS,

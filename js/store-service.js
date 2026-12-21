@@ -9,11 +9,29 @@ import {
   PRODUCTS,
   DEFAULT_THEME,
   THEME_PRESETS,
-} from "./catalog.js?v=63";
+} from "./catalog.js?v=64";
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
-const RETIRED_INITIAL_ID_RE = /^(af-jm-01|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8])$/i;
+const RETIRED_INITIAL_ID_RE = /^(af-jm-01|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8]|af-tp-0[1-8]|af-l3-0[1-8])$/i;
+const RETIRED_COLLECTION_IDS = new Set(["top", "lawn-3pcs"]);
+
+function stripRetiredCatalogEntries(obj) {
+  if (!obj || typeof obj !== "object") return obj;
+  if (Array.isArray(obj.collections)) {
+    obj.collections = obj.collections.filter(
+      (c) => !RETIRED_COLLECTION_IDS.has(String(c?.id || "").trim())
+    );
+  }
+  if (Array.isArray(obj.products)) {
+    obj.products = obj.products.filter(
+      (p) =>
+        !RETIRED_INITIAL_ID_RE.test(String(p?.id || "").trim()) &&
+        !RETIRED_COLLECTION_IDS.has(String(p?.collectionId || "").trim())
+    );
+  }
+  return obj;
+}
 
 function clone(obj) {
   return JSON.parse(JSON.stringify(obj));
@@ -173,12 +191,7 @@ function readLocalState() {
   try {
     const raw = localStorage.getItem(LOCAL_DB_KEY);
     if (raw) {
-      const parsed = JSON.parse(raw);
-      if (Array.isArray(parsed.products)) {
-        parsed.products = parsed.products.filter(
-          (p) => !RETIRED_INITIAL_ID_RE.test(String(p?.id || "").trim())
-        );
-      }
+      const parsed = stripRetiredCatalogEntries(JSON.parse(raw));
       const base = createDefaultState();
       return {
         ...base,
@@ -379,7 +392,7 @@ export async function loadStoreState({ includeOrders = false, forceRefresh = fal
         Boolean(localSaved?.updatedAt) &&
         (!pubData?.updatedAt || new Date(localSaved.updatedAt) > new Date(pubData.updatedAt));
 
-      const chosen = useLocal ? localSaved : pubData;
+      const chosen = stripRetiredCatalogEntries(useLocal ? localSaved : pubData);
       const mergedPubInfo = { ...base.storeInfo, ...(chosen.storeInfo || {}) };
       if (
         Number(localSaved?.storeInfo?.adminPasswordUpdatedAt || 0) >
@@ -388,7 +401,7 @@ export async function loadStoreState({ includeOrders = false, forceRefresh = fal
         mergedPubInfo.adminPasswordHash = localSaved.storeInfo.adminPasswordHash;
         mergedPubInfo.adminPasswordUpdatedAt = localSaved.storeInfo.adminPasswordUpdatedAt;
       }
-      cachedState = {
+      cachedState = stripRetiredCatalogEntries({
         ...base,
         ...(localSaved || {}),
         ...chosen,
@@ -396,7 +409,7 @@ export async function loadStoreState({ includeOrders = false, forceRefresh = fal
         theme: { ...base.theme, ...(chosen.theme || {}) },
         orders: localSaved?.orders || base.orders,
         settings: { ...base.settings, ...(localSaved?.settings || {}) },
-      };
+      });
       writeLocalState(cachedState);
       return cachedState;
     }
