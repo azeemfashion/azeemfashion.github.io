@@ -373,7 +373,8 @@ function renderProductPage() {
     if (angleCounterEl) {
       angleCounterEl.hidden = false;
       angleCounterEl.style.display = "";
-      angleCounterEl.textContent = `${state.colorIndex + 1} / ${colorOptions.length} · ${state.selectedColorName}`;
+      angleCounterEl.textContent = `${state.colorIndex + 1} / ${colorOptions.length}`;
+      angleCounterEl.title = state.selectedColorName || "";
     }
     if (prevArrowEl) {
       prevArrowEl.hidden = false;
@@ -514,8 +515,13 @@ function renderProductPage() {
           });
         });
 
+        // Scroll ONLY the horizontal shade strip container — NEVER scroll the browser window vertically!
         const activeCard = designsStrip.querySelector(".pdp-design-card.active");
-        activeCard?.scrollIntoView({ behavior: "smooth", inline: "nearest", block: "nearest" });
+        if (activeCard && designsStrip.scrollWidth > designsStrip.clientWidth) {
+          const targetLeft =
+            activeCard.offsetLeft - designsStrip.clientWidth / 2 + activeCard.offsetWidth / 2;
+          designsStrip.scrollTo({ left: Math.max(0, targetLeft), behavior: "smooth" });
+        }
       }
     } else {
       designSectionEl.hidden = true;
@@ -1246,8 +1252,11 @@ function initProductEvents() {
       (e) => {
         if (!isTracking || e.touches.length !== 1) return;
         moveSwipe(e.touches[0].clientX, e.touches[0].clientY);
+        if (isHorizontalSwipe && e.cancelable) {
+          e.preventDefault();
+        }
       },
-      { passive: true }
+      { passive: false }
     );
 
     zoomTriggerEl.addEventListener("touchend", finishSwipe, { passive: true });

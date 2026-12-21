@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=63"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=64"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -559,7 +559,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=31" />
+    <link rel="stylesheet" href="./css/styles.css?v=32" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=63"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=64"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -764,7 +764,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=31" />
+    <link rel="stylesheet" href="./css/styles.css?v=32" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1143,12 +1143,12 @@ const newIndexHead = `<head>
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp 720w, ./images/webp-hero/hero-banner-1-desk.webp 1200w"
-      imagesizes="(max-width: 720px) 96vw, 1200px"
+      href="./images/webp-hero/hero-banner-1-mob.webp?v=64"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=64 960w, ./images/webp-hero/hero-banner-1-desk.webp?v=64 1440w"
+      imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=61" />
+    <link rel="modulepreload" href="./js/app.js?v=64" />
     <link rel="modulepreload" href="./js/catalog.js?v=61" />
     <link rel="modulepreload" href="./js/store-service.js?v=33" />
     <link rel="modulepreload" href="./js/perf-media.js?v=61" />
@@ -1168,7 +1168,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=31" />
+    <link rel="stylesheet" href="./css/styles.css?v=32" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1237,7 +1237,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=61"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=64"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
