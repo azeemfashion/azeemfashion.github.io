@@ -216,6 +216,16 @@ const WEBP_READY_SET = new Set([
   "jmaxi-af11-p2.jpg",
   "jmaxi-af12-p1.jpg",
   "jmaxi-af12-p2.jpg",
+  "kaftan2p-af09-p1.jpg",
+  "kaftan2p-af09-p2.jpg",
+  "kaftan2p-af10-p1.jpg",
+  "kaftan2p-af10-p2.jpg",
+  "kaftan2p-af11-p1.jpg",
+  "kaftan2p-af11-p2.jpg",
+  "kaftan2p-af12-p1.jpg",
+  "kaftan2p-af12-p2.jpg",
+  "kaftan2p-af13-p1.jpg",
+  "kaftan2p-af13-p2.jpg",
 ]);
 
 function extractKnownBase(src) {

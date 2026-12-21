@@ -157,10 +157,10 @@ export const COLLECTIONS = [
     id: "kaftaan-printed-2pcs",
     name: "Kaftaan Printed 2 Pcs",
     urduHint: "کافتان پرنٹڈ 2 پیس",
-    shortDesc: "Flowing baroque & botanical digital printed kaftan with trouser",
-    cover: "./images/col-circle-kaftaan-printed-2pcs.jpg?v=1",
-    badge: "Resort Edit",
-    searchTerms: "kaftaan kaftan printed 2pcs two piece silk",
+    shortDesc: "Long straight kaftan-style printed lawn shirts with matching printed trousers",
+    cover: "./images/col-circle-kaftaan-printed-2pcs.jpg?v=2",
+    badge: "Rs. 1,850 Long 2 Pcs",
+    searchTerms: "kaftaan kaftan style long kameez printed 2pcs two piece lawn",
   },
   {
     id: "kaftaan-embroided-3pcs",
@@ -1021,6 +1021,251 @@ export const PRODUCTS = [
     "description": "Vibrant festive shade crafted for Mehndi, Mayun, and Eid gatherings with traditional wide-hem Farshi shalwar drape."
   },
   {
+    "id": "AF-KP-09",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream & Maroon Tassel-Neck Medallion Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Tassel V-Placket & Maroon Medallion Print (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af09-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af09-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af09-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream & Maroon",
+        "hex": "#6E2339",
+        "image": "./images/kaftan2p-af09-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af09-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af09-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Elegant long kaftaan-style straight-cut 2-piece self-stripe dobby lawn suit featuring a deep maroon-and-ivory geometric V-neck placket accented with crimson silk tassels, medallion-bordered sleeves and long daman, paired with a matching printed wide trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-10",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream & Rani Pink Mughal Floral Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Curved Floral Vine Neckline & Mughal Booti Print (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af10-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af10-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af10-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream & Rani Pink",
+        "hex": "#D82E6B",
+        "image": "./images/kaftan2p-af10-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af10-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af10-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Graceful long kaftaan-style straight-cut 2-piece cream self-stripe dobby lawn suit adorned with a curved rani-pink floral vine V-neck placket, symmetrical Mughal floral bootis, and vertical floral borders, paired with a matching rani-pink floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-11",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream, Maroon & Black Harlequin Diamond Tie-Neck Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Rust Dori Tassel Tie & Harlequin Diamond Print (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af11-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af11-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af11-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream, Maroon & Black",
+        "hex": "#6B242B",
+        "image": "./images/kaftan2p-af11-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af11-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af11-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Statement long kaftaan-style straight-cut 2-piece ivory-cream self-stripe lawn suit featuring a slit V-neckline with twisted rust-brown dori tassel ties, a bold deep-maroon central panel, and black-and-cream harlequin diamond stripes, paired with a matching printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-12",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Jet Black & Champagne Gold Baroque Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Baroque Arch Front & Geometric Printed Trouser (Long 2 Pcs)",
+    "fabric": "Textured Lawn Long Shirt + Matching Geometric Printed Trouser",
+    "image": "./images/kaftan2p-af12-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af12-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af12-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & Champagne Gold",
+        "hex": "#1B1A18",
+        "image": "./images/kaftan2p-af12-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af12-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af12-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Regal long kaftaan-style straight-cut 2-piece jet-black lawn suit richly printed with symmetrical champagne-beige and antique-gold baroque arches and medallions, paired with a matching jet-black and cream geometric circle-and-line printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-13",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Jet Black, Olive Gold & Crimson Mughal Arch Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Mughal Botanical Arch & Lotus Border Print (Long 2 Pcs)",
+    "fabric": "Textured Lawn Long Shirt + Matching Botanical Printed Trouser",
+    "image": "./images/kaftan2p-af13-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af13-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af13-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Jet Black, Olive & Crimson",
+        "hex": "#21201C",
+        "image": "./images/kaftan2p-af13-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af13-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af13-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
     "id": "AF-KP-01",
     "collectionId": "kaftaan-printed-2pcs",
     "collectionName": "Kaftaan Printed 2pcs",
@@ -1042,7 +1287,7 @@ export const PRODUCTS = [
       }
     ],
     "isStorePhoto": false,
-    "featured": true,
+    "featured": false,
     "badge": "Hot Seller",
     "description": "Effortlessly glamorous 2-piece printed kaftan set featuring baroque gold & emerald foliage over jet black drape with matching printed border trouser."
   },

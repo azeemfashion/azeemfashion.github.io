@@ -8,18 +8,18 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=57";
+} from "./catalog.js?v=58";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=57";
-import { responsiveImgAttrs } from "./perf-media.js?v=57";
+} from "./store-service.js?v=58";
+import { responsiveImgAttrs } from "./perf-media.js?v=58";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=57";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=57";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=58";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=58";
 
 scheduleStorefrontVisitorTracking("collection");
 
@@ -304,6 +304,7 @@ function hydrateState(s) {
           dp &&
           (["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k) ||
             /^af-jm-(09|1[0-2])$/.test(k) ||
+            /^af-kp-(09|1[0-3])$/.test(k) ||
             /^af-lm-(09|1[0-5])$/.test(k) ||
             /^af-l2-(09|1[0-6])$/.test(k) ||
             /^af-cs-(09|1[0-2])$/.test(k) ||
