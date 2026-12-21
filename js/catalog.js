@@ -1266,6 +1266,296 @@ export const PRODUCTS = [
     "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
   },
   {
+    "id": "AF-KP-18",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "All-Over White Chikankari Leafy-Vine Embroidery + Tie-Dye Trouser (Long 2 Pcs)",
+    "fabric": "Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af18-lavender-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af18-lavender-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af18-lavender-p2.jpg",
+        "label": "Close Detail"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Lavender Lilac",
+        "hex": "#B7A2CF",
+        "image": "./images/kaftan2p-af18-lavender-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af18-lavender-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af18-lavender-p2.jpg",
+            "label": "Close Detail"
+          }
+        ]
+      },
+      {
+        "name": "Seafoam Teal Rose",
+        "hex": "#6E9F9B",
+        "image": "./images/kaftan2p-af18-seafoam-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af18-seafoam-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af18-seafoam-p2.jpg",
+            "label": "Close Detail"
+          }
+        ]
+      },
+      {
+        "name": "Blush Peach",
+        "hex": "#ECAFA0",
+        "image": "./images/kaftan2p-af18-peach-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af18-peach-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af18-peach-p2.jpg",
+            "label": "Close Detail"
+          }
+        ]
+      },
+      {
+        "name": "Pistachio Lime",
+        "hex": "#C2D59B",
+        "image": "./images/kaftan2p-af18-pistachio-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af18-pistachio-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af18-pistachio-p2.jpg",
+            "label": "Close Detail"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 4 Colors · Long 2 Pcs",
+    "description": "Soft pastel cloud tie-dye and floral long kaftaan-style straight-cut 2-piece lawn suit featuring all-over crisp white chikankari threadwork vertical leafy floral vines across the shirt with a beaded silk neck tassel, paired with a matching tie-dye/floral printed wide-straight trouser in 4 refreshing shades (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-14",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream & Lavender Floral Royal-Indigo Embroidered Neck Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Royal Indigo Thread-Embroidered Placket & Beaded Tassels (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Floral Printed Trouser",
+    "image": "./images/kaftan2p-af14-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af14-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af14-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream, Lavender & Indigo",
+        "hex": "#3B3B78",
+        "image": "./images/kaftan2p-af14-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af14-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af14-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Refined long kaftaan-style straight-cut 2-piece warm cream self-stripe dobby lawn suit printed with watercolor lavender-violet and dusty-rose florals, detailed with an intricate royal indigo-blue embroidered collar yoke, diamond-lattice placket, and twin beaded navy silk tassels, paired with a matching floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-15",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Oat Beige & Black Argyle Diamond Hot-Pink Hibiscus Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Argyle Diamond Check, Hibiscus Print & Pink Tassel (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af15-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af15-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af15-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Oat Beige, Black & Hot Pink",
+        "hex": "#E03174",
+        "image": "./images/kaftan2p-af15-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af15-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af15-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Striking long kaftaan-style straight-cut 2-piece self-stripe lawn suit combining bold oat-beige and jet-black argyle diamonds with vibrant hot-pink hibiscus blossoms and a beaded hot-pink silk V-neck tassel, paired with a matching diamond-and-floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-16",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Jet Black & Crimson Rose Garden Gold-Tie Placket Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Crimson Rose Botanical Print & Gold Dori Tie Placket (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Rose Printed Trouser",
+    "image": "./images/kaftan2p-af16-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af16-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af16-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & Crimson Red",
+        "hex": "#B82032",
+        "image": "./images/kaftan2p-af16-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af16-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af16-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Timeless long kaftaan-style straight-cut 2-piece jet-black self-stripe lawn suit featuring a crisp white-and-red vertical placket with champagne-gold dori tie cords and symmetrical crimson-red blooming roses with lush olive-green stems, paired with a matching crimson-rose printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
+    "id": "AF-KP-17",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Espresso Noir, Teal & Crimson Persian Mehrab Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Persian Mehrab Placket & Terracotta Paisley Border (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Paisley Printed Trouser",
+    "image": "./images/kaftan2p-af17-p1.jpg",
+    "gallery": [
+      {
+        "url": "./images/kaftan2p-af17-p1.jpg",
+        "label": "Front View"
+      },
+      {
+        "url": "./images/kaftan2p-af17-p2.jpg",
+        "label": "Seated Pose"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Espresso Noir, Teal & Terracotta",
+        "hex": "#2B2220",
+        "image": "./images/kaftan2p-af17-p1.jpg",
+        "gallery": [
+          {
+            "url": "./images/kaftan2p-af17-p1.jpg",
+            "label": "Front View"
+          },
+          {
+            "url": "./images/kaftan2p-af17-p2.jpg",
+            "label": "Seated Pose"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+  },
+  {
     "id": "AF-KP-01",
     "collectionId": "kaftaan-printed-2pcs",
     "collectionName": "Kaftaan Printed 2pcs",

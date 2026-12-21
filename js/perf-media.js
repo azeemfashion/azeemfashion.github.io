@@ -226,6 +226,22 @@ const WEBP_READY_SET = new Set([
   "kaftan2p-af12-p2.jpg",
   "kaftan2p-af13-p1.jpg",
   "kaftan2p-af13-p2.jpg",
+  "kaftan2p-af14-p1.jpg",
+  "kaftan2p-af14-p2.jpg",
+  "kaftan2p-af15-p1.jpg",
+  "kaftan2p-af15-p2.jpg",
+  "kaftan2p-af16-p1.jpg",
+  "kaftan2p-af16-p2.jpg",
+  "kaftan2p-af17-p1.jpg",
+  "kaftan2p-af17-p2.jpg",
+  "kaftan2p-af18-lavender-p1.jpg",
+  "kaftan2p-af18-lavender-p2.jpg",
+  "kaftan2p-af18-seafoam-p1.jpg",
+  "kaftan2p-af18-seafoam-p2.jpg",
+  "kaftan2p-af18-peach-p1.jpg",
+  "kaftan2p-af18-peach-p2.jpg",
+  "kaftan2p-af18-pistachio-p1.jpg",
+  "kaftan2p-af18-pistachio-p2.jpg",
 ]);
 
 function extractKnownBase(src) {
