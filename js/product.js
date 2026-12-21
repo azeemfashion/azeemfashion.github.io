@@ -729,10 +729,7 @@ let pdpCarouselPaused = false;
 let pdpCarouselBound = false;
 
 function getPdpCarouselPerView() {
-  const w = window.innerWidth;
-  if (w <= 720) return 2;
-  if (w <= 1040) return 3;
-  return 4;
+  return 3;
 }
 
 function renderPdpCarouselDots() {
@@ -785,8 +782,8 @@ function stepPdpCollectionsCarousel(direction = 1) {
   if (!cards.length) return;
 
   const cardRect = cards[0].getBoundingClientRect();
-  const gap = window.innerWidth <= 720 ? 12 : 16;
-  const perStep = 2;
+  const gap = window.innerWidth <= 720 ? 12 : 20;
+  const perStep = 3;
   const delta = (cardRect.width + gap) * perStep * direction;
   const maxScroll = track.scrollWidth - track.clientWidth;
 
@@ -874,7 +871,7 @@ function renderPdpCollectionsSlideshow(currentProd) {
         class="collection-slide-card ${isActive ? "active" : ""}"
       >
         <div class="collection-slide-img-wrap">
-          <img ${responsiveImgAttrs(col.cover, { sizes: "(max-width: 720px) 46vw, 290px" })} alt="${cleanName} — Azeem Fashion" />
+          <img ${responsiveImgAttrs(col.cover, { sizes: "(max-width: 720px) 30vw, 180px" })} alt="${cleanName} — Azeem Fashion" />
         </div>
         <span class="collection-slide-name">${cleanName}</span>
       </a>

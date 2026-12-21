@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=49"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=50"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -559,7 +559,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=29" />
+    <link rel="stylesheet" href="./css/styles.css?v=30" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=49"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=50"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -764,7 +764,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=29" />
+    <link rel="stylesheet" href="./css/styles.css?v=30" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1148,10 +1148,10 @@ const newIndexHead = `<head>
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=49" />
-    <link rel="modulepreload" href="./js/catalog.js?v=49" />
+    <link rel="modulepreload" href="./js/app.js?v=50" />
+    <link rel="modulepreload" href="./js/catalog.js?v=50" />
     <link rel="modulepreload" href="./js/store-service.js?v=33" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=36" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=50" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1168,7 +1168,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=29" />
+    <link rel="stylesheet" href="./css/styles.css?v=30" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1180,9 +1180,9 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // Pre-render 13 Collection Slide Cards & Carousel Dots directly in index.html so CLS = 0.000!
 const prerenderedCollectionsCards = COLLECTIONS.map((col) => {
   const cleanName = cleanColName(col.name);
-  const m = String(col.cover || "").match(/images\/([^/]+)\.(jpe?g|png)$/i);
+  const m = String(col.cover || "").match(/images\/([^/?#]+)\.(jpe?g|png)(?:\?[^#]*)?$/i);
   const imgAttrs = m
-    ? `src="./images/webp-sm/${m[1]}.webp" srcset="./images/webp-sm/${m[1]}.webp 340w, ./images/webp-md/${m[1]}.webp 660w" sizes="(max-width: 720px) 45vw, 290px" loading="lazy" decoding="async"`
+    ? `src="./images/webp-sm/${m[1]}.webp?v=1" srcset="./images/webp-sm/${m[1]}.webp?v=1 340w, ./images/webp-md/${m[1]}.webp?v=1 660w" sizes="(max-width: 720px) 30vw, 180px" loading="lazy" decoding="async"`
     : `src="${escHtml(col.cover)}" loading="lazy" decoding="async"`;
   return `<button type="button" class="collection-slide-card" data-default-col="1" data-select-collection="${escHtml(
     col.id
@@ -1193,7 +1193,7 @@ const prerenderedCollectionsCards = COLLECTIONS.map((col) => {
   )}</span></button>`;
 }).join("");
 
-const prerenderedColDots = Array.from({ length: Math.ceil(COLLECTIONS.length / 2) })
+const prerenderedColDots = Array.from({ length: Math.ceil(COLLECTIONS.length / 3) })
   .map(
     (_, idx) =>
       `<span class="carousel-dot${idx === 0 ? " active" : ""}" data-carousel-page="${idx}"></span>`
@@ -1237,7 +1237,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=49"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=50"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

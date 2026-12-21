@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-20T23:21:35.492Z",
+  "updatedAt": "2026-12-21T14:12:29.546Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -230,7 +230,7 @@
       "name": "3 Pcs Suit",
       "urduHint": "تھری پیس سوٹ • Festive & Formal",
       "shortDesc": "Luxury zari, tilla & resham embroidered 3-piece formal & cotton kaftaan suits",
-      "cover": "./images/3pc-tassel-rose.jpg?v=2",
+      "cover": "./images/col-circle-3-pcs-suit.jpg?v=1",
       "badge": "Signature",
       "searchTerms": "3 pcs suit three piece formal festive embroidered"
     },
@@ -239,7 +239,7 @@
       "name": "Lawn 2 Pcs",
       "urduHint": "لان 2 پیس • Prints & Schiffli",
       "shortDesc": "Vibrant digital printed & lace-trimmed summer lawn shirt & trouser sets",
-      "cover": "./images/lawn2pc-emerald-floral.jpg",
+      "cover": "./images/col-circle-lawn-2pcs.jpg?v=1",
       "badge": "Daily Pret",
       "searchTerms": "lawn 2pcs two piece summer printed shirt trouser"
     },
@@ -248,7 +248,7 @@
       "name": "Lawn 3 Pcs",
       "urduHint": "لان 3 پیس • Printed & Embroidered",
       "shortDesc": "Complete 3-piece designer lawn suits in rich prints & embroidery",
-      "cover": "./images/gmap-lawn3pc-noir.jpg",
+      "cover": "./images/col-circle-lawn-3pcs.jpg?v=1",
       "badge": "New Season",
       "searchTerms": "lawn 3pcs three piece unstitched stitched summer dupatta"
     },
@@ -257,7 +257,7 @@
       "name": "Coat Set",
       "urduHint": "کوٹ سیٹ / کو آرڈ سیٹ",
       "shortDesc": "Trendy 2-piece matching printed & tailored co-ord coat sets",
-      "cover": "./images/premium-coatset-cobalt-gold.jpg",
+      "cover": "./images/col-circle-coat-set.jpg?v=1",
       "badge": "Trending",
       "searchTerms": "coat set coord co-ord 2pc matching"
     },
@@ -266,7 +266,7 @@
       "name": "Ladies Kurti",
       "urduHint": "لیڈیز کُرتی • Printed & Embroidered",
       "shortDesc": "Daily luxury lawn, cambric & zari-embroidered stitched kurtis",
-      "cover": "./images/kurti-ivory-gold.jpg",
+      "cover": "./images/col-circle-ladies-kurti.jpg?v=1",
       "badge": "Bestseller",
       "searchTerms": "kurti kurta tunic single shirt stitched"
     },
@@ -275,7 +275,7 @@
       "name": "Farshi Shalwar Dress",
       "urduHint": "فرشی شلوار ڈریس",
       "shortDesc": "Regal heritage Farshi shalwar suits with zardozi & gotta work",
-      "cover": "./images/farshi-black-gold.jpg",
+      "cover": "./images/col-circle-farshi-shalwar-suit.jpg?v=1",
       "badge": "Royal Couture",
       "searchTerms": "farshi shalwar dress royal bridal wedding"
     },
@@ -284,7 +284,7 @@
       "name": "Kaftaan Printed 2 Pcs",
       "urduHint": "کافتان پرنٹڈ 2 پیس",
       "shortDesc": "Flowing baroque & botanical digital printed kaftan with trouser",
-      "cover": "./images/kaftan-printed-onyx.jpg",
+      "cover": "./images/col-circle-kaftaan-printed-2pcs.jpg?v=1",
       "badge": "Resort Edit",
       "searchTerms": "kaftaan kaftan printed 2pcs two piece silk"
     },
@@ -293,7 +293,7 @@
       "name": "Kaftaan Embroided 3 Pcs",
       "urduHint": "کافتان ایمبرائیڈڈ 3 پیس",
       "shortDesc": "Hand-embellished zari & pearl 3-piece kaftan with dupatta & trouser",
-      "cover": "./images/kaftan-embroidered-noir.jpg",
+      "cover": "./images/col-circle-kaftaan-embroided-3pcs.jpg?v=1",
       "badge": "Luxury Formal",
       "searchTerms": "kaftaan kaftan embroided embroidered 3pcs formal"
     },
@@ -302,7 +302,7 @@
       "name": "Jorgat Long Maxi",
       "urduHint": "جارجٹ لانگ میکسی",
       "shortDesc": "Pure flowing georgette kalidar & embroidered floor-length maxis",
-      "cover": "./images/maxi-crimson-gold-couture.jpg",
+      "cover": "./images/col-circle-jorgat-long-maxi.jpg?v=1",
       "badge": "Store Favorite",
       "searchTerms": "jorgat georgette chiffon long maxi gown anarkali frock"
     },
@@ -311,7 +311,7 @@
       "name": "Lawn Long Maxi 3 Pcs",
       "urduHint": "لان لانگ میکسی 3 پیس",
       "shortDesc": "Full-ghera printed & embroidered 3-piece breathable lawn long maxis",
-      "cover": "./images/maxi-lm09-p1.jpg",
+      "cover": "./images/col-circle-lawn-long-maxi-3pcs.jpg?v=1",
       "badge": "Summer Couture",
       "searchTerms": "lawn long maxi 3pcs frock flared summer"
     },
@@ -320,7 +320,7 @@
       "name": "Top",
       "urduHint": "ویسٹرن اور فیوژن ٹاپس",
       "shortDesc": "Chic western peplum, linen tunics & modest fusion tops",
-      "cover": "./images/top-black-peplum.jpg",
+      "cover": "./images/col-circle-top.jpg?v=1",
       "badge": "Modern Chic",
       "searchTerms": "top western tunic peplum blouse shirt"
     },
@@ -329,7 +329,7 @@
       "name": "Jeans",
       "urduHint": "لیڈیز ڈینم جینز",
       "shortDesc": "High-waist wide-leg, palazzo & straight-fit stretch denim jeans",
-      "cover": "./images/premium-jeans-indigo-wide.jpg",
+      "cover": "./images/col-circle-jeans.jpg?v=1",
       "badge": "Denim Studio",
       "searchTerms": "jeans denim wide leg high waist pants"
     },
@@ -338,7 +338,7 @@
       "name": "Trousers",
       "urduHint": "ٹراؤزر — Black, White, Pink, Purple, Red",
       "shortDesc": "Tailored cambric & chickenkari trousers in Black, White, Pink, Purple & Red",
-      "cover": "./images/trouser-black.jpg",
+      "cover": "./images/col-circle-trouser.jpg?v=1",
       "badge": "5 Colors",
       "searchTerms": "trouser trowser shalwar capri pants black white pink purple red"
     }

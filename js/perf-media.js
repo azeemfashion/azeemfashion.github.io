@@ -146,6 +146,19 @@ const WEBP_READY_SET = new Set([
   "maxi-lm15-p2.jpg",
   "maxi-lm15-p3.jpg",
   "maxi-lm15-p4.jpg",
+  "col-circle-3-pcs-suit.jpg",
+  "col-circle-lawn-2pcs.jpg",
+  "col-circle-lawn-3pcs.jpg",
+  "col-circle-coat-set.jpg",
+  "col-circle-ladies-kurti.jpg",
+  "col-circle-farshi-shalwar-suit.jpg",
+  "col-circle-kaftaan-printed-2pcs.jpg",
+  "col-circle-kaftaan-embroided-3pcs.jpg",
+  "col-circle-jorgat-long-maxi.jpg",
+  "col-circle-lawn-long-maxi-3pcs.jpg",
+  "col-circle-top.jpg",
+  "col-circle-jeans.jpg",
+  "col-circle-trouser.jpg",
 ]);
 
 function extractKnownBase(src) {
