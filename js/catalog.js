@@ -805,7 +805,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Long Kaftaan Style · Rose Embroidery, Tassels & Printed Dupatta",
     "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-    "image": "./images/suit3p12-skyblue.jpg?v=1",
+    "image": "./images/suit3p12-skyblue.jpg?v=2",
     "sizes": [
       "S",
       "M",
@@ -816,27 +816,27 @@ export const PRODUCTS = [
       {
         "name": "Powder Sky Blue",
         "hex": "#9FBAD6",
-        "image": "./images/suit3p12-skyblue.jpg?v=1"
+        "image": "./images/suit3p12-skyblue.jpg?v=2"
       },
       {
         "name": "Pastel Lemon Yellow",
         "hex": "#E4DC99",
-        "image": "./images/suit3p12-yellow.jpg?v=1"
+        "image": "./images/suit3p12-yellow.jpg?v=2"
       },
       {
         "name": "Blush Baby Pink",
         "hex": "#E8B7C2",
-        "image": "./images/suit3p12-pink.jpg?v=1"
+        "image": "./images/suit3p12-pink.jpg?v=2"
       },
       {
         "name": "Pistachio Sage Green",
         "hex": "#B5C8A6",
-        "image": "./images/suit3p12-sage.jpg?v=1"
+        "image": "./images/suit3p12-sage.jpg?v=2"
       },
       {
         "name": "Warm Fawn Beige",
         "hex": "#D7BE96",
-        "image": "./images/suit3p12-beige.jpg?v=1"
+        "image": "./images/suit3p12-beige.jpg?v=2"
       }
     ],
     "isStorePhoto": false,

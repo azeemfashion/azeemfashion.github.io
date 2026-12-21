@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T15:59:57.794Z",
+  "updatedAt": "2026-12-21T16:08:21.343Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -929,7 +929,7 @@
       "craft": "embroidered",
       "craftLabel": "Long Kaftaan Style · Rose Embroidery, Tassels & Printed Dupatta",
       "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-      "image": "./images/suit3p12-skyblue.jpg?v=1",
+      "image": "./images/suit3p12-skyblue.jpg?v=2",
       "sizes": [
         "S",
         "M",
@@ -940,27 +940,27 @@
         {
           "name": "Powder Sky Blue",
           "hex": "#9FBAD6",
-          "image": "./images/suit3p12-skyblue.jpg?v=1"
+          "image": "./images/suit3p12-skyblue.jpg?v=2"
         },
         {
           "name": "Pastel Lemon Yellow",
           "hex": "#E4DC99",
-          "image": "./images/suit3p12-yellow.jpg?v=1"
+          "image": "./images/suit3p12-yellow.jpg?v=2"
         },
         {
           "name": "Blush Baby Pink",
           "hex": "#E8B7C2",
-          "image": "./images/suit3p12-pink.jpg?v=1"
+          "image": "./images/suit3p12-pink.jpg?v=2"
         },
         {
           "name": "Pistachio Sage Green",
           "hex": "#B5C8A6",
-          "image": "./images/suit3p12-sage.jpg?v=1"
+          "image": "./images/suit3p12-sage.jpg?v=2"
         },
         {
           "name": "Warm Fawn Beige",
           "hex": "#D7BE96",
-          "image": "./images/suit3p12-beige.jpg?v=1"
+          "image": "./images/suit3p12-beige.jpg?v=2"
         }
       ],
       "isStorePhoto": false,
