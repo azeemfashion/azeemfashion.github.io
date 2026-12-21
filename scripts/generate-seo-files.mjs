@@ -559,7 +559,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=32" />
+    <link rel="stylesheet" href="./css/styles.css?v=33" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -764,7 +764,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=32" />
+    <link rel="stylesheet" href="./css/styles.css?v=33" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -830,20 +830,18 @@ for (const col of COLLECTIONS) {
   featuredProducts.push(...colItems.slice(0, 2));
 }
 
+const websiteSiteNameSchema = {
+  "@context": "https://schema.org",
+  "@type": "WebSite",
+  "@id": `${SITE_ORIGIN}/#website`,
+  name: "Azeem Fashion",
+  alternateName: ["Azeem Fashions", "Azeem Fashion Karachi", "azeemfashion.github.io"],
+  url: `${SITE_ORIGIN}/`,
+};
+
 const homeGraph = {
   "@context": "https://schema.org",
   "@graph": [
-    {
-      "@type": "WebSite",
-      "@id": `${SITE_ORIGIN}/#website`,
-      name: "Azeem Fashion",
-      alternateName: ["Azeem Fashion Official", "azeemfashion.github.io"],
-      url: `${SITE_ORIGIN}/`,
-      inLanguage: "en-PK",
-      publisher: {
-        "@id": `${SITE_ORIGIN}/#store`,
-      },
-    },
     {
       "@type": ["ClothingStore", "OnlineStore", "Organization"],
       "@id": `${SITE_ORIGIN}/#store`,
@@ -1080,6 +1078,9 @@ const newIndexHead = `<head>
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="JmM536lAP9zKHXVksYm3RTjhD-hTZB3letaVHSWC1pM" />
     <title>Azeem Fashion</title>
+    <script type="application/ld+json" id="af-website-sitename">
+${safeJsonLd(websiteSiteNameSchema)}
+    </script>
     <meta
       name="description"
       content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched designer collections with Cash on Delivery across Pakistan."
@@ -1143,12 +1144,12 @@ const newIndexHead = `<head>
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp?v=64"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=64 960w, ./images/webp-hero/hero-banner-1-desk.webp?v=64 1440w"
+      href="./images/webp-hero/hero-banner-1-mob.webp?v=65"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=65 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=65 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=64" />
+    <link rel="modulepreload" href="./js/app.js?v=65" />
     <link rel="modulepreload" href="./js/catalog.js?v=61" />
     <link rel="modulepreload" href="./js/store-service.js?v=33" />
     <link rel="modulepreload" href="./js/perf-media.js?v=61" />
@@ -1168,7 +1169,7 @@ const newIndexHead = `<head>
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=32" />
+    <link rel="stylesheet" href="./css/styles.css?v=33" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1237,7 +1238,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=64"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=65"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

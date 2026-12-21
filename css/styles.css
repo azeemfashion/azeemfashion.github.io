@@ -3731,17 +3731,17 @@ body.theme-light-mode .io-field textarea {
     padding: 0 8px;
   }
   .hero-slide {
-    aspect-ratio: 16 / 9.4;
+    aspect-ratio: 4 / 4.45;
     max-height: none;
   }
   .hero-slide img {
-    object-position: center 18%;
+    object-position: center 16%;
   }
   .hero-arrow {
     display: none;
   }
   .hero-dots {
-    bottom: 8px;
+    bottom: 10px;
     padding: 4px 9px;
   }
 }
