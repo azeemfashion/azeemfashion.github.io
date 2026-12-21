@@ -1,6 +1,6 @@
 {
   "version": 2,
-  "updatedAt": "2026-12-21T18:51:25.991Z",
+  "updatedAt": "2026-12-21T19:36:12.815Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -2661,19 +2661,19 @@
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=1"
+          "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/kaftan2p-af18-lavender-v2.jpg?v=1"
+          "label": "Walking Pose",
+          "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
         }
       ],
       "colors": [
@@ -2684,19 +2684,19 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=1"
+              "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/kaftan2p-af18-lavender-v2.jpg?v=1"
+              "label": "Walking Pose",
+              "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
             }
           ]
         },
@@ -2803,47 +2803,47 @@
         "L",
         "XL"
       ],
-      "image": "./images/kaftan2p-af19-p1.jpg?v=1",
-      "ogImage": "./images/og/af-kp-19-royal-coral.jpg",
+      "image": "./images/kaftan2p-af19-p1.jpg?v=3",
+      "ogImage": "./images/kaftan2p-af19-p1.jpg?v=3",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+          "image": "./images/kaftan2p-af19-p1.jpg?v=3"
         },
         {
-          "label": "Seated Pose",
-          "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+          "label": "Walking Pose",
+          "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
         },
         {
           "label": "Neckline & Print",
-          "image": "./images/kaftan2p-af19-p3.jpg?v=1"
+          "image": "./images/kaftan2p-af19-p3.jpg?v=3"
         },
         {
           "label": "Border & Trouser",
-          "image": "./images/kaftan2p-af19-p4.jpg?v=1"
+          "image": "./images/kaftan2p-af19-p4.jpg?v=3"
         }
       ],
       "colors": [
         {
           "name": "Royal Blue & Coral Floral",
           "hex": "#19568B",
-          "image": "./images/kaftan2p-af19-p1.jpg?v=1",
+          "image": "./images/kaftan2p-af19-p1.jpg?v=3",
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+              "image": "./images/kaftan2p-af19-p1.jpg?v=3"
             },
             {
-              "label": "Seated Pose",
-              "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+              "label": "Walking Pose",
+              "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
             },
             {
               "label": "Neckline & Print",
-              "image": "./images/kaftan2p-af19-p3.jpg?v=1"
+              "image": "./images/kaftan2p-af19-p3.jpg?v=3"
             },
             {
               "label": "Border & Trouser",
-              "image": "./images/kaftan2p-af19-p4.jpg?v=1"
+              "image": "./images/kaftan2p-af19-p4.jpg?v=3"
             }
           ]
         }
@@ -2958,19 +2958,19 @@
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/kaftan2p-af21-p1.jpg?v=1"
+          "image": "./images/kaftan2p-af21-p1.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/kaftan2p-af21-v2.jpg?v=1"
+          "label": "Walking Pose",
+          "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/kaftan2p-af21-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/kaftan2p-af21-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/kaftan2p-af21-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/kaftan2p-af21-p4.jpg?v=2"
         }
       ],
       "colors": [
@@ -2981,19 +2981,19 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/kaftan2p-af21-p1.jpg?v=1"
+              "image": "./images/kaftan2p-af21-p1.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/kaftan2p-af21-v2.jpg?v=1"
+              "label": "Walking Pose",
+              "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/kaftan2p-af21-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/kaftan2p-af21-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/kaftan2p-af21-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/kaftan2p-af21-p4.jpg?v=2"
             }
           ]
         }
@@ -3108,19 +3108,19 @@
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/kaftan2p-af23-p1.jpg?v=1"
+          "image": "./images/kaftan2p-af23-p1.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/kaftan2p-af23-v2.jpg?v=1"
+          "label": "Walking Pose",
+          "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/kaftan2p-af23-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/kaftan2p-af23-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/kaftan2p-af23-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/kaftan2p-af23-p4.jpg?v=2"
         }
       ],
       "colors": [
@@ -3131,19 +3131,19 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/kaftan2p-af23-p1.jpg?v=1"
+              "image": "./images/kaftan2p-af23-p1.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/kaftan2p-af23-v2.jpg?v=1"
+              "label": "Walking Pose",
+              "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/kaftan2p-af23-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/kaftan2p-af23-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/kaftan2p-af23-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/kaftan2p-af23-p4.jpg?v=2"
             }
           ]
         }
@@ -4025,19 +4025,19 @@
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/jmaxi-af11-p1.jpg?v=1"
+          "image": "./images/jmaxi-af11-p1.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/jmaxi-af11-v2.jpg?v=1"
+          "label": "Twirl Pose",
+          "image": "./images/jmaxi-af11-pose2.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/jmaxi-af11-p3.jpg?v=1"
+          "label": "Bodice & Belt",
+          "image": "./images/jmaxi-af11-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/jmaxi-af11-p4.jpg?v=1"
+          "label": "Flare & Hem",
+          "image": "./images/jmaxi-af11-p4.jpg?v=2"
         }
       ],
       "colors": [
@@ -4048,19 +4048,19 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/jmaxi-af11-p1.jpg?v=1"
+              "image": "./images/jmaxi-af11-p1.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/jmaxi-af11-v2.jpg?v=1"
+              "label": "Twirl Pose",
+              "image": "./images/jmaxi-af11-pose2.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/jmaxi-af11-p3.jpg?v=1"
+              "label": "Bodice & Belt",
+              "image": "./images/jmaxi-af11-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/jmaxi-af11-p4.jpg?v=1"
+              "label": "Flare & Hem",
+              "image": "./images/jmaxi-af11-p4.jpg?v=2"
             }
           ]
         }
@@ -6017,19 +6017,19 @@
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+          "image": "./images/lawn2pc-af11-p1.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/lawn2pc-af11-v2.jpg?v=1"
+          "label": "Walking Pose",
+          "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/lawn2pc-af11-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/lawn2pc-af11-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/lawn2pc-af11-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/lawn2pc-af11-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -6046,19 +6046,19 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+              "image": "./images/lawn2pc-af11-p1.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/lawn2pc-af11-v2.jpg?v=1"
+              "label": "Walking Pose",
+              "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/lawn2pc-af11-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/lawn2pc-af11-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/lawn2pc-af11-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/lawn2pc-af11-p4.jpg?v=2"
             }
           ]
         }
@@ -6080,24 +6080,24 @@
       "craft": "printed",
       "craftLabel": "Geometric V-Placket + Prussian Teal Baroque Side Medallions",
       "fabric": "100% Pure Summer Lawn Shirt & Matching Printed Trouser (2 Pcs)",
-      "image": "./images/lawn2pc-af12-p1.jpg?v=1",
-      "ogImage": "./images/og/af-l2-12-sandstone-teal.jpg",
+      "image": "./images/lawn2pc-af12-pose2.jpg?v=2",
+      "ogImage": "./images/lawn2pc-af12-pose2.jpg?v=2",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+          "image": "./images/lawn2pc-af12-pose2.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/lawn2pc-af12-v2.jpg?v=1"
+          "label": "Courtyard Pose",
+          "image": "./images/lawn2pc-af12-p1.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/lawn2pc-af12-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/lawn2pc-af12-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/lawn2pc-af12-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/lawn2pc-af12-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -6110,23 +6110,23 @@
         {
           "name": "Sandstone Beige & Prussian Teal",
           "hex": "#235264",
-          "image": "./images/lawn2pc-af12-p1.jpg?v=1",
+          "image": "./images/lawn2pc-af12-pose2.jpg?v=2",
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+              "image": "./images/lawn2pc-af12-pose2.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/lawn2pc-af12-v2.jpg?v=1"
+              "label": "Courtyard Pose",
+              "image": "./images/lawn2pc-af12-p1.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/lawn2pc-af12-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/lawn2pc-af12-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/lawn2pc-af12-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/lawn2pc-af12-p4.jpg?v=2"
             }
           ]
         }
@@ -6221,19 +6221,19 @@
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+          "image": "./images/lawn2pc-af14-p1.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/lawn2pc-af14-v2.jpg?v=1"
+          "label": "Walking Pose",
+          "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/lawn2pc-af14-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/lawn2pc-af14-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/lawn2pc-af14-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/lawn2pc-af14-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -6250,19 +6250,19 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+              "image": "./images/lawn2pc-af14-p1.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/lawn2pc-af14-v2.jpg?v=1"
+              "label": "Walking Pose",
+              "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/lawn2pc-af14-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/lawn2pc-af14-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/lawn2pc-af14-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/lawn2pc-af14-p4.jpg?v=2"
             }
           ]
         }
@@ -6284,24 +6284,24 @@
       "craft": "printed",
       "craftLabel": "Turquoise V-Slit Placket + Botanical Sketch & Striped Cuffs",
       "fabric": "100% Pure Summer Lawn Shirt & Ivory Straight Lawn Trouser (2 Pcs)",
-      "image": "./images/lawn2pc-af15-p1.jpg?v=1",
-      "ogImage": "./images/og/af-l2-15-ivory-turquoise.jpg",
+      "image": "./images/lawn2pc-af15-pose2.jpg?v=2",
+      "ogImage": "./images/lawn2pc-af15-pose2.jpg?v=2",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+          "image": "./images/lawn2pc-af15-pose2.jpg?v=2"
         },
         {
-          "label": "Portrait View",
-          "image": "./images/lawn2pc-af15-v2.jpg?v=1"
+          "label": "Courtyard Pose",
+          "image": "./images/lawn2pc-af15-p1.jpg?v=2"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/lawn2pc-af15-p3.jpg?v=1"
+          "label": "Neckline & Print",
+          "image": "./images/lawn2pc-af15-p3.jpg?v=2"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/lawn2pc-af15-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/lawn2pc-af15-p4.jpg?v=2"
         }
       ],
       "sizes": [
@@ -6314,23 +6314,23 @@
         {
           "name": "Crisp Ivory & Turquoise Teal",
           "hex": "#1E8494",
-          "image": "./images/lawn2pc-af15-p1.jpg?v=1",
+          "image": "./images/lawn2pc-af15-pose2.jpg?v=2",
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+              "image": "./images/lawn2pc-af15-pose2.jpg?v=2"
             },
             {
-              "label": "Portrait View",
-              "image": "./images/lawn2pc-af15-v2.jpg?v=1"
+              "label": "Courtyard Pose",
+              "image": "./images/lawn2pc-af15-p1.jpg?v=2"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/lawn2pc-af15-p3.jpg?v=1"
+              "label": "Neckline & Print",
+              "image": "./images/lawn2pc-af15-p3.jpg?v=2"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/lawn2pc-af15-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/lawn2pc-af15-p4.jpg?v=2"
             }
           ]
         }
@@ -7776,13 +7776,13 @@
       "id": "AF-KP-07",
       "collectionId": "kaftaan-printed-2pcs",
       "collectionName": "Kaftaan Printed 2pcs",
-      "title": "Ivory & Maroon Paisley Shawl-Style Tunic Kaftaan 2pcs",
+      "title": "Ivory & Plum Maroon Paisley Border Tunic Kaftaan 2pcs",
       "price": 3750,
       "comparePrice": 4450,
       "craft": "printed",
       "craftLabel": "Kashmiri Paisley Border + Tailored Trouser",
       "fabric": "Soft Viscose Silk 2pc",
-      "image": "./images/kaftan2pc-plum-paisley.jpg",
+      "image": "./images/kaftan2pc-plum-paisley.jpg?v=3",
       "sizes": [
         "Free Size",
         "S/M",
@@ -7795,44 +7795,44 @@
           "gallery": [
             {
               "label": "Front View",
-              "image": "./images/kaftan2pc-plum-paisley.jpg?v=1"
+              "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
             },
             {
               "label": "Portrait View",
-              "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=1"
+              "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=3"
             },
             {
-              "label": "Neckline & Craft",
-              "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=1"
+              "label": "Neckline & Paisley",
+              "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=3"
             },
             {
-              "label": "Border & Drape",
-              "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=1"
+              "label": "Border & Trouser",
+              "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=3"
             }
           ],
-          "image": "./images/kaftan2pc-plum-paisley.jpg"
+          "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
         }
       ],
       "isStorePhoto": false,
       "featured": false,
       "badge": "Modest Chic",
-      "description": "Modest ivory paisley relaxed kaftan-tunic paired with crisp ivory wide-leg trousers and maroon border accents.",
+      "description": "Ivory Kashmiri paisley printed 2-piece kaftan-style long tunic shirt paired with crisp tailored ivory straight trousers and deep plum-maroon border accents (2 Pcs — Shirt & Trouser).",
       "gallery": [
         {
           "label": "Front View",
-          "image": "./images/kaftan2pc-plum-paisley.jpg?v=1"
+          "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
         },
         {
           "label": "Portrait View",
-          "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=1"
+          "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=3"
         },
         {
-          "label": "Neckline & Craft",
-          "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=1"
+          "label": "Neckline & Paisley",
+          "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=3"
         },
         {
-          "label": "Border & Drape",
-          "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=1"
+          "label": "Border & Trouser",
+          "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=3"
         }
       ]
     },

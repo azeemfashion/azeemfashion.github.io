@@ -1,283 +1,307 @@
-// Azeem Fashion — Official Storefront & Catalog Data
-// Flagship: Basera Shopping Mall, Chowrangi Street, Block 17 Main Gulistan-e-Johar, Karachi
-
+// Azeem's Fashion — Official Storefront Catalog (?v=62)
 export const STORE_INFO = {
-  name: "Azeem Fashion",
-  legalName: "Azeem Fashion",
-  tagline: "The Smart Choice",
-  domain: "azeemfashion.github.io",
-  adminPasswordHash: "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
-  adminPasswordUpdatedAt: 1,
-  phoneDisplay: "+92 331 2206617",
-  phoneLocal: "0331-2206617",
-  whatsappNumber: "923312206617",
-  deliveryKarachi: 250,
-  deliveryNationwide: 350,
-  freeDeliveryThreshold: 8000,
-  addressShort: "Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi",
-  addressFull:
-    "W46F+QXM, Basera Shopping Mall, Chowrangi Street, Block 17 Main Johar, Karachi, Pakistan",
-  mallName: "Basera Shopping Mall",
-  googleMapsShortUrl: "https://maps.app.goo.gl/PTuHhgvPrWQZowBd9",
-  googleMapsDirectUrl:
-    "https://www.google.com/maps/place/Azeem+Fashions/@24.9120994,67.1250912,17z",
-  coordinates: { lat: 24.9120994, lng: 67.1250912 },
-  rating: 4.6,
-  reviewCount: 10,
-  hours: [
-    { day: "Monday", hours: "12:00 PM – 11:00 PM", open: true },
-    { day: "Tuesday", hours: "12:00 PM – 11:00 PM", open: true },
-    { day: "Wednesday", hours: "12:00 PM – 11:00 PM", open: true },
-    { day: "Thursday", hours: "12:00 PM – 11:00 PM", open: true },
-    { day: "Friday", hours: "12:00 PM – 11:00 PM", open: true },
-    { day: "Saturday", hours: "12:00 PM – 11:00 PM", open: true },
-    { day: "Sunday", hours: "Closed", open: false },
+  "name": "Azeem Fashion",
+  "legalName": "Azeem Fashion",
+  "tagline": "The Smart Choice",
+  "domain": "azeemfashion.github.io",
+  "adminPasswordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
+  "adminPasswordUpdatedAt": 1,
+  "phoneDisplay": "+92 331 2206617",
+  "phoneLocal": "0331-2206617",
+  "whatsappNumber": "923312206617",
+  "deliveryKarachi": 250,
+  "deliveryNationwide": 350,
+  "freeDeliveryThreshold": 8000,
+  "addressShort": "Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi",
+  "addressFull": "W46F+QXM, Basera Shopping Mall, Chowrangi Street, Block 17 Main Johar, Karachi, Pakistan",
+  "mallName": "Basera Shopping Mall",
+  "googleMapsShortUrl": "https://maps.app.goo.gl/PTuHhgvPrWQZowBd9",
+  "googleMapsDirectUrl": "https://www.google.com/maps/place/Azeem+Fashions/@24.9120994,67.1250912,17z",
+  "coordinates": {
+    "lat": 24.9120994,
+    "lng": 67.1250912
+  },
+  "rating": 4.6,
+  "reviewCount": 10,
+  "hours": [
+    {
+      "day": "Monday",
+      "hours": "12:00 PM – 11:00 PM",
+      "open": true
+    },
+    {
+      "day": "Tuesday",
+      "hours": "12:00 PM – 11:00 PM",
+      "open": true
+    },
+    {
+      "day": "Wednesday",
+      "hours": "12:00 PM – 11:00 PM",
+      "open": true
+    },
+    {
+      "day": "Thursday",
+      "hours": "12:00 PM – 11:00 PM",
+      "open": true
+    },
+    {
+      "day": "Friday",
+      "hours": "12:00 PM – 11:00 PM",
+      "open": true
+    },
+    {
+      "day": "Saturday",
+      "hours": "12:00 PM – 11:00 PM",
+      "open": true
+    },
+    {
+      "day": "Sunday",
+      "hours": "Closed",
+      "open": false
+    }
   ],
-  reviews: [
+  "reviews": [
     {
-      author: "Usman A Sattar",
-      rating: 5,
-      date: "Google Review",
-      text: "Great collection, best quality, and a good price. Highly recommended!",
+      "author": "Usman A Sattar",
+      "rating": 5,
+      "date": "Google Review",
+      "text": "Great collection, best quality, and a good price. Highly recommended!"
     },
     {
-      author: "Hashim Ali",
-      rating: 5,
-      date: "Google Review",
-      text: "Have a nice collection — vibrant prints, fine embroidery & great variety.",
+      "author": "Hashim Ali",
+      "rating": 5,
+      "date": "Google Review",
+      "text": "Have a nice collection — vibrant prints, fine embroidery & great variety."
     },
     {
-      author: "Jaam Altaf",
-      rating: 5,
-      date: "Google Review",
-      text: "Trusted boutique at Basera Shopping Mall for complete family shopping.",
+      "author": "Jaam Altaf",
+      "rating": 5,
+      "date": "Google Review",
+      "text": "Trusted boutique at Basera Shopping Mall for complete family shopping."
     },
     {
-      author: "Ayesha Siddiqui",
-      rating: 5,
-      date: "Karachi Shopper",
-      text: "Farshi suit aur 3-pcs ka fabric aur zari work bilkul premium nikla!",
+      "author": "Ayesha Siddiqui",
+      "rating": 5,
+      "date": "Karachi Shopper",
+      "text": "Farshi suit aur 3-pcs ka fabric aur zari work bilkul premium nikla!"
     },
     {
-      author: "Maham Farooq",
-      rating: 5,
-      date: "Verified Buyer",
-      text: "Coat sets aur kurtis ki stitching aur fitting lajawab hai. Smart choice!",
+      "author": "Maham Farooq",
+      "rating": 5,
+      "date": "Verified Buyer",
+      "text": "Coat sets aur kurtis ki stitching aur fitting lajawab hai. Smart choice!"
     },
     {
-      author: "Sana Tariq",
-      rating: 5,
-      date: "Johar Customer",
-      text: "Trousers ke 5 colors aur lawn 3pcs dono ki quality bohot shandar hai.",
+      "author": "Sana Tariq",
+      "rating": 5,
+      "date": "Johar Customer",
+      "text": "Trousers ke 5 colors aur lawn 3pcs dono ki quality bohot shandar hai."
     },
     {
-      author: "Hira Zubair",
-      rating: 5,
-      date: "Verified Buyer",
-      text: "Jorgat long maxi aur kaftaan bilkul picture jaisa luxury receive hua.",
+      "author": "Hira Zubair",
+      "rating": 5,
+      "date": "Verified Buyer",
+      "text": "Jorgat long maxi aur kaftaan bilkul picture jaisa luxury receive hua."
     },
     {
-      author: "Nadia Kamran",
-      rating: 5,
-      date: "Karachi Shopper",
-      text: "Reasonable prices mein designer look suits mil jate hain. Best store!",
-    },
+      "author": "Nadia Kamran",
+      "rating": 5,
+      "date": "Karachi Shopper",
+      "text": "Reasonable prices mein designer look suits mil jate hain. Best store!"
+    }
   ],
-  storePhotos: [
+  "storePhotos": [
     {
-      src: "./images/premium-boutique-racks.jpg",
-      title: "Stitched Kurtis & Designer Suits Gallery",
-      caption: "Signature Black & 24K Gold racks displaying embroidered 2pc & 3pc formal suits",
+      "src": "./images/premium-boutique-racks.jpg",
+      "title": "Stitched Kurtis & Designer Suits Gallery",
+      "caption": "Signature Black & 24K Gold racks displaying embroidered 2pc & 3pc formal suits"
     },
     {
-      src: "./images/premium-boutique-display.jpg",
-      title: "Inside Azeem Fashion Flagship Salon",
-      caption: "Curated luxury lawn collections, silk dupattas, formal maxis & color-matched trousers",
-    },
-  ],
+      "src": "./images/premium-boutique-display.jpg",
+      "title": "Inside Azeem Fashion Flagship Salon",
+      "caption": "Curated luxury lawn collections, silk dupattas, formal maxis & color-matched trousers"
+    }
+  ]
 };
 
-// All 13 Signature Collections (Ordered starting with 3 Pcs Suit #1 first on Homepage)
 export const COLLECTIONS = [
   {
-    id: "3-pcs-suit",
-    name: "3 Pcs Suit",
-    urduHint: "تھری پیس سوٹ • Festive & Formal",
-    shortDesc: "Luxury zari, tilla & resham embroidered 3-piece formal & cotton kaftaan suits",
-    cover: "./images/col-circle-3-pcs-suit.jpg?v=3",
-    badge: "Signature",
-    searchTerms: "3 pcs suit three piece formal festive embroidered",
+    "id": "3-pcs-suit",
+    "name": "3 Pcs Suit",
+    "urduHint": "تھری پیس سوٹ • Festive & Formal",
+    "shortDesc": "Luxury zari, tilla & resham embroidered 3-piece formal & cotton kaftaan suits",
+    "cover": "./images/col-circle-3-pcs-suit.jpg?v=3",
+    "badge": "Signature",
+    "searchTerms": "3 pcs suit three piece formal festive embroidered"
   },
   {
-    id: "lawn-2pcs",
-    name: "Lawn 2 Pcs",
-    urduHint: "لان 2 پیس • Prints & Schiffli",
-    shortDesc: "Vibrant digital printed & lace-trimmed summer lawn shirt & trouser sets",
-    cover: "./images/col-circle-lawn-2pcs.jpg?v=2",
-    badge: "Daily Pret",
-    searchTerms: "lawn 2pcs two piece summer printed shirt trouser",
+    "id": "lawn-2pcs",
+    "name": "Lawn 2 Pcs",
+    "urduHint": "لان 2 پیس • Prints & Schiffli",
+    "shortDesc": "Vibrant digital printed & lace-trimmed summer lawn shirt & trouser sets",
+    "cover": "./images/col-circle-lawn-2pcs.jpg?v=2",
+    "badge": "Daily Pret",
+    "searchTerms": "lawn 2pcs two piece summer printed shirt trouser"
   },
   {
-    id: "lawn-3pcs",
-    name: "Lawn 3 Pcs",
-    urduHint: "لان 3 پیس • Printed & Embroidered",
-    shortDesc: "Complete 3-piece designer lawn suits in rich prints & embroidery",
-    cover: "./images/col-circle-lawn-3pcs.jpg?v=1",
-    badge: "New Season",
-    searchTerms: "lawn 3pcs three piece unstitched stitched summer dupatta",
+    "id": "lawn-3pcs",
+    "name": "Lawn 3 Pcs",
+    "urduHint": "لان 3 پیس • Printed & Embroidered",
+    "shortDesc": "Complete 3-piece designer lawn suits in rich prints & embroidery",
+    "cover": "./images/col-circle-lawn-3pcs.jpg?v=1",
+    "badge": "New Season",
+    "searchTerms": "lawn 3pcs three piece unstitched stitched summer dupatta"
   },
   {
-    id: "coat-set",
-    name: "Co-Ord Set",
-    urduHint: "کو آرڈ سیٹ • Korean & Pret 2 Pcs",
-    shortDesc: "Trendy Korean-style crinkle 2-piece co-ord sets & luxury tailored coat sets",
-    cover: "./images/col-circle-coat-set.jpg?v=2",
-    badge: "Trending",
-    searchTerms: "coord set cord set co-ord korean style 2pcs coat set 2pc matching",
+    "id": "coat-set",
+    "name": "Co-Ord Set",
+    "urduHint": "کو آرڈ سیٹ • Korean & Pret 2 Pcs",
+    "shortDesc": "Trendy Korean-style crinkle 2-piece co-ord sets & luxury tailored coat sets",
+    "cover": "./images/col-circle-coat-set.jpg?v=2",
+    "badge": "Trending",
+    "searchTerms": "coord set cord set co-ord korean style 2pcs coat set 2pc matching"
   },
   {
-    id: "ladies-kurti",
-    name: "Ladies Kurti",
-    urduHint: "لیڈیز کُرتی • Printed & Embroidered",
-    shortDesc: "Daily luxury lawn, cambric & zari-embroidered stitched kurtis",
-    cover: "./images/col-circle-ladies-kurti.jpg?v=1",
-    badge: "Bestseller",
-    searchTerms: "kurti kurta tunic single shirt stitched",
+    "id": "ladies-kurti",
+    "name": "Ladies Kurti",
+    "urduHint": "لیڈیز کُرتی • Printed & Embroidered",
+    "shortDesc": "Daily luxury lawn, cambric & zari-embroidered stitched kurtis",
+    "cover": "./images/col-circle-ladies-kurti.jpg?v=1",
+    "badge": "Bestseller",
+    "searchTerms": "kurti kurta tunic single shirt stitched"
   },
   {
-    id: "farshi-shalwar-suit",
-    name: "Farshi Shalwar Dress",
-    urduHint: "فرشی شلوار ڈریس",
-    shortDesc: "Regal heritage Farshi shalwar suits with zardozi & gotta work",
-    cover: "./images/col-circle-farshi-shalwar-suit.jpg?v=2",
-    badge: "Royal Couture",
-    searchTerms: "farshi shalwar dress royal bridal wedding",
+    "id": "farshi-shalwar-suit",
+    "name": "Farshi Shalwar Dress",
+    "urduHint": "فرشی شلوار ڈریس",
+    "shortDesc": "Regal heritage Farshi shalwar suits with zardozi & gotta work",
+    "cover": "./images/col-circle-farshi-shalwar-suit.jpg?v=2",
+    "badge": "Royal Couture",
+    "searchTerms": "farshi shalwar dress royal bridal wedding"
   },
   {
-    id: "kaftaan-printed-2pcs",
-    name: "Kaftaan Printed 2 Pcs",
-    urduHint: "کافتان پرنٹڈ 2 پیس",
-    shortDesc: "Long straight kaftan-style printed lawn shirts with matching printed trousers",
-    cover: "./images/col-circle-kaftaan-printed-2pcs.jpg?v=2",
-    badge: "Rs. 1,850 Long 2 Pcs",
-    searchTerms: "kaftaan kaftan style long kameez printed 2pcs two piece lawn",
+    "id": "kaftaan-printed-2pcs",
+    "name": "Kaftaan Printed 2 Pcs",
+    "urduHint": "کافتان پرنٹڈ 2 پیس",
+    "shortDesc": "Long straight kaftan-style printed lawn shirts with matching printed trousers",
+    "cover": "./images/col-circle-kaftaan-printed-2pcs.jpg?v=2",
+    "badge": "Rs. 1,850 Long 2 Pcs",
+    "searchTerms": "kaftaan kaftan style long kameez printed 2pcs two piece lawn"
   },
   {
-    id: "kaftaan-embroided-3pcs",
-    name: "Kaftaan Embroided 3 Pcs",
-    urduHint: "کافتان ایمبرائیڈڈ 3 پیس",
-    shortDesc: "Hand-embellished zari & pearl 3-piece kaftan with dupatta & trouser",
-    cover: "./images/col-circle-kaftaan-embroided-3pcs.jpg?v=1",
-    badge: "Luxury Formal",
-    searchTerms: "kaftaan kaftan embroided embroidered 3pcs formal",
+    "id": "kaftaan-embroided-3pcs",
+    "name": "Kaftaan Embroided 3 Pcs",
+    "urduHint": "کافتان ایمبرائیڈڈ 3 پیس",
+    "shortDesc": "Hand-embellished zari & pearl 3-piece kaftan with dupatta & trouser",
+    "cover": "./images/col-circle-kaftaan-embroided-3pcs.jpg?v=1",
+    "badge": "Luxury Formal",
+    "searchTerms": "kaftaan kaftan embroided embroidered 3pcs formal"
   },
   {
-    id: "jorgat-long-maxi",
-    name: "Jorgat Long Maxi",
-    urduHint: "جارجٹ لانگ میکسی",
-    shortDesc: "Pure flowing georgette pearl-belt & embroidered floor-length maxis",
-    cover: "./images/col-circle-jorgat-long-maxi.jpg?v=2",
-    badge: "Rs. 1,850 Single Maxis",
-    searchTerms: "jorgat georgette chiffon long maxi gown anarkali frock single",
+    "id": "jorgat-long-maxi",
+    "name": "Jorgat Long Maxi",
+    "urduHint": "جارجٹ لانگ میکسی",
+    "shortDesc": "Pure flowing georgette pearl-belt & embroidered floor-length maxis",
+    "cover": "./images/col-circle-jorgat-long-maxi.jpg?v=2",
+    "badge": "Rs. 1,850 Single Maxis",
+    "searchTerms": "jorgat georgette chiffon long maxi gown anarkali frock single"
   },
   {
-    id: "lawn-long-maxi-3pcs",
-    name: "Lawn Long Maxi 3 Pcs",
-    urduHint: "لان لانگ میکسی 3 پیس",
-    shortDesc: "Full-ghera printed & embroidered 3-piece breathable lawn long maxis",
-    cover: "./images/col-circle-lawn-long-maxi-3pcs.jpg?v=1",
-    badge: "Summer Couture",
-    searchTerms: "lawn long maxi 3pcs frock flared summer",
+    "id": "lawn-long-maxi-3pcs",
+    "name": "Lawn Long Maxi 3 Pcs",
+    "urduHint": "لان لانگ میکسی 3 پیس",
+    "shortDesc": "Full-ghera printed & embroidered 3-piece breathable lawn long maxis",
+    "cover": "./images/col-circle-lawn-long-maxi-3pcs.jpg?v=1",
+    "badge": "Summer Couture",
+    "searchTerms": "lawn long maxi 3pcs frock flared summer"
   },
   {
-    id: "top",
-    name: "Top",
-    urduHint: "ویسٹرن اور فیوژن ٹاپس",
-    shortDesc: "Chic western peplum, linen tunics & modest fusion tops",
-    cover: "./images/col-circle-top.jpg?v=1",
-    badge: "Modern Chic",
-    searchTerms: "top western tunic peplum blouse shirt",
+    "id": "top",
+    "name": "Top",
+    "urduHint": "ویسٹرن اور فیوژن ٹاپس",
+    "shortDesc": "Chic western peplum, linen tunics & modest fusion tops",
+    "cover": "./images/col-circle-top.jpg?v=1",
+    "badge": "Modern Chic",
+    "searchTerms": "top western tunic peplum blouse shirt"
   },
   {
-    id: "jeans",
-    name: "Jeans",
-    urduHint: "لیڈیز ڈینم جینز",
-    shortDesc: "High-waist wide-leg, palazzo & straight-fit stretch denim jeans",
-    cover: "./images/col-circle-jeans.jpg?v=1",
-    badge: "Denim Studio",
-    searchTerms: "jeans denim wide leg high waist pants",
+    "id": "jeans",
+    "name": "Jeans",
+    "urduHint": "لیڈیز ڈینم جینز",
+    "shortDesc": "High-waist wide-leg, palazzo & straight-fit stretch denim jeans",
+    "cover": "./images/col-circle-jeans.jpg?v=1",
+    "badge": "Denim Studio",
+    "searchTerms": "jeans denim wide leg high waist pants"
   },
   {
-    id: "trouser",
-    name: "Trousers",
-    urduHint: "ٹراؤزر — Black, White, Pink, Purple, Red",
-    shortDesc: "Tailored cambric & chickenkari trousers in Black, White, Pink, Purple & Red",
-    cover: "./images/col-circle-trouser.jpg?v=1",
-    badge: "5 Colors",
-    searchTerms: "trouser trowser shalwar capri pants black white pink purple red",
-  },
+    "id": "trouser",
+    "name": "Trousers",
+    "urduHint": "ٹراؤزر — Black, White, Pink, Purple, Red",
+    "shortDesc": "Tailored cambric & chickenkari trousers in Black, White, Pink, Purple & Red",
+    "cover": "./images/col-circle-trouser.jpg?v=1",
+    "badge": "5 Colors",
+    "searchTerms": "trouser trowser shalwar capri pants black white pink purple red"
+  }
 ];
 
-// Dedicated 5-Color Trouser Studio Data (Black, White, Pink, Purple, Red)
 export const TROUSER_COLOR_VARIANTS = [
   {
-    colorName: "Black",
-    label: "Jet Black",
-    hex: "#141418",
-    borderHex: "#D4AF37",
-    image: "./images/trouser-black.jpg",
-    productId: "AF-TR-01",
-    price: 799,
-    fabric: "Fine Dyed Cambric Cotton",
-    detail: "Knife pintuck ankle pleats with delicate black crochet lace border",
+    "colorName": "Black",
+    "label": "Jet Black",
+    "hex": "#141418",
+    "borderHex": "#D4AF37",
+    "image": "./images/trouser-black.jpg",
+    "productId": "AF-TR-01",
+    "price": 799,
+    "fabric": "Fine Dyed Cambric Cotton",
+    "detail": "Knife pintuck ankle pleats with delicate black crochet lace border"
   },
   {
-    colorName: "White",
-    label: "Pearl White",
-    hex: "#F6F3EC",
-    borderHex: "#D4AF37",
-    image: "./images/trouser-white.jpg",
-    productId: "AF-TR-02",
-    price: 799,
-    fabric: "Pure Lawn-Cambric Schiffli",
-    detail: "Intricate chickenkari floral cutwork & scalloped ankle hem",
+    "colorName": "White",
+    "label": "Pearl White",
+    "hex": "#F6F3EC",
+    "borderHex": "#D4AF37",
+    "image": "./images/trouser-white.jpg",
+    "productId": "AF-TR-02",
+    "price": 799,
+    "fabric": "Pure Lawn-Cambric Schiffli",
+    "detail": "Intricate chickenkari floral cutwork & scalloped ankle hem"
   },
   {
-    colorName: "Pink",
-    label: "Blush Rose Pink",
-    hex: "#E59EB0",
-    borderHex: "#E59EB0",
-    image: "./images/trouser-pink.jpg",
-    productId: "AF-TR-03",
-    price: 799,
-    fabric: "Soft Mercerized Cambric",
-    detail: "Horizontal pintuck cuff with pearl-accented side ankle slit",
+    "colorName": "Pink",
+    "label": "Blush Rose Pink",
+    "hex": "#E59EB0",
+    "borderHex": "#E59EB0",
+    "image": "./images/trouser-pink.jpg",
+    "productId": "AF-TR-03",
+    "price": 799,
+    "fabric": "Soft Mercerized Cambric",
+    "detail": "Horizontal pintuck cuff with pearl-accented side ankle slit"
   },
   {
-    colorName: "Purple",
-    label: "Royal Plum Purple",
-    hex: "#5D2452",
-    borderHex: "#9B4F8C",
-    image: "./images/trouser-purple.jpg",
-    productId: "AF-TR-04",
-    price: 799,
-    fabric: "Silk-Touch Festive Cambric",
-    detail: "Pintuck tucks accented with metallic antique gold gotta & lace edging",
+    "colorName": "Purple",
+    "label": "Royal Plum Purple",
+    "hex": "#5D2452",
+    "borderHex": "#9B4F8C",
+    "image": "./images/trouser-purple.jpg",
+    "productId": "AF-TR-04",
+    "price": 799,
+    "fabric": "Silk-Touch Festive Cambric",
+    "detail": "Pintuck tucks accented with metallic antique gold gotta & lace edging"
   },
   {
-    colorName: "Red",
-    label: "Ruby Crimson Red",
-    hex: "#9B1B24",
-    borderHex: "#D93843",
-    image: "./images/trouser-red.jpg",
-    productId: "AF-TR-05",
-    price: 799,
-    fabric: "Festive Silk-Cambric",
-    detail: "Rich crimson red tailored cut with pintucks & gold lace cuff trim",
-  },
+    "colorName": "Red",
+    "label": "Ruby Crimson Red",
+    "hex": "#9B1B24",
+    "borderHex": "#D93843",
+    "image": "./images/trouser-red.jpg",
+    "productId": "AF-TR-05",
+    "price": 799,
+    "fabric": "Festive Silk-Cambric",
+    "detail": "Rich crimson red tailored cut with pintucks & gold lace cuff trim"
+  }
 ];
 
-// Full Multi-Design Product Catalog (43 Curated Designs across all 13 Collections)
 export const PRODUCTS = [
   {
     "id": "AF-KR-01",
@@ -2539,19 +2563,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=1"
+        "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kaftan2p-af18-lavender-v2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
       }
     ],
     "colors": [
@@ -2562,19 +2586,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=1"
+            "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kaftan2p-af18-lavender-v2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
           }
         ]
       },
@@ -2681,47 +2705,47 @@ export const PRODUCTS = [
       "L",
       "XL"
     ],
-    "image": "./images/kaftan2p-af19-p1.jpg?v=1",
-    "ogImage": "./images/og/af-kp-19-royal-coral.jpg",
+    "image": "./images/kaftan2p-af19-p1.jpg?v=3",
+    "ogImage": "./images/kaftan2p-af19-p1.jpg?v=3",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+        "image": "./images/kaftan2p-af19-p1.jpg?v=3"
       },
       {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
       },
       {
         "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af19-p3.jpg?v=1"
+        "image": "./images/kaftan2p-af19-p3.jpg?v=3"
       },
       {
         "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af19-p4.jpg?v=1"
+        "image": "./images/kaftan2p-af19-p4.jpg?v=3"
       }
     ],
     "colors": [
       {
         "name": "Royal Blue & Coral Floral",
         "hex": "#19568B",
-        "image": "./images/kaftan2p-af19-p1.jpg?v=1",
+        "image": "./images/kaftan2p-af19-p1.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+            "image": "./images/kaftan2p-af19-p1.jpg?v=3"
           },
           {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
           },
           {
             "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af19-p3.jpg?v=1"
+            "image": "./images/kaftan2p-af19-p3.jpg?v=3"
           },
           {
             "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af19-p4.jpg?v=1"
+            "image": "./images/kaftan2p-af19-p4.jpg?v=3"
           }
         ]
       }
@@ -2836,19 +2860,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af21-p1.jpg?v=1"
+        "image": "./images/kaftan2p-af21-p1.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kaftan2p-af21-v2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2p-af21-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af21-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2p-af21-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af21-p4.jpg?v=2"
       }
     ],
     "colors": [
@@ -2859,19 +2883,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2p-af21-p1.jpg?v=1"
+            "image": "./images/kaftan2p-af21-p1.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kaftan2p-af21-v2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2p-af21-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af21-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2p-af21-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af21-p4.jpg?v=2"
           }
         ]
       }
@@ -2986,19 +3010,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af23-p1.jpg?v=1"
+        "image": "./images/kaftan2p-af23-p1.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kaftan2p-af23-v2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2p-af23-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af23-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2p-af23-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af23-p4.jpg?v=2"
       }
     ],
     "colors": [
@@ -3009,19 +3033,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2p-af23-p1.jpg?v=1"
+            "image": "./images/kaftan2p-af23-p1.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kaftan2p-af23-v2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2p-af23-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af23-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2p-af23-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af23-p4.jpg?v=2"
           }
         ]
       }
@@ -3903,19 +3927,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jmaxi-af11-p1.jpg?v=1"
+        "image": "./images/jmaxi-af11-p1.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/jmaxi-af11-v2.jpg?v=1"
+        "label": "Twirl Pose",
+        "image": "./images/jmaxi-af11-pose2.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/jmaxi-af11-p3.jpg?v=1"
+        "label": "Bodice & Belt",
+        "image": "./images/jmaxi-af11-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/jmaxi-af11-p4.jpg?v=1"
+        "label": "Flare & Hem",
+        "image": "./images/jmaxi-af11-p4.jpg?v=2"
       }
     ],
     "colors": [
@@ -3926,19 +3950,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jmaxi-af11-p1.jpg?v=1"
+            "image": "./images/jmaxi-af11-p1.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/jmaxi-af11-v2.jpg?v=1"
+            "label": "Twirl Pose",
+            "image": "./images/jmaxi-af11-pose2.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/jmaxi-af11-p3.jpg?v=1"
+            "label": "Bodice & Belt",
+            "image": "./images/jmaxi-af11-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/jmaxi-af11-p4.jpg?v=1"
+            "label": "Flare & Hem",
+            "image": "./images/jmaxi-af11-p4.jpg?v=2"
           }
         ]
       }
@@ -5895,19 +5919,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af11-p1.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-af11-v2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-af11-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/lawn2pc-af11-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-af11-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/lawn2pc-af11-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -5924,19 +5948,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+            "image": "./images/lawn2pc-af11-p1.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-af11-v2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-af11-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/lawn2pc-af11-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-af11-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/lawn2pc-af11-p4.jpg?v=2"
           }
         ]
       }
@@ -5958,24 +5982,24 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Geometric V-Placket + Prussian Teal Baroque Side Medallions",
     "fabric": "100% Pure Summer Lawn Shirt & Matching Printed Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af12-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-12-sandstone-teal.jpg",
+    "image": "./images/lawn2pc-af12-pose2.jpg?v=2",
+    "ogImage": "./images/lawn2pc-af12-pose2.jpg?v=2",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af12-pose2.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-af12-v2.jpg?v=1"
+        "label": "Courtyard Pose",
+        "image": "./images/lawn2pc-af12-p1.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-af12-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/lawn2pc-af12-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-af12-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/lawn2pc-af12-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -5988,23 +6012,23 @@ export const PRODUCTS = [
       {
         "name": "Sandstone Beige & Prussian Teal",
         "hex": "#235264",
-        "image": "./images/lawn2pc-af12-p1.jpg?v=1",
+        "image": "./images/lawn2pc-af12-pose2.jpg?v=2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+            "image": "./images/lawn2pc-af12-pose2.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-af12-v2.jpg?v=1"
+            "label": "Courtyard Pose",
+            "image": "./images/lawn2pc-af12-p1.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-af12-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/lawn2pc-af12-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-af12-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/lawn2pc-af12-p4.jpg?v=2"
           }
         ]
       }
@@ -6099,19 +6123,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af14-p1.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-af14-v2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-af14-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/lawn2pc-af14-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-af14-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/lawn2pc-af14-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -6128,19 +6152,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+            "image": "./images/lawn2pc-af14-p1.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-af14-v2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-af14-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/lawn2pc-af14-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-af14-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/lawn2pc-af14-p4.jpg?v=2"
           }
         ]
       }
@@ -6162,24 +6186,24 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Turquoise V-Slit Placket + Botanical Sketch & Striped Cuffs",
     "fabric": "100% Pure Summer Lawn Shirt & Ivory Straight Lawn Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af15-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-15-ivory-turquoise.jpg",
+    "image": "./images/lawn2pc-af15-pose2.jpg?v=2",
+    "ogImage": "./images/lawn2pc-af15-pose2.jpg?v=2",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af15-pose2.jpg?v=2"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-af15-v2.jpg?v=1"
+        "label": "Courtyard Pose",
+        "image": "./images/lawn2pc-af15-p1.jpg?v=2"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-af15-p3.jpg?v=1"
+        "label": "Neckline & Print",
+        "image": "./images/lawn2pc-af15-p3.jpg?v=2"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-af15-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/lawn2pc-af15-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -6192,23 +6216,23 @@ export const PRODUCTS = [
       {
         "name": "Crisp Ivory & Turquoise Teal",
         "hex": "#1E8494",
-        "image": "./images/lawn2pc-af15-p1.jpg?v=1",
+        "image": "./images/lawn2pc-af15-pose2.jpg?v=2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+            "image": "./images/lawn2pc-af15-pose2.jpg?v=2"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-af15-v2.jpg?v=1"
+            "label": "Courtyard Pose",
+            "image": "./images/lawn2pc-af15-p1.jpg?v=2"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-af15-p3.jpg?v=1"
+            "label": "Neckline & Print",
+            "image": "./images/lawn2pc-af15-p3.jpg?v=2"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-af15-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/lawn2pc-af15-p4.jpg?v=2"
           }
         ]
       }
@@ -7654,13 +7678,13 @@ export const PRODUCTS = [
     "id": "AF-KP-07",
     "collectionId": "kaftaan-printed-2pcs",
     "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Ivory & Maroon Paisley Shawl-Style Tunic Kaftaan 2pcs",
+    "title": "Ivory & Plum Maroon Paisley Border Tunic Kaftaan 2pcs",
     "price": 3750,
     "comparePrice": 4450,
     "craft": "printed",
     "craftLabel": "Kashmiri Paisley Border + Tailored Trouser",
     "fabric": "Soft Viscose Silk 2pc",
-    "image": "./images/kaftan2pc-plum-paisley.jpg",
+    "image": "./images/kaftan2pc-plum-paisley.jpg?v=3",
     "sizes": [
       "Free Size",
       "S/M",
@@ -7673,44 +7697,44 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2pc-plum-paisley.jpg?v=1"
+            "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
           },
           {
             "label": "Portrait View",
-            "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=1"
+            "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=3"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=1"
+            "label": "Neckline & Paisley",
+            "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=3"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=1"
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=3"
           }
         ],
-        "image": "./images/kaftan2pc-plum-paisley.jpg"
+        "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
     "featured": false,
     "badge": "Modest Chic",
-    "description": "Modest ivory paisley relaxed kaftan-tunic paired with crisp ivory wide-leg trousers and maroon border accents.",
+    "description": "Ivory Kashmiri paisley printed 2-piece kaftan-style long tunic shirt paired with crisp tailored ivory straight trousers and deep plum-maroon border accents (2 Pcs — Shirt & Trouser).",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2pc-plum-paisley.jpg?v=1"
+        "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
       },
       {
         "label": "Portrait View",
-        "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=1"
+        "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=3"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=1"
+        "label": "Neckline & Paisley",
+        "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=3"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=1"
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=3"
       }
     ]
   },
@@ -9603,192 +9627,180 @@ export const PRODUCTS = [
 
 export const THEME_PRESETS = {
   "obsidian-gold": {
-    id: "obsidian-gold",
-    name: "Signature Obsidian & 24K Gold",
-    mode: "dark",
-    bgObsidian: "#070709",
-    bgCharcoal: "#0d0d12",
-    bgCard: "#121218",
-    goldPrimary: "#d4af37",
-    goldLight: "#f5df98",
-    goldChampagne: "#e6c97a",
-    goldDeep: "#9e7719",
-    textIvory: "#faf6ee",
-    textCream: "#eae1cf",
-    textMuted: "#a49c8c",
+    "id": "obsidian-gold",
+    "name": "Signature Obsidian & 24K Gold",
+    "mode": "dark",
+    "bgObsidian": "#070709",
+    "bgCharcoal": "#0d0d12",
+    "bgCard": "#121218",
+    "goldPrimary": "#d4af37",
+    "goldLight": "#f5df98",
+    "goldChampagne": "#e6c97a",
+    "goldDeep": "#9e7719",
+    "textIvory": "#faf6ee",
+    "textCream": "#eae1cf",
+    "textMuted": "#a49c8c"
   },
   "emerald-gold": {
-    id: "emerald-gold",
-    name: "Royal Emerald & Champagne Gold",
-    mode: "dark",
-    bgObsidian: "#050e0b",
-    bgCharcoal: "#091713",
-    bgCard: "#0f211b",
-    goldPrimary: "#dfc56b",
-    goldLight: "#fae8a8",
-    goldChampagne: "#ebd68d",
-    goldDeep: "#a68322",
-    textIvory: "#f7faf8",
-    textCream: "#dfebe4",
-    textMuted: "#95afa3",
+    "id": "emerald-gold",
+    "name": "Royal Emerald & Champagne Gold",
+    "mode": "dark",
+    "bgObsidian": "#050e0b",
+    "bgCharcoal": "#091713",
+    "bgCard": "#0f211b",
+    "goldPrimary": "#dfc56b",
+    "goldLight": "#fae8a8",
+    "goldChampagne": "#ebd68d",
+    "goldDeep": "#a68322",
+    "textIvory": "#f7faf8",
+    "textCream": "#dfebe4",
+    "textMuted": "#95afa3"
   },
   "maroon-gold": {
-    id: "maroon-gold",
-    name: "Shahi Velvet Maroon & Antique Gold",
-    mode: "dark",
-    bgObsidian: "#120609",
-    bgCharcoal: "#1b0a0e",
-    bgCard: "#240f15",
-    goldPrimary: "#e0b84c",
-    goldLight: "#fce5a2",
-    goldChampagne: "#edd07e",
-    goldDeep: "#a87c1e",
-    textIvory: "#fdf7f5",
-    textCream: "#f0dfd9",
-    textMuted: "#b99c95",
+    "id": "maroon-gold",
+    "name": "Shahi Velvet Maroon & Antique Gold",
+    "mode": "dark",
+    "bgObsidian": "#120609",
+    "bgCharcoal": "#1b0a0e",
+    "bgCard": "#240f15",
+    "goldPrimary": "#e0b84c",
+    "goldLight": "#fce5a2",
+    "goldChampagne": "#edd07e",
+    "goldDeep": "#a87c1e",
+    "textIvory": "#fdf7f5",
+    "textCream": "#f0dfd9",
+    "textMuted": "#b99c95"
   },
   "sapphire-gold": {
-    id: "sapphire-gold",
-    name: "Midnight Sapphire & Brushed Gold",
-    mode: "dark",
-    bgObsidian: "#060913",
-    bgCharcoal: "#0b1120",
-    bgCard: "#11192d",
-    goldPrimary: "#d8b448",
-    goldLight: "#f7e29c",
-    goldChampagne: "#e7cb78",
-    goldDeep: "#9c781d",
-    textIvory: "#f7f9fc",
-    textCream: "#dfe6f2",
-    textMuted: "#96a2b8",
+    "id": "sapphire-gold",
+    "name": "Midnight Sapphire & Brushed Gold",
+    "mode": "dark",
+    "bgObsidian": "#060913",
+    "bgCharcoal": "#0b1120",
+    "bgCard": "#11192d",
+    "goldPrimary": "#d8b448",
+    "goldLight": "#f7e29c",
+    "goldChampagne": "#e7cb78",
+    "goldDeep": "#9c781d",
+    "textIvory": "#f7f9fc",
+    "textCream": "#dfe6f2",
+    "textMuted": "#96a2b8"
   },
   "ivory-luxe": {
-    id: "ivory-luxe",
-    name: "Ivory Boutique Daylight & 24K Gold",
-    mode: "light",
-    bgObsidian: "#faf6ef",
-    bgCharcoal: "#f2ebde",
-    bgCard: "#ffffff",
-    goldPrimary: "#a87d18",
-    goldLight: "#7c5809",
-    goldChampagne: "#8f6912",
-    goldDeep: "#6e4e07",
-    textIvory: "#181510",
-    textCream: "#2f291e",
-    textMuted: "#6a604f",
-  },
+    "id": "ivory-luxe",
+    "name": "Ivory Boutique Daylight & 24K Gold",
+    "mode": "light",
+    "bgObsidian": "#faf6ef",
+    "bgCharcoal": "#f2ebde",
+    "bgCard": "#ffffff",
+    "goldPrimary": "#a87d18",
+    "goldLight": "#7c5809",
+    "goldChampagne": "#8f6912",
+    "goldDeep": "#6e4e07",
+    "textIvory": "#181510",
+    "textCream": "#2f291e",
+    "textMuted": "#6a604f"
+  }
 };
 
 export const DEFAULT_THEME = {
-  presetId: "obsidian-gold",
-  bgObsidian: "#070709",
-  bgCharcoal: "#0d0d12",
-  bgCard: "#121218",
-  goldPrimary: "#d4af37",
-  goldLight: "#f5df98",
-  goldChampagne: "#e6c97a",
-  goldDeep: "#9e7719",
-  textIvory: "#faf6ee",
-  textCream: "#eae1cf",
-  textMuted: "#a49c8c",
-  headingFont: "'Cormorant Garamond', Georgia, serif",
-  bodyFont: "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
-  headingScale: 100,
-  bodyScale: 100,
-  containerWidth: 1280,
-  cardRadius: 14,
-  cardBorderStyle: "subtle",
-  cardImageRatio: "3 / 3.9",
-  buttonStyle: "rounded",
-
-  // Header & Announcement Group (Shopify Header Group)
-  showAnnouncementBar: false,
-  announcementBg: "#12100b",
-  announcementText: "#f5df98",
-  announcementItems: [
+  "presetId": "obsidian-gold",
+  "bgObsidian": "#070709",
+  "bgCharcoal": "#0d0d12",
+  "bgCard": "#121218",
+  "goldPrimary": "#d4af37",
+  "goldLight": "#f5df98",
+  "goldChampagne": "#e6c97a",
+  "goldDeep": "#9e7719",
+  "textIvory": "#faf6ee",
+  "textCream": "#eae1cf",
+  "textMuted": "#a49c8c",
+  "headingFont": "'Cormorant Garamond', Georgia, serif",
+  "bodyFont": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+  "headingScale": 100,
+  "bodyScale": 100,
+  "containerWidth": 1280,
+  "cardRadius": 14,
+  "cardBorderStyle": "subtle",
+  "cardImageRatio": "3 / 3.9",
+  "buttonStyle": "rounded",
+  "showAnnouncementBar": false,
+  "announcementBg": "#12100b",
+  "announcementText": "#f5df98",
+  "announcementItems": [
     "AZEEM FASHION — BASERA SHOPPING MALL, BLOCK 17 MAIN JOHAR, KARACHI",
     "13 SIGNATURE COLLECTIONS · 106+ LUXURY DESIGNS",
-    "WHATSAPP CONCIERGE ORDERS: +92 331 2206617",
+    "WHATSAPP CONCIERGE ORDERS: +92 331 2206617"
   ],
-  headerLayout: "centered",
-  stickyHeader: true,
-  logoStyle: "crown",
-  customLogoUrl: "",
-  logoSize: 34,
-  brandTitleText: "AZEEM FASHION",
-  showHeaderWishlist: true,
-  showHeaderBag: true,
-
-  // Homepage Section Order & Toggles (Shopify Template Group)
-  homeSectionOrder: ["hero", "collections", "catalog", "reviews", "boutique"],
-
-  // 1. Hero Slideshow Section
-  showHeroSection: true,
-  heroAutoplay: true,
-  heroSpeedSec: 3,
-  heroHeightPreset: "tall",
-  heroPill: "Basera Shopping Mall · Block 17 Gulistan-e-Johar, Karachi",
-  heroHeadline: "Where Regal <span class=\"gold-text\">Black &amp; Gold</span> Meets Pakistani Couture.",
-  heroLead:
-    "Discover <strong>Azeem Fashion's</strong> 13 signature women's collections — from <strong>Farshi Shalwar Suits, Embroided &amp; Printed Kaftaans, Jorgat &amp; Lawn Long Maxis</strong> to everyday <strong>Kurtis, Coat Sets, Tops, Jeans, Trousers (all 5 colors), and Lawn 2pcs &amp; 3pcs</strong>.",
-  heroMainImage: "./images/hero-banner-1.jpg",
-  heroBanners: [
+  "headerLayout": "centered",
+  "stickyHeader": true,
+  "logoStyle": "crown",
+  "customLogoUrl": "",
+  "logoSize": 34,
+  "brandTitleText": "AZEEM FASHION",
+  "showHeaderWishlist": true,
+  "showHeaderBag": true,
+  "homeSectionOrder": [
+    "hero",
+    "collections",
+    "catalog",
+    "reviews",
+    "boutique"
+  ],
+  "showHeroSection": true,
+  "heroAutoplay": true,
+  "heroSpeedSec": 3,
+  "heroHeightPreset": "tall",
+  "heroPill": "Basera Shopping Mall · Block 17 Gulistan-e-Johar, Karachi",
+  "heroHeadline": "Where Regal <span class=\"gold-text\">Black &amp; Gold</span> Meets Pakistani Couture.",
+  "heroLead": "Discover <strong>Azeem Fashion's</strong> 13 signature women's collections — from <strong>Farshi Shalwar Suits, Embroided &amp; Printed Kaftaans, Jorgat &amp; Lawn Long Maxis</strong> to everyday <strong>Kurtis, Coat Sets, Tops, Jeans, Trousers (all 5 colors), and Lawn 2pcs &amp; 3pcs</strong>.",
+  "heroMainImage": "./images/hero-banner-1.jpg",
+  "heroBanners": [
     "./images/hero-banner-1.jpg",
     "./images/hero-banner-2.jpg",
     "./images/hero-banner-3.jpg",
-    "./images/hero-banner-4.jpg",
+    "./images/hero-banner-4.jpg"
   ],
-  heroBannerLinks: ["#catalog", "#catalog", "#catalog", "#catalog"],
-  heroMainCaptionTop: "",
-  heroMainCaptionTitle: "Farshi Shalwar & Zardozi 3 Pcs",
-
-  // 2. Collections Carousel Section
-  showCollectionsSection: true,
-  collectionsEyebrow: "The Smart Choice",
-  collectionsHeading: "Our <span class=\"gold-text\">Collections</span>",
-  collectionsAutoplay: true,
-  collectionsSpeedSec: 2.8,
-
-  // 3. Category Product Sections (6 + 1 + View All)
-  showCatalogSection: true,
-  sectionProductsCount: 6,
-  sectionShowSpotlight: true,
-  sectionShowViewAll: true,
-  sectionViewAllLabel: "View All",
-  showComparePrice: true,
-
-  // 4. 5-Color Trouser Studio (legacy compatible)
-  showTrouserStudio: true,
-
-  // 5. Customer Reviews Carousel
-  showReviewsSection: true,
-  reviewsEyebrow: "4.6 ★ Google Maps Rated",
-  reviewsHeading: "Happy <span class=\"gold-text\">Shoppers</span>",
-  reviewsAutoplay: true,
-  reviewsSpeedSec: 1,
-
-  // 6. Flagship Boutique & Google Map
-  showBoutiqueSection: true,
-  boutiqueEyebrow: "Flagship Boutique",
-  boutiqueHeading: "Visit <span class=\"gold-text\">Azeem Fashion</span>",
-  showBoutiqueGallery: true,
-  showGoogleMap: true,
-
-  // Product Page & WhatsApp Checkout Settings
-  buyNowLabel: "Buy Now",
-  showSizeGuideNote: true,
-
-  // Footer, Social & Custom CSS
-  footerCopyright: "© 2026 Azeem Fashion — The Smart Choice.",
-  showSellerFooterLink: true,
-  floatingWaPosition: "right",
-  showFloatingWhatsApp: true,
-  socialInstagram: "",
-  socialFacebook: "",
-  socialTiktok: "",
-  seoTitle: "Azeem Fashion",
-  seoDescription:
-    "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections.",
-  customCss: "",
+  "heroBannerLinks": [
+    "#catalog",
+    "#catalog",
+    "#catalog",
+    "#catalog"
+  ],
+  "heroMainCaptionTop": "",
+  "heroMainCaptionTitle": "Farshi Shalwar & Zardozi 3 Pcs",
+  "showCollectionsSection": true,
+  "collectionsEyebrow": "The Smart Choice",
+  "collectionsHeading": "Our <span class=\"gold-text\">Collections</span>",
+  "collectionsAutoplay": true,
+  "collectionsSpeedSec": 2.8,
+  "showCatalogSection": true,
+  "sectionProductsCount": 6,
+  "sectionShowSpotlight": true,
+  "sectionShowViewAll": true,
+  "sectionViewAllLabel": "View All",
+  "showComparePrice": true,
+  "showTrouserStudio": true,
+  "showReviewsSection": true,
+  "reviewsEyebrow": "4.6 ★ Google Maps Rated",
+  "reviewsHeading": "Happy <span class=\"gold-text\">Shoppers</span>",
+  "reviewsAutoplay": true,
+  "reviewsSpeedSec": 1,
+  "showBoutiqueSection": true,
+  "boutiqueEyebrow": "Flagship Boutique",
+  "boutiqueHeading": "Visit <span class=\"gold-text\">Azeem Fashion</span>",
+  "showBoutiqueGallery": true,
+  "showGoogleMap": true,
+  "buyNowLabel": "Buy Now",
+  "showSizeGuideNote": true,
+  "footerCopyright": "© 2026 Azeem Fashion — The Smart Choice.",
+  "showSellerFooterLink": true,
+  "floatingWaPosition": "right",
+  "showFloatingWhatsApp": true,
+  "socialInstagram": "",
+  "socialFacebook": "",
+  "socialTiktok": "",
+  "seoTitle": "Azeem Fashion",
+  "seoDescription": "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections.",
+  "customCss": ""
 };
-

@@ -4,16 +4,16 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=61";
+} from "./catalog.js?v=62";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=61";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=61";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=61";
+} from "./store-service.js?v=62";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=62";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=62";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -1303,7 +1303,7 @@ function hydrateFromState(s) {
         const dp = defById.get(k);
         if (dp) {
           if (
-            ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(k) ||
+            ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09", "af-kp-07"].includes(k) ||
             /^af-jm-(09|1[0-2])$/.test(k) ||
             /^af-kp-(09|1\d|2[0-5])$/.test(k) ||
             /^af-lm-(09|1[0-9])$/.test(k) ||

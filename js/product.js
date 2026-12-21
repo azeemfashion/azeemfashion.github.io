@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=61";
+} from "./catalog.js?v=62";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,10 +12,10 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=61";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=61";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=61";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=61";
+} from "./store-service.js?v=62";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=62";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=62";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=62";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -1261,7 +1261,7 @@ function mergeProductsWithDefaults(liveProducts) {
       // Ensure newly added multi-color images, multi-angle galleries & updated catalog specs stay synced
       const existing = byId.get(key);
       if (
-        ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09"].includes(key) ||
+        ["af-3p-01", "af-3p-09", "af-3p-10", "af-3p-11", "af-3p-12", "af-3p-13", "af-fs-09", "af-kp-07"].includes(key) ||
         /^af-jm-(09|1[0-2])$/.test(key) ||
         /^af-kp-(09|1\d|2[0-5])$/.test(key) ||
         /^af-lm-(09|1[0-9])$/.test(key) ||

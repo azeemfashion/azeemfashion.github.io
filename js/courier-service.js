@@ -14,8 +14,8 @@ import {
   getDecryptedCourierVault,
   storeEncryptedCourierVault,
   getApiSessionToken,
-} from "./security-vault.js?v=61";
-import { isLiveApiConnected } from "./store-service.js?v=61";
+} from "./security-vault.js?v=62";
+import { isLiveApiConnected } from "./store-service.js?v=62";
 
 const SHIPMENTS_HISTORY_KEY = "af_courier_shipments_v1";
 
