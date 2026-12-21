@@ -90,7 +90,7 @@ function renderCollectionPage() {
 
   const backBtn = document.getElementById("col-back-btn");
   if (backBtn) {
-    backBtn.href = `./index.html#sec-${encodeURIComponent(activeCol.id)}`;
+    backBtn.href = `./#sec-${encodeURIComponent(activeCol.id)}`;
   }
 
   const titleEl = document.getElementById("col-page-title");

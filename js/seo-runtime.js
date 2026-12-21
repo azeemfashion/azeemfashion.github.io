@@ -184,7 +184,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   upsertMeta("property", "og:type", "website");
   upsertMeta("property", "og:site_name", "Azeem Fashion");
   upsertMeta("property", "og:locale", "en_PK");
-  upsertMeta("property", "og:title", `${cleanName} Collection (${items.length} Designs) — Azeem Fashion Karachi`);
+  upsertMeta("property", "og:title", `${cleanName} Collection (${items.length} Designs) — Azeem Fashion`);
   upsertMeta("property", "og:description", desc);
   upsertMeta("property", "og:url", canonical);
   upsertMeta("property", "og:image", ogSquareUrl);
@@ -211,7 +211,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Azeem Fashion Home",
+            name: "Azeem Fashion",
             item: `${SITE_ORIGIN}/`,
           },
           {
@@ -359,7 +359,7 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
           {
             "@type": "ListItem",
             position: 1,
-            name: "Azeem Fashion Home",
+            name: "Azeem Fashion",
             item: `${SITE_ORIGIN}/`,
           },
           {

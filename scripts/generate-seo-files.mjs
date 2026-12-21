@@ -389,7 +389,7 @@ for (const col of COLLECTIONS) {
   const minPrice = prices.length ? Math.min(...prices) : 799;
   const maxPrice = prices.length ? Math.max(...prices) : 8950;
 
-  const pageTitle = `${cName} (${items.length} Stitched Designs) — Azeem Fashion | Luxury Couture Karachi`;
+  const pageTitle = `${cName} (${items.length} Designs) — Azeem Fashion`;
   const pageDesc = `Shop ${cName} (${items.length} signature stitched designs from Rs. ${minPrice.toLocaleString(
     "en-PK"
   )}) at Azeem Fashion — Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. ${
@@ -407,7 +407,7 @@ for (const col of COLLECTIONS) {
         "@type": "BreadcrumbList",
         "@id": `${canonical}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Azeem Fashion Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 1, name: "Azeem Fashion", item: `${SITE_ORIGIN}/` },
           { "@type": "ListItem", position: 2, name: cName, item: canonical },
         ],
       },
@@ -470,7 +470,7 @@ for (const col of COLLECTIONS) {
 
   const noscriptLinks = `<noscript>
       <section aria-label="${escHtml(cName)} Catalog Directory">
-        <h1>${escHtml(cName)} — Azeem Fashion Karachi (${items.length} Designs)</h1>
+        <h1>${escHtml(cName)} — Azeem Fashion (${items.length} Designs)</h1>
         <p>${escHtml(pageDesc)}</p>
         <ul>
           ${items
@@ -490,7 +490,7 @@ for (const col of COLLECTIONS) {
     /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
     `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
       col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=47"></script>`
+    )};</script>\n    <script type="module" src="./js/collection.js?v=49"></script>`
   );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
@@ -595,7 +595,7 @@ for (const prod of PRODUCTS) {
   const colorName =
     (Array.isArray(prod.colors) && prod.colors[0] && prod.colors[0].name) || "Signature Shade";
 
-  const pageTitle = `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | ${cName} | Azeem Fashion Karachi`;
+  const pageTitle = `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`;
   const pageDesc = `Buy ${prod.title} (${cName}) for Rs. ${priceNum.toLocaleString(
     "en-PK"
   )} at Azeem Fashion — Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. ${
@@ -614,7 +614,7 @@ for (const prod of PRODUCTS) {
         "@type": "BreadcrumbList",
         "@id": `${canonical}#breadcrumb`,
         itemListElement: [
-          { "@type": "ListItem", position: 1, name: "Azeem Fashion Home", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 1, name: "Azeem Fashion", item: `${SITE_ORIGIN}/` },
           { "@type": "ListItem", position: 2, name: cName, item: colCanonical },
           { "@type": "ListItem", position: 3, name: prod.title, item: canonical },
         ],
@@ -690,7 +690,7 @@ for (const prod of PRODUCTS) {
     /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
     `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
       prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=47"></script>`
+    )};</script>\n    <script type="module" src="./js/product.js?v=49"></script>`
   );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -830,30 +830,30 @@ for (const col of COLLECTIONS) {
   featuredProducts.push(...colItems.slice(0, 2));
 }
 
-const websiteNameSchema = {
-  "@context": "https://schema.org",
-  "@type": "WebSite",
-  "@id": `${SITE_ORIGIN}/#website`,
-  "name": "Azeem Fashion",
-  "url": `${SITE_ORIGIN}/`,
-  "publisher": {
-    "@id": `${SITE_ORIGIN}/#store`,
-  },
-};
-
 const homeGraph = {
   "@context": "https://schema.org",
   "@graph": [
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_ORIGIN}/#website`,
+      name: "Azeem Fashion",
+      alternateName: ["Azeem Fashion Official", "azeemfashion.github.io"],
+      url: `${SITE_ORIGIN}/`,
+      inLanguage: "en-PK",
+      publisher: {
+        "@id": `${SITE_ORIGIN}/#store`,
+      },
+    },
     {
       "@type": ["ClothingStore", "OnlineStore", "Organization"],
       "@id": `${SITE_ORIGIN}/#store`,
       name: "Azeem Fashion",
       slogan: "The Smart Choice",
       description:
-        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 13 signature collections & 106 stitched designs including Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxis, Tops, High-Waist Jeans & 5-Color Trousers.",
+        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 13 signature collections & 117 stitched designs including Lawn 2 Pcs, 3 Pcs Formal Suits, Lawn 3 Pcs, Coat Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxis, Tops, High-Waist Jeans & 5-Color Trousers.",
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
-      priceRange: "PKR 1,250 - PKR 8,950",
+      priceRange: "PKR 799 - PKR 8,950",
       currenciesAccepted: "PKR",
       paymentAccepted: "Cash, Cash on Delivery (COD), Bank Transfer, Easypaisa, JazzCash",
       image: [
@@ -1084,15 +1084,7 @@ const newIndexHead = `<head>
       name="description"
       content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 13 stitched designer collections with Cash on Delivery across Pakistan."
     />
-    <script type="application/ld+json" id="af-website-name-schema">
-${JSON.stringify(websiteNameSchema, null, 2)}
-    </script>
-    <meta itemprop="name" content="Azeem Fashion" />
-    <meta
-      itemprop="description"
-      content="Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 13 signature collections."
-    />
-    <meta itemprop="image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg?v=2" />
+
     <meta name="keywords" content="${escHtml(masterKeywords)}" />
     <meta name="author" content="Azeem Fashion" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
@@ -1119,7 +1111,7 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
     <meta property="og:title" content="Azeem Fashion" />
     <meta
       property="og:description"
-      content="Explore 13 signature collections & 106 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, kurtis, coat sets, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
+      content="Explore 13 signature collections & 117 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, kurtis, coat sets, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
@@ -1156,8 +1148,8 @@ ${JSON.stringify(websiteNameSchema, null, 2)}
       imagesizes="(max-width: 720px) 96vw, 1200px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=47" />
-    <link rel="modulepreload" href="./js/catalog.js?v=47" />
+    <link rel="modulepreload" href="./js/app.js?v=49" />
+    <link rel="modulepreload" href="./js/catalog.js?v=49" />
     <link rel="modulepreload" href="./js/store-service.js?v=33" />
     <link rel="modulepreload" href="./js/perf-media.js?v=36" />
 
@@ -1228,7 +1220,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
               )} — ${escHtml(c.shortDesc)}</a></li>`
           ).join("\n          ")}
         </ul>
-        <h2>All 106 Stitched Luxury Designs</h2>
+        <h2>All 117 Stitched Luxury Designs</h2>
         <ul>
           ${PRODUCTS.map(
             (p) =>
@@ -1245,7 +1237,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=47"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=49"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
