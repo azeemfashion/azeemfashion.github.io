@@ -3257,3 +3257,976 @@ body.admin-dark .sp-dv-today-pill {
   }
 }
 
+/* ==========================================================================
+   SHOPIFY POLARIS 2025/2026 AUTHENTIC ADMIN OVERHAUL
+   ========================================================================== */
+.sp-login-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.sgb-brand-name {
+  font-size: 1.05rem;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: #ffffff;
+}
+
+.sgb-avatar {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  background: #22c55e;
+  border: none;
+  color: #052e16;
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  display: grid;
+  place-items: center;
+}
+
+.s-nav-ico {
+  width: 20px;
+  height: 20px;
+  display: inline-grid;
+  place-items: center;
+  color: #4a4a4a;
+  flex-shrink: 0;
+}
+
+body.admin-dark .s-nav-ico {
+  color: #b5b0a4;
+}
+
+.s-nav-btn.active .s-nav-ico {
+  color: var(--s-text);
+}
+
+.s-sidebar-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--s-border);
+}
+
+.s-channel-eye {
+  width: 28px;
+  height: 28px;
+  border-radius: 7px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--s-muted);
+}
+.s-channel-eye:hover {
+  background: rgba(0, 0, 0, 0.06);
+  color: var(--s-text);
+}
+
+/* Authentic Shopify Polaris Bevel Buttons */
+body:not(.admin-dark) .s-btn-gold {
+  background: linear-gradient(180deg, #3a3a3a 0%, #1f1f1f 100%);
+  color: #ffffff;
+  border: 1px solid #1a1a1a;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 13px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 1px 1px rgba(0, 0, 0, 0.2);
+}
+
+body:not(.admin-dark) .s-btn-gold:hover {
+  background: linear-gradient(180deg, #2b2b2b 0%, #141414 100%);
+}
+
+body:not(.admin-dark) .s-btn-outline {
+  background: #ffffff;
+  color: #303030;
+  border: 1px solid #d4d4d4;
+  border-radius: 8px;
+  font-size: 0.8rem;
+  font-weight: 600;
+  padding: 6px 12px;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.06);
+}
+
+body:not(.admin-dark) .s-btn-outline:hover {
+  background: #f7f7f7;
+  border-color: #babfc3;
+}
+
+.sp-btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  background: #e3e3e3;
+  color: #303030;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.79rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.12s ease;
+}
+.sp-btn-ghost:hover {
+  background: #d4d4d4;
+}
+body.admin-dark .sp-btn-ghost {
+  background: rgba(255, 255, 255, 0.09);
+  color: var(--s-text);
+}
+
+/* Context-Aware Page Header */
+.seller-page-header {
+  padding: 18px 24px 12px;
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  border-bottom: none;
+  background: transparent;
+}
+
+.seller-page-header h1 {
+  font-size: 1.28rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--s-text);
+}
+
+.seller-page-header p {
+  font-size: 0.79rem;
+  color: var(--s-muted);
+  margin-top: 1px;
+}
+
+.seller-page-header p:empty {
+  display: none;
+}
+
+.seller-content {
+  max-width: 1240px;
+  width: 100%;
+  margin: 0 auto;
+  padding: 4px 24px 48px;
+}
+
+/* ==========================================================================
+   SHOPIFY WHITE POLARIS HOME ANALYTICS RIBBON (LIGHT MODE DEFAULT)
+   ========================================================================== */
+.sp-home-top-pills {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0 12px;
+}
+
+.sp-home-pill-group {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-home-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  height: 32px;
+  padding: 0 12px;
+  background: var(--s-surface);
+  color: var(--s-text);
+  border: 1px solid var(--s-border);
+  border-radius: 8px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+  cursor: pointer;
+}
+
+body:not(.admin-dark) .sp-sh-hero-card {
+  background: #ffffff;
+  color: #1a1a1a;
+  border: 1px solid #e3e3e3;
+  border-radius: 12px;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  padding: 14px 16px 16px;
+  margin-bottom: 14px;
+}
+
+body:not(.admin-dark) .sp-sh-metric-pill {
+  background: transparent;
+  border: 1px solid transparent;
+  color: #1a1a1a;
+  border-radius: 10px;
+}
+
+body:not(.admin-dark) .sp-sh-metric-pill:hover {
+  background: #f7f7f7;
+}
+
+body:not(.admin-dark) .sp-sh-metric-pill.active {
+  background: #f1f1f1;
+  border-color: #e3e3e3;
+}
+
+body:not(.admin-dark) .sp-sh-metric-title {
+  color: #616161;
+  border-bottom: 1px dashed #c9cccf;
+  padding-bottom: 1px;
+}
+
+body:not(.admin-dark) .sp-sh-metric-num {
+  color: #1a1a1a;
+}
+
+body:not(.admin-dark) .sp-sh-notice-row {
+  color: #616161;
+  border-top: 1px solid #f1f1f1;
+  border-bottom: 1px solid #f1f1f1;
+}
+
+body:not(.admin-dark) .sp-sh-refresh-btn,
+body:not(.admin-dark) .sp-sh-pill-btn {
+  background: #f7f7f7;
+  color: #303030;
+  border: 1px solid #e3e3e3;
+}
+
+body:not(.admin-dark) .sp-sh-yaxis span,
+body:not(.admin-dark) .sp-sh-xaxis span,
+body:not(.admin-dark) .sp-sh-legend {
+  color: #616161;
+}
+
+body:not(.admin-dark) .sp-sh-activity-sheet {
+  margin-top: 0;
+  border-radius: 12px;
+  border: 1px solid #e3e3e3;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+}
+
+/* ==========================================================================
+   SHOPIFY PRODUCTS ANALYTICS BAR + INDEXTABLE
+   ========================================================================== */
+.sp-insights-bar {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: 12px;
+  box-shadow: var(--s-card-shadow);
+  margin-bottom: 14px;
+  overflow: hidden;
+}
+
+.sp-insight-cell {
+  padding: 12px 16px;
+  border-right: 1px solid var(--s-border);
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.sp-insight-cell:last-child {
+  border-right: none;
+}
+
+.sp-insight-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--s-muted);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+}
+
+.sp-insight-val {
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--s-text);
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.sp-insight-sub {
+  font-size: 0.72rem;
+  color: var(--s-muted);
+}
+
+.sp-index-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: 12px;
+  box-shadow: var(--s-card-shadow);
+  overflow: hidden;
+}
+
+.sp-index-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--s-border);
+  flex-wrap: wrap;
+}
+
+.sp-view-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.sp-view-tab {
+  border: none;
+  background: transparent;
+  color: var(--s-muted);
+  font-size: 0.79rem;
+  font-weight: 600;
+  padding: 6px 11px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.12s ease, color 0.12s ease;
+}
+
+.sp-view-tab:hover {
+  background: var(--s-surface-2);
+  color: var(--s-text);
+}
+
+.sp-view-tab.active {
+  background: #e8e8e8;
+  color: #1a1a1a;
+}
+
+body.admin-dark .sp-view-tab.active {
+  background: rgba(212, 175, 55, 0.2);
+  color: var(--s-text);
+}
+
+.sp-index-tools {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sp-icon-tool-btn {
+  height: 30px;
+  min-width: 32px;
+  padding: 0 8px;
+  border-radius: 7px;
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text-soft);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 5px;
+  cursor: pointer;
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.sp-icon-tool-btn:hover,
+.sp-icon-tool-btn.active {
+  background: var(--s-surface-2);
+  border-color: var(--s-border-strong);
+}
+
+.sp-filter-drawer {
+  padding: 10px 12px;
+  background: var(--s-surface-2);
+  border-bottom: 1px solid var(--s-border);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-search-field {
+  flex: 1;
+  min-width: 220px;
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sp-search-field svg {
+  position: absolute;
+  left: 10px;
+  color: var(--s-muted);
+  pointer-events: none;
+}
+
+.sp-search-field input {
+  width: 100%;
+  height: 34px;
+  padding: 0 12px 0 32px;
+  border-radius: 8px;
+  border: 1px solid var(--s-border-strong);
+  background: var(--s-surface);
+  color: var(--s-text);
+  font-size: 0.81rem;
+  outline: none;
+}
+
+.sp-search-field input:focus {
+  border-color: #005bd3;
+  box-shadow: 0 0 0 2px rgba(0, 91, 211, 0.16);
+}
+
+.sp-index-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.81rem;
+}
+
+.sp-index-table thead th {
+  background: #f7f7f7;
+  color: #616161;
+  font-size: 0.74rem;
+  font-weight: 600;
+  text-align: left;
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--s-border);
+  white-space: nowrap;
+}
+
+body.admin-dark .sp-index-table thead th {
+  background: var(--s-surface-2);
+  color: var(--s-muted);
+}
+
+.sp-index-table tbody tr {
+  border-bottom: 1px solid var(--s-border);
+  transition: background 0.1s ease;
+}
+
+.sp-index-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.sp-index-table tbody tr:hover {
+  background: var(--s-row-hover);
+}
+
+.sp-index-table tbody tr.is-selected {
+  background: #f0f5ff;
+}
+
+body.admin-dark .sp-index-table tbody tr.is-selected {
+  background: rgba(59, 130, 246, 0.12);
+}
+
+.sp-index-table td {
+  padding: 8px 12px;
+  vertical-align: middle;
+  color: var(--s-text-soft);
+}
+
+.sp-thumb-40 {
+  width: 40px;
+  height: 40px;
+  border-radius: 8px;
+  object-fit: cover;
+  object-position: top center;
+  border: 1px solid var(--s-border);
+  background: var(--s-surface-2);
+  display: block;
+}
+
+.sp-prod-title-cell {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sp-prod-link {
+  background: none;
+  border: none;
+  padding: 0;
+  text-align: left;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--s-text);
+  cursor: pointer;
+  line-height: 1.32;
+}
+
+.sp-prod-link:hover {
+  text-decoration: underline;
+  color: #005bd3;
+}
+
+.sp-eye-preview {
+  opacity: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: 6px;
+  display: inline-grid;
+  place-items: center;
+  color: var(--s-muted);
+  transition: opacity 0.12s ease, background 0.12s ease;
+  flex-shrink: 0;
+}
+
+.sp-index-table tbody tr:hover .sp-eye-preview {
+  opacity: 1;
+}
+
+.sp-eye-preview:hover {
+  background: var(--s-border);
+  color: var(--s-text);
+}
+
+.sp-status-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  font-size: 0.73rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.sp-status-pill::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.sp-status-pill.is-active {
+  background: #cdfee1;
+  color: #0c5132;
+}
+.sp-status-pill.is-active::before {
+  background: #047b5d;
+}
+
+.sp-status-pill.is-draft {
+  background: #e3e3e3;
+  color: #4a4a4a;
+}
+.sp-status-pill.is-draft::before {
+  background: #616161;
+}
+
+.sp-inv-zero {
+  color: #d72c0d;
+  font-weight: 600;
+}
+
+/* Floating Shopify Bulk Bar */
+.sp-floating-bulk {
+  position: sticky;
+  bottom: 14px;
+  z-index: 40;
+  margin: 12px auto 0;
+  max-width: 780px;
+  background: #1a1a1a;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28);
+}
+
+.sp-floating-bulk button {
+  background: #303030;
+  color: #ffffff;
+  border: 1px solid #454545;
+  border-radius: 7px;
+  padding: 5px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.sp-floating-bulk button:hover {
+  background: #424242;
+}
+
+.sp-floating-bulk button.is-danger {
+  background: #b91c1c;
+  border-color: #dc2626;
+}
+
+.sp-pagination-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 14px;
+  border-top: 1px solid var(--s-border);
+  background: var(--s-surface-2);
+  font-size: 0.76rem;
+  color: var(--s-muted);
+}
+
+/* ==========================================================================
+   SHOPIFY FULL-PAGE 2-COLUMN PRODUCT EDITOR (admin.shopify.com/products/new)
+   ========================================================================== */
+.sp-pe-wrap {
+  max-width: 998px;
+  margin: 0 auto;
+  padding-top: 6px;
+}
+
+.sp-save-bar {
+  position: sticky;
+  top: 62px;
+  z-index: 80;
+  background: #1a1a1a;
+  color: #ffffff;
+  border-radius: 12px;
+  padding: 9px 14px;
+  margin-bottom: 14px;
+  display: none;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
+}
+
+.sp-save-bar.is-dirty {
+  display: flex;
+}
+
+.sp-pe-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.sp-pe-title-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+}
+
+.sp-back-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--s-border);
+  background: var(--s-surface);
+  color: var(--s-text);
+  display: inline-grid;
+  place-items: center;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+.sp-back-btn:hover {
+  background: var(--s-surface-2);
+}
+
+.sp-pe-title-left h2 {
+  font-size: 1.2rem;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--s-text);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  max-width: 520px;
+}
+
+.sp-pe-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1.95fr) minmax(275px, 1fr);
+  gap: 16px;
+  align-items: start;
+}
+
+.sp-card {
+  background: var(--s-surface);
+  border: 1px solid var(--s-border);
+  border-radius: 12px;
+  box-shadow: var(--s-card-shadow);
+  padding: 16px 18px;
+  margin-bottom: 16px;
+}
+
+.sp-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.sp-card-title {
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--s-text);
+}
+
+/* Rich Text Editor Box */
+.sp-rte-box {
+  border: 1px solid var(--s-border-strong);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--s-surface);
+}
+
+.sp-rte-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 3px;
+  padding: 6px 8px;
+  background: var(--s-surface-2);
+  border-bottom: 1px solid var(--s-border);
+}
+
+.sp-rte-btn {
+  border: none;
+  background: transparent;
+  color: var(--s-text-soft);
+  padding: 4px 7px;
+  border-radius: 5px;
+  font-size: 0.76rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sp-rte-btn:hover {
+  background: rgba(0, 0, 0, 0.07);
+}
+
+.sp-rte-box textarea {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--s-text);
+  padding: 10px 12px;
+  font-size: 0.83rem;
+  line-height: 1.5;
+  resize: vertical;
+  outline: none;
+}
+
+/* Shopify Media Grid + Dashed Dropzone */
+.sp-media-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.sp-media-tile {
+  position: relative;
+  border: 1px solid var(--s-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--s-surface-2);
+  aspect-ratio: 1 / 1;
+}
+
+.sp-media-tile.is-primary {
+  grid-column: span 2;
+  grid-row: span 2;
+}
+
+.sp-media-tile img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+}
+
+.sp-media-badge {
+  position: absolute;
+  left: 8px;
+  bottom: 8px;
+  background: rgba(26, 26, 26, 0.82);
+  color: #fff;
+  font-size: 0.68rem;
+  font-weight: 600;
+  padding: 2px 8px;
+  border-radius: 6px;
+}
+
+.sp-media-dropzone {
+  border: 1.5px dashed var(--s-border-strong);
+  border-radius: 10px;
+  background: var(--s-surface-2);
+  padding: 18px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 8px;
+  min-height: 126px;
+}
+
+.sp-media-dropzone.is-dragover {
+  border-color: #005bd3;
+  background: rgba(0, 91, 211, 0.06);
+}
+
+/* Shopify Pricing Profit & Margin 3-Col Row */
+.sp-profit-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr 1fr;
+  gap: 12px;
+  padding-top: 12px;
+  margin-top: 12px;
+  border-top: 1px solid var(--s-border);
+}
+
+.sp-input-prefix {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.sp-input-prefix span {
+  position: absolute;
+  left: 10px;
+  font-size: 0.78rem;
+  color: var(--s-muted);
+  font-weight: 600;
+  pointer-events: none;
+}
+
+.sp-input-prefix input {
+  padding-left: 34px !important;
+}
+
+/* Shopify Variant Matrix Table */
+.sp-variant-matrix {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 12px;
+  border-top: 1px solid var(--s-border);
+  font-size: 0.79rem;
+}
+
+.sp-variant-matrix th {
+  text-align: left;
+  padding: 8px 8px;
+  font-size: 0.72rem;
+  color: var(--s-muted);
+  border-bottom: 1px solid var(--s-border);
+}
+
+.sp-variant-matrix td {
+  padding: 8px 8px;
+  border-bottom: 1px solid var(--s-border);
+  vertical-align: middle;
+}
+
+/* Google Search Engine Listing Snippet */
+.sp-seo-snippet {
+  padding: 12px;
+  border-radius: 8px;
+  background: var(--s-surface-2);
+  border: 1px solid var(--s-border);
+}
+
+.sp-seo-site {
+  font-size: 0.74rem;
+  color: var(--s-text-soft);
+  font-weight: 600;
+}
+
+.sp-seo-url {
+  font-size: 0.72rem;
+  color: #008060;
+  margin-bottom: 3px;
+  word-break: break-all;
+}
+
+.sp-seo-title {
+  font-size: 0.96rem;
+  color: #1a0dab;
+  font-weight: 600;
+  line-height: 1.3;
+  margin-bottom: 3px;
+}
+body.admin-dark .sp-seo-title {
+  color: #8ab4f8;
+}
+
+.sp-seo-desc {
+  font-size: 0.77rem;
+  color: var(--s-muted);
+  line-height: 1.42;
+}
+
+/* Content > Files Media Grid */
+.sp-files-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+  gap: 12px;
+  padding: 14px;
+}
+
+.sp-file-card {
+  border: 1px solid var(--s-border);
+  border-radius: 10px;
+  overflow: hidden;
+  background: var(--s-surface);
+  display: flex;
+  flex-direction: column;
+}
+
+.sp-file-card img {
+  width: 100%;
+  aspect-ratio: 4 / 4.4;
+  object-fit: cover;
+  object-position: top center;
+  background: var(--s-surface-2);
+}
+
+.sp-file-meta {
+  padding: 8px 10px;
+  font-size: 0.72rem;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+@media (max-width: 900px) {
+  .sp-pe-layout {
+    grid-template-columns: 1fr;
+  }
+  .sp-insights-bar {
+    grid-template-columns: 1fr;
+  }
+  .sp-insight-cell {
+    border-right: none;
+    border-bottom: 1px solid var(--s-border);
+  }
+  .sp-insight-cell:last-child {
+    border-bottom: none;
+  }
+  .seller-page-header,
+  .seller-content {
+    padding-left: 14px;
+    padding-right: 14px;
+  }
+}
+
+

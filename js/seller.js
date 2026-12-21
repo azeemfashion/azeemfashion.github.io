@@ -78,7 +78,20 @@ const ui = {
   prodTab: "all",
   prodSearch: "",
   prodColFilter: "all",
+  prodCraftFilter: "all",
+  prodSearchOpen: false,
+  prodSort: "default",
+  prodPage: 1,
+  prodPerPage: 25,
   selectedProdIds: new Set(),
+  prodEditorDraft: null,
+  prodEditorOriginalId: null,
+  prodEditorIsEditing: false,
+  prodEditorDirty: false,
+  prodEditorSeoOpen: false,
+  filesSearch: "",
+  discountPct: 15,
+  discountCol: "all",
   colViewMode: "table",
   invSearch: "",
   invColFilter: "all",
@@ -209,7 +222,11 @@ function showToast(msg) {
 function applyAdminAppearance() {
   document.body.classList.toggle("admin-dark", Boolean(ui.adminDark));
   const ico = document.getElementById("admin-theme-icon");
-  if (ico) ico.textContent = ui.adminDark ? "☀️" : "🌙";
+  if (ico) {
+    ico.innerHTML = ui.adminDark
+      ? `<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><circle cx="10" cy="10" r="3.6" stroke="currentColor" stroke-width="1.65"/><path d="M10 2.2v2m0 11.6v2M2.2 10h2m11.6 0h2m-13.3-5.5 1.4 1.4m8.2 8.2 1.4 1.4m0-11-1.4 1.4m-8.2 8.2-1.4 1.4" stroke="currentColor" stroke-width="1.65" stroke-linecap="round"/></svg>`
+      : `<svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M15.5 12.6A6.5 6.5 0 0 1 7.4 4.5a6.5 6.5 0 1 0 8.1 8.1Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round"/></svg>`;
+  }
 }
 
 function downloadCsv(filename, headers, rows) {
@@ -318,47 +335,59 @@ const TAB_TITLES = {
   ],
   collections: [
     "Collections",
-    "Organize your 13 signature collections and seasonal lookbooks",
+    "",
   ],
   inventory: [
     "Inventory",
-    "Bulk edit sale prices, compare-at prices, quantities & stock availability",
+    "",
   ],
   customers: [
     "Customers",
-    "View customer order history, total spend, VIP boutique clients & WhatsApp reach",
+    "",
+  ],
+  files: [
+    "Files",
+    "Upload, manage, and copy media URLs across your storefront and product catalog",
   ],
   analytics: [
     "Analytics",
-    "Store sales metrics, catalog valuation, collection breakdown & craft mix",
+    "",
   ],
   marketing: [
-    "WhatsApp & Promotions",
-    "Share collection links to WhatsApp Status, configure Buy Now & store announcement promos",
+    "Marketing",
+    "WhatsApp Status campaigns, automated Buy Now templates & store announcement promos",
+  ],
+  discounts: [
+    "Discounts",
+    "Manage compare-at sale markdowns & apply collection-wide percentage promotions",
   ],
   couriers: [
-    "Courier Connect & 1-Click Parcel Booking",
-    "Link PostEx, Leopards, Trax, TCS, M&P, CallCourier or ANY custom courier — book COD parcels & print 4×6 labels in 1 click",
+    "Shipping & Couriers",
+    "Connect PostEx, Leopards, Trax, TCS, M&P, CallCourier or custom APIs for 1-click COD booking",
   ],
   security: [
-    "Security",
-    "Seller Dashboard Password protection — manage & update your dashboard access password",
+    "Security Vault",
+    "Zero-trust PBKDF2-256 password protection, 2-step PIN & encrypted GitHub token vault",
   ],
   theme: [
     "Themes",
-    "Online Store · Publish couture color schemes or open the live Shopify Theme Customizer",
+    "",
   ],
   pages: [
-    "Boutique Info & Pages",
-    "Manage flagship boutique address, hours, interior photos, customer reviews & Google SEO",
+    "Pages",
+    "Manage boutique address, opening hours, customer reviews & Google SEO metadata",
   ],
   settings: [
-    "Settings & GitHub Cloud Sync",
-    "Free domain configuration, 1-click GitHub Pages sync, Admin PIN lock & full store backup",
+    "Settings",
+    "Store details, GitHub Pages live cloud sync & full JSON catalog backup",
+  ],
+  "product-editor": [
+    "Product",
+    "",
   ],
   "store-hub": [
-    "Store",
-    "Quick access to every Azeem Fashion store management channel & tool",
+    "Menu",
+    "All Shopify Admin sections & sales channels",
   ],
 };
 
@@ -367,19 +396,108 @@ function closeMobileSidebar() {
   document.getElementById("mob-drawer-backdrop")?.classList.remove("open");
 }
 
+function renderTopbarActionsForTab(tabId) {
+  const headerEl = document.getElementById("seller-page-header");
+  const actWrap = document.getElementById("topbar-default-actions");
+  if (!headerEl || !actWrap) return;
+
+  if (tabId === "dashboard" || tabId === "product-editor") {
+    headerEl.style.display = "none";
+    return;
+  }
+  headerEl.style.display = "";
+
+  if (tabId === "products") {
+    actWrap.innerHTML = `
+      <button type="button" class="sp-btn-ghost" id="hdr-prod-export-btn">Export</button>
+      <label class="sp-btn-ghost" style="cursor:pointer;">
+        Import
+        <input type="file" id="hdr-prod-import-input" accept=".csv,.json" style="display:none;" />
+      </label>
+      <button type="button" class="s-btn-gold" id="hdr-prod-add-btn">Add product</button>
+    `;
+    document.getElementById("hdr-prod-add-btn")?.addEventListener("click", () => openProductModal(null));
+    document.getElementById("hdr-prod-export-btn")?.addEventListener("click", () => {
+      document.getElementById("prod-export-csv-btn")?.click();
+    });
+    document.getElementById("hdr-prod-import-input")?.addEventListener("change", handleProductsImportFile);
+  } else if (tabId === "collections") {
+    actWrap.innerHTML = `
+      <button type="button" class="s-btn-gold" id="hdr-col-add-btn">Create collection</button>
+    `;
+    document.getElementById("hdr-col-add-btn")?.addEventListener("click", () => openCollectionModal(null));
+  } else if (tabId === "inventory") {
+    actWrap.innerHTML = `
+      <button type="button" class="sp-btn-ghost" data-go-tab="products">View products</button>
+    `;
+  } else if (tabId === "orders") {
+    actWrap.innerHTML = `
+      <button type="button" class="sp-btn-ghost" data-go-tab="couriers">Shipping &amp; Couriers</button>
+      <button type="button" class="s-btn-gold" id="hdr-order-create-btn">Create order</button>
+    `;
+    document.getElementById("hdr-order-create-btn")?.addEventListener("click", () => openManualOrderModal());
+  } else if (tabId === "customers") {
+    actWrap.innerHTML = `
+      <button type="button" class="s-btn-gold" id="hdr-cust-add-btn">Add customer</button>
+    `;
+    document.getElementById("hdr-cust-add-btn")?.addEventListener("click", () => openCustomerModal());
+  } else if (tabId === "files") {
+    actWrap.innerHTML = `
+      <label class="s-btn-gold" style="cursor:pointer;">
+        Upload files
+        <input type="file" id="hdr-files-upload" accept="image/*" multiple style="display:none;" />
+      </label>
+    `;
+    document.getElementById("hdr-files-upload")?.addEventListener("change", async (e) => {
+      const files = Array.from(e.target.files || []);
+      if (!files.length) return;
+      for (const f of files) {
+        showToast(`Uploading ${f.name}...`);
+        const u = await uploadProductImage(f);
+        if (!ui.storeImages.includes(u)) ui.storeImages.unshift(u);
+      }
+      showToast(`Uploaded ${files.length} file(s)!`);
+      renderActiveTab();
+    });
+  } else if (tabId === "theme") {
+    actWrap.innerHTML = `
+      <a href="./index.html" target="_blank" class="s-btn-outline">View your store</a>
+      <button type="button" class="s-btn-gold" id="hdr-open-customizer-btn">Customize</button>
+    `;
+    document.getElementById("hdr-open-customizer-btn")?.addEventListener("click", () => openShopifyCustomizer());
+  } else if (tabId === "settings") {
+    actWrap.innerHTML = `
+      <button type="button" class="s-btn-outline" data-go-tab="security">Security Vault</button>
+    `;
+  } else if (tabId === "security") {
+    actWrap.innerHTML = `
+      <button type="button" class="s-btn-outline" data-go-tab="settings">General Settings</button>
+    `;
+  } else {
+    actWrap.innerHTML = `
+      <a href="./index.html" target="_blank" class="s-btn-outline">View store</a>
+    `;
+  }
+
+  actWrap.querySelectorAll("[data-go-tab]").forEach((b) => {
+    b.addEventListener("click", () => switchTab(b.getAttribute("data-go-tab")));
+  });
+}
+
 function switchTab(tabId) {
   if (!ui.unlocked || !isVaultUnlocked()) return;
   ui.activeTab = tabId;
   closeMobileSidebar();
   document.getElementById("sgb-notif-popover")?.classList.remove("open");
 
+  const navHighlightTab = tabId === "product-editor" ? "products" : tabId;
   document.querySelectorAll("[data-tab]").forEach((btn) => {
     if (
       btn.classList.contains("s-nav-btn") ||
       btn.classList.contains("s-subnav-btn") ||
       btn.classList.contains("mob-tab-btn")
     ) {
-      btn.classList.toggle("active", btn.getAttribute("data-tab") === tabId);
+      btn.classList.toggle("active", btn.getAttribute("data-tab") === navHighlightTab);
     }
   });
 
@@ -387,8 +505,9 @@ function switchTab(tabId) {
   const hEl = document.getElementById("topbar-heading");
   const sEl = document.getElementById("topbar-subheading");
   if (hEl) hEl.textContent = title;
-  if (sEl) sEl.textContent = sub;
+  if (sEl) sEl.textContent = sub || "";
 
+  renderTopbarActionsForTab(tabId);
   renderActiveTab();
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
@@ -762,17 +881,21 @@ function renderActiveTab() {
     return;
   }
   updateShellBadges();
+  renderTopbarActionsForTab(ui.activeTab);
   if (!root || !storeState) return;
 
   if (ui.activeTab === "dashboard") renderDashboardTab(root);
   else if (ui.activeTab === "products") renderProductsTab(root);
+  else if (ui.activeTab === "product-editor") renderProductEditorTab(root);
   else if (ui.activeTab === "orders") renderOrdersTab(root);
   else if (ui.activeTab === "couriers") renderCouriersTab(root);
   else if (ui.activeTab === "collections") renderCollectionsTab(root);
   else if (ui.activeTab === "inventory") renderInventoryTab(root);
   else if (ui.activeTab === "customers") renderCustomersTab(root);
+  else if (ui.activeTab === "files") renderFilesTab(root);
   else if (ui.activeTab === "analytics") renderAnalyticsTab(root);
   else if (ui.activeTab === "marketing") renderMarketingTab(root);
+  else if (ui.activeTab === "discounts") renderDiscountsTab(root);
   else if (ui.activeTab === "security") renderSecurityTab(root);
   else if (ui.activeTab === "theme") renderThemeTab(root);
   else if (ui.activeTab === "pages") renderPagesTab(root);
@@ -1000,7 +1123,26 @@ function renderDashboardTab(root) {
 
   root.innerHTML = `
     <div class="sp-sh-home-wrap">
-      <!-- SHOPIFY OBSIDIAN DARK HERO ANALYTICS CARD -->
+      <div class="sp-home-top-pills">
+        <div class="sp-home-pill-group">
+          <button type="button" class="sp-home-chip" id="dash-top-range-btn">
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><rect x="3" y="4" width="14" height="13" rx="2" stroke="currentColor" stroke-width="1.6"/><path d="M6.5 2.5v3M13.5 2.5v3M3 8.2h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+            <span>${esc(rangeLabel)}</span>
+            <span style="opacity:0.6;">▾</span>
+          </button>
+          <span class="sp-home-chip" style="cursor:default;">All channels</span>
+          <span class="sp-home-chip" style="cursor:default;">
+            <span style="width:7px;height:7px;border-radius:50%;background:#10b981;display:inline-block;"></span>
+            <span>${report.liveVisitors} live visitor${report.liveVisitors === 1 ? "" : "s"}</span>
+          </span>
+        </div>
+        <div class="sp-home-pill-group">
+          <button type="button" class="s-btn-outline" data-go-home-tab="products">Manage ${products.length} products</button>
+          <button type="button" class="s-btn-gold" id="dash-quick-add-prod">Add product</button>
+        </div>
+      </div>
+
+      <!-- SHOPIFY POLARIS HERO ANALYTICS CARD -->
       <section class="sp-sh-hero-card" aria-label="Storefront Live Visitors and Sales Analytics">
         <div class="sp-sh-metric-strip">
           <button type="button" class="sp-sh-metric-pill is-live-pill ${metricMode === "live" ? "active" : ""}" data-hm-tab="live">
@@ -1074,14 +1216,14 @@ function renderDashboardTab(root) {
                     <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.0" />
                   </linearGradient>
                 </defs>
-                <line x1="0" y1="10" x2="620" y2="10" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-                <line x1="0" y1="51" x2="620" y2="51" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-                <line x1="0" y1="91" x2="620" y2="91" stroke="rgba(255,255,255,0.12)" stroke-width="1" />
-                <line x1="0" y1="132" x2="620" y2="132" stroke="rgba(255,255,255,0.15)" stroke-width="1" />
+                <line x1="0" y1="10" x2="620" y2="10" stroke="${ui.adminDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.07)"}" stroke-width="1" />
+                <line x1="0" y1="51" x2="620" y2="51" stroke="${ui.adminDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.07)"}" stroke-width="1" />
+                <line x1="0" y1="91" x2="620" y2="91" stroke="${ui.adminDark ? "rgba(255,255,255,0.12)" : "rgba(0,0,0,0.07)"}" stroke-width="1" />
+                <line x1="0" y1="132" x2="620" y2="132" stroke="${ui.adminDark ? "rgba(255,255,255,0.15)" : "rgba(0,0,0,0.10)"}" stroke-width="1" />
 
-                <path d="${dashedPath}" fill="none" stroke="rgba(147, 197, 253, 0.62)" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
+                <path d="${dashedPath}" fill="none" stroke="${ui.adminDark ? "rgba(147, 197, 253, 0.62)" : "rgba(2, 132, 199, 0.42)"}" stroke-width="2" stroke-dasharray="5 5" stroke-linecap="round" />
                 <path d="${solidPath} L620,132 L0,132 Z" fill="url(#spHeroGlowGrad)" />
-                <path d="${solidPath}" fill="none" stroke="#38bdf8" stroke-width="2.7" stroke-linecap="round" />
+                <path d="${solidPath}" fill="none" stroke="#0094d5" stroke-width="2.6" stroke-linecap="round" />
               </svg>
               <div class="sp-sh-xaxis">
                 ${xAxisLabels.map((lbl) => `<span>${esc(lbl)}</span>`).join("")}
@@ -1474,9 +1616,87 @@ function renderDashboardTab(root) {
 }
 
 // ==========================================================================
-// TAB 2: SHOPIFY PRODUCTS INDEX (FILTER TABS, BULK BAR, CSV & INLINE EDIT)
+// CSV / JSON PRODUCT IMPORT HANDLER (SHOPIFY IMPORT)
 // ==========================================================================
-function renderProductsTab(root) {
+async function handleProductsImportFile(e) {
+  const file = e.target?.files?.[0];
+  if (!file) return;
+  try {
+    const text = await file.text();
+    if (file.name.toLowerCase().endsWith(".json")) {
+      const parsed = JSON.parse(text);
+      const arr = Array.isArray(parsed) ? parsed : parsed.products || [];
+      let count = 0;
+      for (const item of arr) {
+        if (item && item.title) {
+          await saveProduct({
+            id: item.id || `AF-${Math.floor(100 + Math.random() * 900)}`,
+            collectionId: item.collectionId || storeState.collections?.[0]?.id || "ladies-kurti",
+            title: item.title,
+            price: Number(item.price || 2950),
+            comparePrice: item.comparePrice ? Number(item.comparePrice) : null,
+            craft: item.craft || "embroidered",
+            craftLabel: item.craftLabel || "Designer Stitch",
+            fabric: item.fabric || "Premium Lawn",
+            image: item.image || "./images/kurti-ivory-gold.jpg",
+            sizes: Array.isArray(item.sizes) ? item.sizes : ["S", "M", "L", "XL"],
+            colors: Array.isArray(item.colors) ? item.colors : [{ name: "Classic", hex: "#D4AF37" }],
+            inStock: item.inStock !== false,
+            stockQty: Number(item.stockQty ?? 15),
+          });
+          count++;
+        }
+      }
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(`Imported ${count} product(s) into catalog!`);
+      renderActiveTab();
+      return;
+    }
+
+    const lines = text.split(/\r?\n/).filter((l) => l.trim());
+    if (lines.length < 2) {
+      showToast("CSV file is empty.");
+      return;
+    }
+    const headers = lines[0].split(",").map((h) => h.replace(/^"|"$/g, "").trim().toLowerCase());
+    let imported = 0;
+    for (let i = 1; i < lines.length; i++) {
+      const cols = lines[i].split(",").map((c) => c.replace(/^"|"$/g, "").trim());
+      const row = {};
+      headers.forEach((h, idx) => (row[h] = cols[idx] || ""));
+      const title = row.title || row.name;
+      if (!title) continue;
+      await saveProduct({
+        id: row.sku || row.id || `AF-${Math.floor(100 + Math.random() * 900)}`,
+        collectionId: row.collectionid || storeState.collections?.[0]?.id || "ladies-kurti",
+        title,
+        price: Number(row.price_pkr || row.price || 2950),
+        comparePrice: row.compareprice_pkr ? Number(row.compareprice_pkr) : null,
+        craft: row.craft || "embroidered",
+        craftLabel: row.craft || "Designer Stitch",
+        fabric: row.fabric || "Premium Lawn",
+        image: row.image || "./images/kurti-ivory-gold.jpg",
+        sizes: row.sizes ? row.sizes.split("|").filter(Boolean) : ["S", "M", "L", "XL"],
+        colors: [{ name: "Default", hex: "#D4AF37" }],
+        inStock: !/sold|draft|out/i.test(row.status || ""),
+        stockQty: 15,
+      });
+      imported++;
+    }
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`Imported ${imported} product(s) from CSV!`);
+    renderActiveTab();
+  } catch (err) {
+    showToast(`Import failed: ${err.message || err}`);
+  } finally {
+    if (e.target) e.target.value = "";
+  }
+}
+
+// ==========================================================================
+// TAB 2: AUTHENTIC SHOPIFY PRODUCTS INDEX (POLARIS INDEXTABLE)
+// ==========================================================================
+function renderProductsTab(root, { preserveSearchFocus = false, cursorPos = null } = {}) {
   const products = storeState.products || [];
   const collections = storeState.collections || [];
   const q = ui.prodSearch.trim().toLowerCase();
@@ -1487,250 +1707,398 @@ function renderProductsTab(root) {
 
   const filtered = products.filter((p) => {
     if (ui.prodColFilter !== "all" && p.collectionId !== ui.prodColFilter) return false;
+    if (ui.prodCraftFilter !== "all" && p.craft !== ui.prodCraftFilter) return false;
     if (ui.prodTab === "active" && p.inStock === false) return false;
     if (ui.prodTab === "out" && p.inStock !== false) return false;
     if (ui.prodTab === "featured" && !p.featured) return false;
+    if (ui.prodTab === "sale" && !(Number(p.comparePrice || 0) > Number(p.price || 0))) return false;
     if (ui.prodTab === "embroidered" && p.craft !== "embroidered") return false;
     if (ui.prodTab === "printed" && p.craft !== "printed") return false;
-    if (ui.prodTab === "western" && p.craft !== "western") return false;
     if (q) {
-      const hay = `${p.title} ${p.id} ${p.collectionName} ${p.craftLabel} ${p.fabric}`.toLowerCase();
+      const hay = `${p.title} ${p.id} ${p.collectionName} ${p.craftLabel || ""} ${p.fabric || ""}`.toLowerCase();
       return hay.includes(q);
     }
     return true;
   });
 
+  const sorted = [...filtered];
+  if (ui.prodSort === "title-asc") sorted.sort((a, b) => a.title.localeCompare(b.title));
+  else if (ui.prodSort === "title-desc") sorted.sort((a, b) => b.title.localeCompare(a.title));
+  else if (ui.prodSort === "price-asc") sorted.sort((a, b) => Number(a.price) - Number(b.price));
+  else if (ui.prodSort === "price-desc") sorted.sort((a, b) => Number(b.price) - Number(a.price));
+  else if (ui.prodSort === "stock-asc") {
+    sorted.sort(
+      (a, b) =>
+        (a.inStock === false ? 0 : Number(a.stockQty ?? 15)) -
+        (b.inStock === false ? 0 : Number(b.stockQty ?? 15))
+    );
+  } else if (ui.prodSort === "collection") {
+    sorted.sort((a, b) => String(a.collectionName || "").localeCompare(String(b.collectionName || "")));
+  }
+
+  const perPage = ui.prodPerPage === "all" ? Math.max(1, sorted.length) : Number(ui.prodPerPage || 25);
+  const totalPages = Math.max(1, Math.ceil(sorted.length / perPage));
+  if (ui.prodPage > totalPages) ui.prodPage = totalPages;
+  if (ui.prodPage < 1) ui.prodPage = 1;
+  const startIdx = (ui.prodPage - 1) * perPage;
+  const pageItems = sorted.slice(startIdx, startIdx + perPage);
+
   const inStockTotal = products.filter((p) => p.inStock !== false).length;
   const outTotal = products.length - inStockTotal;
   const featuredTotal = products.filter((p) => p.featured).length;
-  const allFilteredSelected =
-    filtered.length > 0 && filtered.every((p) => ui.selectedProdIds.has(p.id));
+  const onSaleTotal = products.filter((p) => Number(p.comparePrice || 0) > Number(p.price || 0)).length;
+  const stockRatePct = products.length ? Math.round((inStockTotal / products.length) * 100) : 100;
+  const totalCatalogValue = products.reduce(
+    (sum, p) => sum + (p.inStock === false ? 0 : Number(p.price || 0) * Number(p.stockQty ?? 15)),
+    0
+  );
+
+  const showFilterRow =
+    ui.prodSearchOpen ||
+    Boolean(ui.prodSearch) ||
+    ui.prodColFilter !== "all" ||
+    ui.prodCraftFilter !== "all";
+
+  const allPageSelected =
+    pageItems.length > 0 && pageItems.every((p) => ui.selectedProdIds.has(p.id));
+
+  const craftTypeLabel = (c) =>
+    c === "embroidered" ? "Embroidered" : c === "printed" ? "Printed" : "Denim & Solids";
 
   root.innerHTML = `
-    <div class="kpi-grid">
-      <div class="kpi-card">
-        <div class="kpi-label">Total catalog</div>
-        <div class="kpi-value">${products.length}</div>
-        <div class="kpi-sub">Across ${collections.length} collections</div>
+    <!-- SHOPIFY 3-COLUMN PRODUCTS INSIGHTS RIBBON -->
+    <section class="sp-insights-bar" aria-label="Product Catalog Insights">
+      <div class="sp-insight-cell">
+        <span class="sp-insight-label">Active inventory rate</span>
+        <div class="sp-insight-val">
+          <span>${stockRatePct}%</span>
+          <span style="font-size:0.75rem;color:var(--s-green);font-weight:600;">${inStockTotal} active</span>
+        </div>
+        <span class="sp-insight-sub">${products.length} total products across ${collections.length} collections</span>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Active (In stock)</div>
-        <div class="kpi-value" style="color:var(--s-green);">${inStockTotal}</div>
-        <div class="kpi-sub">Visible &amp; ready for WhatsApp orders</div>
+      <div class="sp-insight-cell">
+        <span class="sp-insight-label">Total inventory retail value</span>
+        <div class="sp-insight-val">Rs ${totalCatalogValue.toLocaleString("en-PK")}</div>
+        <span class="sp-insight-sub">Calculated across stocked units at Shop location</span>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Out of stock</div>
-        <div class="kpi-value">${outTotal}</div>
-        <div class="kpi-sub">${outTotal === 0 ? "100% catalog stocked" : "Marked sold out"}</div>
+      <div class="sp-insight-cell">
+        <span class="sp-insight-label">Promotions &amp; highlights</span>
+        <div class="sp-insight-val">${onSaleTotal} on sale <span style="font-size:0.78rem;color:var(--s-muted);font-weight:500;">· ${featuredTotal} featured</span></div>
+        <span class="sp-insight-sub">${outTotal === 0 ? "0 drafts / out-of-stock items" : `${outTotal} draft / sold-out items`}</span>
       </div>
-      <div class="kpi-card">
-        <div class="kpi-label">Featured highlights</div>
-        <div class="kpi-value">${featuredTotal}</div>
-        <div class="kpi-sub">Pinned ★ designs</div>
-      </div>
-    </div>
+    </section>
 
-    <div class="s-panel no-pad">
-      <div class="sp-filter-tabs">
-        ${[
-          ["all", `All (${products.length})`],
-          ["active", `Active (${inStockTotal})`],
-          ["out", `Sold out (${outTotal})`],
-          ["featured", `Featured ★ (${featuredTotal})`],
-          ["embroidered", "Embroidered"],
-          ["printed", "Printed"],
-          ["western", "Western / Denim"],
-        ]
-          .map(
-            ([id, label]) => `
-            <button type="button" class="sp-tab-pill ${ui.prodTab === id ? "active" : ""}" data-ptab="${id}">
-              ${label}
-            </button>
-          `
-          )
-          .join("")}
+    <button type="button" id="prod-export-csv-btn" style="display:none;"></button>
 
-        <div style="margin-left:auto;display:flex;gap:8px;align-items:center;">
-          <button type="button" class="s-btn-outline" id="prod-export-csv-btn">⬇ Export CSV</button>
-          <button type="button" class="s-btn-gold" id="prod-tab-add-btn">+ Add product</button>
+    <!-- SHOPIFY POLARIS INDEXTABLE CARD -->
+    <section class="sp-index-card">
+      <div class="sp-index-top">
+        <div class="sp-view-tabs" role="tablist">
+          ${[
+            ["all", "All"],
+            ["active", "Active"],
+            ["out", `Draft${outTotal ? ` (${outTotal})` : ""}`],
+            ["featured", "Featured"],
+            ["sale", `On sale (${onSaleTotal})`],
+            ["embroidered", "Embroidered"],
+            ["printed", "Printed"],
+          ]
+            .map(
+              ([id, label]) => `
+              <button type="button" class="sp-view-tab ${ui.prodTab === id ? "active" : ""}" data-ptab="${id}">
+                ${esc(label)}
+              </button>
+            `
+            )
+            .join("")}
+        </div>
+
+        <div class="sp-index-tools">
+          <button
+            type="button"
+            class="sp-icon-tool-btn ${showFilterRow ? "active" : ""}"
+            id="sp-toggle-prod-search"
+            title="Search and filter"
+          >
+            <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="8.5" cy="8.5" r="5.2" stroke="currentColor" stroke-width="1.7"/><path d="M12.5 12.5 16.5 16.5" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+            <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M3 5.5h14M6 10h8M8.5 14.5h3" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          </button>
+
+          <select id="prod-sort-select" class="s-select" style="height:30px;padding:0 24px 0 9px;font-size:0.76rem;border-radius:7px;" title="Sort products">
+            <option value="default" ${ui.prodSort === "default" ? "selected" : ""}>⇅ Sort: Catalog order</option>
+            <option value="title-asc" ${ui.prodSort === "title-asc" ? "selected" : ""}>Title: A–Z</option>
+            <option value="title-desc" ${ui.prodSort === "title-desc" ? "selected" : ""}>Title: Z–A</option>
+            <option value="price-asc" ${ui.prodSort === "price-asc" ? "selected" : ""}>Price: Low to high</option>
+            <option value="price-desc" ${ui.prodSort === "price-desc" ? "selected" : ""}>Price: High to low</option>
+            <option value="stock-asc" ${ui.prodSort === "stock-asc" ? "selected" : ""}>Inventory: Low to high</option>
+            <option value="collection" ${ui.prodSort === "collection" ? "selected" : ""}>Collection A–Z</option>
+          </select>
         </div>
       </div>
 
-      <div class="s-toolbar">
-        <input
-          type="search"
-          id="prod-search-input"
-          class="s-input"
-          style="flex:1;min-width:220px;"
-          placeholder="Filter products by title, SKU (AF-...), fabric..."
-          value="${esc(ui.prodSearch)}"
-        />
-
-        <select id="prod-col-filter" class="s-select">
-          <option value="all">All ${collections.length} collections</option>
-          ${collections
-            .map(
-              (c) =>
-                `<option value="${esc(c.id)}" ${ui.prodColFilter === c.id ? "selected" : ""}>${esc(
-                  c.name
-                )}</option>`
-            )
-            .join("")}
-        </select>
-
-        ${
-          ui.prodColFilter !== "all" || ui.prodSearch || ui.prodTab !== "all"
-            ? `<button type="button" class="s-btn-outline" id="prod-clear-filters">Clear filters</button>`
-            : ""
-        }
-      </div>
-
       ${
-        ui.selectedProdIds.size > 0
-          ? `<div class="sp-bulk-bar">
-              <div>
-                <strong>${ui.selectedProdIds.size} product${ui.selectedProdIds.size > 1 ? "s" : ""} selected</strong>
-                <button type="button" style="margin-left:10px;background:none;border:none;color:var(--s-blue);cursor:pointer;font-weight:600;" id="bulk-clear-sel">Deselect all</button>
+        showFilterRow
+          ? `<div class="sp-filter-drawer">
+              <div class="sp-search-field">
+                <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                <input
+                  type="search"
+                  id="prod-search-input"
+                  placeholder="Searching all products by title, SKU (AF-...), fabric, or work..."
+                  value="${esc(ui.prodSearch)}"
+                />
               </div>
-              <div style="display:flex;flex-wrap:wrap;gap:6px;">
-                <button type="button" class="s-btn-outline" data-bulk-act="instock">Set Active (In stock)</button>
-                <button type="button" class="s-btn-outline" data-bulk-act="out">Set Out of stock</button>
-                <button type="button" class="s-btn-outline" data-bulk-act="feature">★ Pin Featured</button>
-                <button type="button" class="s-btn-danger" data-bulk-act="delete">🗑 Delete selected</button>
-              </div>
+
+              <select id="prod-col-filter" class="s-select" style="height:34px;font-size:0.78rem;">
+                <option value="all">Collection: All (${collections.length})</option>
+                ${collections
+                  .map(
+                    (c) =>
+                      `<option value="${esc(c.id)}" ${ui.prodColFilter === c.id ? "selected" : ""}>${esc(
+                        c.name
+                      )}</option>`
+                  )
+                  .join("")}
+              </select>
+
+              <select id="prod-craft-filter" class="s-select" style="height:34px;font-size:0.78rem;">
+                <option value="all" ${ui.prodCraftFilter === "all" ? "selected" : ""}>Product type: All</option>
+                <option value="embroidered" ${ui.prodCraftFilter === "embroidered" ? "selected" : ""}>Embroidered &amp; Zari</option>
+                <option value="printed" ${ui.prodCraftFilter === "printed" ? "selected" : ""}>Prints &amp; Floral</option>
+                <option value="western" ${ui.prodCraftFilter === "western" ? "selected" : ""}>Denim &amp; Trousers</option>
+              </select>
+
+              ${
+                ui.prodColFilter !== "all" || ui.prodCraftFilter !== "all" || ui.prodSearch || ui.prodTab !== "all"
+                  ? `<button type="button" class="s-btn-outline" style="height:34px;font-size:0.76rem;" id="prod-clear-filters">Clear all</button>`
+                  : `<button type="button" class="s-btn-outline" style="height:34px;font-size:0.76rem;" id="prod-cancel-search">Cancel</button>`
+              }
             </div>`
           : ""
       }
 
       <div class="s-table-wrap">
-        <table class="s-table">
+        <table class="sp-index-table">
           <thead>
             <tr>
-              <th style="width:34px;">
-                <input type="checkbox" id="prod-select-all" ${allFilteredSelected ? "checked" : ""} />
+              <th style="width:36px;padding-right:4px;">
+                <input type="checkbox" id="prod-select-all" ${allPageSelected ? "checked" : ""} />
               </th>
-              <th style="width:54px;"></th>
+              <th style="width:48px;padding-left:4px;padding-right:4px;"></th>
               <th>Product</th>
               <th>Status</th>
-              <th>Inventory &amp; Variants</th>
+              <th>Inventory</th>
               <th>Collection</th>
-              <th>Price (PKR)</th>
-              <th style="text-align:right;">Actions</th>
+              <th>Type</th>
+              <th>Price</th>
+              <th>Vendor</th>
+              <th style="text-align:right;"></th>
             </tr>
           </thead>
           <tbody>
             ${
-              filtered.length === 0
-                ? `<tr><td colspan="8" style="text-align:center;padding:34px;color:var(--s-muted);">No products match this filter.</td></tr>`
-                : filtered
-                    .map(
-                      (p) => `
-                      <tr>
-                        <td>
-                          <input type="checkbox" data-sel-prod="${esc(p.id)}" ${
-                        ui.selectedProdIds.has(p.id) ? "checked" : ""
-                      } />
+              pageItems.length === 0
+                ? `<tr>
+                    <td colspan="10" style="text-align:center;padding:48px 20px;">
+                      <div style="font-weight:700;font-size:0.95rem;color:var(--s-text);margin-bottom:4px;">No products found</div>
+                      <div style="font-size:0.8rem;color:var(--s-muted);margin-bottom:14px;">Try changing the filters or search term, or add a new product.</div>
+                      <button type="button" class="s-btn-gold" id="empty-add-prod-btn">Add product</button>
+                    </td>
+                  </tr>`
+                : pageItems
+                    .map((p) => {
+                      const isSel = ui.selectedProdIds.has(p.id);
+                      const qty = p.inStock === false ? 0 : Number(p.stockQty ?? 15);
+                      const vCount = Math.max(1, (p.colors || []).length) * Math.max(1, (p.sizes || []).length);
+                      const hasSale = Number(p.comparePrice || 0) > Number(p.price || 0);
+                      return `
+                      <tr class="${isSel ? "is-selected" : ""}">
+                        <td style="padding-right:4px;">
+                          <input type="checkbox" data-sel-prod="${esc(p.id)}" ${isSel ? "checked" : ""} />
                         </td>
-                        <td>
-                          <img src="${esc(p.image)}" alt="${esc(p.title)}" class="prod-row-img" loading="lazy" />
+                        <td style="padding-left:4px;padding-right:4px;">
+                          <img src="${esc(p.image)}" alt="" class="sp-thumb-40" loading="lazy" data-edit-prod="${esc(p.id)}" style="cursor:pointer;" />
                         </td>
-                        <td>
-                          <button type="button" data-edit-prod="${esc(
-                            p.id
-                          )}" style="background:none;border:none;padding:0;text-align:left;cursor:pointer;font-weight:600;color:var(--s-text);font-size:0.83rem;max-width:270px;">
-                            ${esc(p.title)}
-                          </button>
-                          <div style="font-size:0.72rem;color:var(--s-muted);margin-top:2px;">
-                            <code>${esc(p.id)}</code> · ${esc(p.craftLabel || p.craft)}
-                            ${p.featured ? `<span style="color:#b98900;font-weight:700;margin-left:4px;">★ Featured</span>` : ""}
+                        <td style="min-width:220px;">
+                          <div class="sp-prod-title-cell">
+                            <div>
+                              <button type="button" class="sp-prod-link" data-edit-prod="${esc(p.id)}">
+                                ${esc(p.title)}
+                              </button>
+                              <div style="font-size:0.71rem;color:var(--s-muted);margin-top:1px;">
+                                <span>${esc(p.id)}</span>
+                                ${p.featured ? `<span style="color:#b98900;font-weight:600;margin-left:5px;">★ Featured</span>` : ""}
+                              </div>
+                            </div>
+                            <a href="./product.html?id=${encodeURIComponent(p.id)}" target="_blank" class="sp-eye-preview" title="Preview on Online Store">
+                              <svg width="14" height="14" viewBox="0 0 20 20" fill="none"><path d="M2.2 10S5 4.8 10 4.8 17.8 10 17.8 10 15 15.2 10 15.2 2.2 10 2.2 10Z" stroke="currentColor" stroke-width="1.6"/><circle cx="10" cy="10" r="2.3" stroke="currentColor" stroke-width="1.6"/></svg>
+                            </a>
                           </div>
                         </td>
                         <td>
-                          <button type="button" data-toggle-stock-pill="${esc(p.id)}" style="border:none;background:none;padding:0;cursor:pointer;" title="Click to toggle Active / Sold out">
-                            <span class="sp-badge ${p.inStock !== false ? "active" : "draft"}">
-                              ${p.inStock !== false ? "Active" : "Sold out"}
-                            </span>
+                          <button type="button" class="sp-status-pill ${p.inStock !== false ? "is-active" : "is-draft"}" data-toggle-stock-pill="${esc(p.id)}" title="Click to switch Active / Draft">
+                            ${p.inStock !== false ? "Active" : "Draft"}
                           </button>
                         </td>
-                        <td style="font-size:0.75rem;color:var(--s-muted);">
-                          <div>${(p.sizes || []).join(", ")}</div>
-                          <div style="display:flex;gap:4px;margin-top:4px;align-items:center;">
+                        <td style="white-space:nowrap;">
+                          <div class="${qty === 0 ? "sp-inv-zero" : ""}">
+                            ${qty} in stock
+                            <span style="color:var(--s-muted);font-weight:400;">for ${vCount} variant${vCount === 1 ? "" : "s"}</span>
+                          </div>
+                          <div style="display:flex;align-items:center;gap:4px;margin-top:3px;">
                             ${(p.colors || [])
+                              .slice(0, 6)
                               .map(
                                 (c) =>
-                                  `<span title="${esc(
-                                    c.name
-                                  )}" style="width:12px;height:12px;border-radius:50%;background:${esc(
+                                  `<span title="${esc(c.name)}" style="width:10px;height:10px;border-radius:50%;background:${esc(
                                     c.hex || "#d4af37"
-                                  )};border:1px solid rgba(128,128,128,0.45);display:inline-block;"></span>`
+                                  )};border:1px solid rgba(0,0,0,0.22);display:inline-block;"></span>`
                               )
                               .join("")}
-                            <span>(${(p.colors || []).length} color${(p.colors || []).length === 1 ? "" : "s"})</span>
+                            <span style="font-size:0.69rem;color:var(--s-muted);">${(p.colors || []).length} color${(p.colors || []).length === 1 ? "" : "s"}</span>
                           </div>
                         </td>
-                        <td>
-                          <span class="s-pill-count">${esc(p.collectionName)}</span>
+                        <td style="white-space:nowrap;">${esc(p.collectionName)}</td>
+                        <td style="white-space:nowrap;color:var(--s-muted);">${esc(craftTypeLabel(p.craft))}</td>
+                        <td style="white-space:nowrap;">
+                          <div style="display:inline-flex;align-items:center;gap:5px;">
+                            <span style="font-weight:600;color:var(--s-text);">Rs ${Number(p.price).toLocaleString("en-PK")}</span>
+                            ${
+                              hasSale
+                                ? `<del style="font-size:0.71rem;color:var(--s-muted);">Rs ${Number(p.comparePrice).toLocaleString("en-PK")}</del>`
+                                : ""
+                            }
+                          </div>
                         </td>
-                        <td>
-                          <div class="inline-price-wrap">
-                            <input
-                              type="number"
-                              class="inline-price-input"
-                              data-price-input="${esc(p.id)}"
-                              value="${Number(p.price)}"
-                              min="0"
-                            />
-                            <button
-                              type="button"
-                              class="s-btn-outline"
-                              style="padding:5px 9px;font-size:0.71rem;"
-                              data-quick-save-price="${esc(p.id)}"
-                            >
-                              Save
+                        <td style="white-space:nowrap;color:var(--s-muted);">Azeem Fashion</td>
+                        <td style="text-align:right;white-space:nowrap;">
+                          <div style="display:inline-flex;gap:4px;">
+                            <button type="button" class="s-btn-outline" style="padding:4px 8px;font-size:0.72rem;" data-dup-prod="${esc(p.id)}" title="Duplicate">Duplicate</button>
+                            <button type="button" class="s-btn-outline" style="padding:4px 7px;font-size:0.72rem;color:var(--s-red);" data-del-prod="${esc(p.id)}" title="Delete">
+                              <svg width="13" height="13" viewBox="0 0 20 20" fill="none"><path d="M4.5 6h11m-9.5 0 .7 10a1.3 1.3 0 0 0 1.3 1.2h4a1.3 1.3 0 0 0 1.3-1.2L14 6M8 6V4.2c0-.5.4-.9.9-.9h2.2c.5 0 .9.4.9.9V6" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
                             </button>
                           </div>
                         </td>
-                        <td style="text-align:right;white-space:nowrap;">
-                          <div style="display:inline-flex;gap:5px;">
-                            <button type="button" class="s-btn-outline" style="padding:5px 10px;font-size:0.73rem;" data-edit-prod="${esc(
-                              p.id
-                            )}">Edit</button>
-                            <button type="button" class="s-btn-outline" style="padding:5px 8px;font-size:0.73rem;" data-dup-prod="${esc(
-                              p.id
-                            )}" title="Duplicate product">⧉</button>
-                            <a href="./product.html?id=${encodeURIComponent(
-                              p.id
-                            )}" target="_blank" class="s-btn-outline" style="padding:5px 8px;font-size:0.73rem;" title="View on Online Store">↗</a>
-                            <button type="button" class="s-btn-danger" style="padding:5px 8px;" data-del-prod="${esc(
-                              p.id
-                            )}" title="Delete">🗑</button>
-                          </div>
-                        </td>
                       </tr>
-                    `
-                    )
+                    `;
+                    })
                     .join("")
             }
           </tbody>
         </table>
       </div>
-    </div>
+
+      <!-- SHOPIFY PAGINATION FOOTER -->
+      <div class="sp-pagination-bar">
+        <div>
+          ${
+            sorted.length === 0
+              ? "0 products"
+              : `${startIdx + 1}–${Math.min(startIdx + pageItems.length, sorted.length)} of ${sorted.length} products`
+          }
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <select id="prod-per-page" class="s-select" style="height:28px;padding:0 22px 0 8px;font-size:0.74rem;">
+            <option value="25" ${String(ui.prodPerPage) === "25" ? "selected" : ""}>25 per page</option>
+            <option value="50" ${String(ui.prodPerPage) === "50" ? "selected" : ""}>50 per page</option>
+            <option value="all" ${String(ui.prodPerPage) === "all" ? "selected" : ""}>Show all (${sorted.length})</option>
+          </select>
+          <button type="button" class="s-btn-outline" style="padding:4px 9px;font-size:0.75rem;" id="prod-prev-page" ${ui.prodPage <= 1 ? "disabled style='opacity:0.45;padding:4px 9px;'" : ""}>◀</button>
+          <span style="font-weight:600;color:var(--s-text);">${ui.prodPage} / ${totalPages}</span>
+          <button type="button" class="s-btn-outline" style="padding:4px 9px;font-size:0.75rem;" id="prod-next-page" ${ui.prodPage >= totalPages ? "disabled style='opacity:0.45;padding:4px 9px;'" : ""}>▶</button>
+        </div>
+      </div>
+    </section>
+
+    ${
+      ui.selectedProdIds.size > 0
+        ? `<div class="sp-floating-bulk" role="region" aria-label="Bulk actions">
+            <div style="display:flex;align-items:center;gap:10px;">
+              <span style="font-weight:700;font-size:0.8rem;">${ui.selectedProdIds.size} selected</span>
+              <button type="button" id="bulk-clear-sel" style="background:transparent;border:none;color:#93c5fd;padding:2px 4px;">Deselect</button>
+            </div>
+            <div style="display:flex;flex-wrap:wrap;gap:6px;">
+              <button type="button" data-bulk-act="instock">Set as active</button>
+              <button type="button" data-bulk-act="out">Set as draft</button>
+              <button type="button" data-bulk-act="feature">Feature ★</button>
+              <button type="button" data-bulk-act="sale15">15% Off Sale</button>
+              <button type="button" class="is-danger" data-bulk-act="delete">Delete</button>
+            </div>
+          </div>`
+        : ""
+    }
   `;
 
-  document.getElementById("prod-tab-add-btn")?.addEventListener("click", () => openProductModal(null));
+  if (preserveSearchFocus) {
+    const sInp = document.getElementById("prod-search-input");
+    if (sInp) {
+      sInp.focus();
+      const pos = cursorPos != null ? cursorPos : sInp.value.length;
+      try {
+        sInp.setSelectionRange(pos, pos);
+      } catch (_) {}
+    }
+  }
+
+  document.getElementById("empty-add-prod-btn")?.addEventListener("click", () => openProductModal(null));
+
+  document.getElementById("sp-toggle-prod-search")?.addEventListener("click", () => {
+    ui.prodSearchOpen = !showFilterRow;
+    if (!ui.prodSearchOpen) {
+      ui.prodSearch = "";
+      ui.prodColFilter = "all";
+      ui.prodCraftFilter = "all";
+    }
+    renderProductsTab(root, { preserveSearchFocus: ui.prodSearchOpen });
+  });
+
+  document.getElementById("prod-cancel-search")?.addEventListener("click", () => {
+    ui.prodSearchOpen = false;
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-sort-select")?.addEventListener("change", (e) => {
+    ui.prodSort = e.target.value;
+    ui.prodPage = 1;
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-per-page")?.addEventListener("change", (e) => {
+    ui.prodPerPage = e.target.value === "all" ? "all" : Number(e.target.value);
+    ui.prodPage = 1;
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-prev-page")?.addEventListener("click", () => {
+    if (ui.prodPage > 1) {
+      ui.prodPage--;
+      renderProductsTab(root);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
+
+  document.getElementById("prod-next-page")?.addEventListener("click", () => {
+    if (ui.prodPage < totalPages) {
+      ui.prodPage++;
+      renderProductsTab(root);
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  });
 
   document.getElementById("prod-export-csv-btn")?.addEventListener("click", () => {
     downloadCsv(
-      "azeem-fashion-products.csv",
-      ["SKU", "Title", "Collection", "Status", "Price_PKR", "ComparePrice_PKR", "Craft", "Sizes", "Image"],
-      filtered.map((p) => [
+      "azeem-fashion-shopify-products.csv",
+      ["SKU", "Title", "CollectionId", "Collection", "Status", "Price_PKR", "ComparePrice_PKR", "Craft", "Fabric", "Sizes", "Image"],
+      sorted.map((p) => [
         p.id,
         p.title,
+        p.collectionId,
         p.collectionName,
-        p.inStock !== false ? "Active" : "Sold Out",
+        p.inStock !== false ? "Active" : "Draft",
         p.price,
         p.comparePrice || "",
         p.craftLabel || p.craft,
+        p.fabric || "",
         (p.sizes || []).join("|"),
         p.image,
       ])
@@ -1740,46 +2108,52 @@ function renderProductsTab(root) {
   root.querySelectorAll("[data-ptab]").forEach((b) => {
     b.addEventListener("click", () => {
       ui.prodTab = b.getAttribute("data-ptab");
+      ui.prodPage = 1;
       renderProductsTab(root);
     });
   });
 
-  document.getElementById("prod-clear-filters")?.addEventListener("click", () => {
-    ui.prodTab = "all";
-    ui.prodColFilter = "all";
-    ui.prodSearch = "";
-    renderProductsTab(root);
-  });
-
   document.getElementById("prod-search-input")?.addEventListener("input", (e) => {
     ui.prodSearch = e.target.value;
+    ui.prodPage = 1;
     const pos = e.target.selectionStart;
-    renderProductsTab(root);
-    const input = document.getElementById("prod-search-input");
-    if (input) {
-      input.focus();
-      input.setSelectionRange(pos, pos);
-    }
+    renderProductsTab(root, { preserveSearchFocus: true, cursorPos: pos });
   });
 
   document.getElementById("prod-col-filter")?.addEventListener("change", (e) => {
     ui.prodColFilter = e.target.value;
+    ui.prodPage = 1;
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-craft-filter")?.addEventListener("change", (e) => {
+    ui.prodCraftFilter = e.target.value;
+    ui.prodPage = 1;
+    renderProductsTab(root);
+  });
+
+  document.getElementById("prod-clear-filters")?.addEventListener("click", () => {
+    ui.prodColFilter = "all";
+    ui.prodCraftFilter = "all";
+    ui.prodSearch = "";
+    ui.prodTab = "all";
+    ui.prodPage = 1;
     renderProductsTab(root);
   });
 
   document.getElementById("prod-select-all")?.addEventListener("change", (e) => {
     if (e.target.checked) {
-      filtered.forEach((p) => ui.selectedProdIds.add(p.id));
+      pageItems.forEach((p) => ui.selectedProdIds.add(p.id));
     } else {
-      filtered.forEach((p) => ui.selectedProdIds.delete(p.id));
+      pageItems.forEach((p) => ui.selectedProdIds.delete(p.id));
     }
     renderProductsTab(root);
   });
 
   root.querySelectorAll("[data-sel-prod]").forEach((chk) => {
-    chk.addEventListener("change", () => {
+    chk.addEventListener("change", (e) => {
       const id = chk.getAttribute("data-sel-prod");
-      if (chk.checked) ui.selectedProdIds.add(id);
+      if (e.target.checked) ui.selectedProdIds.add(id);
       else ui.selectedProdIds.delete(id);
       renderProductsTab(root);
     });
@@ -1800,30 +2174,20 @@ function renderProductsTab(root) {
       for (const id of ids) {
         const p = storeState.products.find((x) => x.id === id);
         if (!p) continue;
-        if (act === "delete") await deleteProductById(id);
-        else if (act === "instock") await saveProduct({ ...p, inStock: true });
+        if (act === "instock") await saveProduct({ ...p, inStock: true });
         else if (act === "out") await saveProduct({ ...p, inStock: false });
         else if (act === "feature") await saveProduct({ ...p, featured: true });
+        else if (act === "sale15") {
+          const base = Number(p.comparePrice || p.price || 0);
+          await saveProduct({ ...p, comparePrice: base, price: Math.round((base * 0.85) / 10) * 10 });
+        } else if (act === "delete") await deleteProductById(id);
       }
-      ui.selectedProdIds.clear();
+
+      if (act === "delete") ui.selectedProdIds.clear();
       storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
-      showToast(`Bulk updated ${ids.length} product(s)!`);
+      showToast(`Updated ${ids.length} product(s)`);
       renderProductsTab(root);
       updateShellBadges();
-    });
-  });
-
-  root.querySelectorAll("[data-quick-save-price]").forEach((btn) => {
-    btn.addEventListener("click", async () => {
-      const id = btn.getAttribute("data-quick-save-price");
-      const prod = storeState.products.find((x) => x.id === id);
-      const input = root.querySelector(`[data-price-input="${CSS.escape(id)}"]`);
-      if (!prod || !input) return;
-      const newPrice = Number(input.value);
-      await saveProduct({ ...prod, price: newPrice });
-      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
-      showToast(`Updated ${prod.id} price to ${formatPKR(newPrice)}`);
-      renderProductsTab(root);
     });
   });
 
@@ -1835,7 +2199,7 @@ function renderProductsTab(root) {
       const next = prod.inStock === false;
       await saveProduct({ ...prod, inStock: next });
       storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
-      showToast(`${prod.title} marked ${next ? "Active" : "Sold out"}`);
+      showToast(`${prod.id} set as ${next ? "Active" : "Draft"}`);
       renderProductsTab(root);
     });
   });
@@ -1876,26 +2240,14 @@ function renderProductsTab(root) {
 }
 
 // ==========================================================================
-// SHOPIFY 2-COLUMN PRODUCT ADD / EDIT MODAL
+// SHOPIFY FULL-PAGE 2-COLUMN PRODUCT EDITOR (admin.shopify.com/products/...)
 // ==========================================================================
-const COMMON_SIZES = [
-  "XS",
-  "S",
-  "M",
-  "L",
-  "XL",
-  "Free Size",
-  "26",
-  "28",
-  "30",
-  "32",
-  "34",
-];
+const COMMON_SIZES = ["XS", "S", "M", "L", "XL", "Free Size", "26", "28", "30", "32", "34"];
 
 async function openProductModal(existingProduct = null, isNewCopy = false) {
-  await fetchStoreImageLibrary();
+  closeModals();
   const isEditing = Boolean(existingProduct) && !isNewCopy;
-  const collections = storeState.collections || [];
+  const collections = storeState?.collections || [];
   const defaultCol =
     ui.prodColFilter !== "all" ? ui.prodColFilter : collections[0]?.id || "ladies-kurti";
 
@@ -1907,6 +2259,7 @@ async function openProductModal(existingProduct = null, isNewCopy = false) {
         title: "",
         price: 3450,
         comparePrice: 4200,
+        costPerItem: 2100,
         craft: "embroidered",
         craftLabel: "Zari & Resham Embroidery",
         fabric: "Premium Lawn / Cambric",
@@ -1915,343 +2268,1054 @@ async function openProductModal(existingProduct = null, isNewCopy = false) {
         colors: [{ name: "Signature Gold", hex: "#D4AF37", image: "" }],
         badge: "New Arrival",
         inStock: true,
-        featured: true,
+        stockQty: 15,
+        weightKg: 0.65,
+        barcode: "",
+        featured: false,
         isStorePhoto: false,
         description: "",
+        seoTitle: "",
+        seoDescription: "",
       };
 
   if (!Array.isArray(draft.colors) || draft.colors.length === 0) {
     draft.colors = [{ name: "Classic", hex: "#D4AF37", image: "" }];
   }
+  if (draft.stockQty == null) draft.stockQty = draft.inStock === false ? 0 : 15;
+  if (draft.weightKg == null) draft.weightKg = 0.65;
 
-  document.getElementById("product-modal-title").textContent = isEditing
-    ? `Edit product · ${draft.id}`
-    : "Add product";
+  ui.prodEditorDraft = draft;
+  ui.prodEditorOriginalId = isEditing ? draft.id : null;
+  ui.prodEditorIsEditing = isEditing;
+  ui.prodEditorDirty = Boolean(!isEditing);
+  ui.prodEditorSeoOpen = false;
 
-  const modalBody = document.getElementById("product-modal-body");
+  fetchStoreImageLibrary().then(() => {
+    if (ui.activeTab === "product-editor") {
+      const libCnt = document.getElementById("pe-lib-count");
+      if (libCnt) libCnt.textContent = String(ui.storeImages.length);
+    }
+  });
 
-  function renderForm() {
-    const discPct =
-      draft.comparePrice && Number(draft.comparePrice) > Number(draft.price)
-        ? Math.round(((draft.comparePrice - draft.price) / draft.comparePrice) * 100)
-        : 0;
+  switchTab("product-editor");
+}
 
-    modalBody.innerHTML = `
-      <form id="product-editor-form">
-        <div class="sp-editor-grid">
-          <div>
-            <div class="sp-editor-card">
-              <div class="s-field">
-                <label>Title *</label>
-                <input type="text" id="pm-title" class="s-input" value="${esc(
-                  draft.title
-                )}" placeholder="e.g. Emerald Zari Embroidered 3 Pcs Suit" required />
-              </div>
-              <div class="s-field" style="margin-bottom:0;">
-                <label>Description</label>
-                <textarea id="pm-desc" class="s-textarea" rows="3" placeholder="Describe print, embroidery, dupatta, length, and styling...">${esc(
-                  draft.description || ""
-                )}</textarea>
-              </div>
+function renderProductEditorTab(root) {
+  if (!ui.prodEditorDraft) {
+    switchTab("products");
+    return;
+  }
+
+  const draft = ui.prodEditorDraft;
+  const isEditing = ui.prodEditorIsEditing;
+  const collections = storeState.collections || [];
+  const allProducts = storeState.products || [];
+  const curIdx = isEditing ? allProducts.findIndex((p) => p.id === draft.id) : -1;
+  const prevProd = curIdx > 0 ? allProducts[curIdx - 1] : null;
+  const nextProd = curIdx >= 0 && curIdx < allProducts.length - 1 ? allProducts[curIdx + 1] : null;
+
+  const priceNum = Number(draft.price || 0);
+  const costNum = Number(draft.costPerItem || 0);
+  const profitVal = costNum > 0 ? priceNum - costNum : null;
+  const marginPct = costNum > 0 && priceNum > 0 ? Math.round(((priceNum - costNum) / priceNum) * 100) : null;
+
+  const slugPreview = `${draft.id || "af-item"}-${draft.title || "design"}`
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+  const variantMediaThumbs = (draft.colors || [])
+    .map((c, idx) => ({ idx, name: c.name || `Color ${idx + 1}`, img: (c.image || "").trim() }))
+    .filter((x) => x.img && x.img !== draft.image);
+
+  const selectedColObj = collections.find((c) => c.id === draft.collectionId);
+  const taxonomyLabel =
+    draft.collectionId === "jeans" || draft.collectionId === "trouser"
+      ? "Apparel & Accessories › Clothing › Pants & Bottoms"
+      : "Apparel & Accessories › Clothing › Traditional & Ceremonial Clothing › Pakistani Luxury Pret";
+
+  root.innerHTML = `
+    <form id="product-editor-form" class="sp-pe-wrap" autocomplete="off">
+      <!-- SHOPIFY STICKY UNSAVED CHANGES BAR -->
+      <div class="sp-save-bar ${ui.prodEditorDirty ? "is-dirty" : ""}" id="pe-save-bar">
+        <div style="display:flex;align-items:center;gap:8px;font-size:0.82rem;font-weight:600;">
+          <span style="width:8px;height:8px;border-radius:50%;background:#fbbf24;display:inline-block;"></span>
+          <span>${isEditing ? "Unsaved changes" : "Unsaved product"}</span>
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="s-btn-outline" style="background:#303030;color:#fff;border-color:#484848;padding:5px 12px;" id="pe-discard-top">Discard</button>
+          <button type="submit" class="s-btn-gold" style="background:#ffffff;color:#1a1a1a;border-color:#ffffff;padding:5px 15px;">Save</button>
+        </div>
+      </div>
+
+      <!-- SHOPIFY PRODUCT BREADCRUMB & ACTION HEADER -->
+      <div class="sp-pe-header">
+        <div class="sp-pe-title-left">
+          <button type="button" class="sp-back-btn" id="pe-back-btn" title="Back to Products">
+            <svg width="16" height="16" viewBox="0 0 20 20" fill="none"><path d="M12.5 4.5 7 10l5.5 5.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </button>
+          <h2 id="pe-live-heading">${esc(draft.title || "Add product")}</h2>
+          <span class="sp-status-pill ${draft.inStock !== false ? "is-active" : "is-draft"}" id="pe-header-status-pill" style="cursor:default;">
+            ${draft.inStock !== false ? "Active" : "Draft"}
+          </span>
+        </div>
+
+        <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;">
+          ${
+            isEditing
+              ? `
+                <button type="button" class="sp-btn-ghost" id="pe-dup-btn">Duplicate</button>
+                <a href="./product.html?id=${encodeURIComponent(draft.id)}" target="_blank" class="sp-btn-ghost">View</a>
+                <button type="button" class="sp-btn-ghost" id="pe-share-btn">Share</button>
+                <div style="display:inline-flex;gap:3px;">
+                  <button type="button" class="s-btn-outline" style="padding:5px 9px;" id="pe-prev-prod" ${prevProd ? "" : "disabled style='opacity:0.4;padding:5px 9px;'"} title="${prevProd ? esc(prevProd.title) : ""}">◀</button>
+                  <button type="button" class="s-btn-outline" style="padding:5px 9px;" id="pe-next-prod" ${nextProd ? "" : "disabled style='opacity:0.4;padding:5px 9px;'"} title="${nextProd ? esc(nextProd.title) : ""}">▶</button>
+                </div>
+              `
+              : ""
+          }
+          <button type="submit" class="s-btn-gold" style="padding:7px 16px;">Save</button>
+        </div>
+      </div>
+
+      <!-- SHOPIFY 2-COLUMN MAIN LAYOUT -->
+      <div class="sp-pe-layout">
+        <!-- LEFT MAIN COLUMN -->
+        <div>
+          <!-- 1. TITLE & RICH DESCRIPTION CARD -->
+          <div class="sp-card">
+            <div class="s-field">
+              <label>Title</label>
+              <input
+                type="text"
+                id="pm-title"
+                class="s-input"
+                value="${esc(draft.title)}"
+                placeholder="Short sleeve t-shirt / Ruby Crimson Zardozi 3 Pcs Suit"
+                required
+              />
             </div>
 
-            <div class="sp-editor-card">
-              <h4>Media</h4>
-              <div class="img-upload-box">
-                <img src="${esc(draft.image)}" id="pm-img-preview" class="img-upload-preview" alt="Preview" />
-                <div>
-                  <div style="display:flex;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-                    <label class="s-btn-gold" style="cursor:pointer;">
-                      📷 Upload image
-                      <input type="file" id="pm-file-input" accept="image/*" style="display:none;" />
-                    </label>
-                    <button type="button" class="s-btn-outline" id="pm-toggle-gallery">
-                      🖼️ Select existing (${ui.storeImages.length})
-                    </button>
-                  </div>
-                  <input
-                    type="text"
-                    id="pm-image-url"
-                    class="s-input"
-                    style="width:100%;"
-                    value="${esc(draft.image)}"
-                    placeholder="./images/... or https://..."
-                  />
-                  <div id="pm-gallery-drawer" style="display:none;">
-                    <div class="gallery-picker-grid">
-                      ${ui.storeImages
-                        .map(
-                          (imgUrl) => `
-                          <button type="button" class="gallery-thumb-btn ${
-                            draft.image === imgUrl ? "active" : ""
-                          }" data-pick-img="${esc(imgUrl)}">
-                            <img src="${esc(imgUrl)}" loading="lazy" alt="" />
-                          </button>
-                        `
-                        )
-                        .join("")}
-                    </div>
-                  </div>
+            <div class="s-field" style="margin-bottom:0;">
+              <label>Description</label>
+              <div class="sp-rte-box">
+                <div class="sp-rte-toolbar">
+                  <button type="button" class="sp-rte-btn" data-rte="bold" title="Bold"><b>B</b></button>
+                  <button type="button" class="sp-rte-btn" data-rte="italic" title="Italic"><i>I</i></button>
+                  <button type="button" class="sp-rte-btn" data-rte="bullet" title="Bullet list">• List</button>
+                  <button type="button" class="sp-rte-btn" data-rte="fabric" title="Insert fabric & care template">+ Care note</button>
                 </div>
+                <textarea
+                  id="pm-desc"
+                  rows="5"
+                  placeholder="Write product details — fabric weave, embroidery craft, shirt length, trouser cut, and dupatta..."
+                >${esc(draft.description || "")}</textarea>
               </div>
             </div>
+          </div>
 
-            <div class="sp-editor-card">
-              <h4>Variants (Sizes &amp; Color Swatches)</h4>
-              <div class="s-field">
-                <label>Available sizes</label>
-                <div class="size-check-wrap">
-                  ${COMMON_SIZES.map(
-                    (sz) => `
-                    <label class="size-check-pill">
-                      <input type="checkbox" value="${sz}" class="pm-size-chk" ${
-                      (draft.sizes || []).includes(sz) ? "checked" : ""
-                    } />
-                      <span>${sz}</span>
-                    </label>
-                  `
-                  ).join("")}
-                </div>
+          <!-- 2. MEDIA CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Media</span>
+              <span style="font-size:0.73rem;color:var(--s-muted);">First image is main storefront cover</span>
+            </div>
+
+            <div class="sp-media-grid" style="margin-bottom:10px;">
+              <div class="sp-media-tile is-primary">
+                <img src="${esc(draft.image)}" id="pm-img-preview" alt="Primary product media" />
+                <span class="sp-media-badge">Main cover</span>
               </div>
 
-              <div class="s-field" style="margin-bottom:0;">
-                <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px;">
-                  <label style="margin:0;">Color options</label>
-                  <button type="button" class="s-btn-outline" style="padding:4px 10px;font-size:0.72rem;" id="pm-add-color-btn">
-                    + Add color
+              ${variantMediaThumbs
+                .map(
+                  (vm) => `
+                  <div class="sp-media-tile" title="${esc(vm.name)}">
+                    <img src="${esc(vm.img)}" alt="${esc(vm.name)}" />
+                    <span class="sp-media-badge">${esc(vm.name)}</span>
+                  </div>
+                `
+                )
+                .join("")}
+
+              <div class="sp-media-dropzone" id="pe-dropzone" style="grid-column: span ${variantMediaThumbs.length ? "1" : "2"};">
+                <div style="display:flex;flex-wrap:wrap;justify-content:center;gap:6px;">
+                  <label class="s-btn-outline" style="cursor:pointer;font-size:0.76rem;padding:5px 10px;">
+                    Upload new
+                    <input type="file" id="pm-file-input" accept="image/*" style="display:none;" />
+                  </label>
+                  <button type="button" class="sp-btn-ghost" style="font-size:0.75rem;padding:5px 10px;" id="pm-toggle-gallery">
+                    Select existing (<span id="pe-lib-count">${ui.storeImages.length}</span>)
                   </button>
                 </div>
-                <div id="pm-colors-list">
-                  ${draft.colors
-                    .map(
-                      (c, idx) => `
-                      <div class="color-row-item" data-color-idx="${idx}">
-                        <input type="color" class="pm-c-hex" value="${esc(
-                          c.hex || "#d4af37"
-                        )}" style="width:36px;height:34px;border:1px solid var(--s-border-strong);border-radius:7px;background:none;cursor:pointer;" />
-                        <input type="text" class="s-input pm-c-name" value="${esc(
-                          c.name || ""
-                        )}" placeholder="Color (e.g. Black, Pink)" />
-                        <input type="text" class="s-input pm-c-img color-img-input" value="${esc(
-                          c.image || ""
-                        )}" placeholder="Optional variant image URL" />
-                        ${
-                          draft.colors.length > 1
-                            ? `<button type="button" class="s-btn-danger" data-rm-color="${idx}">✕</button>`
-                            : `<span></span>`
-                        }
-                      </div>
-                    `
-                    )
-                    .join("")}
-                </div>
+                <span style="font-size:0.71rem;color:var(--s-muted);">Accepts JPG, PNG, WebP (auto-optimized)</span>
+              </div>
+            </div>
+
+            <div class="s-field" style="margin-bottom:0;">
+              <label style="font-size:0.73rem;color:var(--s-muted);">Main image path or URL</label>
+              <input
+                type="text"
+                id="pm-image-url"
+                class="s-input"
+                value="${esc(draft.image)}"
+                placeholder="./images/... or https://..."
+              />
+            </div>
+
+            <div id="pm-gallery-drawer" style="display:none;margin-top:10px;">
+              <div class="gallery-picker-grid">
+                ${ui.storeImages
+                  .map(
+                    (imgUrl) => `
+                    <button type="button" class="gallery-thumb-btn ${
+                      draft.image === imgUrl ? "active" : ""
+                    }" data-pick-img="${esc(imgUrl)}">
+                      <img src="${esc(imgUrl)}" loading="lazy" alt="" />
+                    </button>
+                  `
+                  )
+                  .join("")}
               </div>
             </div>
           </div>
 
-          <div>
-            <div class="sp-editor-card">
-              <h4>Status</h4>
-              <div style="display:flex;flex-direction:column;gap:8px;">
-                <label class="s-switch">
-                  <input type="checkbox" id="pm-instock" ${draft.inStock !== false ? "checked" : ""} />
-                  <span>Active (Available In Stock)</span>
-                </label>
-                <label class="s-switch">
-                  <input type="checkbox" id="pm-featured" ${draft.featured ? "checked" : ""} />
-                  <span>★ Pin as Featured Product</span>
-                </label>
-                <label class="s-switch">
-                  <input type="checkbox" id="pm-storephoto" ${draft.isStorePhoto ? "checked" : ""} />
-                  <span>Authentic Boutique Photo</span>
-                </label>
-              </div>
+          <!-- 3. CATEGORY CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head" style="margin-bottom:6px;">
+              <span class="sp-card-title">Category</span>
+            </div>
+            <div class="s-input" style="background:var(--s-surface-2);display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;">
+              <span>${esc(taxonomyLabel)}</span>
+              <span style="font-size:0.7rem;color:var(--s-green);font-weight:600;">Auto-matched · ${esc(selectedColObj?.name || "")}</span>
+            </div>
+            <div style="font-size:0.72rem;color:var(--s-muted);margin-top:5px;">
+              Determines Google Merchant taxonomy &amp; structured product schema on azeemfashion.github.io.
+            </div>
+          </div>
+
+          <!-- 4. PRICING CARD (PRICE, COMPARE-AT, COST, PROFIT, MARGIN) -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Pricing</span>
+              <span id="pe-sale-badge" class="sp-status-pill is-active" style="${
+                Number(draft.comparePrice || 0) > priceNum ? "" : "display:none;"
+              }">
+                ${
+                  Number(draft.comparePrice || 0) > priceNum
+                    ? `${Math.round(((draft.comparePrice - priceNum) / draft.comparePrice) * 100)}% OFF`
+                    : ""
+                }
+              </span>
             </div>
 
-            <div class="sp-editor-card">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
-                <h4 style="margin:0;">Pricing</h4>
-                ${discPct > 0 ? `<span class="sp-badge active">${discPct}% OFF</span>` : ""}
-              </div>
-              <div class="form-grid-2">
-                <div class="s-field">
-                  <label>Price (PKR) *</label>
-                  <input type="number" id="pm-price" class="s-input" value="${Number(
-                    draft.price
-                  )}" min="0" required />
+            <div class="form-grid-2">
+              <div class="s-field" style="margin-bottom:8px;">
+                <label>Price</label>
+                <div class="sp-input-prefix">
+                  <span>Rs</span>
+                  <input type="number" id="pm-price" class="s-input" value="${priceNum}" min="0" required />
                 </div>
-                <div class="s-field">
-                  <label>Compare-at price</label>
+              </div>
+              <div class="s-field" style="margin-bottom:8px;">
+                <label>Compare-at price</label>
+                <div class="sp-input-prefix">
+                  <span>Rs</span>
                   <input type="number" id="pm-compare" class="s-input" value="${
                     draft.comparePrice ? Number(draft.comparePrice) : ""
-                  }" placeholder="e.g. 5900" />
+                  }" placeholder="0" />
                 </div>
               </div>
             </div>
 
-            <div class="sp-editor-card">
-              <h4>Product organization</h4>
-              <div class="s-field">
-                <label>Collection *</label>
-                <select id="pm-collection" class="s-select">
-                  ${collections
-                    .map(
-                      (c) =>
-                        `<option value="${esc(c.id)}" ${
-                          draft.collectionId === c.id ? "selected" : ""
-                        }>${esc(c.name)}</option>`
-                    )
-                    .join("")}
-                </select>
-              </div>
+            <label class="s-switch" style="font-size:0.78rem;margin-top:2px;">
+              <input type="checkbox" checked disabled />
+              <span>Tax included in displayed retail PKR price</span>
+            </label>
 
-              <div class="s-field">
-                <label>SKU / Product Code *</label>
-                <input type="text" id="pm-id" class="s-input" value="${esc(draft.id)}" ${
-      isEditing ? "readonly style='opacity:0.75;'" : ""
-    } required />
-              </div>
-
-              <div class="s-field">
-                <label>Design craft category</label>
-                <select id="pm-craft" class="s-select">
-                  <option value="embroidered" ${
-                    draft.craft === "embroidered" ? "selected" : ""
-                  }>Embroidered &amp; Zari</option>
-                  <option value="printed" ${
-                    draft.craft === "printed" ? "selected" : ""
-                  }>Prints &amp; Floral</option>
-                  <option value="western" ${
-                    draft.craft === "western" ? "selected" : ""
-                  }>Western Tops &amp; Jeans</option>
-                </select>
-              </div>
-
-              <div class="s-field">
-                <label>Work / Craft label</label>
-                <input type="text" id="pm-craft-label" class="s-input" value="${esc(
-                  draft.craftLabel || ""
-                )}" placeholder="e.g. Heavy Tilla & Sequins Work" />
-              </div>
-
-              <div class="s-field">
-                <label>Fabric</label>
-                <input type="text" id="pm-fabric" class="s-input" value="${esc(
-                  draft.fabric || ""
-                )}" placeholder="e.g. Pure Lawn + Chiffon Dupatta" />
-              </div>
-
+            <div class="sp-profit-grid">
               <div class="s-field" style="margin-bottom:0;">
-                <label>Badge tag</label>
-                <input type="text" id="pm-badge" class="s-input" value="${esc(
-                  draft.badge || "New Arrival"
-                )}" placeholder="New Arrival / Bestseller" />
+                <label>Cost per item</label>
+                <div class="sp-input-prefix">
+                  <span>Rs</span>
+                  <input type="number" id="pm-cost" class="s-input" value="${costNum || ""}" placeholder="0" />
+                </div>
+                <span style="font-size:0.68rem;color:var(--s-muted);">Customers won't see this</span>
+              </div>
+              <div class="s-field" style="margin-bottom:0;">
+                <label>Profit</label>
+                <input type="text" id="pe-profit-display" class="s-input" style="background:var(--s-surface-2);" readonly value="${
+                  profitVal != null ? `Rs ${profitVal.toLocaleString("en-PK")}` : "--"
+                }" />
+              </div>
+              <div class="s-field" style="margin-bottom:0;">
+                <label>Margin</label>
+                <input type="text" id="pe-margin-display" class="s-input" style="background:var(--s-surface-2);" readonly value="${
+                  marginPct != null ? `${marginPct}%` : "--"
+                }" />
               </div>
             </div>
           </div>
+
+          <!-- 5. INVENTORY CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Inventory</span>
+            </div>
+
+            <label class="s-switch" style="margin-bottom:12px;">
+              <input type="checkbox" id="pe-track-qty" checked />
+              <span>Track quantity</span>
+            </label>
+
+            <div style="border-top:1px solid var(--s-border);border-bottom:1px solid var(--s-border);padding:10px 0;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
+              <div>
+                <div style="font-weight:600;font-size:0.81rem;color:var(--s-text);">Basera Shopping Mall · Block 17 Johar</div>
+                <div style="font-size:0.72rem;color:var(--s-muted);">Karachi Flagship Boutique &amp; Online Warehouse</div>
+              </div>
+              <div style="width:110px;">
+                <input type="number" id="pm-stock-qty" class="s-input" style="text-align:right;font-weight:700;" min="0" value="${Number(
+                  draft.stockQty ?? 15
+                )}" />
+              </div>
+            </div>
+
+            <div class="form-grid-2">
+              <div class="s-field" style="margin-bottom:0;">
+                <label>SKU (Stock Keeping Unit)</label>
+                <input type="text" id="pm-id" class="s-input" value="${esc(draft.id)}" ${
+    isEditing ? "readonly style='background:var(--s-surface-2);'" : ""
+  } required />
+              </div>
+              <div class="s-field" style="margin-bottom:0;">
+                <label>Barcode (ISBN, UPC, GTIN, etc.)</label>
+                <input type="text" id="pm-barcode" class="s-input" value="${esc(draft.barcode || "")}" placeholder="Optional" />
+              </div>
+            </div>
+          </div>
+
+          <!-- 6. SHIPPING CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Shipping</span>
+            </div>
+            <label class="s-switch" style="margin-bottom:10px;">
+              <input type="checkbox" checked disabled />
+              <span>This is a physical stitched garment</span>
+            </label>
+            <div style="display:flex;align-items:center;gap:10px;max-width:240px;">
+              <div class="s-field" style="margin-bottom:0;flex:1;">
+                <label>Package weight</label>
+                <input type="number" step="0.05" id="pm-weight" class="s-input" value="${Number(
+                  draft.weightKg ?? 0.65
+                )}" />
+              </div>
+              <span class="s-input" style="width:60px;margin-top:19px;text-align:center;background:var(--s-surface-2);">kg</span>
+            </div>
+          </div>
+
+          <!-- 7. VARIANTS CARD (SIZES + COLOR SWATCH PHOTOS + MATRIX) -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Variants</span>
+              <span style="font-size:0.73rem;color:var(--s-muted);">Swipeable color photos on storefront PDP</span>
+            </div>
+
+            <div class="s-field">
+              <label>Option 1 · Size</label>
+              <div class="size-check-wrap">
+                ${COMMON_SIZES.map(
+                  (sz) => `
+                  <label class="size-check-pill">
+                    <input type="checkbox" value="${sz}" class="pm-size-chk" ${
+                    (draft.sizes || []).includes(sz) ? "checked" : ""
+                  } />
+                    <span>${sz}</span>
+                  </label>
+                `
+                ).join("")}
+              </div>
+            </div>
+
+            <div class="s-field" style="margin-bottom:10px;">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+                <label style="margin:0;">Option 2 · Color &amp; Variant Photo</label>
+                <button type="button" class="s-btn-outline" style="padding:4px 10px;font-size:0.74rem;" id="pm-add-color-btn">
+                  + Add another color
+                </button>
+              </div>
+              <div id="pm-colors-list" style="display:flex;flex-direction:column;gap:8px;">
+                ${draft.colors
+                  .map(
+                    (c, idx) => `
+                    <div class="color-row-item" data-color-idx="${idx}" style="display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(140px,1.4fr) auto auto;gap:7px;align-items:center;">
+                      <input type="color" class="pm-c-hex" value="${esc(
+                        c.hex || "#d4af37"
+                      )}" style="width:36px;height:34px;border:1px solid var(--s-border-strong);border-radius:7px;background:none;cursor:pointer;" />
+                      <input type="text" class="s-input pm-c-name" value="${esc(
+                        c.name || ""
+                      )}" placeholder="Color (e.g. Ruby Red)" />
+                      <input type="text" class="s-input pm-c-img" value="${esc(
+                        c.image || ""
+                      )}" placeholder="Variant photo URL (optional)" />
+                      <label class="s-btn-outline" style="cursor:pointer;padding:5px 8px;font-size:0.72rem;white-space:nowrap;" title="Upload photo for this color">
+                        Upload
+                        <input type="file" accept="image/*" data-upload-color-idx="${idx}" style="display:none;" />
+                      </label>
+                      ${
+                        draft.colors.length > 1
+                          ? `<button type="button" class="s-btn-outline" style="padding:5px 8px;color:var(--s-red);" data-rm-color="${idx}" title="Remove color">✕</button>`
+                          : `<span></span>`
+                      }
+                    </div>
+                  `
+                  )
+                  .join("")}
+              </div>
+            </div>
+
+            <!-- LIVE SHOPIFY VARIANT MATRIX TABLE -->
+            <table class="sp-variant-matrix">
+              <thead>
+                <tr>
+                  <th style="width:44px;">Image</th>
+                  <th>Color variant</th>
+                  <th>Sizes</th>
+                  <th>Price</th>
+                  <th>Available</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${draft.colors
+                  .map(
+                    (c, idx) => `
+                  <tr>
+                    <td>
+                      <img src="${esc((c.image || "").trim() || draft.image)}" class="sp-thumb-40" style="width:34px;height:34px;" alt="" />
+                    </td>
+                    <td style="font-weight:600;color:var(--s-text);">
+                      <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(
+                        c.hex || "#d4af37"
+                      )};margin-right:5px;border:1px solid rgba(0,0,0,0.2);"></span>
+                      ${esc(c.name || `Variant ${idx + 1}`)}
+                    </td>
+                    <td style="color:var(--s-muted);">${esc((draft.sizes || []).join(", "))}</td>
+                    <td>Rs ${priceNum.toLocaleString("en-PK")}</td>
+                    <td>${draft.inStock === false ? 0 : Number(draft.stockQty ?? 15)}</td>
+                  </tr>
+                `
+                  )
+                  .join("")}
+              </tbody>
+            </table>
+          </div>
+
+          <!-- 8. SEARCH ENGINE LISTING (GOOGLE SNIPPET PREVIEW) -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Search engine listing</span>
+              <button type="button" class="sp-btn-ghost" style="font-size:0.73rem;padding:4px 9px;" id="pe-toggle-seo">
+                ${ui.prodEditorSeoOpen ? "Done" : "Edit"}
+              </button>
+            </div>
+            <div class="sp-seo-snippet">
+              <div class="sp-seo-site">Azeem Fashion</div>
+              <div class="sp-seo-url">https://azeemfashion.github.io › products › ${esc(slugPreview)}</div>
+              <div class="sp-seo-title" id="pe-seo-prev-title">${esc(
+                draft.seoTitle || `${draft.title || "New Design"} — Buy Online | Azeem Fashion`
+              )}</div>
+              <div class="sp-seo-desc" id="pe-seo-prev-desc">${esc(
+                draft.seoDescription ||
+                  draft.description ||
+                  `Shop ${draft.title || "stitched luxury pret"} (Rs. ${priceNum.toLocaleString(
+                    "en-PK"
+                  )}) at Azeem Fashion, Basera Shopping Mall, Karachi. Nationwide COD.`
+              )}</div>
+            </div>
+
+            ${
+              ui.prodEditorSeoOpen
+                ? `<div style="margin-top:12px;display:flex;flex-direction:column;gap:10px;">
+                    <div class="s-field" style="margin-bottom:0;">
+                      <label>Page title</label>
+                      <input type="text" id="pm-seo-title" class="s-input" value="${esc(draft.seoTitle || "")}" placeholder="${esc(
+                    draft.title
+                  )} — Azeem Fashion" />
+                    </div>
+                    <div class="s-field" style="margin-bottom:0;">
+                      <label>Meta description</label>
+                      <textarea id="pm-seo-desc" class="s-textarea" rows="2" placeholder="Custom Google Search description...">${esc(
+                        draft.seoDescription || ""
+                      )}</textarea>
+                    </div>
+                  </div>`
+                : ""
+            }
+          </div>
         </div>
 
-        <div style="display:flex;gap:10px;justify-content:flex-end;padding-top:12px;border-top:1px solid var(--s-border);">
-          <button type="button" class="s-btn-outline" id="pm-cancel-btn">Discard</button>
-          <button type="submit" class="s-btn-gold" style="padding:9px 22px;">
-            ${isEditing ? "Save product" : "Save & publish product"}
+        <!-- RIGHT SIDEBAR COLUMN -->
+        <div>
+          <!-- STATUS CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head" style="margin-bottom:8px;">
+              <span class="sp-card-title">Status</span>
+            </div>
+            <select id="pm-status-select" class="s-select" style="width:100%;font-weight:600;">
+              <option value="active" ${draft.inStock !== false ? "selected" : ""}>Active (In stock)</option>
+              <option value="draft" ${draft.inStock === false ? "selected" : ""}>Draft / Sold out</option>
+            </select>
+          </div>
+
+          <!-- PUBLISHING / SALES CHANNELS CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head" style="margin-bottom:8px;">
+              <span class="sp-card-title">Publishing</span>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:7px;font-size:0.79rem;">
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:#008060;"></span> Online Store</span>
+                <span style="font-size:0.7rem;color:var(--s-muted);">Live</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:#008060;"></span> WhatsApp Direct &amp; COD</span>
+                <span style="font-size:0.7rem;color:var(--s-muted);">Active</span>
+              </div>
+              <div style="display:flex;align-items:center;justify-content:space-between;">
+                <span style="display:inline-flex;align-items:center;gap:6px;"><span style="width:7px;height:7px;border-radius:50%;background:#008060;"></span> Google &amp; YouTube Feed</span>
+                <span style="font-size:0.7rem;color:var(--s-muted);">Synced</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- PRODUCT ORGANIZATION CARD -->
+          <div class="sp-card">
+            <div class="sp-card-head">
+              <span class="sp-card-title">Product organization</span>
+            </div>
+
+            <div class="s-field">
+              <label>Collection</label>
+              <select id="pm-collection" class="s-select">
+                ${collections
+                  .map(
+                    (c) =>
+                      `<option value="${esc(c.id)}" ${
+                        draft.collectionId === c.id ? "selected" : ""
+                      }>${esc(c.name)}</option>`
+                  )
+                  .join("")}
+              </select>
+            </div>
+
+            <div class="s-field">
+              <label>Product type</label>
+              <select id="pm-craft" class="s-select">
+                <option value="embroidered" ${
+                  draft.craft === "embroidered" ? "selected" : ""
+                }>Embroidered &amp; Zari</option>
+                <option value="printed" ${
+                  draft.craft === "printed" ? "selected" : ""
+                }>Prints &amp; Floral</option>
+                <option value="western" ${
+                  draft.craft === "western" ? "selected" : ""
+                }>Denim &amp; Tailored Bottoms</option>
+              </select>
+            </div>
+
+            <div class="s-field">
+              <label>Work / Craft detail</label>
+              <input type="text" id="pm-craft-label" class="s-input" value="${esc(
+                draft.craftLabel || ""
+              )}" placeholder="e.g. Heavy Tilla & Sequins Work" />
+            </div>
+
+            <div class="s-field">
+              <label>Fabric</label>
+              <input type="text" id="pm-fabric" class="s-input" value="${esc(
+                draft.fabric || ""
+              )}" placeholder="e.g. Pure Lawn + Chiffon Dupatta" />
+            </div>
+
+            <div class="s-field">
+              <label>Vendor</label>
+              <input type="text" class="s-input" value="Azeem Fashion" readonly style="background:var(--s-surface-2);" />
+            </div>
+
+            <div class="s-field">
+              <label>Badge tag</label>
+              <input type="text" id="pm-badge" class="s-input" value="${esc(
+                draft.badge || "New Arrival"
+              )}" placeholder="New Arrival / Bestseller" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:8px;padding-top:4px;">
+              <label class="s-switch">
+                <input type="checkbox" id="pm-featured" ${draft.featured ? "checked" : ""} />
+                <span>★ Pin in Featured Highlights</span>
+              </label>
+              <label class="s-switch">
+                <input type="checkbox" id="pm-storephoto" ${draft.isStorePhoto ? "checked" : ""} />
+                <span>Authentic Boutique Photo</span>
+              </label>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM SHOPIFY FOOTER ACTIONS -->
+      <div style="display:flex;align-items:center;justify-content:space-between;padding-top:14px;margin-top:4px;border-top:1px solid var(--s-border);">
+        <div>
+          ${
+            isEditing
+              ? `<button type="button" class="s-btn-danger" id="pe-delete-btn">Delete product</button>`
+              : ""
+          }
+        </div>
+        <div style="display:flex;gap:8px;">
+          <button type="button" class="s-btn-outline" id="pm-cancel-btn">Back to products</button>
+          <button type="submit" class="s-btn-gold" style="padding:8px 20px;">
+            ${isEditing ? "Save" : "Save product"}
           </button>
         </div>
-      </form>
-    `;
+      </div>
+    </form>
+  `;
 
-    function captureDraftFields() {
-      draft.title = document.getElementById("pm-title")?.value || "";
-      draft.collectionId = document.getElementById("pm-collection")?.value || defaultCol;
-      draft.price = Number(document.getElementById("pm-price")?.value || 0);
-      const cmp = document.getElementById("pm-compare")?.value;
-      draft.comparePrice = cmp ? Number(cmp) : null;
-      draft.id = (document.getElementById("pm-id")?.value || draft.id).trim();
-      draft.craft = document.getElementById("pm-craft")?.value || "embroidered";
-      draft.craftLabel = document.getElementById("pm-craft-label")?.value || "";
-      draft.badge = document.getElementById("pm-badge")?.value || "New Arrival";
-      draft.fabric = document.getElementById("pm-fabric")?.value || "";
-      draft.image = document.getElementById("pm-image-url")?.value || draft.image;
-      draft.description = document.getElementById("pm-desc")?.value || "";
-      draft.inStock = Boolean(document.getElementById("pm-instock")?.checked);
-      draft.featured = Boolean(document.getElementById("pm-featured")?.checked);
-      draft.isStorePhoto = Boolean(document.getElementById("pm-storephoto")?.checked);
+  function markDirty() {
+    ui.prodEditorDirty = true;
+    document.getElementById("pe-save-bar")?.classList.add("is-dirty");
+  }
 
-      const checkedSizes = Array.from(modalBody.querySelectorAll(".pm-size-chk:checked")).map(
-        (el) => el.value
-      );
-      draft.sizes = checkedSizes.length ? checkedSizes : ["S", "M", "L", "XL"];
-
-      const colorRows = Array.from(modalBody.querySelectorAll(".color-row-item"));
-      draft.colors = colorRows.map((row) => ({
-        hex: row.querySelector(".pm-c-hex")?.value || "#d4af37",
-        name: row.querySelector(".pm-c-name")?.value || "Classic",
-        image: row.querySelector(".pm-c-img")?.value.trim() || undefined,
-      }));
+  function captureDraftFields() {
+    draft.title = document.getElementById("pm-title")?.value || "";
+    draft.collectionId = document.getElementById("pm-collection")?.value || draft.collectionId;
+    draft.price = Number(document.getElementById("pm-price")?.value || 0);
+    const cmp = document.getElementById("pm-compare")?.value;
+    draft.comparePrice = cmp ? Number(cmp) : null;
+    const costVal = document.getElementById("pm-cost")?.value;
+    draft.costPerItem = costVal ? Number(costVal) : null;
+    draft.id = (document.getElementById("pm-id")?.value || draft.id).trim();
+    draft.barcode = document.getElementById("pm-barcode")?.value || "";
+    draft.stockQty = Number(document.getElementById("pm-stock-qty")?.value ?? 15);
+    draft.weightKg = Number(document.getElementById("pm-weight")?.value ?? 0.65);
+    draft.craft = document.getElementById("pm-craft")?.value || "embroidered";
+    draft.craftLabel = document.getElementById("pm-craft-label")?.value || "";
+    draft.badge = document.getElementById("pm-badge")?.value || "New Arrival";
+    draft.fabric = document.getElementById("pm-fabric")?.value || "";
+    draft.image = document.getElementById("pm-image-url")?.value || draft.image;
+    draft.description = document.getElementById("pm-desc")?.value || "";
+    draft.inStock = (document.getElementById("pm-status-select")?.value || "active") === "active";
+    draft.featured = Boolean(document.getElementById("pm-featured")?.checked);
+    draft.isStorePhoto = Boolean(document.getElementById("pm-storephoto")?.checked);
+    if (ui.prodEditorSeoOpen) {
+      draft.seoTitle = document.getElementById("pm-seo-title")?.value || "";
+      draft.seoDescription = document.getElementById("pm-seo-desc")?.value || "";
     }
 
-    document.getElementById("pm-image-url")?.addEventListener("input", (e) => {
-      draft.image = e.target.value;
-      const prev = document.getElementById("pm-img-preview");
-      if (prev) prev.src = draft.image;
+    const checkedSizes = Array.from(root.querySelectorAll(".pm-size-chk:checked")).map((el) => el.value);
+    draft.sizes = checkedSizes.length ? checkedSizes : ["S", "M", "L", "XL"];
+
+    const colorRows = Array.from(root.querySelectorAll(".color-row-item"));
+    draft.colors = colorRows.map((row) => ({
+      hex: row.querySelector(".pm-c-hex")?.value || "#d4af37",
+      name: row.querySelector(".pm-c-name")?.value || "Classic",
+      image: row.querySelector(".pm-c-img")?.value.trim() || undefined,
+    }));
+  }
+
+  function refreshLivePricingMath() {
+    const p = Number(document.getElementById("pm-price")?.value || 0);
+    const cmp = Number(document.getElementById("pm-compare")?.value || 0);
+    const c = Number(document.getElementById("pm-cost")?.value || 0);
+    const profEl = document.getElementById("pe-profit-display");
+    const margEl = document.getElementById("pe-margin-display");
+    const saleBadge = document.getElementById("pe-sale-badge");
+    if (profEl) profEl.value = c > 0 ? `Rs ${(p - c).toLocaleString("en-PK")}` : "--";
+    if (margEl) margEl.value = c > 0 && p > 0 ? `${Math.round(((p - c) / p) * 100)}%` : "--";
+    if (saleBadge) {
+      if (cmp > p && p > 0) {
+        saleBadge.style.display = "";
+        saleBadge.textContent = `${Math.round(((cmp - p) / cmp) * 100)}% OFF`;
+      } else {
+        saleBadge.style.display = "none";
+      }
+    }
+  }
+
+  root.querySelectorAll("input, select, textarea").forEach((el) => {
+    el.addEventListener("input", () => {
+      markDirty();
+      if (el.id === "pm-title") {
+        const h = document.getElementById("pe-live-heading");
+        if (h) h.textContent = el.value.trim() || "Add product";
+      }
+      if (el.id === "pm-price" || el.id === "pm-compare" || el.id === "pm-cost") {
+        refreshLivePricingMath();
+      }
     });
+    el.addEventListener("change", markDirty);
+  });
 
-    document.getElementById("pm-file-input")?.addEventListener("change", async (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      captureDraftFields();
-      showToast("Uploading & optimizing product photo...");
-      const uploadedUrl = await uploadProductImage(file);
-      draft.image = uploadedUrl;
-      if (!ui.storeImages.includes(uploadedUrl)) ui.storeImages.unshift(uploadedUrl);
-      showToast("Photo uploaded!");
-      renderForm();
+  document.getElementById("pm-status-select")?.addEventListener("change", (e) => {
+    const pill = document.getElementById("pe-header-status-pill");
+    const act = e.target.value === "active";
+    if (pill) {
+      pill.className = `sp-status-pill ${act ? "is-active" : "is-draft"}`;
+      pill.textContent = act ? "Active" : "Draft";
+    }
+  });
+
+  root.querySelectorAll("[data-rte]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const ta = document.getElementById("pm-desc");
+      if (!ta) return;
+      const mode = btn.getAttribute("data-rte");
+      const s = ta.selectionStart || 0;
+      const end = ta.selectionEnd || 0;
+      const sel = ta.value.slice(s, end) || "text";
+      let rep = sel;
+      if (mode === "bold") rep = `**${sel}**`;
+      else if (mode === "italic") rep = `*${sel}*`;
+      else if (mode === "bullet") rep = `\n• ${sel}`;
+      else if (mode === "fabric") {
+        rep = `\n• Fabric: Premium Breathable Lawn\n• Care: Gentle hand wash or dry clean\n• Dispatch: Fast COD across Karachi & Pakistan`;
+      }
+      ta.value = ta.value.slice(0, s) + rep + ta.value.slice(end);
+      markDirty();
+      ta.focus();
     });
+  });
 
-    document.getElementById("pm-toggle-gallery")?.addEventListener("click", () => {
-      const dr = document.getElementById("pm-gallery-drawer");
-      if (dr) dr.style.display = dr.style.display === "none" ? "block" : "none";
-    });
+  document.getElementById("pm-image-url")?.addEventListener("input", (e) => {
+    draft.image = e.target.value;
+    const prev = document.getElementById("pm-img-preview");
+    if (prev) prev.src = draft.image;
+  });
 
-    modalBody.querySelectorAll("[data-pick-img]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        captureDraftFields();
-        draft.image = btn.getAttribute("data-pick-img");
-        renderForm();
-      });
-    });
+  const handleMainUpload = async (file) => {
+    if (!file) return;
+    captureDraftFields();
+    showToast("Uploading & optimizing product photo...");
+    const uploadedUrl = await uploadProductImage(file);
+    draft.image = uploadedUrl;
+    if (!ui.storeImages.includes(uploadedUrl)) ui.storeImages.unshift(uploadedUrl);
+    ui.prodEditorDirty = true;
+    showToast("Main photo uploaded!");
+    renderProductEditorTab(root);
+  };
 
-    document.getElementById("pm-add-color-btn")?.addEventListener("click", () => {
-      captureDraftFields();
-      draft.colors.push({ name: "New Color", hex: "#d4af37", image: "" });
-      renderForm();
-    });
+  document.getElementById("pm-file-input")?.addEventListener("change", (e) => {
+    handleMainUpload(e.target.files?.[0]);
+  });
 
-    modalBody.querySelectorAll("[data-rm-color]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        captureDraftFields();
-        const idx = Number(btn.getAttribute("data-rm-color"));
-        draft.colors.splice(idx, 1);
-        renderForm();
-      });
-    });
-
-    document.getElementById("pm-cancel-btn")?.addEventListener("click", closeModals);
-
-    document.getElementById("product-editor-form")?.addEventListener("submit", async (e) => {
+  const dz = document.getElementById("pe-dropzone");
+  if (dz) {
+    dz.addEventListener("dragover", (e) => {
       e.preventDefault();
-      captureDraftFields();
-      await saveProduct(draft);
-      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
-      closeModals();
-      showToast(`Saved "${draft.title}" live to storefront!`);
-      renderActiveTab();
+      dz.classList.add("is-dragover");
+    });
+    dz.addEventListener("dragleave", () => dz.classList.remove("is-dragover"));
+    dz.addEventListener("drop", (e) => {
+      e.preventDefault();
+      dz.classList.remove("is-dragover");
+      const file = e.dataTransfer?.files?.[0];
+      if (file && file.type.startsWith("image/")) handleMainUpload(file);
     });
   }
 
-  renderForm();
-  document.getElementById("s-backdrop")?.classList.add("open");
-  document.getElementById("product-modal")?.classList.add("open");
+  root.querySelectorAll("[data-upload-color-idx]").forEach((inp) => {
+    inp.addEventListener("change", async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const idx = Number(inp.getAttribute("data-upload-color-idx"));
+      captureDraftFields();
+      showToast("Uploading color variant photo...");
+      const uploadedUrl = await uploadProductImage(file);
+      if (draft.colors[idx]) draft.colors[idx].image = uploadedUrl;
+      if (!ui.storeImages.includes(uploadedUrl)) ui.storeImages.unshift(uploadedUrl);
+      ui.prodEditorDirty = true;
+      showToast("Variant photo attached!");
+      renderProductEditorTab(root);
+    });
+  });
+
+  document.getElementById("pm-toggle-gallery")?.addEventListener("click", () => {
+    const dr = document.getElementById("pm-gallery-drawer");
+    if (dr) dr.style.display = dr.style.display === "none" ? "block" : "none";
+  });
+
+  root.querySelectorAll("[data-pick-img]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      captureDraftFields();
+      draft.image = btn.getAttribute("data-pick-img");
+      ui.prodEditorDirty = true;
+      renderProductEditorTab(root);
+    });
+  });
+
+  document.getElementById("pm-add-color-btn")?.addEventListener("click", () => {
+    captureDraftFields();
+    draft.colors.push({ name: "New Color", hex: "#1a1a1a", image: "" });
+    ui.prodEditorDirty = true;
+    renderProductEditorTab(root);
+  });
+
+  root.querySelectorAll("[data-rm-color]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      captureDraftFields();
+      const idx = Number(btn.getAttribute("data-rm-color"));
+      draft.colors.splice(idx, 1);
+      ui.prodEditorDirty = true;
+      renderProductEditorTab(root);
+    });
+  });
+
+  document.getElementById("pe-toggle-seo")?.addEventListener("click", () => {
+    captureDraftFields();
+    ui.prodEditorSeoOpen = !ui.prodEditorSeoOpen;
+    renderProductEditorTab(root);
+  });
+
+  const goBackToProducts = () => {
+    ui.prodEditorDirty = false;
+    switchTab("products");
+  };
+
+  document.getElementById("pe-back-btn")?.addEventListener("click", goBackToProducts);
+  document.getElementById("pm-cancel-btn")?.addEventListener("click", goBackToProducts);
+  document.getElementById("pe-discard-top")?.addEventListener("click", () => {
+    if (isEditing) {
+      const orig = allProducts.find((p) => p.id === ui.prodEditorOriginalId);
+      if (orig) return openProductModal(orig);
+    }
+    goBackToProducts();
+  });
+
+  document.getElementById("pe-prev-prod")?.addEventListener("click", () => {
+    if (prevProd) openProductModal(prevProd);
+  });
+  document.getElementById("pe-next-prod")?.addEventListener("click", () => {
+    if (nextProd) openProductModal(nextProd);
+  });
+
+  document.getElementById("pe-dup-btn")?.addEventListener("click", () => {
+    captureDraftFields();
+    const copy = {
+      ...JSON.parse(JSON.stringify(draft)),
+      id: `${draft.id}-COPY`,
+      title: `${draft.title} (Copy)`,
+    };
+    openProductModal(copy, true);
+  });
+
+  document.getElementById("pe-share-btn")?.addEventListener("click", async () => {
+    const shareUrl = `https://azeemfashion.github.io/product.html?id=${encodeURIComponent(draft.id)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      showToast("Product link copied to clipboard!");
+    } catch (_) {
+      showToast(shareUrl);
+    }
+  });
+
+  document.getElementById("pe-delete-btn")?.addEventListener("click", async () => {
+    if (!confirm(`Delete "${draft.title}" (${draft.id}) permanently?`)) return;
+    await deleteProductById(draft.id);
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`Deleted "${draft.title}"`);
+    switchTab("products");
+  });
+
+  document.getElementById("product-editor-form")?.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    captureDraftFields();
+    await saveProduct(draft);
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    ui.prodEditorIsEditing = true;
+    ui.prodEditorOriginalId = draft.id;
+    ui.prodEditorDirty = false;
+    updateShellBadges();
+    showToast("Product saved");
+    renderProductEditorTab(root);
+  });
+}
+
+// ==========================================================================
+// SHOPIFY CONTENT > FILES MEDIA LIBRARY TAB
+// ==========================================================================
+async function renderFilesTab(root) {
+  if (!ui.storeImages.length) {
+    await fetchStoreImageLibrary();
+  }
+  const q = (ui.filesSearch || "").trim().toLowerCase();
+  const list = ui.storeImages.filter((u) => !q || u.toLowerCase().includes(q));
+
+  root.innerHTML = `
+    <section class="sp-index-card">
+      <div class="sp-filter-drawer" style="background:var(--s-surface);">
+        <div class="sp-search-field">
+          <svg width="15" height="15" viewBox="0 0 20 20" fill="none"><circle cx="9" cy="9" r="5.6" stroke="currentColor" stroke-width="1.7"/><path d="M13.2 13.2 17 17" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+          <input type="search" id="files-search-inp" placeholder="Search ${ui.storeImages.length} storefront media files..." value="${esc(ui.filesSearch)}" />
+        </div>
+        <span style="font-size:0.76rem;color:var(--s-muted);font-weight:600;">${list.length} file${list.length === 1 ? "" : "s"}</span>
+      </div>
+
+      <div class="sp-files-grid">
+        ${list
+          .slice(0, 120)
+          .map((imgUrl) => {
+            const name = imgUrl.split("/").pop().split("?")[0];
+            return `
+              <div class="sp-file-card">
+                <img src="${esc(imgUrl)}" loading="lazy" alt="${esc(name)}" />
+                <div class="sp-file-meta">
+                  <strong style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${esc(name)}">${esc(name)}</strong>
+                  <div style="display:flex;gap:5px;">
+                    <button type="button" class="s-btn-outline" style="flex:1;padding:4px 6px;font-size:0.7rem;" data-copy-file="${esc(imgUrl)}">Copy link</button>
+                    <a href="${esc(imgUrl)}" target="_blank" class="s-btn-outline" style="padding:4px 7px;font-size:0.7rem;">↗</a>
+                  </div>
+                </div>
+              </div>
+            `;
+          })
+          .join("")}
+      </div>
+    </section>
+  `;
+
+  document.getElementById("files-search-inp")?.addEventListener("input", (e) => {
+    ui.filesSearch = e.target.value;
+    renderFilesTab(root);
+    const el = document.getElementById("files-search-inp");
+    el?.focus();
+  });
+
+  root.querySelectorAll("[data-copy-file]").forEach((btn) => {
+    btn.addEventListener("click", async () => {
+      const u = btn.getAttribute("data-copy-file");
+      try {
+        await navigator.clipboard.writeText(u);
+        showToast("Copied media path!");
+      } catch (_) {
+        showToast(u);
+      }
+    });
+  });
+}
+
+// ==========================================================================
+// SHOPIFY DISCOUNTS & BULK MARKDOWN MANAGER TAB
+// ==========================================================================
+function renderDiscountsTab(root) {
+  const products = storeState.products || [];
+  const collections = storeState.collections || [];
+  const discounted = products.filter((p) => Number(p.comparePrice || 0) > Number(p.price || 0));
+
+  root.innerHTML = `
+    <div class="sp-card" style="margin-bottom:16px;">
+      <div class="sp-card-head">
+        <span class="sp-card-title">Automatic Collection Sale / Compare-at Markdown</span>
+        <span class="sp-status-pill is-active">${discounted.length} active markdowns</span>
+      </div>
+      <p style="font-size:0.8rem;color:var(--s-muted);margin-bottom:12px;">
+        Apply a percentage discount across all products or a specific collection (automatically sets Compare-at price and discounted retail PKR price).
+      </p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end;">
+        <div class="s-field" style="margin-bottom:0;min-width:200px;">
+          <label>Target collection</label>
+          <select id="disc-col-sel" class="s-select">
+            <option value="all" ${ui.discountCol === "all" ? "selected" : ""}>All ${collections.length} collections (${products.length} items)</option>
+            ${collections
+              .map((c) => `<option value="${esc(c.id)}" ${ui.discountCol === c.id ? "selected" : ""}>${esc(c.name)}</option>`)
+              .join("")}
+          </select>
+        </div>
+        <div class="s-field" style="margin-bottom:0;width:140px;">
+          <label>Discount (%)</label>
+          <input type="number" id="disc-pct-inp" class="s-input" min="1" max="80" value="${Number(ui.discountPct || 15)}" />
+        </div>
+        <button type="button" class="s-btn-gold" style="height:36px;" id="disc-apply-btn">Apply sale</button>
+        <button type="button" class="s-btn-outline" style="height:36px;" id="disc-clear-btn">Restore compare-at prices</button>
+      </div>
+    </div>
+
+    <section class="sp-index-card">
+      <div class="sp-index-top" style="padding:10px 14px;">
+        <strong style="font-size:0.84rem;">Discounted products (${discounted.length})</strong>
+      </div>
+      <div class="s-table-wrap">
+        <table class="sp-index-table">
+          <thead>
+            <tr>
+              <th style="width:48px;"></th>
+              <th>Product</th>
+              <th>Collection</th>
+              <th>Sale price</th>
+              <th>Compare-at</th>
+              <th>Savings</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            ${discounted
+              .map((p) => {
+                const savePct = Math.round(((p.comparePrice - p.price) / p.comparePrice) * 100);
+                return `
+                  <tr>
+                    <td><img src="${esc(p.image)}" class="sp-thumb-40" alt="" /></td>
+                    <td><button type="button" class="sp-prod-link" data-disc-edit="${esc(p.id)}">${esc(p.title)}</button></td>
+                    <td>${esc(p.collectionName)}</td>
+                    <td style="font-weight:700;">Rs ${Number(p.price).toLocaleString("en-PK")}</td>
+                    <td><del style="color:var(--s-muted);">Rs ${Number(p.comparePrice).toLocaleString("en-PK")}</del></td>
+                    <td><span class="sp-status-pill is-active">${savePct}% OFF</span></td>
+                    <td style="text-align:right;"><button type="button" class="s-btn-outline" style="padding:4px 9px;font-size:0.73rem;" data-disc-edit="${esc(p.id)}">Edit</button></td>
+                  </tr>
+                `;
+              })
+              .join("")}
+          </tbody>
+        </table>
+      </div>
+    </section>
+  `;
+
+  document.getElementById("disc-apply-btn")?.addEventListener("click", async () => {
+    const colId = document.getElementById("disc-col-sel")?.value || "all";
+    const pct = Math.min(80, Math.max(1, Number(document.getElementById("disc-pct-inp")?.value || 15)));
+    ui.discountCol = colId;
+    ui.discountPct = pct;
+    const targets = products.filter((p) => colId === "all" || p.collectionId === colId);
+    if (!confirm(`Apply ${pct}% OFF sale to ${targets.length} product(s)?`)) return;
+    for (const p of targets) {
+      const base = Number(p.comparePrice && p.comparePrice > p.price ? p.comparePrice : p.price);
+      const nextPrice = Math.max(100, Math.round((base * (1 - pct / 100)) / 10) * 10);
+      await saveProduct({ ...p, comparePrice: base, price: nextPrice });
+    }
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`Applied ${pct}% OFF sale to ${targets.length} products!`);
+    renderDiscountsTab(root);
+  });
+
+  document.getElementById("disc-clear-btn")?.addEventListener("click", async () => {
+    const colId = document.getElementById("disc-col-sel")?.value || "all";
+    const targets = discounted.filter((p) => colId === "all" || p.collectionId === colId);
+    if (!targets.length) return showToast("No active markdowns in this selection.");
+    if (!confirm(`Restore original compare-at prices on ${targets.length} product(s)?`)) return;
+    for (const p of targets) {
+      await saveProduct({ ...p, price: Number(p.comparePrice), comparePrice: null });
+    }
+    storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+    showToast(`Restored regular prices on ${targets.length} products!`);
+    renderDiscountsTab(root);
+  });
+
+  root.querySelectorAll("[data-disc-edit]").forEach((b) => {
+    b.addEventListener("click", () => {
+      const p = products.find((x) => x.id === b.getAttribute("data-disc-edit"));
+      if (p) openProductModal(p);
+    });
+  });
 }
 
 // ==========================================================================
@@ -5946,16 +7010,19 @@ function renderStoreHubTab(root) {
   const custCount = getMergedCustomers().length;
 
   const tiles = [
-    { ico: "🚚", title: "Courier Connect", sub: "1-Click COD Parcel Booking & 4×6 Labels", tab: "couriers" },
-    { ico: "🔒", title: "Security", sub: "Seller Dashboard Password & lock", tab: "security" },
-    { ico: "🎨", title: "Online Store · Themes", sub: "Live Customize Studio & 5 Couture Themes", tab: "theme" },
-    { ico: "🗂️", title: `Collections (${colCount})`, sub: "Manage all 13 signature collections", tab: "collections" },
+    { ico: "🏷️", title: `Products (${prodCount})`, sub: "Full-page Shopify Product Editor & bulk tools", tab: "products" },
+    { ico: "🗂️", title: `Collections (${colCount})`, sub: `Manage all ${colCount} signature collections`, tab: "collections" },
     { ico: "📊", title: `Inventory (${prodCount})`, sub: "Bulk edit prices, compare-at & stock", tab: "inventory" },
+    { ico: "％", title: "Discounts & Sales", sub: "Collection-wide % sale & compare-at markdowns", tab: "discounts" },
+    { ico: "🖼️", title: "Content · Files", sub: "Upload & manage all storefront media files", tab: "files" },
+    { ico: "🚚", title: "Shipping & Couriers", sub: "1-Click COD Parcel Booking & 4×6 Labels", tab: "couriers" },
     { ico: "👥", title: `Customers (${custCount})`, sub: "VIP boutique clients & order spend", tab: "customers" },
-    { ico: "📈", title: "Analytics & Reports", sub: "Sales, average order value & catalog mix", tab: "analytics" },
-    { ico: "📣", title: "WhatsApp & Promos", sub: "Share collection links & top sale bar", tab: "marketing" },
-    { ico: "📍", title: "Boutique & SEO Pages", sub: "Address, hours, salon photos & reviews", tab: "pages" },
-    { ico: "⚙️", title: "Settings & Cloud Sync", sub: "azeemfashion.github.io & cloud sync", tab: "settings" },
+    { ico: "📈", title: "Analytics", sub: "Live visitors, sales & catalog mix", tab: "analytics" },
+    { ico: "📣", title: "Marketing", sub: "WhatsApp Status links & announcement promos", tab: "marketing" },
+    { ico: "🎨", title: "Online Store · Themes", sub: "Live Customize Studio & Couture Themes", tab: "theme" },
+    { ico: "📍", title: "Online Store · Pages", sub: "Boutique address, hours & customer reviews", tab: "pages" },
+    { ico: "🔒", title: "Security Vault", sub: "Password lock & encrypted GitHub token", tab: "security" },
+    { ico: "⚙️", title: "Settings", sub: "azeemfashion.github.io & cloud sync", tab: "settings" },
   ];
 
   root.innerHTML = `
