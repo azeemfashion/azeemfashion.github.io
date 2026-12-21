@@ -9,7 +9,7 @@ import {
   PRODUCTS,
   DEFAULT_THEME,
   THEME_PRESETS,
-} from "./catalog.js";
+} from "./catalog.js?v=54";
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
