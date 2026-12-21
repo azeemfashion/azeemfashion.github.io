@@ -1144,12 +1144,12 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp?v=65"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=65 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=65 1440w"
+      href="./images/webp-hero/hero-banner-1-mob.webp?v=67"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=67 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=67 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=65" />
+    <link rel="modulepreload" href="./js/app.js?v=67" />
     <link rel="modulepreload" href="./js/catalog.js?v=61" />
     <link rel="modulepreload" href="./js/store-service.js?v=33" />
     <link rel="modulepreload" href="./js/perf-media.js?v=61" />
@@ -1238,7 +1238,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=65"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=67"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

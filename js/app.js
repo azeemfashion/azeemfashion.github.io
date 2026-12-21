@@ -306,9 +306,9 @@ function renderAndSetupHeroSlideshow() {
         if (hm) {
           const n = hm[1];
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=65" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=65 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=65 1440w" sizes="(max-width: 720px) 96vw, 1280px" alt="Azeem Fashion Couture Banner 1" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=67" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=67 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=67 1440w" sizes="(max-width: 720px) 96vw, 1280px" alt="Azeem Fashion Couture Banner 1" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-hero-src="./images/webp-hero/hero-banner-${n}-mob.webp?v=65" data-hero-srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=65 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=65 1440w" data-hero-sizes="(max-width: 720px) 96vw, 1280px" alt="Azeem Fashion Couture Banner ${idx + 1}" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-hero-src="./images/webp-hero/hero-banner-${n}-mob.webp?v=67" data-hero-srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=67 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=67 1440w" data-hero-sizes="(max-width: 720px) 96vw, 1280px" alt="Azeem Fashion Couture Banner ${idx + 1}" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
