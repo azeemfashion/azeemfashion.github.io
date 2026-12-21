@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=60";
+} from "./catalog.js?v=61";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,10 +12,10 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=60";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=60";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=60";
-import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=60";
+} from "./store-service.js?v=61";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=61";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=61";
+import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=61";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -232,7 +232,7 @@ function getActiveGalleryItems(prod, colorOptions) {
   return rawGallery.map((g, idx) =>
     typeof g === "string"
       ? { label: `Angle ${idx + 1}`, image: g }
-      : { label: g?.label || `Angle ${idx + 1}`, image: g?.image || prod.image }
+      : { label: g?.label || `Angle ${idx + 1}`, image: g?.image || g?.url || g?.src || prod.image }
   );
 }
 
@@ -1286,18 +1286,15 @@ function mergeProductsWithDefaults(liveProducts) {
           gallery: defProd.gallery,
           image: defProd.image,
         });
-      } else if (Array.isArray(defProd.gallery) && defProd.gallery.length > 1) {
-        existing.gallery = defProd.gallery;
-        existing.image = defProd.image;
-      } else if (
-        Array.isArray(defProd.colors) &&
-        defProd.colors.length > 1 &&
-        (!Array.isArray(existing.colors) ||
-          existing.colors.length < defProd.colors.length ||
-          existing.image !== defProd.image)
-      ) {
-        existing.colors = defProd.colors;
-        existing.image = defProd.image;
+      } else {
+        if (Array.isArray(defProd.gallery) && defProd.gallery.length > 1) {
+          existing.gallery = defProd.gallery;
+        }
+        if (Array.isArray(defProd.colors) && defProd.colors.length > 0) {
+          existing.colors = defProd.colors;
+        }
+        if (defProd.image) existing.image = defProd.image;
+        if (defProd.ogImage) existing.ogImage = defProd.ogImage;
       }
     }
   });

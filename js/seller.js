@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=60";
+} from "./store-service.js?v=61";
 
 import {
   PBKDF2_ITERATIONS,
@@ -46,7 +46,7 @@ import {
   getAuditLog,
   clearAuditLog,
   evaluatePasswordStrength,
-} from "./security-vault.js?v=60";
+} from "./security-vault.js?v=61";
 
 import {
   COURIER_PRESETS,
@@ -58,14 +58,14 @@ import {
   openPrintableCodLabel,
   buildCustomerTrackingWaUrl,
   getShipmentsHistory,
-} from "./courier-service.js?v=60";
+} from "./courier-service.js?v=61";
 
 import {
   loadVisitorAnalyticsReport,
   extractOrderPKTParts,
   getPKTParts,
   getRecentPKTDays,
-} from "./visitor-analytics.js?v=60";
+} from "./visitor-analytics.js?v=61";
 
 const ui = {
   activeTab: "dashboard",

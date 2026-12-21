@@ -303,13 +303,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-ivory-gold.jpg"
+            "image": "./images/kurti-ivory-gold.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-ivory-gold-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-ivory-gold-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-ivory-gold-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-ivory-gold-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-ivory-gold.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -319,11 +328,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-ivory-gold.jpg"
+        "image": "./images/kurti-ivory-gold.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-ivory-gold-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-ivory-gold-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-ivory-gold-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-ivory-gold-p4.jpg?v=1"
       }
     ]
   },
@@ -351,13 +368,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-sage-emb.jpg"
+            "image": "./images/kurti-sage-emb.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-sage-emb-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-sage-emb-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-sage-emb-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-sage-emb-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-sage-emb.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -367,11 +393,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-sage-emb.jpg"
+        "image": "./images/kurti-sage-emb.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-sage-emb-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-sage-emb-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-sage-emb-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-sage-emb-p4.jpg?v=1"
       }
     ]
   },
@@ -399,13 +433,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-pink-lawn.jpg"
+            "image": "./images/kurti-pink-lawn.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-pink-lawn-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-pink-lawn-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-pink-lawn-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-pink-lawn-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-pink-lawn.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -415,11 +458,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-pink-lawn.jpg"
+        "image": "./images/kurti-pink-lawn.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-pink-lawn-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-pink-lawn-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-pink-lawn-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-pink-lawn-p4.jpg?v=1"
       }
     ]
   },
@@ -447,13 +498,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-green-print.jpg"
+            "image": "./images/kurti-green-print.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-green-print-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-green-print-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-green-print-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-green-print-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-green-print.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -463,11 +523,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-green-print.jpg"
+        "image": "./images/kurti-green-print.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-green-print-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-green-print-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-green-print-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-green-print-p4.jpg?v=1"
       }
     ]
   },
@@ -495,13 +563,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-black-peplum.jpg"
+            "image": "./images/top-black-peplum.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-black-peplum-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-black-peplum-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-black-peplum-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-black-peplum-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-black-peplum.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -511,11 +588,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-black-peplum.jpg"
+        "image": "./images/top-black-peplum.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-black-peplum-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-black-peplum-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-black-peplum-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-black-peplum-p4.jpg?v=1"
       }
     ]
   },
@@ -543,13 +628,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-navy-tunic.jpg"
+            "image": "./images/top-navy-tunic.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-navy-tunic-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-navy-tunic-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-navy-tunic-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-navy-tunic-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-navy-tunic.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -559,11 +653,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-navy-tunic.jpg"
+        "image": "./images/top-navy-tunic.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-navy-tunic-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-navy-tunic-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-navy-tunic-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-navy-tunic-p4.jpg?v=1"
       }
     ]
   },
@@ -591,13 +693,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-sand-tunic.jpg"
+            "image": "./images/top-sand-tunic.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-sand-tunic-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-sand-tunic-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-sand-tunic-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-sand-tunic-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-sand-tunic.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -607,11 +718,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-sand-tunic.jpg"
+        "image": "./images/top-sand-tunic.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-sand-tunic-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-sand-tunic-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-sand-tunic-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-sand-tunic-p4.jpg?v=1"
       }
     ]
   },
@@ -644,8 +763,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-cream.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af09-cream-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-cream-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-cream-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-cream-p4.jpg?v=3"
           }
         ]
       },
@@ -659,8 +786,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-mint.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af09-mint-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-mint-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-mint-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-mint-p4.jpg?v=3"
           }
         ]
       },
@@ -674,8 +809,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-skyblue.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af09-skyblue-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-skyblue-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-skyblue-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-skyblue-p4.jpg?v=3"
           }
         ]
       },
@@ -689,8 +832,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-pink.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af09-pink-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-pink-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-pink-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-pink-p4.jpg?v=3"
           }
         ]
       },
@@ -704,8 +855,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-lilac.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af09-lilac-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-lilac-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-lilac-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-lilac-p4.jpg?v=3"
           }
         ]
       },
@@ -719,8 +878,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-peach.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af09-peach-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-peach-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-peach-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-peach-p4.jpg?v=3"
           }
         ]
       }
@@ -737,8 +904,16 @@ export const PRODUCTS = [
         "image": "./images/coord-af09-cream.jpg?v=3"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/coord-af09-cream-p2.jpg?v=3"
+        "label": "Seated Pose",
+        "image": "./images/coord-af09-cream-pose2.jpg?v=3"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/coord-af09-cream-p3.jpg?v=3"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/coord-af09-cream-p4.jpg?v=3"
       }
     ]
   },
@@ -771,8 +946,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af10-crimson.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af10-crimson-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/coord-af10-crimson-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af10-crimson-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af10-crimson-p4.jpg?v=1"
           }
         ]
       },
@@ -786,8 +969,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af10-maroon.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af10-maroon-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/coord-af10-maroon-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af10-maroon-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af10-maroon-p4.jpg?v=1"
           }
         ]
       },
@@ -801,8 +992,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af10-denim.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af10-denim-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/coord-af10-denim-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af10-denim-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af10-denim-p4.jpg?v=1"
           }
         ]
       }
@@ -819,8 +1018,16 @@ export const PRODUCTS = [
         "image": "./images/coord-af10-crimson.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/coord-af10-crimson-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/coord-af10-crimson-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/coord-af10-crimson-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/coord-af10-crimson-p4.jpg?v=1"
       }
     ]
   },
@@ -853,8 +1060,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af11-navy.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af11-navy-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/coord-af11-navy-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af11-navy-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af11-navy-p4.jpg?v=1"
           }
         ]
       },
@@ -868,8 +1083,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af11-charcoal.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af11-charcoal-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/coord-af11-charcoal-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af11-charcoal-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af11-charcoal-p4.jpg?v=1"
           }
         ]
       }
@@ -886,8 +1109,16 @@ export const PRODUCTS = [
         "image": "./images/coord-af11-navy.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/coord-af11-navy-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/coord-af11-navy-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/coord-af11-navy-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/coord-af11-navy-p4.jpg?v=1"
       }
     ]
   },
@@ -920,8 +1151,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af12-mistblue.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af12-mistblue-p2.jpg?v=3"
+            "label": "Portrait View",
+            "image": "./images/coord-af12-mistblue-v2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-mistblue-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-mistblue-p4.jpg?v=3"
           }
         ]
       },
@@ -935,8 +1174,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af12-peach.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af12-peach-p2.jpg?v=3"
+            "label": "Portrait View",
+            "image": "./images/coord-af12-peach-v2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-peach-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-peach-p4.jpg?v=3"
           }
         ]
       },
@@ -950,8 +1197,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af12-lilac.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af12-lilac-p2.jpg?v=3"
+            "label": "Portrait View",
+            "image": "./images/coord-af12-lilac-v2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-lilac-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-lilac-p4.jpg?v=3"
           }
         ]
       },
@@ -965,8 +1220,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af12-mustard.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af12-mustard-p2.jpg?v=3"
+            "label": "Portrait View",
+            "image": "./images/coord-af12-mustard-v2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-mustard-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-mustard-p4.jpg?v=3"
           }
         ]
       },
@@ -980,8 +1243,16 @@ export const PRODUCTS = [
             "image": "./images/coord-af12-pink.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/coord-af12-pink-p2.jpg?v=3"
+            "label": "Portrait View",
+            "image": "./images/coord-af12-pink-v2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-pink-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-pink-p4.jpg?v=3"
           }
         ]
       }
@@ -998,8 +1269,16 @@ export const PRODUCTS = [
         "image": "./images/coord-af12-mistblue.jpg?v=3"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/coord-af12-mistblue-p2.jpg?v=3"
+        "label": "Portrait View",
+        "image": "./images/coord-af12-mistblue-v2.jpg?v=3"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/coord-af12-mistblue-p3.jpg?v=3"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/coord-af12-mistblue-p4.jpg?v=3"
       }
     ]
   },
@@ -1034,8 +1313,16 @@ export const PRODUCTS = [
             "image": "./images/farshi-af09-crimson.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-af09-crimson-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-af09-crimson-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-af09-crimson-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-af09-crimson-p4.jpg?v=1"
           }
         ]
       },
@@ -1049,8 +1336,16 @@ export const PRODUCTS = [
             "image": "./images/farshi-af09-iceblue.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-af09-iceblue-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-af09-iceblue-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-af09-iceblue-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-af09-iceblue-p4.jpg?v=1"
           }
         ]
       },
@@ -1064,8 +1359,16 @@ export const PRODUCTS = [
             "image": "./images/farshi-af09-tearose.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-af09-tearose-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-af09-tearose-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-af09-tearose-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-af09-tearose-p4.jpg?v=1"
           }
         ]
       }
@@ -1083,8 +1386,16 @@ export const PRODUCTS = [
         "image": "./images/farshi-af09-crimson.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-af09-crimson-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-af09-crimson-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-af09-crimson-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-af09-crimson-p4.jpg?v=1"
       }
     ]
   },
@@ -1119,8 +1430,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p10-skyblue.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p10-skyblue-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p10-skyblue-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p10-skyblue-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p10-skyblue-p4.jpg?v=1"
           }
         ]
       },
@@ -1134,8 +1453,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p10-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p10-black-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p10-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p10-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p10-black-p4.jpg?v=1"
           }
         ]
       },
@@ -1149,8 +1476,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p10-yellow.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p10-yellow-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p10-yellow-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p10-yellow-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p10-yellow-p4.jpg?v=1"
           }
         ]
       },
@@ -1164,8 +1499,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p10-ivory.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p10-ivory-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p10-ivory-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p10-ivory-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p10-ivory-p4.jpg?v=1"
           }
         ]
       }
@@ -1183,8 +1526,16 @@ export const PRODUCTS = [
         "image": "./images/suit3p10-skyblue.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/suit3p10-skyblue-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/suit3p10-skyblue-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/suit3p10-skyblue-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/suit3p10-skyblue-p4.jpg?v=1"
       }
     ]
   },
@@ -1219,8 +1570,16 @@ export const PRODUCTS = [
             "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftaan-3pc-black-botanical-p2.jpg?v=3"
+            "label": "Seated Pose",
+            "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftaan-3pc-black-botanical-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftaan-3pc-black-botanical-p4.jpg?v=3"
           }
         ]
       }
@@ -1237,8 +1596,16 @@ export const PRODUCTS = [
         "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftaan-3pc-black-botanical-p2.jpg?v=3"
+        "label": "Seated Pose",
+        "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=3"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftaan-3pc-black-botanical-p3.jpg?v=3"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftaan-3pc-black-botanical-p4.jpg?v=3"
       }
     ]
   },
@@ -1273,8 +1640,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p12-skyblue.jpg?v=2"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p12-skyblue-p2.jpg?v=2"
+            "label": "Portrait View",
+            "image": "./images/suit3p12-skyblue-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p12-skyblue-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p12-skyblue-p4.jpg?v=2"
           }
         ]
       },
@@ -1288,8 +1663,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p12-yellow.jpg?v=2"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p12-yellow-p2.jpg?v=2"
+            "label": "Portrait View",
+            "image": "./images/suit3p12-yellow-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p12-yellow-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p12-yellow-p4.jpg?v=2"
           }
         ]
       },
@@ -1303,8 +1686,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p12-pink.jpg?v=2"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p12-pink-p2.jpg?v=2"
+            "label": "Portrait View",
+            "image": "./images/suit3p12-pink-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p12-pink-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p12-pink-p4.jpg?v=2"
           }
         ]
       },
@@ -1318,8 +1709,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p12-sage.jpg?v=2"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p12-sage-p2.jpg?v=2"
+            "label": "Portrait View",
+            "image": "./images/suit3p12-sage-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p12-sage-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p12-sage-p4.jpg?v=2"
           }
         ]
       },
@@ -1333,8 +1732,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p12-beige.jpg?v=2"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p12-beige-p2.jpg?v=2"
+            "label": "Portrait View",
+            "image": "./images/suit3p12-beige-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p12-beige-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p12-beige-p4.jpg?v=2"
           }
         ]
       }
@@ -1352,8 +1759,16 @@ export const PRODUCTS = [
         "image": "./images/suit3p12-skyblue.jpg?v=2"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/suit3p12-skyblue-p2.jpg?v=2"
+        "label": "Portrait View",
+        "image": "./images/suit3p12-skyblue-v2.jpg?v=2"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/suit3p12-skyblue-p3.jpg?v=2"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/suit3p12-skyblue-p4.jpg?v=2"
       }
     ]
   },
@@ -1388,8 +1803,16 @@ export const PRODUCTS = [
             "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=4"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftaan-3pc-lime-indigo-p2.jpg?v=4"
+            "label": "Seated Pose",
+            "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=4"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftaan-3pc-lime-indigo-p3.jpg?v=4"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftaan-3pc-lime-indigo-p4.jpg?v=4"
           }
         ]
       }
@@ -1406,8 +1829,16 @@ export const PRODUCTS = [
         "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=4"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftaan-3pc-lime-indigo-p2.jpg?v=4"
+        "label": "Seated Pose",
+        "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=4"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftaan-3pc-lime-indigo-p3.jpg?v=4"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftaan-3pc-lime-indigo-p4.jpg?v=4"
       }
     ]
   },
@@ -1442,8 +1873,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p09-zinc.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p09-zinc-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p09-zinc-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p09-zinc-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p09-zinc-p4.jpg?v=1"
           }
         ]
       },
@@ -1457,8 +1896,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p09-peachrose.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p09-peachrose-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p09-peachrose-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p09-peachrose-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p09-peachrose-p4.jpg?v=1"
           }
         ]
       },
@@ -1472,8 +1919,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p09-charcoal.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p09-charcoal-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p09-charcoal-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p09-charcoal-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p09-charcoal-p4.jpg?v=1"
           }
         ]
       },
@@ -1487,8 +1942,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p09-mauve.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p09-mauve-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p09-mauve-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p09-mauve-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p09-mauve-p4.jpg?v=1"
           }
         ]
       },
@@ -1502,8 +1965,16 @@ export const PRODUCTS = [
             "image": "./images/suit3p09-emerald.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/suit3p09-emerald-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/suit3p09-emerald-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p09-emerald-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p09-emerald-p4.jpg?v=1"
           }
         ]
       }
@@ -1521,8 +1992,16 @@ export const PRODUCTS = [
         "image": "./images/suit3p09-zinc.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/suit3p09-zinc-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/suit3p09-zinc-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/suit3p09-zinc-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/suit3p09-zinc-p4.jpg?v=1"
       }
     ]
   },
@@ -1550,13 +2029,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-black-gold.jpg"
+            "image": "./images/farshi-black-gold.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-black-gold-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-black-gold-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-black-gold-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-black-gold-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-black-gold.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -1566,11 +2054,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-black-gold.jpg"
+        "image": "./images/farshi-black-gold.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-black-gold-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-black-gold-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-black-gold-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-black-gold-p4.jpg?v=1"
       }
     ]
   },
@@ -1598,13 +2094,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-cotton-baroque.jpg"
+            "image": "./images/farshi-cotton-baroque.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-cotton-baroque-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-cotton-baroque-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-cotton-baroque-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-cotton-baroque-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-cotton-baroque.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -1614,11 +2119,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-cotton-baroque.jpg"
+        "image": "./images/farshi-cotton-baroque.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-cotton-baroque-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-cotton-baroque-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-cotton-baroque-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-cotton-baroque-p4.jpg?v=1"
       }
     ]
   },
@@ -1646,13 +2159,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-orange-emb.jpg"
+            "image": "./images/farshi-orange-emb.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-orange-emb-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-orange-emb-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-orange-emb-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-orange-emb-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-orange-emb.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -1662,11 +2184,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-orange-emb.jpg"
+        "image": "./images/farshi-orange-emb.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-orange-emb-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-orange-emb-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-orange-emb-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-orange-emb-p4.jpg?v=1"
       }
     ]
   },
@@ -1683,12 +2213,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af09-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af09-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af09-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af09-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af09-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af09-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -1698,12 +2236,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af09-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af09-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af09-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af09-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af09-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af09-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af09-p4.jpg?v=1"
           }
         ]
       }
@@ -1732,12 +2278,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af10-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af10-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af10-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af10-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af10-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af10-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -1747,12 +2301,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af10-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af10-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af10-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af10-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af10-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af10-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af10-p4.jpg?v=1"
           }
         ]
       }
@@ -1781,12 +2343,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af11-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af11-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af11-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af11-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af11-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af11-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -1796,12 +2366,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af11-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af11-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af11-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af11-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af11-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af11-p4.jpg?v=1"
           }
         ]
       }
@@ -1830,12 +2408,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af12-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af12-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af12-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af12-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af12-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af12-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af12-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -1845,12 +2431,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af12-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af12-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af12-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af12-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af12-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af12-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af12-p4.jpg?v=1"
           }
         ]
       }
@@ -1879,12 +2473,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af13-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af13-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af13-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af13-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af13-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af13-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af13-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -1894,12 +2496,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af13-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af13-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af13-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af13-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af13-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af13-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af13-p4.jpg?v=1"
           }
         ]
       }
@@ -1928,12 +2538,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af18-lavender-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af18-lavender-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af18-lavender-p2.jpg",
-        "label": "Close Detail"
+        "label": "Portrait View",
+        "image": "./images/kaftan2p-af18-lavender-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -1943,12 +2561,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af18-lavender-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af18-lavender-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af18-lavender-p2.jpg",
-            "label": "Close Detail"
+            "label": "Portrait View",
+            "image": "./images/kaftan2p-af18-lavender-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=1"
           }
         ]
       },
@@ -1958,12 +2584,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af18-seafoam-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af18-seafoam-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af18-seafoam-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af18-seafoam-p2.jpg",
-            "label": "Close Detail"
+            "label": "Portrait View",
+            "image": "./images/kaftan2p-af18-seafoam-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2p-af18-seafoam-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2p-af18-seafoam-p4.jpg?v=1"
           }
         ]
       },
@@ -1973,12 +2607,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af18-peach-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af18-peach-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af18-peach-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af18-peach-p2.jpg",
-            "label": "Close Detail"
+            "label": "Portrait View",
+            "image": "./images/kaftan2p-af18-peach-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2p-af18-peach-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2p-af18-peach-p4.jpg?v=1"
           }
         ]
       },
@@ -1988,12 +2630,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af18-pistachio-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af18-pistachio-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af18-pistachio-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af18-pistachio-p2.jpg",
-            "label": "Close Detail"
+            "label": "Portrait View",
+            "image": "./images/kaftan2p-af18-pistachio-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2p-af18-pistachio-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2p-af18-pistachio-p4.jpg?v=1"
           }
         ]
       }
@@ -2039,8 +2689,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af19-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af19-p2.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af19-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af19-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2054,8 +2712,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af19-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af19-p2.jpg?v=1"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af19-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af19-p4.jpg?v=1"
           }
         ]
       }
@@ -2098,8 +2764,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af20-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af20-p2.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af20-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af20-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2113,8 +2787,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af20-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af20-p2.jpg?v=1"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af20-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af20-p4.jpg?v=1"
           }
         ]
       }
@@ -2157,8 +2839,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af21-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af21-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan2p-af21-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2p-af21-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2p-af21-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2172,8 +2862,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af21-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af21-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan2p-af21-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2p-af21-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2p-af21-p4.jpg?v=1"
           }
         ]
       }
@@ -2216,8 +2914,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af22-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af22-p2.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af22-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af22-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2231,8 +2937,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af22-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af22-p2.jpg?v=1"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af22-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af22-p4.jpg?v=1"
           }
         ]
       }
@@ -2275,8 +2989,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af23-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af23-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan2p-af23-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2p-af23-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2p-af23-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2290,8 +3012,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af23-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af23-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan2p-af23-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2p-af23-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2p-af23-p4.jpg?v=1"
           }
         ]
       }
@@ -2334,8 +3064,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af24-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af24-p2.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af24-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af24-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2349,8 +3087,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af24-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af24-p2.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af24-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af24-p4.jpg?v=1"
           }
         ]
       }
@@ -2393,8 +3139,16 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af25-p1.jpg?v=1"
       },
       {
-        "label": "Close Print Detail",
-        "image": "./images/kaftan2p-af25-p2.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af25-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af25-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2408,8 +3162,16 @@ export const PRODUCTS = [
             "image": "./images/kaftan2p-af25-p1.jpg?v=1"
           },
           {
-            "label": "Close Print Detail",
-            "image": "./images/kaftan2p-af25-p2.jpg?v=1"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af25-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af25-p4.jpg?v=1"
           }
         ]
       }
@@ -2435,12 +3197,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af14-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af14-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af14-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af14-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af14-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af14-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af14-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2450,12 +3220,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af14-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af14-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af14-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af14-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af14-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af14-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af14-p4.jpg?v=1"
           }
         ]
       }
@@ -2484,12 +3262,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af15-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af15-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af15-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af15-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af15-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af15-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af15-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2499,12 +3285,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af15-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af15-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af15-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af15-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af15-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af15-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af15-p4.jpg?v=1"
           }
         ]
       }
@@ -2533,12 +3327,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af16-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af16-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af16-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af16-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af16-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af16-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af16-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2548,12 +3350,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af16-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af16-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af16-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af16-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af16-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af16-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af16-p4.jpg?v=1"
           }
         ]
       }
@@ -2582,12 +3392,20 @@ export const PRODUCTS = [
     "image": "./images/kaftan2p-af17-p1.jpg",
     "gallery": [
       {
-        "url": "./images/kaftan2p-af17-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af17-p1.jpg?v=1"
       },
       {
-        "url": "./images/kaftan2p-af17-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af17-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/kaftan2p-af17-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/kaftan2p-af17-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2597,12 +3415,20 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af17-p1.jpg",
         "gallery": [
           {
-            "url": "./images/kaftan2p-af17-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af17-p1.jpg?v=1"
           },
           {
-            "url": "./images/kaftan2p-af17-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af17-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af17-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af17-p4.jpg?v=1"
           }
         ]
       }
@@ -2640,13 +3466,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan-printed-onyx.jpg"
+            "image": "./images/kaftan-printed-onyx.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan-printed-onyx-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan-printed-onyx-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan-printed-onyx-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan-printed-onyx-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan-printed-onyx.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -2656,11 +3491,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan-printed-onyx.jpg"
+        "image": "./images/kaftan-printed-onyx.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan-printed-onyx-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan-printed-onyx-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan-printed-onyx-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan-printed-onyx-p4.jpg?v=1"
       }
     ]
   },
@@ -2686,13 +3529,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan-grip-print.jpg"
+            "image": "./images/kaftan-grip-print.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan-grip-print-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan-grip-print-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan-grip-print-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan-grip-print-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan-grip-print.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -2702,11 +3554,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan-grip-print.jpg"
+        "image": "./images/kaftan-grip-print.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan-grip-print-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan-grip-print-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan-grip-print-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan-grip-print-p4.jpg?v=1"
       }
     ]
   },
@@ -2732,13 +3592,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan-silk-emb-2.jpg"
+            "image": "./images/kaftan-silk-emb-2.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan-silk-emb-2-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan-silk-emb-2-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan-silk-emb-2-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan-silk-emb-2-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan-silk-emb-2.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -2748,11 +3617,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan-silk-emb-2.jpg"
+        "image": "./images/kaftan-silk-emb-2.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan-silk-emb-2-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan-silk-emb-2-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan-silk-emb-2-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan-silk-emb-2-p4.jpg?v=1"
       }
     ]
   },
@@ -2778,13 +3655,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan-embroidered-noir.jpg"
+            "image": "./images/kaftan-embroidered-noir.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan-embroidered-noir-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan-embroidered-noir-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan-embroidered-noir-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan-embroidered-noir-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan-embroidered-noir.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -2794,11 +3680,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan-embroidered-noir.jpg"
+        "image": "./images/kaftan-embroidered-noir.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan-embroidered-noir-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan-embroidered-noir-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan-embroidered-noir-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan-embroidered-noir-p4.jpg?v=1"
       }
     ]
   },
@@ -2824,13 +3718,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan-premium-3.jpg"
+            "image": "./images/kaftan-premium-3.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan-premium-3-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan-premium-3-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan-premium-3-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan-premium-3-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan-premium-3.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -2840,11 +3743,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan-premium-3.jpg"
+        "image": "./images/kaftan-premium-3.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan-premium-3-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan-premium-3-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan-premium-3-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan-premium-3-p4.jpg?v=1"
       }
     ]
   },
@@ -2861,12 +3772,20 @@ export const PRODUCTS = [
     "image": "./images/jmaxi-af09-p1.jpg",
     "gallery": [
       {
-        "url": "./images/jmaxi-af09-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/jmaxi-af09-p1.jpg?v=1"
       },
       {
-        "url": "./images/jmaxi-af09-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/jmaxi-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/jmaxi-af09-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/jmaxi-af09-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2876,12 +3795,20 @@ export const PRODUCTS = [
         "image": "./images/jmaxi-af09-p1.jpg",
         "gallery": [
           {
-            "url": "./images/jmaxi-af09-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/jmaxi-af09-p1.jpg?v=1"
           },
           {
-            "url": "./images/jmaxi-af09-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/jmaxi-af09-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/jmaxi-af09-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/jmaxi-af09-p4.jpg?v=1"
           }
         ]
       }
@@ -2910,12 +3837,20 @@ export const PRODUCTS = [
     "image": "./images/jmaxi-af10-p1.jpg",
     "gallery": [
       {
-        "url": "./images/jmaxi-af10-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/jmaxi-af10-p1.jpg?v=1"
       },
       {
-        "url": "./images/jmaxi-af10-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/jmaxi-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/jmaxi-af10-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/jmaxi-af10-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2925,12 +3860,20 @@ export const PRODUCTS = [
         "image": "./images/jmaxi-af10-p1.jpg",
         "gallery": [
           {
-            "url": "./images/jmaxi-af10-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/jmaxi-af10-p1.jpg?v=1"
           },
           {
-            "url": "./images/jmaxi-af10-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/jmaxi-af10-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/jmaxi-af10-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/jmaxi-af10-p4.jpg?v=1"
           }
         ]
       }
@@ -2959,12 +3902,20 @@ export const PRODUCTS = [
     "image": "./images/jmaxi-af11-p1.jpg",
     "gallery": [
       {
-        "url": "./images/jmaxi-af11-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/jmaxi-af11-p1.jpg?v=1"
       },
       {
-        "url": "./images/jmaxi-af11-p2.jpg",
-        "label": "Close Detail"
+        "label": "Portrait View",
+        "image": "./images/jmaxi-af11-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/jmaxi-af11-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/jmaxi-af11-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2974,12 +3925,20 @@ export const PRODUCTS = [
         "image": "./images/jmaxi-af11-p1.jpg",
         "gallery": [
           {
-            "url": "./images/jmaxi-af11-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/jmaxi-af11-p1.jpg?v=1"
           },
           {
-            "url": "./images/jmaxi-af11-p2.jpg",
-            "label": "Close Detail"
+            "label": "Portrait View",
+            "image": "./images/jmaxi-af11-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/jmaxi-af11-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/jmaxi-af11-p4.jpg?v=1"
           }
         ]
       }
@@ -3008,12 +3967,20 @@ export const PRODUCTS = [
     "image": "./images/jmaxi-af12-p1.jpg",
     "gallery": [
       {
-        "url": "./images/jmaxi-af12-p1.jpg",
-        "label": "Front View"
+        "label": "Front View",
+        "image": "./images/jmaxi-af12-p1.jpg?v=1"
       },
       {
-        "url": "./images/jmaxi-af12-p2.jpg",
-        "label": "Seated Pose"
+        "label": "Seated Pose",
+        "image": "./images/jmaxi-af12-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/jmaxi-af12-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/jmaxi-af12-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3023,12 +3990,20 @@ export const PRODUCTS = [
         "image": "./images/jmaxi-af12-p1.jpg",
         "gallery": [
           {
-            "url": "./images/jmaxi-af12-p1.jpg",
-            "label": "Front View"
+            "label": "Front View",
+            "image": "./images/jmaxi-af12-p1.jpg?v=1"
           },
           {
-            "url": "./images/jmaxi-af12-p2.jpg",
-            "label": "Seated Pose"
+            "label": "Seated Pose",
+            "image": "./images/jmaxi-af12-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/jmaxi-af12-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/jmaxi-af12-p4.jpg?v=1"
           }
         ]
       }
@@ -3068,13 +4043,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/georgette-ivory-maxi.jpg"
+            "image": "./images/georgette-ivory-maxi.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/georgette-ivory-maxi-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/georgette-ivory-maxi-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/georgette-ivory-maxi-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/georgette-ivory-maxi-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/georgette-ivory-maxi.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -3084,11 +4068,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/georgette-ivory-maxi.jpg"
+        "image": "./images/georgette-ivory-maxi.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/georgette-ivory-maxi-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/georgette-ivory-maxi-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/georgette-ivory-maxi-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/georgette-ivory-maxi-p4.jpg?v=1"
       }
     ]
   },
@@ -3116,13 +4108,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/georgette-mint-emb.jpg"
+            "image": "./images/georgette-mint-emb.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/georgette-mint-emb-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/georgette-mint-emb-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/georgette-mint-emb-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/georgette-mint-emb-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/georgette-mint-emb.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -3132,11 +4133,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/georgette-mint-emb.jpg"
+        "image": "./images/georgette-mint-emb.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/georgette-mint-emb-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/georgette-mint-emb-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/georgette-mint-emb-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/georgette-mint-emb-p4.jpg?v=1"
       }
     ]
   },
@@ -3164,13 +4173,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/georgette-formal-3.jpg"
+            "image": "./images/georgette-formal-3.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/georgette-formal-3-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/georgette-formal-3-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/georgette-formal-3-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/georgette-formal-3-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/georgette-formal-3.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -3180,11 +4198,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/georgette-formal-3.jpg"
+        "image": "./images/georgette-formal-3.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/georgette-formal-3-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/georgette-formal-3-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/georgette-formal-3-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/georgette-formal-3-p4.jpg?v=1"
       }
     ]
   },
@@ -3232,7 +4258,29 @@ export const PRODUCTS = [
       {
         "name": "Black, Crimson & Pistachio",
         "hex": "#1B191B",
-        "image": "./images/maxi-lm09-p1.jpg?v=2"
+        "image": "./images/maxi-lm09-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm09-p1.jpg?v=2"
+          },
+          {
+            "label": "Full Flare",
+            "image": "./images/maxi-lm09-p2.jpg?v=2"
+          },
+          {
+            "label": "Seated Ghera",
+            "image": "./images/maxi-lm09-p3.jpg?v=2"
+          },
+          {
+            "label": "Walking View",
+            "image": "./images/maxi-lm09-p4.jpg?v=2"
+          },
+          {
+            "label": "Close Detail",
+            "image": "./images/maxi-lm09-p5.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3280,7 +4328,25 @@ export const PRODUCTS = [
       {
         "name": "Warm Taupe & Plum",
         "hex": "#9E8473",
-        "image": "./images/maxi-lm10-p1.jpg?v=2"
+        "image": "./images/maxi-lm10-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm10-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated View",
+            "image": "./images/maxi-lm10-p2.jpg?v=2"
+          },
+          {
+            "label": "Close Portrait",
+            "image": "./images/maxi-lm10-p3.jpg?v=2"
+          },
+          {
+            "label": "Border Detail",
+            "image": "./images/maxi-lm10-p4.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3328,7 +4394,25 @@ export const PRODUCTS = [
       {
         "name": "Ivory, Black & Crimson",
         "hex": "#8E2622",
-        "image": "./images/maxi-lm11-p1.jpg?v=2"
+        "image": "./images/maxi-lm11-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm11-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated View",
+            "image": "./images/maxi-lm11-p2.jpg?v=2"
+          },
+          {
+            "label": "Close Portrait",
+            "image": "./images/maxi-lm11-p3.jpg?v=2"
+          },
+          {
+            "label": "Border Detail",
+            "image": "./images/maxi-lm11-p4.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3380,7 +4464,29 @@ export const PRODUCTS = [
       {
         "name": "Crimson Maroon & Royal Blue",
         "hex": "#7C1829",
-        "image": "./images/maxi-lm12-p1.jpg?v=2"
+        "image": "./images/maxi-lm12-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm12-p1.jpg?v=2"
+          },
+          {
+            "label": "Full Flare",
+            "image": "./images/maxi-lm12-p2.jpg?v=2"
+          },
+          {
+            "label": "Seated Ghera",
+            "image": "./images/maxi-lm12-p3.jpg?v=2"
+          },
+          {
+            "label": "Walking View",
+            "image": "./images/maxi-lm12-p4.jpg?v=2"
+          },
+          {
+            "label": "Close Detail",
+            "image": "./images/maxi-lm12-p5.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3428,7 +4534,25 @@ export const PRODUCTS = [
       {
         "name": "Ivory & Ruby Rose",
         "hex": "#C84662",
-        "image": "./images/maxi-lm13-p1.jpg?v=2"
+        "image": "./images/maxi-lm13-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm13-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated Ghera",
+            "image": "./images/maxi-lm13-p2.jpg?v=2"
+          },
+          {
+            "label": "Close Portrait",
+            "image": "./images/maxi-lm13-p3.jpg?v=2"
+          },
+          {
+            "label": "Paisley Detail",
+            "image": "./images/maxi-lm13-p4.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3476,7 +4600,25 @@ export const PRODUCTS = [
       {
         "name": "Pearl Ivory, Teal & Maroon",
         "hex": "#145A64",
-        "image": "./images/maxi-lm14-p1.jpg?v=2"
+        "image": "./images/maxi-lm14-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm14-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated View",
+            "image": "./images/maxi-lm14-p2.jpg?v=2"
+          },
+          {
+            "label": "Close Portrait",
+            "image": "./images/maxi-lm14-p3.jpg?v=2"
+          },
+          {
+            "label": "Border Detail",
+            "image": "./images/maxi-lm14-p4.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3524,7 +4666,25 @@ export const PRODUCTS = [
       {
         "name": "Jet Black & Crisp White",
         "hex": "#151619",
-        "image": "./images/maxi-lm15-p1.jpg?v=2"
+        "image": "./images/maxi-lm15-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm15-p1.jpg?v=2"
+          },
+          {
+            "label": "3/4 View",
+            "image": "./images/maxi-lm15-p2.jpg?v=2"
+          },
+          {
+            "label": "Close Portrait",
+            "image": "./images/maxi-lm15-p3.jpg?v=2"
+          },
+          {
+            "label": "Paisley Border",
+            "image": "./images/maxi-lm15-p4.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3550,20 +4710,16 @@ export const PRODUCTS = [
         "image": "./images/maxi-af3p01-p1.jpg?v=2"
       },
       {
-        "label": "Seated View",
-        "image": "./images/maxi-af3p01-p2.jpg?v=2"
+        "label": "Portrait View",
+        "image": "./images/maxi-af3p01-v2.jpg?v=2"
       },
       {
-        "label": "Dupatta View",
+        "label": "Neckline & Craft",
         "image": "./images/maxi-af3p01-p3.jpg?v=2"
       },
       {
-        "label": "Walking View",
+        "label": "Border & Drape",
         "image": "./images/maxi-af3p01-p4.jpg?v=2"
-      },
-      {
-        "label": "Close Detail",
-        "image": "./images/maxi-af3p01-p5.jpg?v=2"
       }
     ],
     "sizes": [
@@ -3576,7 +4732,25 @@ export const PRODUCTS = [
       {
         "name": "Royal Cobalt & Crisp White",
         "hex": "#223A82",
-        "image": "./images/maxi-af3p01-p1.jpg?v=2"
+        "image": "./images/maxi-af3p01-p1.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/maxi-af3p01-p1.jpg?v=2"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/maxi-af3p01-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/maxi-af3p01-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/maxi-af3p01-p4.jpg?v=2"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -3610,13 +4784,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg"
+            "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/premium-jeans-indigo-wide-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/premium-jeans-indigo-wide.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -3626,11 +4809,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/premium-jeans-indigo-wide.jpg"
+        "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/premium-jeans-indigo-wide-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
       }
     ]
   },
@@ -3660,13 +4851,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-indigo-wide.jpg"
+            "image": "./images/jeans-indigo-wide.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/jeans-indigo-wide-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/jeans-indigo-wide-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/jeans-indigo-wide-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/jeans-indigo-wide-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/jeans-indigo-wide.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -3676,11 +4876,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-indigo-wide.jpg"
+        "image": "./images/jeans-indigo-wide.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/jeans-indigo-wide-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/jeans-indigo-wide-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/jeans-indigo-wide-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/jeans-indigo-wide-p4.jpg?v=1"
       }
     ]
   },
@@ -3710,13 +4918,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-straight-mid.jpg"
+            "image": "./images/jeans-straight-mid.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/jeans-straight-mid-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/jeans-straight-mid-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/jeans-straight-mid-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/jeans-straight-mid-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/jeans-straight-mid.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -3726,11 +4943,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-straight-mid.jpg"
+        "image": "./images/jeans-straight-mid.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/jeans-straight-mid-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/jeans-straight-mid-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/jeans-straight-mid-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/jeans-straight-mid-p4.jpg?v=1"
       }
     ]
   },
@@ -3759,11 +4984,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -3774,11 +5007,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -3789,11 +5030,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -3804,11 +5053,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -3819,11 +5076,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -3835,11 +5100,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-black.jpg"
+        "image": "./images/trouser-black.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-black-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-black-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-black-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-black-p4.jpg?v=1"
       }
     ]
   },
@@ -3868,11 +5141,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -3883,11 +5164,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -3898,11 +5187,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -3913,11 +5210,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -3928,11 +5233,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -3944,11 +5257,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-white.jpg"
+        "image": "./images/trouser-white.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-white-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-white-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-white-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-white-p4.jpg?v=1"
       }
     ]
   },
@@ -3977,11 +5298,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -3992,11 +5321,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -4007,11 +5344,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -4022,11 +5367,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -4037,11 +5390,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -4053,11 +5414,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-pink.jpg"
+        "image": "./images/trouser-pink.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-pink-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-pink-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-pink-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-pink-p4.jpg?v=1"
       }
     ]
   },
@@ -4086,11 +5455,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -4101,11 +5478,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -4116,11 +5501,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -4131,11 +5524,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -4146,11 +5547,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -4162,11 +5571,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-purple.jpg"
+        "image": "./images/trouser-purple.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-purple-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-purple-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-purple-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-purple-p4.jpg?v=1"
       }
     ]
   },
@@ -4195,11 +5612,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       },
@@ -4210,11 +5635,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -4225,11 +5658,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -4240,11 +5681,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -4255,11 +5704,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       }
@@ -4271,11 +5728,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-red.jpg"
+        "image": "./images/trouser-red.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-red-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-red-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-red-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-red-p4.jpg?v=1"
       }
     ]
   },
@@ -4297,8 +5762,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af09-p1.jpg?v=1"
       },
       {
-        "label": "Seated View",
+        "label": "Seated Pose",
         "image": "./images/lawn2pc-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/lawn2pc-af09-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/lawn2pc-af09-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4311,7 +5784,25 @@ export const PRODUCTS = [
       {
         "name": "Cream Ivory & Jet Black",
         "hex": "#1B1A19",
-        "image": "./images/lawn2pc-af09-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af09-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af09-p1.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af09-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/lawn2pc-af09-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/lawn2pc-af09-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4339,8 +5830,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af10-p1.jpg?v=1"
       },
       {
-        "label": "Seated View",
+        "label": "Seated Pose",
         "image": "./images/lawn2pc-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/lawn2pc-af10-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/lawn2pc-af10-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4353,7 +5852,25 @@ export const PRODUCTS = [
       {
         "name": "Ivory, Crimson & Emerald",
         "hex": "#A52731",
-        "image": "./images/lawn2pc-af10-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af10-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af10-p1.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af10-p2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/lawn2pc-af10-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/lawn2pc-af10-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4381,8 +5898,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af11-p1.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-af11-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-af11-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-af11-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-af11-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4395,7 +5920,25 @@ export const PRODUCTS = [
       {
         "name": "Jet Black & Rust Coral",
         "hex": "#9E3B2B",
-        "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af11-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-af11-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-af11-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-af11-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4423,8 +5966,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af12-p1.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-af12-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-af12-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-af12-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-af12-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4437,7 +5988,25 @@ export const PRODUCTS = [
       {
         "name": "Sandstone Beige & Prussian Teal",
         "hex": "#235264",
-        "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af12-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-af12-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-af12-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-af12-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4465,8 +6034,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af13-p1.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-af13-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-af13-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-af13-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-af13-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4479,7 +6056,25 @@ export const PRODUCTS = [
       {
         "name": "Charcoal, Ivory & Mustard",
         "hex": "#262628",
-        "image": "./images/lawn2pc-af13-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af13-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af13-p1.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-af13-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-af13-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-af13-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4507,8 +6102,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af14-p1.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-af14-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-af14-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-af14-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-af14-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4521,7 +6124,25 @@ export const PRODUCTS = [
       {
         "name": "Blush Baby Pink & Rose",
         "hex": "#E6B4BC",
-        "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af14-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-af14-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-af14-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-af14-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4549,8 +6170,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af15-p1.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-af15-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-af15-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-af15-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-af15-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4563,7 +6192,25 @@ export const PRODUCTS = [
       {
         "name": "Crisp Ivory & Turquoise Teal",
         "hex": "#1E8494",
-        "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af15-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-af15-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-af15-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-af15-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4591,8 +6238,16 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af16-p1.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-af16-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-af16-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-af16-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-af16-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4605,7 +6260,25 @@ export const PRODUCTS = [
       {
         "name": "Pastel Blush Pink",
         "hex": "#EAACB4",
-        "image": "./images/lawn2pc-af16-p1.jpg?v=1"
+        "image": "./images/lawn2pc-af16-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af16-p1.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-af16-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-af16-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-af16-p4.jpg?v=1"
+          }
+        ]
       }
     ],
     "isStorePhoto": true,
@@ -4639,13 +6312,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/gmap-lawn3pc-noir.jpg"
+            "image": "./images/gmap-lawn3pc-noir.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/gmap-lawn3pc-noir-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/gmap-lawn3pc-noir-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/gmap-lawn3pc-noir-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/gmap-lawn3pc-noir-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/gmap-lawn3pc-noir.jpg"
       }
     ],
     "isStorePhoto": true,
@@ -4655,11 +6337,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/gmap-lawn3pc-noir.jpg"
+        "image": "./images/gmap-lawn3pc-noir.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/gmap-lawn3pc-noir-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/gmap-lawn3pc-noir-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/gmap-lawn3pc-noir-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/gmap-lawn3pc-noir-p4.jpg?v=1"
       }
     ]
   },
@@ -4687,13 +6377,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn3pc-indigo-emb.jpg"
+            "image": "./images/lawn3pc-indigo-emb.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn3pc-indigo-emb-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn3pc-indigo-emb-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn3pc-indigo-emb-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn3pc-indigo-emb-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn3pc-indigo-emb.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4703,11 +6402,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn3pc-indigo-emb.jpg"
+        "image": "./images/lawn3pc-indigo-emb.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn3pc-indigo-emb-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn3pc-indigo-emb-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn3pc-indigo-emb-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn3pc-indigo-emb-p4.jpg?v=1"
       }
     ]
   },
@@ -4735,13 +6442,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn3pc-texture-5.jpg"
+            "image": "./images/lawn3pc-texture-5.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn3pc-texture-5-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn3pc-texture-5-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn3pc-texture-5-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn3pc-texture-5-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn3pc-texture-5.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4751,11 +6467,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn3pc-texture-5.jpg"
+        "image": "./images/lawn3pc-texture-5.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn3pc-texture-5-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn3pc-texture-5-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn3pc-texture-5-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn3pc-texture-5-p4.jpg?v=1"
       }
     ]
   },
@@ -4783,13 +6507,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn3pc-festive-3.jpg"
+            "image": "./images/lawn3pc-festive-3.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn3pc-festive-3-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn3pc-festive-3-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn3pc-festive-3-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn3pc-festive-3-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn3pc-festive-3.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4799,11 +6532,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn3pc-festive-3.jpg"
+        "image": "./images/lawn3pc-festive-3.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn3pc-festive-3-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn3pc-festive-3-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn3pc-festive-3-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn3pc-festive-3-p4.jpg?v=1"
       }
     ]
   },
@@ -4831,13 +6572,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn3pc-emerald-gold.jpg"
+            "image": "./images/lawn3pc-emerald-gold.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn3pc-emerald-gold-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn3pc-emerald-gold-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn3pc-emerald-gold-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn3pc-emerald-gold-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn3pc-emerald-gold.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4847,11 +6597,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn3pc-emerald-gold.jpg"
+        "image": "./images/lawn3pc-emerald-gold.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn3pc-emerald-gold-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn3pc-emerald-gold-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn3pc-emerald-gold-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn3pc-emerald-gold-p4.jpg?v=1"
       }
     ]
   },
@@ -4879,13 +6637,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn3pc-rose-floral.jpg"
+            "image": "./images/lawn3pc-rose-floral.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn3pc-rose-floral-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn3pc-rose-floral-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn3pc-rose-floral-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn3pc-rose-floral-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn3pc-rose-floral.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4895,11 +6662,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn3pc-rose-floral.jpg"
+        "image": "./images/lawn3pc-rose-floral.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn3pc-rose-floral-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn3pc-rose-floral-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn3pc-rose-floral-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn3pc-rose-floral-p4.jpg?v=1"
       }
     ]
   },
@@ -4927,13 +6702,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn3pc-ivory-crimson.jpg"
+            "image": "./images/lawn3pc-ivory-crimson.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn3pc-ivory-crimson-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn3pc-ivory-crimson-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn3pc-ivory-crimson-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn3pc-ivory-crimson-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn3pc-ivory-crimson.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4943,11 +6727,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn3pc-ivory-crimson.jpg"
+        "image": "./images/lawn3pc-ivory-crimson.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn3pc-ivory-crimson-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn3pc-ivory-crimson-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn3pc-ivory-crimson-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn3pc-ivory-crimson-p4.jpg?v=1"
       }
     ]
   },
@@ -4975,13 +6767,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawnmaxi-pistachio-floral.jpg"
+            "image": "./images/lawnmaxi-pistachio-floral.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawnmaxi-pistachio-floral-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawnmaxi-pistachio-floral-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawnmaxi-pistachio-floral-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawnmaxi-pistachio-floral-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawnmaxi-pistachio-floral.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -4991,11 +6792,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawnmaxi-pistachio-floral.jpg"
+        "image": "./images/lawnmaxi-pistachio-floral.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawnmaxi-pistachio-floral-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawnmaxi-pistachio-floral-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawnmaxi-pistachio-floral-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawnmaxi-pistachio-floral-p4.jpg?v=1"
       }
     ]
   },
@@ -5023,13 +6832,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-khaddar-emb.jpg"
+            "image": "./images/kurti-khaddar-emb.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-khaddar-emb-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-khaddar-emb-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-khaddar-emb-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-khaddar-emb-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-khaddar-emb.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5039,11 +6857,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-khaddar-emb.jpg"
+        "image": "./images/kurti-khaddar-emb.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-khaddar-emb-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-khaddar-emb-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-khaddar-emb-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-khaddar-emb-p4.jpg?v=1"
       }
     ]
   },
@@ -5071,13 +6897,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-pearl-schiffli.jpg"
+            "image": "./images/kurti-pearl-schiffli.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-pearl-schiffli-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-pearl-schiffli-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-pearl-schiffli-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-pearl-schiffli-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-pearl-schiffli.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5087,11 +6922,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-pearl-schiffli.jpg"
+        "image": "./images/kurti-pearl-schiffli.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-pearl-schiffli-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-pearl-schiffli-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-pearl-schiffli-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-pearl-schiffli-p4.jpg?v=1"
       }
     ]
   },
@@ -5119,13 +6962,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-noir-resham.jpg"
+            "image": "./images/kurti-noir-resham.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-noir-resham-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-noir-resham-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-noir-resham-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-noir-resham-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-noir-resham.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5135,11 +6987,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-noir-resham.jpg"
+        "image": "./images/kurti-noir-resham.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-noir-resham-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-noir-resham-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-noir-resham-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-noir-resham-p4.jpg?v=1"
       }
     ]
   },
@@ -5167,13 +7027,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-ruby-frock.jpg"
+            "image": "./images/kurti-ruby-frock.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-ruby-frock-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-ruby-frock-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-ruby-frock-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-ruby-frock-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-ruby-frock.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5183,11 +7052,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-ruby-frock.jpg"
+        "image": "./images/kurti-ruby-frock.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-ruby-frock-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-ruby-frock-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-ruby-frock-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-ruby-frock-p4.jpg?v=1"
       }
     ]
   },
@@ -5215,13 +7092,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn2pc-sage-schiffli.jpg"
+            "image": "./images/lawn2pc-sage-schiffli.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn2pc-sage-schiffli-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-sage-schiffli-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-sage-schiffli-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-sage-schiffli-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn2pc-sage-schiffli.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5231,11 +7117,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-sage-schiffli.jpg"
+        "image": "./images/lawn2pc-sage-schiffli.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-sage-schiffli-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-sage-schiffli-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-sage-schiffli-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-sage-schiffli-p4.jpg?v=1"
       }
     ]
   },
@@ -5263,13 +7157,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-plum-silk.jpg"
+            "image": "./images/farshi-plum-silk.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-plum-silk-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-plum-silk-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-plum-silk-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-plum-silk-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-plum-silk.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5279,11 +7182,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-plum-silk.jpg"
+        "image": "./images/farshi-plum-silk.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-plum-silk-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-plum-silk-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-plum-silk-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-plum-silk-p4.jpg?v=1"
       }
     ]
   },
@@ -5311,13 +7222,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-ice-sequin.jpg"
+            "image": "./images/farshi-ice-sequin.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-ice-sequin-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-ice-sequin-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-ice-sequin-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-ice-sequin-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-ice-sequin.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5327,11 +7247,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-ice-sequin.jpg"
+        "image": "./images/farshi-ice-sequin.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-ice-sequin-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-ice-sequin-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-ice-sequin-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-ice-sequin-p4.jpg?v=1"
       }
     ]
   },
@@ -5359,13 +7287,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-mint-silk.jpg"
+            "image": "./images/farshi-mint-silk.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-mint-silk-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-mint-silk-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-mint-silk-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-mint-silk-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-mint-silk.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5375,11 +7312,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-mint-silk.jpg"
+        "image": "./images/farshi-mint-silk.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-mint-silk-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-mint-silk-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-mint-silk-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-mint-silk-p4.jpg?v=1"
       }
     ]
   },
@@ -5407,13 +7352,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-ivory-angrakha.jpg"
+            "image": "./images/farshi-ivory-angrakha.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/farshi-ivory-angrakha-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/farshi-ivory-angrakha-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-ivory-angrakha-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-ivory-angrakha-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/farshi-ivory-angrakha.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5423,11 +7377,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-ivory-angrakha.jpg"
+        "image": "./images/farshi-ivory-angrakha.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/farshi-ivory-angrakha-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/farshi-ivory-angrakha-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-ivory-angrakha-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-ivory-angrakha-p4.jpg?v=1"
       }
     ]
   },
@@ -5455,13 +7417,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/3pc-maroon-zari.jpg"
+            "image": "./images/3pc-maroon-zari.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/3pc-maroon-zari-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/3pc-maroon-zari-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/3pc-maroon-zari-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/3pc-maroon-zari-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/3pc-maroon-zari.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5471,11 +7442,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/3pc-maroon-zari.jpg"
+        "image": "./images/3pc-maroon-zari.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/3pc-maroon-zari-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/3pc-maroon-zari-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/3pc-maroon-zari-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/3pc-maroon-zari-p4.jpg?v=1"
       }
     ]
   },
@@ -5502,13 +7481,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2pc-noir-diamond.jpg"
+            "image": "./images/kaftan2pc-noir-diamond.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan2pc-noir-diamond-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan2pc-noir-diamond-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2pc-noir-diamond-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2pc-noir-diamond-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan2pc-noir-diamond.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5518,11 +7506,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2pc-noir-diamond.jpg"
+        "image": "./images/kaftan2pc-noir-diamond.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan2pc-noir-diamond-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan2pc-noir-diamond-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2pc-noir-diamond-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2pc-noir-diamond-p4.jpg?v=1"
       }
     ]
   },
@@ -5549,13 +7545,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2pc-apricot-baroque.jpg"
+            "image": "./images/kaftan2pc-apricot-baroque.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan2pc-apricot-baroque-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan2pc-apricot-baroque-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2pc-apricot-baroque-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2pc-apricot-baroque-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan2pc-apricot-baroque.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5565,11 +7570,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2pc-apricot-baroque.jpg"
+        "image": "./images/kaftan2pc-apricot-baroque.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan2pc-apricot-baroque-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan2pc-apricot-baroque-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2pc-apricot-baroque-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2pc-apricot-baroque-p4.jpg?v=1"
       }
     ]
   },
@@ -5596,13 +7609,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2pc-emerald-silk.jpg"
+            "image": "./images/kaftan2pc-emerald-silk.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan2pc-emerald-silk-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan2pc-emerald-silk-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2pc-emerald-silk-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2pc-emerald-silk-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan2pc-emerald-silk.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5612,11 +7634,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2pc-emerald-silk.jpg"
+        "image": "./images/kaftan2pc-emerald-silk.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan2pc-emerald-silk-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan2pc-emerald-silk-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2pc-emerald-silk-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2pc-emerald-silk-p4.jpg?v=1"
       }
     ]
   },
@@ -5643,13 +7673,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2pc-plum-paisley.jpg"
+            "image": "./images/kaftan2pc-plum-paisley.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan2pc-plum-paisley-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan2pc-plum-paisley.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5659,11 +7698,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2pc-plum-paisley.jpg"
+        "image": "./images/kaftan2pc-plum-paisley.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan2pc-plum-paisley-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=1"
       }
     ]
   },
@@ -5690,13 +7737,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/lawn2pc-cobalt-floral.jpg"
+            "image": "./images/lawn2pc-cobalt-floral.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/lawn2pc-cobalt-floral-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/lawn2pc-cobalt-floral-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/lawn2pc-cobalt-floral-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/lawn2pc-cobalt-floral-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/lawn2pc-cobalt-floral.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5706,11 +7762,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-cobalt-floral.jpg"
+        "image": "./images/lawn2pc-cobalt-floral.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/lawn2pc-cobalt-floral-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/lawn2pc-cobalt-floral-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/lawn2pc-cobalt-floral-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/lawn2pc-cobalt-floral-p4.jpg?v=1"
       }
     ]
   },
@@ -5737,13 +7801,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan3pc-noir-gold-couture.jpg"
+            "image": "./images/kaftan3pc-noir-gold-couture.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan3pc-noir-gold-couture-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan3pc-noir-gold-couture-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan3pc-noir-gold-couture-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan3pc-noir-gold-couture-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan3pc-noir-gold-couture.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5753,11 +7826,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan3pc-noir-gold-couture.jpg"
+        "image": "./images/kaftan3pc-noir-gold-couture.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan3pc-noir-gold-couture-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan3pc-noir-gold-couture-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan3pc-noir-gold-couture-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan3pc-noir-gold-couture-p4.jpg?v=1"
       }
     ]
   },
@@ -5784,13 +7865,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan3pc-sapphire-royal.jpg"
+            "image": "./images/kaftan3pc-sapphire-royal.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan3pc-sapphire-royal-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan3pc-sapphire-royal-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan3pc-sapphire-royal-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan3pc-sapphire-royal-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan3pc-sapphire-royal.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5800,11 +7890,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan3pc-sapphire-royal.jpg"
+        "image": "./images/kaftan3pc-sapphire-royal.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan3pc-sapphire-royal-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan3pc-sapphire-royal-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan3pc-sapphire-royal-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan3pc-sapphire-royal-p4.jpg?v=1"
       }
     ]
   },
@@ -5831,13 +7929,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan3pc-bronze-zari.jpg"
+            "image": "./images/kaftan3pc-bronze-zari.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan3pc-bronze-zari-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan3pc-bronze-zari-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan3pc-bronze-zari-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan3pc-bronze-zari-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan3pc-bronze-zari.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5847,11 +7954,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan3pc-bronze-zari.jpg"
+        "image": "./images/kaftan3pc-bronze-zari.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan3pc-bronze-zari-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan3pc-bronze-zari-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan3pc-bronze-zari-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan3pc-bronze-zari-p4.jpg?v=1"
       }
     ]
   },
@@ -5878,13 +7993,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan3pc-champagne-sequin.jpg"
+            "image": "./images/kaftan3pc-champagne-sequin.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kaftan3pc-champagne-sequin-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kaftan3pc-champagne-sequin-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kaftan3pc-champagne-sequin-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kaftan3pc-champagne-sequin-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kaftan3pc-champagne-sequin.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5894,11 +8018,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan3pc-champagne-sequin.jpg"
+        "image": "./images/kaftan3pc-champagne-sequin.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kaftan3pc-champagne-sequin-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kaftan3pc-champagne-sequin-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan3pc-champagne-sequin-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kaftan3pc-champagne-sequin-p4.jpg?v=1"
       }
     ]
   },
@@ -5925,13 +8057,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/3pc-black-gold-formal.jpg"
+            "image": "./images/3pc-black-gold-formal.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/3pc-black-gold-formal-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/3pc-black-gold-formal-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/3pc-black-gold-formal-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/3pc-black-gold-formal-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/3pc-black-gold-formal.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5941,11 +8082,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/3pc-black-gold-formal.jpg"
+        "image": "./images/3pc-black-gold-formal.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/3pc-black-gold-formal-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/3pc-black-gold-formal-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/3pc-black-gold-formal-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/3pc-black-gold-formal-p4.jpg?v=1"
       }
     ]
   },
@@ -5972,13 +8121,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/3pc-champagne-organza.jpg"
+            "image": "./images/3pc-champagne-organza.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/3pc-champagne-organza-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/3pc-champagne-organza.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -5988,11 +8146,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/3pc-champagne-organza.jpg"
+        "image": "./images/3pc-champagne-organza.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/3pc-champagne-organza-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
       }
     ]
   },
@@ -6020,13 +8186,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/maxi-crimson-gold-couture.jpg"
+            "image": "./images/maxi-crimson-gold-couture.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/maxi-crimson-gold-couture-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/maxi-crimson-gold-couture-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/maxi-crimson-gold-couture-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/maxi-crimson-gold-couture-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/maxi-crimson-gold-couture.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6036,11 +8211,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/maxi-crimson-gold-couture.jpg"
+        "image": "./images/maxi-crimson-gold-couture.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/maxi-crimson-gold-couture-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/maxi-crimson-gold-couture-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/maxi-crimson-gold-couture-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/maxi-crimson-gold-couture-p4.jpg?v=1"
       }
     ]
   },
@@ -6068,13 +8251,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/maxi-slate-embroidered.jpg"
+            "image": "./images/maxi-slate-embroidered.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/maxi-slate-embroidered-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/maxi-slate-embroidered-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/maxi-slate-embroidered-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/maxi-slate-embroidered-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/maxi-slate-embroidered.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6084,11 +8276,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/maxi-slate-embroidered.jpg"
+        "image": "./images/maxi-slate-embroidered.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/maxi-slate-embroidered-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/maxi-slate-embroidered-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/maxi-slate-embroidered-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/maxi-slate-embroidered-p4.jpg?v=1"
       }
     ]
   },
@@ -6116,13 +8316,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/maxi-noir-lace-3pc.jpg"
+            "image": "./images/maxi-noir-lace-3pc.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/maxi-noir-lace-3pc-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/maxi-noir-lace-3pc-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/maxi-noir-lace-3pc-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/maxi-noir-lace-3pc-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/maxi-noir-lace-3pc.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6132,11 +8341,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/maxi-noir-lace-3pc.jpg"
+        "image": "./images/maxi-noir-lace-3pc.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/maxi-noir-lace-3pc-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/maxi-noir-lace-3pc-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/maxi-noir-lace-3pc-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/maxi-noir-lace-3pc-p4.jpg?v=1"
       }
     ]
   },
@@ -6164,13 +8381,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/3pc-champagne-organza.jpg"
+            "image": "./images/3pc-champagne-organza.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/3pc-champagne-organza-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/3pc-champagne-organza.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6180,11 +8406,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/3pc-champagne-organza.jpg"
+        "image": "./images/3pc-champagne-organza.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/3pc-champagne-organza-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
       }
     ]
   },
@@ -6212,13 +8446,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-blush-satin.jpg"
+            "image": "./images/top-blush-satin.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-blush-satin-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-blush-satin-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-blush-satin-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-blush-satin-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-blush-satin.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6228,11 +8471,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-blush-satin.jpg"
+        "image": "./images/top-blush-satin.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-blush-satin-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-blush-satin-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-blush-satin-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-blush-satin-p4.jpg?v=1"
       }
     ]
   },
@@ -6260,13 +8511,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-champagne-wrap.jpg"
+            "image": "./images/top-champagne-wrap.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-champagne-wrap-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-champagne-wrap-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-champagne-wrap-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-champagne-wrap-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-champagne-wrap.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6276,11 +8536,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-champagne-wrap.jpg"
+        "image": "./images/top-champagne-wrap.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-champagne-wrap-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-champagne-wrap-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-champagne-wrap-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-champagne-wrap-p4.jpg?v=1"
       }
     ]
   },
@@ -6308,13 +8576,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-ivory-pleated.jpg"
+            "image": "./images/top-ivory-pleated.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-ivory-pleated-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-ivory-pleated-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-ivory-pleated-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-ivory-pleated-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-ivory-pleated.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6324,11 +8601,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-ivory-pleated.jpg"
+        "image": "./images/top-ivory-pleated.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-ivory-pleated-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-ivory-pleated-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-ivory-pleated-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-ivory-pleated-p4.jpg?v=1"
       }
     ]
   },
@@ -6356,13 +8641,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/top-noir-peplum-studio.jpg"
+            "image": "./images/top-noir-peplum-studio.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/top-noir-peplum-studio-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/top-noir-peplum-studio-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/top-noir-peplum-studio-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/top-noir-peplum-studio-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/top-noir-peplum-studio.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6372,11 +8666,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/top-noir-peplum-studio.jpg"
+        "image": "./images/top-noir-peplum-studio.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/top-noir-peplum-studio-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/top-noir-peplum-studio-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/top-noir-peplum-studio-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/top-noir-peplum-studio-p4.jpg?v=1"
       }
     ]
   },
@@ -6404,13 +8706,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-pearl-schiffli.jpg"
+            "image": "./images/kurti-pearl-schiffli.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/kurti-pearl-schiffli-p2.jpg?v=1"
+            "label": "Portrait View",
+            "image": "./images/kurti-pearl-schiffli-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/kurti-pearl-schiffli-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/kurti-pearl-schiffli-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/kurti-pearl-schiffli.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6420,11 +8731,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-pearl-schiffli.jpg"
+        "image": "./images/kurti-pearl-schiffli.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/kurti-pearl-schiffli-p2.jpg?v=1"
+        "label": "Portrait View",
+        "image": "./images/kurti-pearl-schiffli-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/kurti-pearl-schiffli-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/kurti-pearl-schiffli-p4.jpg?v=1"
       }
     ]
   },
@@ -6454,13 +8773,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-dark-rinse-wide.jpg"
+            "image": "./images/jeans-dark-rinse-wide.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/jeans-dark-rinse-wide-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/jeans-dark-rinse-wide-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/jeans-dark-rinse-wide-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/jeans-dark-rinse-wide-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/jeans-dark-rinse-wide.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6470,11 +8798,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-dark-rinse-wide.jpg"
+        "image": "./images/jeans-dark-rinse-wide.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/jeans-dark-rinse-wide-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/jeans-dark-rinse-wide-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/jeans-dark-rinse-wide-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/jeans-dark-rinse-wide-p4.jpg?v=1"
       }
     ]
   },
@@ -6504,13 +8840,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-sky-relaxed.jpg"
+            "image": "./images/jeans-sky-relaxed.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/jeans-sky-relaxed-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/jeans-sky-relaxed-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/jeans-sky-relaxed-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/jeans-sky-relaxed-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/jeans-sky-relaxed.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6520,11 +8865,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-sky-relaxed.jpg"
+        "image": "./images/jeans-sky-relaxed.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/jeans-sky-relaxed-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/jeans-sky-relaxed-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/jeans-sky-relaxed-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/jeans-sky-relaxed-p4.jpg?v=1"
       }
     ]
   },
@@ -6554,13 +8907,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-classic-blue.jpg"
+            "image": "./images/jeans-classic-blue.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/jeans-classic-blue-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/jeans-classic-blue-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/jeans-classic-blue-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/jeans-classic-blue-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/jeans-classic-blue.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6570,11 +8932,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-classic-blue.jpg"
+        "image": "./images/jeans-classic-blue.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/jeans-classic-blue-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/jeans-classic-blue-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/jeans-classic-blue-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/jeans-classic-blue-p4.jpg?v=1"
       }
     ]
   },
@@ -6604,13 +8974,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-indigo-tailored-studio.jpg"
+            "image": "./images/jeans-indigo-tailored-studio.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/jeans-indigo-tailored-studio-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/jeans-indigo-tailored-studio-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/jeans-indigo-tailored-studio-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/jeans-indigo-tailored-studio-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/jeans-indigo-tailored-studio.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6620,11 +8999,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-indigo-tailored-studio.jpg"
+        "image": "./images/jeans-indigo-tailored-studio.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/jeans-indigo-tailored-studio-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/jeans-indigo-tailored-studio-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/jeans-indigo-tailored-studio-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/jeans-indigo-tailored-studio-p4.jpg?v=1"
       }
     ]
   },
@@ -6654,13 +9041,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg"
+            "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/premium-jeans-indigo-wide-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/premium-jeans-indigo-wide.jpg"
       },
       {
         "name": "Jet Black Denim",
@@ -6668,13 +9064,22 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg"
+            "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/premium-jeans-indigo-wide-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
           }
-        ]
+        ],
+        "image": "./images/premium-jeans-indigo-wide.jpg"
       }
     ],
     "isStorePhoto": false,
@@ -6684,11 +9089,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/premium-jeans-indigo-wide.jpg"
+        "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/premium-jeans-indigo-wide-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
       }
     ]
   },
@@ -6717,11 +9130,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-ivory-palazzo.jpg"
+            "image": "./images/trouser-ivory-palazzo.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-ivory-palazzo-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-ivory-palazzo-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-ivory-palazzo-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
           }
         ]
       },
@@ -6732,11 +9153,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -6747,11 +9176,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -6762,11 +9199,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -6777,11 +9222,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -6793,11 +9246,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-ivory-palazzo.jpg"
+        "image": "./images/trouser-ivory-palazzo.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-ivory-palazzo-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-ivory-palazzo-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-ivory-palazzo-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
       }
     ]
   },
@@ -6826,11 +9287,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-ice-cutwork.jpg"
+            "image": "./images/trouser-ice-cutwork.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-ice-cutwork-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-ice-cutwork-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-ice-cutwork-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-ice-cutwork-p4.jpg?v=1"
           }
         ]
       },
@@ -6841,11 +9310,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -6856,11 +9333,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -6871,11 +9356,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -6886,11 +9379,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -6901,11 +9402,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -6917,11 +9426,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-ice-cutwork.jpg"
+        "image": "./images/trouser-ice-cutwork.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-ice-cutwork-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-ice-cutwork-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-ice-cutwork-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-ice-cutwork-p4.jpg?v=1"
       }
     ]
   },
@@ -6950,11 +9467,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-black.jpg"
+            "image": "./images/trouser-black.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-black-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
           }
         ]
       },
@@ -6965,11 +9490,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-white.jpg"
+            "image": "./images/trouser-white.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-white-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
           }
         ]
       },
@@ -6980,11 +9513,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-pink.jpg"
+            "image": "./images/trouser-pink.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-pink-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
           }
         ]
       },
@@ -6995,11 +9536,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-purple.jpg"
+            "image": "./images/trouser-purple.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-purple-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
           }
         ]
       },
@@ -7010,11 +9559,19 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/trouser-red.jpg"
+            "image": "./images/trouser-red.jpg?v=1"
           },
           {
-            "label": "Close Detail",
-            "image": "./images/trouser-red-p2.jpg?v=1"
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
           }
         ]
       }
@@ -7026,11 +9583,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/trouser-black.jpg"
+        "image": "./images/trouser-black.jpg?v=1"
       },
       {
-        "label": "Close Detail",
-        "image": "./images/trouser-black-p2.jpg?v=1"
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-black-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-black-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-black-p4.jpg?v=1"
       }
     ]
   }
