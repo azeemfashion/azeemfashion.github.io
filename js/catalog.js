@@ -1444,6 +1444,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-mistblue.jpg?v=p2"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/coord-af12-mistblue-v2.jpg?v=p4"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-mistblue-p3.jpg?v=p4"
           }
         ]
       },
@@ -1455,6 +1463,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-peach.jpg?v=p3"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/coord-af12-peach-v2.jpg?v=p4"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-peach-p3.jpg?v=p4"
           }
         ]
       },
@@ -1466,6 +1482,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-lilac.jpg?v=p3"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/coord-af12-lilac-v2.jpg?v=p4"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-lilac-p3.jpg?v=p4"
           }
         ]
       },
@@ -1477,6 +1501,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-pink.jpg?v=p3"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/coord-af12-pink-v2.jpg?v=p4"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-pink-p3.jpg?v=p4"
           }
         ]
       }
@@ -1557,6 +1589,10 @@ export const PRODUCTS = [
             "image": "./images/farshi-2pc-jetblack-cross-v2.jpg?v=p3"
           },
           {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-jetblack-cross-p3.jpg?v=p4"
+          },
+          {
             "label": "Border & Drape",
             "image": "./images/farshi-2pc-jetblack-cross-p4.jpg?v=2"
           }
@@ -1619,6 +1655,10 @@ export const PRODUCTS = [
           {
             "label": "Portrait View",
             "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=p1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-plum-paisley-p3.jpg?v=p4"
           },
           {
             "label": "Border & Drape",
@@ -1684,6 +1724,10 @@ export const PRODUCTS = [
       {
         "label": "Portrait View",
         "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=p1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-2pc-plum-paisley-p3.jpg?v=p4"
       },
       {
         "label": "Border & Drape",
