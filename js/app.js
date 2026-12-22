@@ -4,15 +4,15 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=87";
+} from "./catalog.js?v=88";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=87";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=87";
+} from "./store-service.js?v=88";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=88";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
 
 let isPageLoadedReady = document.readyState === "complete";
@@ -313,9 +313,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=87" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=87 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=87 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=88" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=88 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=88 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=87" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=87 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=87 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=88" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=88 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=88 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">

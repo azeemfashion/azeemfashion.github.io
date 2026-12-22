@@ -408,6 +408,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-slate-geo.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-slate-geo-pose2.jpg?v=p3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-slate-geo-pose3.jpg?v=p3"
           }
         ]
       }
@@ -423,6 +431,14 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-slate-geo.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=p3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=p3"
       }
     ],
     "showPoseGallery": true
@@ -901,6 +917,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-chambray-blue.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=p3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=p3"
           }
         ]
       }
@@ -916,6 +940,14 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-chambray-blue.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=p3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=p3"
       }
     ],
     "showPoseGallery": true
@@ -1418,33 +1450,33 @@ export const PRODUCTS = [
       {
         "name": "Dusty Peach Beige",
         "hex": "#DFC1B4",
-        "image": "./images/coord-af12-peach.jpg?v=3",
+        "image": "./images/coord-af12-peach.jpg?v=p3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af12-peach.jpg?v=3"
+            "image": "./images/coord-af12-peach.jpg?v=p3"
           }
         ]
       },
       {
         "name": "Soft Pastel Lilac",
         "hex": "#D2BEDC",
-        "image": "./images/coord-af12-lilac.jpg?v=3",
+        "image": "./images/coord-af12-lilac.jpg?v=p3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af12-lilac.jpg?v=3"
+            "image": "./images/coord-af12-lilac.jpg?v=p3"
           }
         ]
       },
       {
         "name": "Baby Rose Pink",
         "hex": "#EABCC7",
-        "image": "./images/coord-af12-pink.jpg?v=3",
+        "image": "./images/coord-af12-pink.jpg?v=p3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af12-pink.jpg?v=3"
+            "image": "./images/coord-af12-pink.jpg?v=p3"
           }
         ]
       }
@@ -1519,6 +1551,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/farshi-2pc-jetblack-cross.jpg?v=p2"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-jetblack-cross-v2.jpg?v=p3"
           },
           {
             "label": "Border & Drape",
@@ -1600,6 +1636,10 @@ export const PRODUCTS = [
             "image": "./images/farshi-2pc-black-paisley.jpg?v=p2"
           },
           {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-black-paisley-v2.jpg?v=p3"
+          },
+          {
             "label": "Neckline & Craft",
             "image": "./images/farshi-2pc-black-paisley-p3.jpg?v=1"
           },
@@ -1617,6 +1657,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/farshi-2pc-rose-paisley.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-rose-paisley-v2.jpg?v=p3"
           },
           {
             "label": "Border & Drape",
