@@ -138,9 +138,9 @@
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/premium-jeans-indigo-wide.jpg</image:loc>
-      <image:title>High-Waist Wide-Leg Dark Indigo Denim Jeans — Jeans | Azeem Fashion</image:title>
-      <image:caption>Buy High-Waist Wide-Leg Dark Indigo Denim Jeans (Rs. 1,499) at Azeem Fashion Karachi.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/jeans-plain-black.jpg</image:loc>
+      <image:title>Classic Jet-Black Plain High-Waist Ladies Denim Jeans — Jeans | Azeem Fashion</image:title>
+      <image:caption>Buy Classic Jet-Black Plain High-Waist Ladies Denim Jeans (Rs. 1,499) at Azeem Fashion Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
     <image:image>
@@ -678,6 +678,12 @@
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
     <image:image>
+      <image:loc>https://azeemfashion.github.io/images/jeans-plain-black.jpg</image:loc>
+      <image:title>Classic Jet-Black Plain High-Waist Ladies Denim Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
+      <image:caption>Classic Jet-Black Plain High-Waist Ladies Denim Jeans (Premium Comfort-Stretch Solid Jet-Black Denim) in Jeans at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
       <image:loc>https://azeemfashion.github.io/images/premium-jeans-indigo-wide.jpg</image:loc>
       <image:title>High-Waist Wide-Leg Dark Indigo Denim Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
       <image:caption>High-Waist Wide-Leg Dark Indigo Denim Jeans (Premium Comfort-Stretch Dark Indigo Denim) in Jeans at Azeem Fashion Karachi.</image:caption>
@@ -703,8 +709,8 @@
     </image:image>
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/jeans-sky-relaxed.jpg</image:loc>
-      <image:title>Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
-      <image:caption>Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans (Soft Washed 100% Cotton Denim) in Jeans at Azeem Fashion Karachi.</image:caption>
+      <image:title>Sky-Blue High-Rise Baggy Palazzo Denim Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
+      <image:caption>Sky-Blue High-Rise Baggy Palazzo Denim Jeans (Soft Washed 100% Cotton Denim) in Jeans at Azeem Fashion Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
     <image:image>
@@ -1779,6 +1785,20 @@
     </image:image>
   </url>
   <url>
+    <loc>https://azeemfashion.github.io/products/af-jn-09-classic-jet-black-plain-high-waist-ladies-denim-jeans/</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.88</priority>
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-jn-09-classic-jet-black-plain-high-waist-ladies-denim-jeans/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-jn-09-classic-jet-black-plain-high-waist-ladies-denim-jeans/" />
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/jeans-plain-black.jpg</image:loc>
+      <image:title>Classic Jet-Black Plain High-Waist Ladies Denim Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
+      <image:caption>Classic Jet-Black Plain High-Waist Ladies Denim Jeans (Premium Comfort-Stretch Solid Jet-Black Denim) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
     <loc>https://azeemfashion.github.io/products/af-jn-01-high-waist-wide-leg-dark-indigo-denim-jeans/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
@@ -2137,16 +2157,16 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-jn-05-sky-blue-frayed-hem-high-rise-baggy-palazzo-jeans/</loc>
+    <loc>https://azeemfashion.github.io/products/af-jn-05-sky-blue-high-rise-baggy-palazzo-denim-jeans/</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.88</priority>
-    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-jn-05-sky-blue-frayed-hem-high-rise-baggy-palazzo-jeans/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-jn-05-sky-blue-frayed-hem-high-rise-baggy-palazzo-jeans/" />
+    <xhtml:link rel="alternate" hreflang="en-PK" href="https://azeemfashion.github.io/products/af-jn-05-sky-blue-high-rise-baggy-palazzo-denim-jeans/" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://azeemfashion.github.io/products/af-jn-05-sky-blue-high-rise-baggy-palazzo-denim-jeans/" />
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/jeans-sky-relaxed.jpg</image:loc>
-      <image:title>Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
-      <image:caption>Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans (Soft Washed 100% Cotton Denim) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
+      <image:title>Sky-Blue High-Rise Baggy Palazzo Denim Jeans — Jeans | Rs. 1,499 | Azeem Fashion</image:title>
+      <image:caption>Sky-Blue High-Rise Baggy Palazzo Denim Jeans (Soft Washed 100% Cotton Denim) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>

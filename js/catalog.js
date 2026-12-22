@@ -4800,6 +4800,66 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
+    "id": "AF-JN-09",
+    "collectionId": "jeans",
+    "collectionName": "Jeans",
+    "title": "Classic Jet-Black Plain High-Waist Ladies Denim Jeans",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "western",
+    "craftLabel": "High-Rise Clean Plain Black Cut",
+    "fabric": "Premium Comfort-Stretch Solid Jet-Black Denim",
+    "image": "./images/jeans-plain-black.jpg?v=3",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Plain Jet Black",
+        "hex": "#141416",
+        "image": "./images/jeans-plain-black.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/jeans-plain-black.jpg?v=3"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-plain-black-pose2.jpg?v=3"
+          },
+          {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-plain-black-pose3.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "New Arrival",
+    "description": "Solid plain jet-black high-waist ladies denim jeans in smooth comfort-stretch twill with clean tonal stitching and zero distressing — effortless everyday pairing with kurtis, button-down shirts, and western tops.",
+    "showPoseGallery": true,
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/jeans-plain-black.jpg?v=3"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-plain-black-pose2.jpg?v=3"
+      },
+      {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-plain-black-pose3.jpg?v=3"
+      }
+    ]
+  },
+  {
     "id": "AF-JN-01",
     "collectionId": "jeans",
     "collectionName": "Jeans",
@@ -4876,7 +4936,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "Relaxed Baggy / Palazzo Fit",
     "fabric": "100% Breathable Washed Denim",
-    "image": "./images/jeans-indigo-wide.jpg",
+    "image": "./images/jeans-indigo-wide.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -4892,22 +4952,18 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-indigo-wide.jpg?v=1"
+            "image": "./images/jeans-indigo-wide.jpg?v=3"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/jeans-indigo-wide-v2.jpg?v=1"
+            "label": "Side & Pocket Fit",
+            "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
           },
           {
-            "label": "Fabric & Seam",
-            "image": "./images/jeans-indigo-wide-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/jeans-indigo-wide-p4.jpg?v=1"
+            "label": "Stride & Drape",
+            "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-indigo-wide.jpg"
+        "image": "./images/jeans-indigo-wide.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -4917,21 +4973,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-indigo-wide.jpg?v=1"
+        "image": "./images/jeans-indigo-wide.jpg?v=3"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/jeans-indigo-wide-v2.jpg?v=1"
+        "label": "Side & Pocket Fit",
+        "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
       },
       {
-        "label": "Fabric & Seam",
-        "image": "./images/jeans-indigo-wide-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/jeans-indigo-wide-p4.jpg?v=1"
+        "label": "Stride & Drape",
+        "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-03",
@@ -4943,7 +4996,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "Tailored Straight Ankle Fit",
     "fabric": "Stretch Denim",
-    "image": "./images/jeans-straight-mid.jpg",
+    "image": "./images/jeans-straight-mid.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -4959,22 +5012,18 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-straight-mid.jpg?v=1"
+            "image": "./images/jeans-straight-mid.jpg?v=3"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/jeans-straight-mid-v2.jpg?v=1"
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
           },
           {
-            "label": "Fabric & Seam",
-            "image": "./images/jeans-straight-mid-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/jeans-straight-mid-p4.jpg?v=1"
+            "label": "Stride & Straight Cut",
+            "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-straight-mid.jpg"
+        "image": "./images/jeans-straight-mid.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -4984,21 +5033,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-straight-mid.jpg?v=1"
+        "image": "./images/jeans-straight-mid.jpg?v=3"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/jeans-straight-mid-v2.jpg?v=1"
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
       },
       {
-        "label": "Fabric & Seam",
-        "image": "./images/jeans-straight-mid-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/jeans-straight-mid-p4.jpg?v=1"
+        "label": "Stride & Straight Cut",
+        "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-TR-01",
@@ -6376,13 +6422,13 @@ export const PRODUCTS = [
     "id": "AF-JN-05",
     "collectionId": "jeans",
     "collectionName": "Jeans",
-    "title": "Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans",
+    "title": "Sky-Blue High-Rise Baggy Palazzo Denim Jeans",
     "price": 1499,
     "comparePrice": 1999,
     "craft": "western",
     "craftLabel": "Modest Relaxed Wide-Leg Silhouette",
     "fabric": "Soft Washed 100% Cotton Denim",
-    "image": "./images/jeans-sky-relaxed.jpg",
+    "image": "./images/jeans-sky-relaxed.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -6398,22 +6444,10 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-sky-relaxed.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/jeans-sky-relaxed-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/jeans-sky-relaxed-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/jeans-sky-relaxed-p4.jpg?v=1"
+            "image": "./images/jeans-sky-relaxed.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-sky-relaxed.jpg"
+        "image": "./images/jeans-sky-relaxed.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -6423,21 +6457,10 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-sky-relaxed.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/jeans-sky-relaxed-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/jeans-sky-relaxed-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/jeans-sky-relaxed-p4.jpg?v=1"
+        "image": "./images/jeans-sky-relaxed.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": false
   },
   {
     "id": "AF-JN-06",
@@ -6596,29 +6619,6 @@ export const PRODUCTS = [
       {
         "name": "Dark Indigo",
         "hex": "#1C355E",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/premium-jeans-indigo-wide.jpg"
-      },
-      {
-        "name": "Jet Black Denim",
-        "hex": "#16161A",
         "gallery": [
           {
             "label": "Front View",

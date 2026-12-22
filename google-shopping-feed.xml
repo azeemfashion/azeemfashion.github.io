@@ -3,7 +3,7 @@
   <channel>
     <title>Azeem Fashion — Official Google Shopping Catalog (Karachi, Pakistan)</title>
     <link>https://azeemfashion.github.io/</link>
-    <description>10 signature Pakistani women's fashion collections &amp; 81 stitched luxury designs by Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi.</description>
+    <description>10 signature Pakistani women's fashion collections &amp; 82 stitched luxury designs by Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi.</description>
     <item>
       <g:id>AF-KR-17</g:id>
       <g:title>Cream &amp; Mocha Zebra-Wave Button-Down Apple-Hem Kurti — Ladies Kurti | Azeem Fashion</g:title>
@@ -1521,6 +1521,32 @@
       </g:shipping>
     </item>
     <item>
+      <g:id>AF-JN-09</g:id>
+      <g:title>Classic Jet-Black Plain High-Waist Ladies Denim Jeans — Jeans | Azeem Fashion</g:title>
+      <g:description>Solid plain jet-black high-waist ladies denim jeans in smooth comfort-stretch twill with clean tonal stitching and zero distressing — effortless everyday pairing with kurtis, button-down shirts, and western tops. Crafted in Premium Comfort-Stretch Solid Jet-Black Denim. Available in sizes 26/28/30/32/34/36 at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.</g:description>
+      <g:link>https://azeemfashion.github.io/products/af-jn-09-classic-jet-black-plain-high-waist-ladies-denim-jeans/</g:link>
+      <g:image_link>https://azeemfashion.github.io/images/jeans-plain-black.jpg</g:image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>1999 PKR</g:price>
+      <g:sale_price>1499 PKR</g:sale_price>
+      <g:brand>Azeem Fashion</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>AF-JN-09</g:mpn>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Traditional &amp; Ceremonial Clothing</g:google_product_category>
+      <g:product_type>Women&apos;s Fashion &gt; Pakistani Couture &gt; Jeans</g:product_type>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Plain Jet Black</g:color>
+      <g:size>26/28/30/32/34/36</g:size>
+      <g:material>Premium Comfort-Stretch Solid Jet-Black Denim</g:material>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Cash on Delivery</g:service>
+        <g:price>250 PKR</g:price>
+      </g:shipping>
+    </item>
+    <item>
       <g:id>AF-JN-01</g:id>
       <g:title>High-Waist Wide-Leg Dark Indigo Denim Jeans — Jeans | Azeem Fashion</g:title>
       <g:description>Flattering high-waist wide-leg dark indigo denim jeans crafted in breathable stretch cotton — pairs effortlessly with short kurtis, silk shirts, and western tops. Crafted in Premium Comfort-Stretch Dark Indigo Denim. Available in sizes 26/28/30/32/34/36 at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.</g:description>
@@ -1984,9 +2010,9 @@
     </item>
     <item>
       <g:id>AF-JN-05</g:id>
-      <g:title>Sky-Blue Frayed-Hem High-Rise Baggy Palazzo Jeans — Jeans | Azeem Fashion</g:title>
+      <g:title>Sky-Blue High-Rise Baggy Palazzo Denim Jeans — Jeans | Azeem Fashion</g:title>
       <g:description>Modest high-waist sky-blue wide-leg baggy jeans finished with a subtle raw hem — a university and weekend favorite. Crafted in Soft Washed 100% Cotton Denim. Available in sizes 26/28/30/32/34/36 at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.</g:description>
-      <g:link>https://azeemfashion.github.io/products/af-jn-05-sky-blue-frayed-hem-high-rise-baggy-palazzo-jeans/</g:link>
+      <g:link>https://azeemfashion.github.io/products/af-jn-05-sky-blue-high-rise-baggy-palazzo-denim-jeans/</g:link>
       <g:image_link>https://azeemfashion.github.io/images/jeans-sky-relaxed.jpg</g:image_link>
       <g:condition>new</g:condition>
       <g:availability>in_stock</g:availability>
@@ -2077,7 +2103,7 @@
       <g:product_type>Women&apos;s Fashion &gt; Pakistani Couture &gt; Jeans</g:product_type>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>Dark Indigo/Jet Black Denim</g:color>
+      <g:color>Dark Indigo</g:color>
       <g:size>26/28/30/32/34/36</g:size>
       <g:material>4-Way Stretch Indigo Denim</g:material>
       <g:shipping>
