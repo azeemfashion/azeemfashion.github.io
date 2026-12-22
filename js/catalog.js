@@ -4869,7 +4869,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "High-Rise Wide-Leg Tailored Cut",
     "fabric": "Premium Comfort-Stretch Dark Indigo Denim",
-    "image": "./images/premium-jeans-indigo-wide.jpg",
+    "image": "./images/premium-jeans-indigo-wide.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -4885,22 +4885,18 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
+            "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+            "label": "Side & Waist Fit",
+            "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
           },
           {
-            "label": "Fabric & Seam",
-            "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
+            "label": "Stride & Drape",
+            "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
           }
         ],
-        "image": "./images/premium-jeans-indigo-wide.jpg"
+        "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -4910,21 +4906,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
+        "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
+        "label": "Side & Waist Fit",
+        "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
       },
       {
-        "label": "Fabric & Seam",
-        "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
+        "label": "Stride & Drape",
+        "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-02",
@@ -6361,7 +6354,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "Gold Tobacco Topstitch & Full-Length Wide Cut",
     "fabric": "Heavyweight Premium Stretch Denim",
-    "image": "./images/jeans-dark-rinse-wide.jpg",
+    "image": "./images/jeans-dark-rinse-wide.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -6377,22 +6370,18 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-dark-rinse-wide.jpg?v=1"
+            "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/jeans-dark-rinse-wide-v2.jpg?v=1"
+            "label": "Side & Contrast Stitch",
+            "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
           },
           {
-            "label": "Fabric & Seam",
-            "image": "./images/jeans-dark-rinse-wide-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/jeans-dark-rinse-wide-p4.jpg?v=1"
+            "label": "Stride & Drape",
+            "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-dark-rinse-wide.jpg"
+        "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -6402,21 +6391,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-dark-rinse-wide.jpg?v=1"
+        "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/jeans-dark-rinse-wide-v2.jpg?v=1"
+        "label": "Side & Contrast Stitch",
+        "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
       },
       {
-        "label": "Fabric & Seam",
-        "image": "./images/jeans-dark-rinse-wide-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/jeans-dark-rinse-wide-p4.jpg?v=1"
+        "label": "Stride & Drape",
+        "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-05",
@@ -6445,6 +6431,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/jeans-sky-relaxed.jpg?v=3"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-sky-relaxed-pose2.jpg?v=3"
+          },
+          {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
           }
         ],
         "image": "./images/jeans-sky-relaxed.jpg?v=3"
@@ -6458,9 +6452,17 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/jeans-sky-relaxed.jpg?v=3"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-sky-relaxed-pose2.jpg?v=3"
+      },
+      {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": false
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-06",
@@ -6472,7 +6474,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "Structured High Waist & Relaxed Leg",
     "fabric": "Comfort-Stretch Cotton Denim",
-    "image": "./images/jeans-classic-blue.jpg",
+    "image": "./images/jeans-classic-blue.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -6488,22 +6490,18 @@ export const PRODUCTS = [
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/jeans-classic-blue.jpg?v=1"
+            "image": "./images/jeans-classic-blue.jpg?v=3"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/jeans-classic-blue-v2.jpg?v=1"
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
           },
           {
-            "label": "Fabric & Seam",
-            "image": "./images/jeans-classic-blue-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/jeans-classic-blue-p4.jpg?v=1"
+            "label": "Stride & Drape",
+            "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-classic-blue.jpg"
+        "image": "./images/jeans-classic-blue.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -6513,21 +6511,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jeans-classic-blue.jpg?v=1"
+        "image": "./images/jeans-classic-blue.jpg?v=3"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/jeans-classic-blue-v2.jpg?v=1"
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
       },
       {
-        "label": "Fabric & Seam",
-        "image": "./images/jeans-classic-blue-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/jeans-classic-blue-p4.jpg?v=1"
+        "label": "Stride & Drape",
+        "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-07",
