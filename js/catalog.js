@@ -808,11 +808,11 @@ export const PRODUCTS = [
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=1"
+        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=2"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=1"
+        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=2"
       }
     ],
     "showPoseGallery": true
@@ -873,11 +873,11 @@ export const PRODUCTS = [
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=1"
+        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=2"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=1"
+        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=2"
       }
     ],
     "showPoseGallery": true
@@ -938,11 +938,11 @@ export const PRODUCTS = [
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=1"
+        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=2"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=1"
+        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=2"
       }
     ],
     "showPoseGallery": true
@@ -1003,11 +1003,11 @@ export const PRODUCTS = [
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=1"
+        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=2"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=1"
+        "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=2"
       }
     ],
     "showPoseGallery": true
@@ -1068,7 +1068,11 @@ export const PRODUCTS = [
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=1"
+        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=2"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=2"
       }
     ],
     "showPoseGallery": true
