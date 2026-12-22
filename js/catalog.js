@@ -306,6 +306,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=p5"
           }
         ]
       }
@@ -325,6 +329,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=p5"
       }
     ],
     "showPoseGallery": true
@@ -359,6 +367,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-coral-paisley.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=p5"
           }
         ]
       }
@@ -378,6 +390,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-coral-paisley.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=p5"
       }
     ],
     "showPoseGallery": true
@@ -473,6 +489,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=p5"
           }
         ]
       }
@@ -492,6 +512,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=p5"
       }
     ],
     "showPoseGallery": true
@@ -709,6 +733,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-beige-paisley.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=p5"
           }
         ]
       }
@@ -728,6 +756,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-beige-paisley.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=p5"
       }
     ],
     "showPoseGallery": true
@@ -762,6 +794,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=p5"
           }
         ]
       }
@@ -781,6 +817,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=p5"
       }
     ],
     "showPoseGallery": true
@@ -813,6 +853,10 @@ export const PRODUCTS = [
             "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
           },
           {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=p5"
+          },
+          {
             "label": "Candid Pose",
             "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
           }
@@ -830,6 +874,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=p5"
       },
       {
         "label": "Candid Pose",
@@ -868,6 +916,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=p5"
           }
         ]
       }
@@ -887,6 +939,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=p5"
       }
     ],
     "showPoseGallery": true
@@ -980,6 +1036,10 @@ export const PRODUCTS = [
             "image": "./images/kurti-999-ice-aqua.jpg?v=3"
           },
           {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=p5"
+          },
+          {
             "label": "Candid Pose",
             "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=3"
           }
@@ -997,6 +1057,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-ice-aqua.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=p5"
       },
       {
         "label": "Candid Pose",
@@ -1033,6 +1097,10 @@ export const PRODUCTS = [
             "image": "./images/kurti-999-latte-beige.jpg?v=3"
           },
           {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-latte-beige-pose2.jpg?v=p5"
+          },
+          {
             "label": "Candid Pose",
             "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
           }
@@ -1050,6 +1118,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-latte-beige.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=p5"
       },
       {
         "label": "Candid Pose",
@@ -1701,6 +1773,10 @@ export const PRODUCTS = [
           {
             "label": "Portrait View",
             "image": "./images/farshi-2pc-rose-paisley-v2.jpg?v=p3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-rose-paisley-p3.jpg?v=p5"
           },
           {
             "label": "Border & Drape",
