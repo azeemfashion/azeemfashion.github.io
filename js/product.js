@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=83";
+} from "./catalog.js?v=84";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,8 +12,8 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=83";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=83";
+} from "./store-service.js?v=84";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=84";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
 

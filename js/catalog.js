@@ -277,16 +277,16 @@ export const TROUSER_COLOR_VARIANTS = [
 
 export const PRODUCTS = [
   {
-    "id": "AF-KR-17",
+    "id": "AF-KR-22",
     "collectionId": "ladies-kurti",
     "collectionName": "Ladies Kurti",
-    "title": "Cream & Mocha Zebra-Wave Button-Down Apple-Hem Kurti",
+    "title": "Olive-Charcoal Botanical Criss-Cross Gold-Dori Kurti",
     "price": 999,
     "comparePrice": 1450,
     "craft": "printed",
-    "craftLabel": "Organic Zebra-Wave Print • Band Collar & Loop-Button Placket",
-    "fabric": "Stitched Soft Cotton-Viscose Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-zebra-mocha.jpg?v=3",
+    "craftLabel": "Mustard Tab Criss-Cross Dori Neckline • Botanical Lotus Print",
+    "fabric": "Stitched Soft Cotton-Lawn Printed Straight Single Kurti",
+    "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -295,21 +295,21 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Cream & Mocha Zebra",
-        "hex": "#C9AE8C",
-        "image": "./images/kurti-999-zebra-mocha.jpg?v=3",
+        "name": "Olive Charcoal Botanical",
+        "hex": "#4A4E41",
+        "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3",
         "gallery": [
           {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3"
+          },
+          {
             "label": "Front View",
-            "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
+            "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
           },
           {
             "label": "Side Pose",
-            "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3"
+            "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
           }
         ]
       }
@@ -319,142 +319,20 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 30,
     "badge": "Rs. 999 Casual Kurti",
-    "description": "Chic warm cream-sand single kurti printed with espresso mocha-brown organic zebra-wave stripes, tailored with a band collar V-notch, loop-button front placket, wide 2-button cuffs, and a curved apple-cut hem.",
-    "ogImage": "./images/og/af-kr-17-kurti-999-zebra-mocha.jpg",
+    "description": "Rich olive-charcoal botanical printed single kurti showcasing ivory-sage foliage and blush lotus blooms, detailed with four pairs of mustard fabric tabs laced with a golden criss-cross dori cord at the neckline.",
+    "ogImage": "./images/og/af-kr-22-kurti-999-olive-doriloop.jpg",
     "gallery": [
       {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3"
+      },
+      {
         "label": "Front View",
-        "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
+        "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-18",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Warm Latte Beige Pearl-Loop Button Apple-Hem Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Smooth Solid Weave • Pearl-Loop Placket & Pearl-Button Cuffs",
-    "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
-    "image": "./images/kurti-999-latte-beige.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Warm Latte Beige",
-        "hex": "#BFA88E",
-        "image": "./images/kurti-999-latte-beige.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-latte-beige.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Effortless warm latte sand-beige solid single kurti crafted with a clean band collar V-notch, fabric-loop white pearl button front placket, wide pearl-buttoned cuffs, and a flattering rounded apple-cut hem.",
-    "ogImage": "./images/og/af-kr-18-kurti-999-latte-beige.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-latte-beige.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-19",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Sage-Celadon & Ivory Micro-Blossom Button-Down Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "All-Over Micro-Blossom Print • Pearl-Loop Placket & Cuffs",
-    "fabric": "Stitched Breathable Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-sage-microfloral.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Sage Celadon Micro-Blossom",
-        "hex": "#96A595",
-        "image": "./images/kurti-999-sage-microfloral.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Refreshing muted sage-celadon green single kurti densely printed with tiny ivory-cream micro-blossom flowers, finished with a band collar V-notch, white pearl-loop front buttons, wide cuffs, and a curved apple-cut hem.",
-    "ogImage": "./images/og/af-kr-19-kurti-999-sage-microfloral.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3"
+        "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -469,7 +347,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Vibrant Mughal Paisley & Palmette Print • Band Collar Tunic",
     "fabric": "Stitched Crisp Cambric-Lawn Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-coral-paisley.jpg?v=3",
+    "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -480,8 +358,12 @@ export const PRODUCTS = [
       {
         "name": "Ivory & Coral Mughal Paisley",
         "hex": "#D95B4E",
-        "image": "./images/kurti-999-coral-paisley.jpg?v=3",
+        "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3",
         "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3"
+          },
           {
             "label": "Front View",
             "image": "./images/kurti-999-coral-paisley.jpg?v=3"
@@ -489,10 +371,6 @@ export const PRODUCTS = [
           {
             "label": "Side Pose",
             "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3"
           }
         ]
       }
@@ -506,321 +384,16 @@ export const PRODUCTS = [
     "ogImage": "./images/og/af-kr-20-kurti-999-coral-paisley.jpg",
     "gallery": [
       {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3"
+      },
+      {
         "label": "Front View",
         "image": "./images/kurti-999-coral-paisley.jpg?v=3"
       },
       {
         "label": "Side Pose",
         "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-21",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Ivory Meadow Floral Samosa-Placket & Organza-Lace Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Mustard Chevron Samosa Placket • Sheer Black Embroidered Lace Daman",
-    "fabric": "Stitched Printed Lawn Kurti with Embroidered Black Organza-Lace Daman",
-    "image": "./images/kurti-999-meadow-blacklace.jpg?v=1",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory Meadow & Black Lace",
-        "hex": "#EDE4D8",
-        "image": "./images/kurti-999-meadow-blacklace.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Charming cream-ivory meadow wildflower printed single kurti featuring a charcoal placket with mustard samosa chevron piping, black-beaded kalidar seams, and a wide sheer black floral-embroidered organza lace daman insert.",
-    "ogImage": "./images/og/af-kr-21-kurti-999-meadow-blacklace.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-22",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Olive-Charcoal Botanical Criss-Cross Gold-Dori Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Mustard Tab Criss-Cross Dori Neckline • Botanical Lotus Print",
-    "fabric": "Stitched Soft Cotton-Lawn Printed Straight Single Kurti",
-    "image": "./images/kurti-999-olive-doriloop.jpg?v=1",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Olive Charcoal Botanical",
-        "hex": "#4A4E41",
-        "image": "./images/kurti-999-olive-doriloop.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Rich olive-charcoal botanical printed single kurti showcasing ivory-sage foliage and blush lotus blooms, detailed with four pairs of mustard fabric tabs laced with a golden criss-cross dori cord at the neckline.",
-    "ogImage": "./images/og/af-kr-22-kurti-999-olive-doriloop.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-23",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Cream & Mustard-Olive Branch Criss-Cross Tassel Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Criss-Cross Tab Placket with Latkan Tassel • Beaded Daman Seam",
-    "fabric": "Stitched Breathable Cream Cotton Printed Straight Single Kurti",
-    "image": "./images/kurti-999-cream-olivebranch.jpg?v=1",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Cream & Mustard Olive-Branch",
-        "hex": "#EAE3D5",
-        "image": "./images/kurti-999-cream-olivebranch.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Graceful warm cream cotton single kurti printed with trailing sage-grey branches and mustard-olive leaves, accented with a slate tab-laced criss-cross cord placket, fabric diamond latkan tassel, and mustard-tabbed daman.",
-    "ogImage": "./images/og/af-kr-23-kurti-999-cream-olivebranch.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-10",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Ice Chambray Pearl-Loop Button Apple-Hem Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Fine Ice-Chambray Melange Cotton • Pearl-Loop Placket & Cuffs",
-    "fabric": "Stitched Breathable Chambray-Cotton Single Kurti Shirt",
-    "image": "./images/kurti-999-chambray-blue.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ice Chambray Blue",
-        "hex": "#9FB6CC",
-        "image": "./images/kurti-999-chambray-blue.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-chambray-blue.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Smart casual ice-chambray melange cotton single kurti tailored with a band collar V-notch, fabric-loop pearl button front placket, wide pearl-buttoned cuffs, and a flattering curved apple-cut hem.",
-    "ogImage": "./images/og/af-kr-10-kurti-999-chambray-blue.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-chambray-blue.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-11",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Kashmiri Taupe & Ivory Paisley Button-Down Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Digital Kashmiri Paisley Print • Band Collar & Pearl-Loop Placket",
-    "fabric": "Stitched Soft Cambric-Lawn Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-beige-paisley.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Taupe & Ivory Paisley",
-        "hex": "#B9A585",
-        "image": "./images/kurti-999-beige-paisley.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-beige-paisley.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Refined ivory, warm taupe-gold, and muted sage Kashmiri paisley printed single kurti featuring a neat band collar V-notch, pearl-loop front placket, wide buttoned cuffs, and a curved apple-cut shirt hem.",
-    "ogImage": "./images/og/af-kr-11-kurti-999-beige-paisley.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-beige-paisley.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -835,7 +408,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Modern Geometric Pinwheel Print • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Crisp Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-slate-geo.jpg?v=3",
+    "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -846,15 +419,15 @@ export const PRODUCTS = [
       {
         "name": "Slate Indigo & Ice Blue",
         "hex": "#4A6178",
-        "image": "./images/kurti-999-slate-geo.jpg?v=3",
+        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3",
         "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-slate-geo.jpg?v=3"
-          },
           {
             "label": "Side Pose",
             "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-slate-geo.jpg?v=3"
           },
           {
             "label": "Candid Pose",
@@ -872,16 +445,565 @@ export const PRODUCTS = [
     "ogImage": "./images/og/af-kr-12-kurti-999-slate-geo.jpg",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kurti-999-slate-geo.jpg?v=3"
-      },
-      {
         "label": "Side Pose",
         "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
       },
       {
+        "label": "Front View",
+        "image": "./images/kurti-999-slate-geo.jpg?v=3"
+      },
+      {
         "label": "Candid Pose",
         "image": "./images/kurti-999-slate-geo-pose3.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-17",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Cream & Mocha Zebra-Wave Button-Down Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Organic Zebra-Wave Print • Band Collar & Loop-Button Placket",
+    "fabric": "Stitched Soft Cotton-Viscose Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Cream & Mocha Zebra",
+        "hex": "#C9AE8C",
+        "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Chic warm cream-sand single kurti printed with espresso mocha-brown organic zebra-wave stripes, tailored with a band collar V-notch, loop-button front placket, wide 2-button cuffs, and a curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-17-kurti-999-zebra-mocha.jpg",
+    "gallery": [
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-15",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Dusty Mauve & Rust Micro-Floral Button-Down Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "All-Over Ditsy Floral Print • Band Collar & Pearl-Loop Placket",
+    "fabric": "Stitched Soft Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Dusty Mauve & Rust Ditsy",
+        "hex": "#9A8289",
+        "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-mauve-ditsy.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Graceful dusty mauve-lilac single kurti with all-over rust-terracotta and charcoal micro-ditsy florals, tailored with a band collar V-notch, white pearl-loop front buttons, 2-pearl cuffs, and a rounded apple-cut hem.",
+    "ogImage": "./images/og/af-kr-15-kurti-999-mauve-ditsy.jpg",
+    "gallery": [
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-mauve-ditsy.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-21",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ivory Meadow Floral Samosa-Placket & Organza-Lace Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Mustard Chevron Samosa Placket • Sheer Black Embroidered Lace Daman",
+    "fabric": "Stitched Printed Lawn Kurti with Embroidered Black Organza-Lace Daman",
+    "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory Meadow & Black Lace",
+        "hex": "#EDE4D8",
+        "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Charming cream-ivory meadow wildflower printed single kurti featuring a charcoal placket with mustard samosa chevron piping, black-beaded kalidar seams, and a wide sheer black floral-embroidered organza lace daman insert.",
+    "ogImage": "./images/og/af-kr-21-kurti-999-meadow-blacklace.jpg",
+    "gallery": [
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-16",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Slate-Denim Moroccan Trellis Micro-Print Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Fine Geometric Trellis Micro-Print • Loop-Button Placket & Cuffs",
+    "fabric": "Stitched Textured Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Slate Denim Moroccan Trellis",
+        "hex": "#4C627A",
+        "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-denim-trellis.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Chic slate-denim blue single kurti featuring a fine silver-white interlocking Moroccan trellis micro-print, band collar V-notch, loop-button front placket, wide 2-button cuffs, and a curved apple-cut shirt hem.",
+    "ogImage": "./images/og/af-kr-16-kurti-999-denim-trellis.jpg",
+    "gallery": [
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-denim-trellis.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-11",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Kashmiri Taupe & Ivory Paisley Button-Down Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Digital Kashmiri Paisley Print • Band Collar & Pearl-Loop Placket",
+    "fabric": "Stitched Soft Cambric-Lawn Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Taupe & Ivory Paisley",
+        "hex": "#B9A585",
+        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-beige-paisley.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Refined ivory, warm taupe-gold, and muted sage Kashmiri paisley printed single kurti featuring a neat band collar V-notch, pearl-loop front placket, wide buttoned cuffs, and a curved apple-cut shirt hem.",
+    "ogImage": "./images/og/af-kr-11-kurti-999-beige-paisley.jpg",
+    "gallery": [
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-beige-paisley.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-19",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Sage-Celadon & Ivory Micro-Blossom Button-Down Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "All-Over Micro-Blossom Print • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Breathable Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Sage Celadon Micro-Blossom",
+        "hex": "#96A595",
+        "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Refreshing muted sage-celadon green single kurti densely printed with tiny ivory-cream micro-blossom flowers, finished with a band collar V-notch, white pearl-loop front buttons, wide cuffs, and a curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-19-kurti-999-sage-microfloral.jpg",
+    "gallery": [
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-23",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Cream & Mustard-Olive Branch Criss-Cross Tassel Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Criss-Cross Tab Placket with Latkan Tassel • Beaded Daman Seam",
+    "fabric": "Stitched Breathable Cream Cotton Printed Straight Single Kurti",
+    "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Cream & Mustard Olive-Branch",
+        "hex": "#EAE3D5",
+        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Graceful warm cream cotton single kurti printed with trailing sage-grey branches and mustard-olive leaves, accented with a slate tab-laced criss-cross cord placket, fabric diamond latkan tassel, and mustard-tabbed daman.",
+    "ogImage": "./images/og/af-kr-23-kurti-999-cream-olivebranch.jpg",
+    "gallery": [
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-14",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ivory Pressed-Botanical Wildflower Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Pressed Botanical Wildflower Print • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Breathable Ivory Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory Pressed Wildflower",
+        "hex": "#EAE3D9",
+        "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Fresh off-white ivory cotton single kurti adorned with delicate pressed wildflower stems in plum, olive, and warm taupe, finished with a band collar V-notch, pearl-loop buttons, wide cuffs, and a curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-14-kurti-999-ivory-botanical.jpg",
+    "gallery": [
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KR-10",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ice Chambray Pearl-Loop Button Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Fine Ice-Chambray Melange Cotton • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Breathable Chambray-Cotton Single Kurti Shirt",
+    "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ice Chambray Blue",
+        "hex": "#9FB6CC",
+        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-chambray-blue.jpg?v=3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Smart casual ice-chambray melange cotton single kurti tailored with a band collar V-notch, fabric-loop pearl button front placket, wide pearl-buttoned cuffs, and a flattering curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-10-kurti-999-chambray-blue.jpg",
+    "gallery": [
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-chambray-blue.jpg?v=3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -896,7 +1018,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Smooth Solid Weave • Pearl-Loop Front Placket & 2-Pearl Cuffs",
     "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
-    "image": "./images/kurti-999-ice-aqua.jpg?v=3",
+    "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -907,15 +1029,15 @@ export const PRODUCTS = [
       {
         "name": "Dusty Ice Aqua",
         "hex": "#93AEB3",
-        "image": "./images/kurti-999-ice-aqua.jpg?v=3",
+        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3",
         "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-ice-aqua.jpg?v=3"
-          },
           {
             "label": "Side Pose",
             "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-ice-aqua.jpg?v=3"
           },
           {
             "label": "Candid Pose",
@@ -933,12 +1055,12 @@ export const PRODUCTS = [
     "ogImage": "./images/og/af-kr-13-kurti-999-ice-aqua.jpg",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kurti-999-ice-aqua.jpg?v=3"
-      },
-      {
         "label": "Side Pose",
         "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-ice-aqua.jpg?v=3"
       },
       {
         "label": "Candid Pose",
@@ -948,16 +1070,16 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
-    "id": "AF-KR-14",
+    "id": "AF-KR-18",
     "collectionId": "ladies-kurti",
     "collectionName": "Ladies Kurti",
-    "title": "Ivory Pressed-Botanical Wildflower Apple-Hem Kurti",
+    "title": "Warm Latte Beige Pearl-Loop Button Apple-Hem Kurti",
     "price": 999,
     "comparePrice": 1450,
     "craft": "printed",
-    "craftLabel": "Pressed Botanical Wildflower Print • Pearl-Loop Placket & Cuffs",
-    "fabric": "Stitched Breathable Ivory Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-ivory-botanical.jpg?v=3",
+    "craftLabel": "Smooth Solid Weave • Pearl-Loop Placket & Pearl-Button Cuffs",
+    "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
+    "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -966,21 +1088,21 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Ivory Pressed Wildflower",
-        "hex": "#EAE3D9",
-        "image": "./images/kurti-999-ivory-botanical.jpg?v=3",
+        "name": "Warm Latte Beige",
+        "hex": "#BFA88E",
+        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3",
         "gallery": [
           {
-            "label": "Front View",
-            "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
           },
           {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
+            "label": "Front View",
+            "image": "./images/kurti-999-latte-beige.jpg?v=3"
           },
           {
             "label": "Candid Pose",
-            "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3"
+            "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
           }
         ]
       }
@@ -990,328 +1112,23 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 30,
     "badge": "Rs. 999 Casual Kurti",
-    "description": "Fresh off-white ivory cotton single kurti adorned with delicate pressed wildflower stems in plum, olive, and warm taupe, finished with a band collar V-notch, pearl-loop buttons, wide cuffs, and a curved apple-cut hem.",
-    "ogImage": "./images/og/af-kr-14-kurti-999-ivory-botanical.jpg",
+    "description": "Effortless warm latte sand-beige solid single kurti crafted with a clean band collar V-notch, fabric-loop white pearl button front placket, wide pearl-buttoned cuffs, and a flattering rounded apple-cut hem.",
+    "ogImage": "./images/og/af-kr-18-kurti-999-latte-beige.jpg",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
       },
       {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
+        "label": "Front View",
+        "image": "./images/kurti-999-latte-beige.jpg?v=3"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3"
+        "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-15",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Dusty Mauve & Rust Micro-Floral Button-Down Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "All-Over Ditsy Floral Print • Band Collar & Pearl-Loop Placket",
-    "fabric": "Stitched Soft Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-mauve-ditsy.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Dusty Mauve & Rust Ditsy",
-        "hex": "#9A8289",
-        "image": "./images/kurti-999-mauve-ditsy.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-mauve-ditsy.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Graceful dusty mauve-lilac single kurti with all-over rust-terracotta and charcoal micro-ditsy florals, tailored with a band collar V-notch, white pearl-loop front buttons, 2-pearl cuffs, and a rounded apple-cut hem.",
-    "ogImage": "./images/og/af-kr-15-kurti-999-mauve-ditsy.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-mauve-ditsy.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KR-16",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Slate-Denim Moroccan Trellis Micro-Print Kurti",
-    "price": 999,
-    "comparePrice": 1450,
-    "craft": "printed",
-    "craftLabel": "Fine Geometric Trellis Micro-Print • Loop-Button Placket & Cuffs",
-    "fabric": "Stitched Textured Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-denim-trellis.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Slate Denim Moroccan Trellis",
-        "hex": "#4C627A",
-        "image": "./images/kurti-999-denim-trellis.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-999-denim-trellis.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Rs. 999 Casual Kurti",
-    "description": "Chic slate-denim blue single kurti featuring a fine silver-white interlocking Moroccan trellis micro-print, band collar V-notch, loop-button front placket, wide 2-button cuffs, and a curved apple-cut shirt hem.",
-    "ogImage": "./images/og/af-kr-16-kurti-999-denim-trellis.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-999-denim-trellis.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-CS-09",
-    "collectionId": "coat-set",
-    "collectionName": "Co-Ord Set",
-    "title": "Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set",
-    "price": 2250,
-    "comparePrice": 2899,
-    "craft": "printed",
-    "craftLabel": "Korean Bubble-Crinkle Texture + Mini Red Cherry All-Over Print",
-    "fabric": "Breathable Korean Crinkle-Textured Tunic & Matching Wide-Leg Trouser (2 Pcs)",
-    "image": "./images/coord-af09-cream.jpg?v=3",
-    "ogImage": "./images/og/af-cs-09-cherry-blossom.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Cream Ivory",
-        "hex": "#F2EADF",
-        "image": "./images/coord-af09-cream.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af09-cream.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/coord-af09-cream-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-cream-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-cream-p4.jpg?v=3"
-          }
-        ]
-      },
-      {
-        "name": "Pistachio Mint",
-        "hex": "#CBE0B8",
-        "image": "./images/coord-af09-mint.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af09-mint.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/coord-af09-mint-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-mint-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-mint-p4.jpg?v=3"
-          }
-        ]
-      },
-      {
-        "name": "Sky Ice Blue",
-        "hex": "#B9D3E4",
-        "image": "./images/coord-af09-skyblue.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af09-skyblue.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/coord-af09-skyblue-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-skyblue-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-skyblue-p4.jpg?v=3"
-          }
-        ]
-      },
-      {
-        "name": "Blossom Baby Pink",
-        "hex": "#F0C3CD",
-        "image": "./images/coord-af09-pink.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af09-pink.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/coord-af09-pink-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-pink-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-pink-p4.jpg?v=3"
-          }
-        ]
-      },
-      {
-        "name": "Soft Lilac",
-        "hex": "#D4C2E3",
-        "image": "./images/coord-af09-lilac.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af09-lilac.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/coord-af09-lilac-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-lilac-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-lilac-p4.jpg?v=3"
-          }
-        ]
-      },
-      {
-        "name": "Apricot Peach",
-        "hex": "#F3C6AE",
-        "image": "./images/coord-af09-peach.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af09-peach.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/coord-af09-peach-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-peach-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-peach-p4.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 30,
-    "badge": "Korean 2 Pcs • 6 Colors",
-    "description": "Effortlessly chic Korean-style 2-piece bubble-crinkle co-ord set featuring a relaxed band-collar 3-button V-slit tunic with rounded apple-cut hem and matching wide-leg crinkled trousers, scattered all over with dainty mini red cherries in 6 refreshing pastel shades.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/coord-af09-cream.jpg?v=3"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/coord-af09-cream-pose2.jpg?v=3"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/coord-af09-cream-p3.jpg?v=3"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/coord-af09-cream-p4.jpg?v=3"
-      }
-    ]
   },
   {
     "id": "AF-CS-10",
@@ -1519,6 +1336,189 @@ export const PRODUCTS = [
     ]
   },
   {
+    "id": "AF-CS-09",
+    "collectionId": "coat-set",
+    "collectionName": "Co-Ord Set",
+    "title": "Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set",
+    "price": 2250,
+    "comparePrice": 2899,
+    "craft": "printed",
+    "craftLabel": "Korean Bubble-Crinkle Texture + Mini Red Cherry All-Over Print",
+    "fabric": "Breathable Korean Crinkle-Textured Tunic & Matching Wide-Leg Trouser (2 Pcs)",
+    "image": "./images/coord-af09-pink.jpg?v=3",
+    "ogImage": "./images/og/af-cs-09-cherry-blossom.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Blossom Baby Pink",
+        "hex": "#F0C3CD",
+        "image": "./images/coord-af09-pink.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af09-pink.jpg?v=3"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-pink-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-pink-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-pink-p4.jpg?v=3"
+          }
+        ]
+      },
+      {
+        "name": "Cream Ivory",
+        "hex": "#F2EADF",
+        "image": "./images/coord-af09-cream.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af09-cream.jpg?v=3"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-cream-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-cream-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-cream-p4.jpg?v=3"
+          }
+        ]
+      },
+      {
+        "name": "Pistachio Mint",
+        "hex": "#CBE0B8",
+        "image": "./images/coord-af09-mint.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af09-mint.jpg?v=3"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-mint-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-mint-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-mint-p4.jpg?v=3"
+          }
+        ]
+      },
+      {
+        "name": "Sky Ice Blue",
+        "hex": "#B9D3E4",
+        "image": "./images/coord-af09-skyblue.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af09-skyblue.jpg?v=3"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-skyblue-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-skyblue-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-skyblue-p4.jpg?v=3"
+          }
+        ]
+      },
+      {
+        "name": "Soft Lilac",
+        "hex": "#D4C2E3",
+        "image": "./images/coord-af09-lilac.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af09-lilac.jpg?v=3"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-lilac-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-lilac-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-lilac-p4.jpg?v=3"
+          }
+        ]
+      },
+      {
+        "name": "Apricot Peach",
+        "hex": "#F3C6AE",
+        "image": "./images/coord-af09-peach.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af09-peach.jpg?v=3"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/coord-af09-peach-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-peach-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-peach-p4.jpg?v=3"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Korean 2 Pcs • 6 Colors",
+    "description": "Effortlessly chic Korean-style 2-piece bubble-crinkle co-ord set featuring a relaxed band-collar 3-button V-slit tunic with rounded apple-cut hem and matching wide-leg crinkled trousers, scattered all over with dainty mini red cherries in 6 refreshing pastel shades.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/coord-af09-pink.jpg?v=3"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/coord-af09-pink-pose2.jpg?v=3"
+      },
+      {
+        "label": "Neckline & Print",
+        "image": "./images/coord-af09-pink-p3.jpg?v=3"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/coord-af09-pink-p4.jpg?v=3"
+      }
+    ]
+  },
+  {
     "id": "AF-CS-12",
     "collectionId": "coat-set",
     "collectionName": "Co-Ord Set",
@@ -1528,7 +1528,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Korean Crinkle Weave + Two-Tone Inverse Rose-Blossom Print",
     "fabric": "Korean Crinkle-Textured Rose Tunic & Inverse-Print White Wide-Leg Trouser (2 Pcs)",
-    "image": "./images/coord-af12-mistblue.jpg?v=3",
+    "image": "./images/coord-af12-mustard.jpg?v=3",
     "ogImage": "./images/og/af-cs-12-contrast-rose.jpg",
     "sizes": [
       "S",
@@ -1537,6 +1537,29 @@ export const PRODUCTS = [
       "XL"
     ],
     "colors": [
+      {
+        "name": "Honey Mustard",
+        "hex": "#C2A659",
+        "image": "./images/coord-af12-mustard.jpg?v=3",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/coord-af12-mustard.jpg?v=3"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/coord-af12-mustard-v2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/coord-af12-mustard-p3.jpg?v=3"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-mustard-p4.jpg?v=3"
+          }
+        ]
+      },
       {
         "name": "Powder Mist Blue",
         "hex": "#A8BAC4",
@@ -1607,29 +1630,6 @@ export const PRODUCTS = [
         ]
       },
       {
-        "name": "Honey Mustard",
-        "hex": "#C2A659",
-        "image": "./images/coord-af12-mustard.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/coord-af12-mustard.jpg?v=3"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/coord-af12-mustard-v2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/coord-af12-mustard-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/coord-af12-mustard-p4.jpg?v=3"
-          }
-        ]
-      },
-      {
         "name": "Baby Rose Pink",
         "hex": "#EABCC7",
         "image": "./images/coord-af12-pink.jpg?v=3",
@@ -1662,223 +1662,21 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/coord-af12-mistblue.jpg?v=3"
+        "image": "./images/coord-af12-mustard.jpg?v=3"
       },
       {
         "label": "Portrait View",
-        "image": "./images/coord-af12-mistblue-v2.jpg?v=3"
+        "image": "./images/coord-af12-mustard-v2.jpg?v=3"
       },
       {
         "label": "Neckline & Craft",
-        "image": "./images/coord-af12-mistblue-p3.jpg?v=3"
+        "image": "./images/coord-af12-mustard-p3.jpg?v=3"
       },
       {
         "label": "Border & Drape",
-        "image": "./images/coord-af12-mistblue-p4.jpg?v=3"
+        "image": "./images/coord-af12-mustard-p4.jpg?v=3"
       }
     ]
-  },
-  {
-    "id": "AF-FS-12",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Botanical Cross-Stitch & Eyelet Placket Farshi Shalwar 2 Pcs Suit",
-    "price": 2199,
-    "comparePrice": 2799,
-    "craft": "embroidered",
-    "craftLabel": "Circular Eyelet Placket & Multi-Thread Cross-Stitch Florals · Embroidered White Farshi Shalwar (2 Pcs)",
-    "fabric": "Stitched Embroidered Cotton Kameez & Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs)",
-    "image": "./images/farshi-2pc-maroon-garden.jpg?v=1",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Deep Chocolate Maroon",
-        "hex": "#4E1F1D",
-        "image": "./images/farshi-2pc-maroon-garden.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-2pc-maroon-garden.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-maroon-garden-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-maroon-garden-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-2pc-maroon-garden-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Rust Terracotta Orange",
-        "hex": "#B83318",
-        "image": "./images/farshi-2pc-rust-garden.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-2pc-rust-garden.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-rust-garden-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-rust-garden-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-2pc-rust-garden-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Seafoam Ferozi Green",
-        "hex": "#3BA094",
-        "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-seafoam-garden-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-seafoam-garden-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-2pc-seafoam-garden-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Jet Black",
-        "hex": "#121316",
-        "image": "./images/farshi-2pc-black-garden.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-2pc-black-garden.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-black-garden-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-black-garden-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-2pc-black-garden-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 35,
-    "badge": "4 Colors • 2 Pcs",
-    "description": "Vibrant 2-piece Farshi Shalwar suit featuring a concentric circular-eyelet placket with white braided dori tassel, dainty 4-ring clover bootis, bold multicolor cross-stitch hibiscus and starburst florals, scalloped eyelet cuffs and daman, and crisp white wide Farshi shalwar embroidered with pastel tulip buds — available in Deep Chocolate Maroon, Rust Terracotta Orange, Seafoam Ferozi Green, and Jet Black.",
-    "ogImage": "./images/og/af-fs-12-botanical-eyelet-2pc.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-2pc-maroon-garden.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-2pc-maroon-garden-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-2pc-maroon-garden-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-2pc-maroon-garden-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-13",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Kashmiri White Resham & Crimson-Tassel Black Farshi Shalwar 2 Pcs Suit",
-    "price": 2199,
-    "comparePrice": 2799,
-    "craft": "embroidered",
-    "craftLabel": "Heavy White Resham Winged-Paisley Gala & Crimson Tassel · Black-Motif White Farshi Shalwar (2 Pcs)",
-    "fabric": "Stitched Jet-Black Embroidered Cotton Kameez & Black-Paisley Embroidered White Farshi Shalwar (2 Pcs)",
-    "image": "./images/farshi-2pc-black-redtassel.jpg?v=1",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Jet Black & White (Crimson Tassel)",
-        "hex": "#121316",
-        "image": "./images/farshi-2pc-black-redtassel.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-black-redtassel-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-black-redtassel-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-2pc-black-redtassel-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 25,
-    "badge": "New • 2 Pcs",
-    "description": "Statement 2-piece Farshi Shalwar suit in deep jet-black stitched cotton showcasing an intricate white resham Kashmiri winged-paisley neckline tied with a crimson-red silk dori tassel, scattered white floral bootis, scalloped white paisley daman border, and crisp white wide Farshi shalwar with bold black floral teardrop paisley motifs.",
-    "ogImage": "./images/og/af-fs-13-black-resham-redtassel-2pc.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/farshi-2pc-black-redtassel-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/farshi-2pc-black-redtassel-pose3.jpg?v=1"
-      }
-    ],
-    "showPoseGallery": true
   },
   {
     "id": "AF-FS-10",
@@ -2086,6 +1884,204 @@ export const PRODUCTS = [
     ]
   },
   {
+    "id": "AF-FS-12",
+    "collectionId": "farshi-shalwar-suit",
+    "collectionName": "Farshi Shalwar Dress",
+    "title": "Botanical Cross-Stitch & Eyelet Placket Farshi Shalwar 2 Pcs Suit",
+    "price": 2199,
+    "comparePrice": 2799,
+    "craft": "embroidered",
+    "craftLabel": "Circular Eyelet Placket & Multi-Thread Cross-Stitch Florals · Embroidered White Farshi Shalwar (2 Pcs)",
+    "fabric": "Stitched Embroidered Cotton Kameez & Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs)",
+    "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Seafoam Ferozi Green",
+        "hex": "#3BA094",
+        "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-seafoam-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-seafoam-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-seafoam-garden-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Deep Chocolate Maroon",
+        "hex": "#4E1F1D",
+        "image": "./images/farshi-2pc-maroon-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-maroon-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-maroon-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-maroon-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-maroon-garden-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Rust Terracotta Orange",
+        "hex": "#B83318",
+        "image": "./images/farshi-2pc-rust-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-rust-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-rust-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-rust-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-rust-garden-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#121316",
+        "image": "./images/farshi-2pc-black-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-black-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-black-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-black-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-black-garden-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 35,
+    "badge": "4 Colors • 2 Pcs",
+    "description": "Vibrant 2-piece Farshi Shalwar suit featuring a concentric circular-eyelet placket with white braided dori tassel, dainty 4-ring clover bootis, bold multicolor cross-stitch hibiscus and starburst florals, scalloped eyelet cuffs and daman, and crisp white wide Farshi shalwar embroidered with pastel tulip buds — available in Deep Chocolate Maroon, Rust Terracotta Orange, Seafoam Ferozi Green, and Jet Black.",
+    "ogImage": "./images/og/af-fs-12-botanical-eyelet-2pc.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/farshi-2pc-seafoam-garden-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-2pc-seafoam-garden-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-2pc-seafoam-garden-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-FS-13",
+    "collectionId": "farshi-shalwar-suit",
+    "collectionName": "Farshi Shalwar Dress",
+    "title": "Kashmiri White Resham & Crimson-Tassel Black Farshi Shalwar 2 Pcs Suit",
+    "price": 2199,
+    "comparePrice": 2799,
+    "craft": "embroidered",
+    "craftLabel": "Heavy White Resham Winged-Paisley Gala & Crimson Tassel · Black-Motif White Farshi Shalwar (2 Pcs)",
+    "fabric": "Stitched Jet-Black Embroidered Cotton Kameez & Black-Paisley Embroidered White Farshi Shalwar (2 Pcs)",
+    "image": "./images/farshi-2pc-black-redtassel-pose2.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & White (Crimson Tassel)",
+        "hex": "#121316",
+        "image": "./images/farshi-2pc-black-redtassel-pose2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/farshi-2pc-black-redtassel-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/farshi-2pc-black-redtassel-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 25,
+    "badge": "New • 2 Pcs",
+    "description": "Statement 2-piece Farshi Shalwar suit in deep jet-black stitched cotton showcasing an intricate white resham Kashmiri winged-paisley neckline tied with a crimson-red silk dori tassel, scattered white floral bootis, scalloped white paisley daman border, and crisp white wide Farshi shalwar with bold black floral teardrop paisley motifs.",
+    "ogImage": "./images/og/af-fs-13-black-resham-redtassel-2pc.jpg",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/farshi-2pc-black-redtassel-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/farshi-2pc-black-redtassel-pose3.jpg?v=1"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
     "id": "AF-FS-09",
     "collectionId": "farshi-shalwar-suit",
     "collectionName": "Farshi Shalwar Dress",
@@ -2203,6 +2199,66 @@ export const PRODUCTS = [
     ]
   },
   {
+    "id": "AF-3P-13",
+    "collectionId": "3-pcs-suit",
+    "collectionName": "3 Pcs Suit",
+    "title": "Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit",
+    "price": 2850,
+    "comparePrice": 3450,
+    "craft": "embroidered",
+    "craftLabel": "Airline Long Kaftaan Style · Indigo Embroidery & Printed Dupatta",
+    "fabric": "Pure Soft Cotton Airline Shirt & Trouser with Printed Dupatta (3 Pcs)",
+    "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Lime & Indigo",
+        "hex": "#D6DF27",
+        "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftaan-3pc-lime-indigo-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 18,
+    "badge": "New Arrival",
+    "description": "Vibrant 3-piece Pure Cotton Airline Long Kaftaan style suit in fresh lime-chartreuse yellow, crafted with deep indigo-navy embroidered neckline and stacked white tassels, vertical panel lines, twin indigo paisley daman motifs, matching indigo-bordered cotton trouser, and a matching lime & indigo printed dupatta.",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftaan-3pc-lime-indigo-pose3.jpg?v=1"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
     "id": "AF-3P-10",
     "collectionId": "3-pcs-suit",
     "collectionName": "3 Pcs Suit",
@@ -2212,7 +2268,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Long Kaftaan Style · Floral Embroidery & Printed Dupatta",
     "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-    "image": "./images/suit3p10-skyblue.jpg?v=1",
+    "image": "./images/suit3p10-black.jpg?v=1",
     "sizes": [
       "S",
       "M",
@@ -2220,29 +2276,6 @@ export const PRODUCTS = [
       "XL"
     ],
     "colors": [
-      {
-        "name": "Powder Sky Blue",
-        "hex": "#A4C2DC",
-        "image": "./images/suit3p10-skyblue.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/suit3p10-skyblue.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/suit3p10-skyblue-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/suit3p10-skyblue-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/suit3p10-skyblue-p4.jpg?v=1"
-          }
-        ]
-      },
       {
         "name": "Jet Black",
         "hex": "#16161A",
@@ -2263,6 +2296,29 @@ export const PRODUCTS = [
           {
             "label": "Border & Drape",
             "image": "./images/suit3p10-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Powder Sky Blue",
+        "hex": "#A4C2DC",
+        "image": "./images/suit3p10-skyblue.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/suit3p10-skyblue.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/suit3p10-skyblue-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p10-skyblue-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p10-skyblue-p4.jpg?v=1"
           }
         ]
       },
@@ -2323,85 +2379,21 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/suit3p10-skyblue.jpg?v=1"
+        "image": "./images/suit3p10-black.jpg?v=1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/suit3p10-skyblue-v2.jpg?v=1"
+        "image": "./images/suit3p10-black-v2.jpg?v=1"
       },
       {
         "label": "Neckline & Craft",
-        "image": "./images/suit3p10-skyblue-p3.jpg?v=1"
+        "image": "./images/suit3p10-black-p3.jpg?v=1"
       },
       {
         "label": "Border & Drape",
-        "image": "./images/suit3p10-skyblue-p4.jpg?v=1"
+        "image": "./images/suit3p10-black-p4.jpg?v=1"
       }
     ]
-  },
-  {
-    "id": "AF-3P-11",
-    "collectionId": "3-pcs-suit",
-    "collectionName": "3 Pcs Suit",
-    "title": "Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit",
-    "price": 2850,
-    "comparePrice": 3450,
-    "craft": "embroidered",
-    "craftLabel": "Long Kaftaan Style · Botanical Embroidery & Printed Dupatta",
-    "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-    "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Jet Black Floral",
-        "hex": "#17171B",
-        "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftaan-3pc-black-botanical-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftaan-3pc-black-botanical-p4.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 18,
-    "badge": "New Arrival",
-    "description": "Statement 3-piece Pure Cotton Long Kaftaan style suit in rich jet black, adorned with crimson, blush-peach, ivory, and navy botanical vine embroidery along the scalloped daman and flared cuffs, paired with a matching pure cotton straight trouser and matching black floral printed dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftaan-3pc-black-botanical.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftaan-3pc-black-botanical-pose3.jpg?v=1"
-      }
-    ],
-    "showPoseGallery": true
   },
   {
     "id": "AF-3P-12",
@@ -2413,7 +2405,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Long Kaftaan Style · Rose Embroidery, Tassels & Printed Dupatta",
     "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
-    "image": "./images/suit3p12-skyblue.jpg?v=2",
+    "image": "./images/suit3p12-pink.jpg?v=2",
     "sizes": [
       "S",
       "M",
@@ -2421,6 +2413,29 @@ export const PRODUCTS = [
       "XL"
     ],
     "colors": [
+      {
+        "name": "Blush Baby Pink",
+        "hex": "#E8B7C2",
+        "image": "./images/suit3p12-pink.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/suit3p12-pink.jpg?v=2"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/suit3p12-pink-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p12-pink-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p12-pink-p4.jpg?v=2"
+          }
+        ]
+      },
       {
         "name": "Powder Sky Blue",
         "hex": "#9FBAD6",
@@ -2464,29 +2479,6 @@ export const PRODUCTS = [
           {
             "label": "Border & Drape",
             "image": "./images/suit3p12-yellow-p4.jpg?v=2"
-          }
-        ]
-      },
-      {
-        "name": "Blush Baby Pink",
-        "hex": "#E8B7C2",
-        "image": "./images/suit3p12-pink.jpg?v=2",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/suit3p12-pink.jpg?v=2"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/suit3p12-pink-v2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/suit3p12-pink-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/suit3p12-pink-p4.jpg?v=2"
           }
         ]
       },
@@ -2547,85 +2539,21 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/suit3p12-skyblue.jpg?v=2"
+        "image": "./images/suit3p12-pink.jpg?v=2"
       },
       {
         "label": "Portrait View",
-        "image": "./images/suit3p12-skyblue-v2.jpg?v=2"
+        "image": "./images/suit3p12-pink-v2.jpg?v=2"
       },
       {
         "label": "Neckline & Craft",
-        "image": "./images/suit3p12-skyblue-p3.jpg?v=2"
+        "image": "./images/suit3p12-pink-p3.jpg?v=2"
       },
       {
         "label": "Border & Drape",
-        "image": "./images/suit3p12-skyblue-p4.jpg?v=2"
+        "image": "./images/suit3p12-pink-p4.jpg?v=2"
       }
     ]
-  },
-  {
-    "id": "AF-3P-13",
-    "collectionId": "3-pcs-suit",
-    "collectionName": "3 Pcs Suit",
-    "title": "Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit",
-    "price": 2850,
-    "comparePrice": 3450,
-    "craft": "embroidered",
-    "craftLabel": "Airline Long Kaftaan Style · Indigo Embroidery & Printed Dupatta",
-    "fabric": "Pure Soft Cotton Airline Shirt & Trouser with Printed Dupatta (3 Pcs)",
-    "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=4",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Lime & Indigo",
-        "hex": "#D6DF27",
-        "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=4",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=4"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=4"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftaan-3pc-lime-indigo-p3.jpg?v=4"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftaan-3pc-lime-indigo-p4.jpg?v=4"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 18,
-    "badge": "New Arrival",
-    "description": "Vibrant 3-piece Pure Cotton Airline Long Kaftaan style suit in fresh lime-chartreuse yellow, crafted with deep indigo-navy embroidered neckline and stacked white tassels, vertical panel lines, twin indigo paisley daman motifs, matching indigo-bordered cotton trouser, and a matching lime & indigo printed dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftaan-3pc-lime-indigo-pose3.jpg?v=1"
-      }
-    ],
-    "showPoseGallery": true
   },
   {
     "id": "AF-3P-09",
@@ -2637,7 +2565,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Long Kaftaan Style · Ivory Resham & 3-Tassel Embroidery",
     "fabric": "Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser & Embroidered Dupatta (3 Pcs)",
-    "image": "./images/suit3p09-zinc.jpg?v=1",
+    "image": "./images/suit3p09-emerald.jpg?v=1",
     "sizes": [
       "S",
       "M",
@@ -2645,6 +2573,29 @@ export const PRODUCTS = [
       "XL"
     ],
     "colors": [
+      {
+        "name": "Emerald Bottle Green",
+        "hex": "#1B5238",
+        "image": "./images/suit3p09-emerald.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/suit3p09-emerald.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/suit3p09-emerald-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/suit3p09-emerald-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/suit3p09-emerald-p4.jpg?v=1"
+          }
+        ]
+      },
       {
         "name": "Zinc Peacock Teal",
         "hex": "#145773",
@@ -2736,29 +2687,6 @@ export const PRODUCTS = [
             "image": "./images/suit3p09-mauve-p4.jpg?v=1"
           }
         ]
-      },
-      {
-        "name": "Emerald Bottle Green",
-        "hex": "#1B5238",
-        "image": "./images/suit3p09-emerald.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/suit3p09-emerald.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/suit3p09-emerald-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/suit3p09-emerald-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/suit3p09-emerald-p4.jpg?v=1"
-          }
-        ]
       }
     ],
     "isStorePhoto": false,
@@ -2771,68 +2699,124 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/suit3p09-zinc.jpg?v=1"
+        "image": "./images/suit3p09-emerald.jpg?v=1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/suit3p09-zinc-v2.jpg?v=1"
+        "image": "./images/suit3p09-emerald-v2.jpg?v=1"
       },
       {
         "label": "Neckline & Craft",
-        "image": "./images/suit3p09-zinc-p3.jpg?v=1"
+        "image": "./images/suit3p09-emerald-p3.jpg?v=1"
       },
       {
         "label": "Border & Drape",
-        "image": "./images/suit3p09-zinc-p4.jpg?v=1"
+        "image": "./images/suit3p09-emerald-p4.jpg?v=1"
       }
     ]
   },
   {
-    "id": "AF-KP-09",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Cream & Maroon Tassel-Neck Medallion Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "printed",
-    "craftLabel": "Tassel V-Placket & Maroon Medallion Print (Long 2 Pcs)",
-    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
-    "image": "./images/kaftan2p-af09-p1.jpg",
+    "id": "AF-3P-11",
+    "collectionId": "3-pcs-suit",
+    "collectionName": "3 Pcs Suit",
+    "title": "Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit",
+    "price": 2850,
+    "comparePrice": 3450,
+    "craft": "embroidered",
+    "craftLabel": "Long Kaftaan Style · Botanical Embroidery & Printed Dupatta",
+    "fabric": "Pure Soft Cotton Shirt & Trouser with Floral Printed Dupatta (3 Pcs)",
+    "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Jet Black Floral",
+        "hex": "#17171B",
+        "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftaan-3pc-black-botanical.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftaan-3pc-black-botanical-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 18,
+    "badge": "New Arrival",
+    "description": "Statement 3-piece Pure Cotton Long Kaftaan style suit in rich jet black, adorned with crimson, blush-peach, ivory, and navy botanical vine embroidery along the scalloped daman and flared cuffs, paired with a matching pure cotton straight trouser and matching black floral printed dupatta.",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af09-p1.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=1"
       },
       {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af09-p2.jpg?v=1"
+        "label": "Front View",
+        "image": "./images/kaftaan-3pc-black-botanical.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/kaftan2p-af09-pose3.jpg?v=1"
+        "image": "./images/kaftaan-3pc-black-botanical-pose3.jpg?v=1"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KP-16",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Jet Black & Crimson Rose Garden Gold-Tie Placket Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Crimson Rose Botanical Print & Gold Dori Tie Placket (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Rose Printed Trouser",
+    "image": "./images/kaftan2p-af16-pose3.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af16-pose3.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af16-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af16-p2.jpg?v=1"
       }
     ],
     "colors": [
       {
-        "name": "Cream & Maroon",
-        "hex": "#6E2339",
-        "image": "./images/kaftan2p-af09-p1.jpg",
+        "name": "Jet Black & Crimson Red",
+        "hex": "#B82032",
+        "image": "./images/kaftan2p-af16-pose3.jpg?v=1",
         "gallery": [
           {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af16-pose3.jpg?v=1"
+          },
+          {
             "label": "Front View",
-            "image": "./images/kaftan2p-af09-p1.jpg?v=1"
+            "image": "./images/kaftan2p-af16-p1.jpg?v=1"
           },
           {
             "label": "Seated Pose",
-            "image": "./images/kaftan2p-af09-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af09-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af09-p4.jpg?v=1"
+            "image": "./images/kaftan2p-af16-p2.jpg?v=1"
           }
         ]
       }
@@ -2846,7 +2830,7 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Elegant long kaftaan-style straight-cut 2-piece self-stripe dobby lawn suit featuring a deep maroon-and-ivory geometric V-neck placket accented with crimson silk tassels, medallion-bordered sleeves and long daman, paired with a matching printed wide trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "description": "Timeless long kaftaan-style straight-cut 2-piece jet-black self-stripe lawn suit featuring a crisp white-and-red vertical placket with champagne-gold dori tie cords and symmetrical crimson-red blooming roses with lush olive-green stems, paired with a matching crimson-rose printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
     "showPoseGallery": true
   },
   {
@@ -2859,15 +2843,15 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Curved Floral Vine Neckline & Mughal Booti Print (Long 2 Pcs)",
     "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
-    "image": "./images/kaftan2p-af10-p1.jpg",
+    "image": "./images/kaftan2p-af10-p2.jpg?v=1",
     "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af10-p1.jpg?v=1"
-      },
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af10-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
@@ -2878,23 +2862,19 @@ export const PRODUCTS = [
       {
         "name": "Cream & Rani Pink",
         "hex": "#D82E6B",
-        "image": "./images/kaftan2p-af10-p1.jpg",
+        "image": "./images/kaftan2p-af10-p2.jpg?v=1",
         "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af10-p1.jpg?v=1"
-          },
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af10-p2.jpg?v=1"
           },
           {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af10-p3.jpg?v=1"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af10-p1.jpg?v=1"
           },
           {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af10-p4.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af10-pose3.jpg?v=1"
           }
         ]
       }
@@ -2912,51 +2892,185 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
-    "id": "AF-KP-11",
+    "id": "AF-KP-19",
+    "title": "Royal Prussian Blue & Coral-Peach Blooming Floral Long Kaftaan-Style 2 Pcs Suit",
+    "collectionId": "kaftaan-printed-2pcs",
+    "categorySlug": "kaftaan-printed-2pcs",
+    "category": "Kaftaan Printed 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "fabric": "Premium Digital Printed Lawn Long Straight Kameez + Matching Floral Printed Lawn Trouser (2-Piece Set — No Dupatta)",
+    "badge": "New Arrival",
+    "rating": 5,
+    "reviews": 31,
+    "stock": 20,
+    "isNew": true,
+    "isBestseller": true,
+    "isStorePhoto": true,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "./images/kaftan2p-af19-pose3.jpg?v=1",
+    "ogImage": "./images/kaftan2p-af19-p1.jpg?v=3",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af19-pose3.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Royal Blue & Coral Floral",
+        "hex": "#19568B",
+        "image": "./images/kaftan2p-af19-pose3.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af19-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "description": "Vibrant Citi & Mano Pret digital printed long 2-piece kaftaan-style lawn suit in rich Prussian royal blue featuring an ornate coral-terracotta, mustard-gold, and ivory V-neck placket, cascading blush-coral and cream floral sprays, a mustard-gold striped daman, and matching coral-and-white floral printed royal-blue straight trousers (2-piece set, no dupatta).",
+    "highlights": [
+      "Extra-long (~48\") straight-cut kameez with tailored stitched shoulders & sleeves",
+      "Ornate coral-terracotta & mustard-gold V-neck placket with floral daman border",
+      "Matching coral & white floral printed royal-blue straight lawn trouser included",
+      "Breathable summer lawn 2-piece set (Shirt + Printed Trouser — No Dupatta)"
+    ],
+    "showPoseGallery": true,
+    "featured": true
+  },
+  {
+    "id": "AF-KP-25",
+    "title": "Terracotta-Rust Kashmiri Paisley & Taupe Paisley-Flame Trouser Long Kaftaan-Style 2 Pcs Suit",
+    "collectionId": "kaftaan-printed-2pcs",
+    "categorySlug": "kaftaan-printed-2pcs",
+    "category": "Kaftaan Printed 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "fabric": "Digital Printed Kashmiri Paisley Lawn Long Straight Kameez + Taupe Paisley-Printed Trouser (2-Piece Set — No Dupatta)",
+    "badge": "New Arrival",
+    "rating": 5,
+    "reviews": 33,
+    "stock": 20,
+    "isNew": true,
+    "isBestseller": true,
+    "isStorePhoto": true,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "./images/kaftan2p-af25-pose3.jpg?v=1",
+    "ogImage": "./images/og/af-kp-25-rust-taupe-paisley.jpg",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af25-pose3.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af25-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Terracotta Rust & Taupe Paisley",
+        "hex": "#B53D2C",
+        "image": "./images/kaftan2p-af25-pose3.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af25-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af25-p1.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "description": "Rich heritage-inspired Mishal Art's digital printed long 2-piece kaftaan-style lawn suit showcasing an intricate terracotta-rust, crimson-red, and antique-gold Kashmiri paisley shawl print on the long straight kameez, paired with earthy taupe-brown self-stripe straight trousers printed with coral, teal, and ivory paisley-flame motifs (2-piece set, no dupatta).",
+    "highlights": [
+      "Intricate terracotta-rust, crimson & antique-gold Kashmiri paisley shawl print",
+      "Extra-long (~48\") straight kameez with geometric slit placket & crimson daman",
+      "Contrast earthy taupe-brown self-stripe paisley-flame printed trouser included",
+      "Heritage luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
+    ],
+    "showPoseGallery": true,
+    "featured": true
+  },
+  {
+    "id": "AF-KP-15",
     "collectionId": "kaftaan-printed-2pcs",
     "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Cream, Maroon & Black Harlequin Diamond Tie-Neck Long Kaftaan-Style 2 Pcs",
+    "title": "Oat Beige & Black Argyle Diamond Hot-Pink Hibiscus Long Kaftaan-Style 2 Pcs",
     "price": 1850,
     "comparePrice": 2450,
     "craft": "printed",
-    "craftLabel": "Rust Dori Tassel Tie & Harlequin Diamond Print (Long 2 Pcs)",
+    "craftLabel": "Argyle Diamond Check, Hibiscus Print & Pink Tassel (Long 2 Pcs)",
     "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
-    "image": "./images/kaftan2p-af11-p1.jpg",
+    "image": "./images/kaftan2p-af15-p2.jpg?v=1",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af11-p1.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af15-p2.jpg?v=1"
       },
       {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af15-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/kaftan2p-af11-pose3.jpg?v=1"
+        "image": "./images/kaftan2p-af15-pose3.jpg?v=1"
       }
     ],
     "colors": [
       {
-        "name": "Cream, Maroon & Black",
-        "hex": "#6B242B",
-        "image": "./images/kaftan2p-af11-p1.jpg",
+        "name": "Oat Beige, Black & Hot Pink",
+        "hex": "#E03174",
+        "image": "./images/kaftan2p-af15-p2.jpg?v=1",
         "gallery": [
           {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af11-p1.jpg?v=1"
-          },
-          {
             "label": "Seated Pose",
-            "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+            "image": "./images/kaftan2p-af15-p2.jpg?v=1"
           },
           {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af11-p3.jpg?v=1"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af15-p1.jpg?v=1"
           },
           {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af11-p4.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af15-pose3.jpg?v=1"
           }
         ]
       }
@@ -2970,131 +3084,7 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Statement long kaftaan-style straight-cut 2-piece ivory-cream self-stripe lawn suit featuring a slit V-neckline with twisted rust-brown dori tassel ties, a bold deep-maroon central panel, and black-and-cream harlequin diamond stripes, paired with a matching printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-12",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Jet Black & Champagne Gold Baroque Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "printed",
-    "craftLabel": "Baroque Arch Front & Geometric Printed Trouser (Long 2 Pcs)",
-    "fabric": "Textured Lawn Long Shirt + Matching Geometric Printed Trouser",
-    "image": "./images/kaftan2p-af12-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af12-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af12-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af12-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Jet Black & Champagne Gold",
-        "hex": "#1B1A18",
-        "image": "./images/kaftan2p-af12-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af12-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af12-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af12-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af12-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · Long 2 Pcs",
-    "description": "Regal long kaftaan-style straight-cut 2-piece jet-black lawn suit richly printed with symmetrical champagne-beige and antique-gold baroque arches and medallions, paired with a matching jet-black and cream geometric circle-and-line printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-13",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Jet Black, Olive Gold & Crimson Mughal Arch Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "printed",
-    "craftLabel": "Mughal Botanical Arch & Lotus Border Print (Long 2 Pcs)",
-    "fabric": "Textured Lawn Long Shirt + Matching Botanical Printed Trouser",
-    "image": "./images/kaftan2p-af13-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af13-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af13-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af13-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Jet Black, Olive & Crimson",
-        "hex": "#21201C",
-        "image": "./images/kaftan2p-af13-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af13-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af13-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af13-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af13-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · Long 2 Pcs",
-    "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "description": "Striking long kaftaan-style straight-cut 2-piece self-stripe lawn suit combining bold oat-beige and jet-black argyle diamonds with vibrant hot-pink hibiscus blossoms and a beaded hot-pink silk V-neck tassel, paired with a matching diamond-and-floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
     "showPoseGallery": true
   },
   {
@@ -3107,49 +3097,26 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "All-Over White Chikankari Leafy-Vine Embroidery + Tie-Dye Trouser (Long 2 Pcs)",
     "fabric": "Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser",
-    "image": "./images/kaftan2p-af18-lavender-p1.jpg",
+    "image": "./images/kaftan2p-af18-seafoam-p1.jpg",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
+        "image": "./images/kaftan2p-af18-seafoam-p1.jpg?v=1"
       },
       {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
+        "label": "Portrait View",
+        "image": "./images/kaftan2p-af18-seafoam-v2.jpg?v=1"
       },
       {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
+        "label": "Neckline & Craft",
+        "image": "./images/kaftan2p-af18-seafoam-p3.jpg?v=1"
       },
       {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
+        "label": "Border & Drape",
+        "image": "./images/kaftan2p-af18-seafoam-p4.jpg?v=1"
       }
     ],
     "colors": [
-      {
-        "name": "Lavender Lilac",
-        "hex": "#B7A2CF",
-        "image": "./images/kaftan2p-af18-lavender-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
-          },
-          {
-            "label": "Walking Pose",
-            "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
-          }
-        ]
-      },
       {
         "name": "Seafoam Teal Rose",
         "hex": "#6E9F9B",
@@ -3170,6 +3137,29 @@ export const PRODUCTS = [
           {
             "label": "Border & Drape",
             "image": "./images/kaftan2p-af18-seafoam-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Lavender Lilac",
+        "hex": "#B7A2CF",
+        "image": "./images/kaftan2p-af18-lavender-p1.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af18-lavender-p1.jpg?v=2"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af18-lavender-pose2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/kaftan2p-af18-lavender-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/kaftan2p-af18-lavender-p4.jpg?v=2"
           }
         ]
       },
@@ -3232,147 +3222,119 @@ export const PRODUCTS = [
     "description": "Soft pastel cloud tie-dye and floral long kaftaan-style straight-cut 2-piece lawn suit featuring all-over crisp white chikankari threadwork vertical leafy floral vines across the shirt with a beaded silk neck tassel, paired with a matching tie-dye/floral printed wide-straight trouser in 4 refreshing shades (2 Pcs — Long Shirt + Printed Trouser)."
   },
   {
-    "id": "AF-KP-19",
-    "title": "Royal Prussian Blue & Coral-Peach Blooming Floral Long Kaftaan-Style 2 Pcs Suit",
+    "id": "AF-KP-13",
     "collectionId": "kaftaan-printed-2pcs",
-    "categorySlug": "kaftaan-printed-2pcs",
-    "category": "Kaftaan Printed 2 Pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Jet Black, Olive Gold & Crimson Mughal Arch Long Kaftaan-Style 2 Pcs",
     "price": 1850,
     "comparePrice": 2450,
-    "fabric": "Premium Digital Printed Lawn Long Straight Kameez + Matching Floral Printed Lawn Trouser (2-Piece Set — No Dupatta)",
-    "badge": "New Arrival",
-    "rating": 5,
-    "reviews": 31,
-    "stock": 20,
-    "isNew": true,
-    "isBestseller": true,
-    "isStorePhoto": true,
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "image": "./images/kaftan2p-af19-p1.jpg?v=3",
-    "ogImage": "./images/kaftan2p-af19-p1.jpg?v=3",
+    "craft": "printed",
+    "craftLabel": "Mughal Botanical Arch & Lotus Border Print (Long 2 Pcs)",
+    "fabric": "Textured Lawn Long Shirt + Matching Botanical Printed Trouser",
+    "image": "./images/kaftan2p-af13-pose3.jpg?v=1",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af19-p1.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af13-pose3.jpg?v=1"
       },
       {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+        "label": "Front View",
+        "image": "./images/kaftan2p-af13-p1.jpg?v=1"
       },
       {
         "label": "Seated Pose",
-        "image": "./images/kaftan2p-af19-pose3.jpg?v=1"
+        "image": "./images/kaftan2p-af13-p2.jpg?v=1"
       }
     ],
     "colors": [
       {
-        "name": "Royal Blue & Coral Floral",
-        "hex": "#19568B",
-        "image": "./images/kaftan2p-af19-p1.jpg?v=3",
+        "name": "Jet Black, Olive & Crimson",
+        "hex": "#21201C",
+        "image": "./images/kaftan2p-af13-pose3.jpg?v=1",
         "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af19-p1.jpg?v=3"
-          },
           {
             "label": "Walking Pose",
-            "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
+            "image": "./images/kaftan2p-af13-pose3.jpg?v=1"
           },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af19-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af19-p4.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "description": "Vibrant Citi & Mano Pret digital printed long 2-piece kaftaan-style lawn suit in rich Prussian royal blue featuring an ornate coral-terracotta, mustard-gold, and ivory V-neck placket, cascading blush-coral and cream floral sprays, a mustard-gold striped daman, and matching coral-and-white floral printed royal-blue straight trousers (2-piece set, no dupatta).",
-    "highlights": [
-      "Extra-long (~48\") straight-cut kameez with tailored stitched shoulders & sleeves",
-      "Ornate coral-terracotta & mustard-gold V-neck placket with floral daman border",
-      "Matching coral & white floral printed royal-blue straight lawn trouser included",
-      "Breathable summer lawn 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-20",
-    "title": "Oat-Cream Diagonal Geometric & Polka-Ring Printed Long Kaftaan-Style 2 Pcs Suit",
-    "collectionId": "kaftaan-printed-2pcs",
-    "categorySlug": "kaftaan-printed-2pcs",
-    "category": "Kaftaan Printed 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "fabric": "Self-Stripe Dobby Lawn Long Straight Kameez + Polka-Ring & Tribal Border Printed Trouser (2-Piece Set — No Dupatta)",
-    "badge": "New Arrival",
-    "rating": 4.9,
-    "reviews": 27,
-    "stock": 19,
-    "isNew": true,
-    "isBestseller": true,
-    "isStorePhoto": true,
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "image": "./images/kaftan2p-af20-p1.jpg?v=1",
-    "ogImage": "./images/og/af-kp-20-cream-polka.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af20-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Oat Cream, Espresso & Slate",
-        "hex": "#DFCFAF",
-        "image": "./images/kaftan2p-af20-p1.jpg?v=1",
-        "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kaftan2p-af20-p1.jpg?v=1"
+            "image": "./images/kaftan2p-af13-p1.jpg?v=1"
           },
           {
             "label": "Seated Pose",
-            "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af20-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af20-p4.jpg?v=1"
+            "image": "./images/kaftan2p-af13-p2.jpg?v=1"
           }
         ]
       }
     ],
-    "description": "Designer Citi & Mano Pret (LK-175) self-stripe dobby lawn long 2-piece kaftaan-style suit in warm oat-cream printed with diagonal espresso-brown, charcoal-slate, and camel-tan geometric panels, open polka-rings, and botanical motifs, paired with matching polka-ring and tribal-border printed wide-straight trousers (2-piece set, no dupatta).",
-    "highlights": [
-      "Textured self-stripe dobby lawn in warm oat-cream, espresso & charcoal-slate",
-      "Extra-long (~48\") straight kameez with normal stitched shoulders & sleeves",
-      "Matching polka-ring & geometric-border printed oat-cream trouser included",
-      "Easy everyday luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
     ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KP-12",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Jet Black & Champagne Gold Baroque Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Baroque Arch Front & Geometric Printed Trouser (Long 2 Pcs)",
+    "fabric": "Textured Lawn Long Shirt + Matching Geometric Printed Trouser",
+    "image": "./images/kaftan2p-af12-p2.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af12-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af12-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af12-pose3.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & Champagne Gold",
+        "hex": "#1B1A18",
+        "image": "./images/kaftan2p-af12-p2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af12-p2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af12-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af12-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Regal long kaftaan-style straight-cut 2-piece jet-black lawn suit richly printed with symmetrical champagne-beige and antique-gold baroque arches and medallions, paired with a matching jet-black and cream geometric circle-and-line printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
     "showPoseGallery": true
   },
   {
@@ -3397,9 +3359,13 @@ export const PRODUCTS = [
       "L",
       "XL"
     ],
-    "image": "./images/kaftan2p-af21-p1.jpg?v=1",
+    "image": "./images/kaftan2p-af21-pose3.jpg?v=1",
     "ogImage": "./images/og/af-kp-21-iceblue-medallion.jpg",
     "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af21-pose3.jpg?v=1"
+      },
       {
         "label": "Front View",
         "image": "./images/kaftan2p-af21-p1.jpg?v=1"
@@ -3407,33 +3373,25 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af21-pose2.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af21-pose3.jpg?v=1"
       }
     ],
     "colors": [
       {
         "name": "Powder Ice Blue & Mustard",
         "hex": "#C2DCEB",
-        "image": "./images/kaftan2p-af21-p1.jpg?v=1",
+        "image": "./images/kaftan2p-af21-pose3.jpg?v=1",
         "gallery": [
           {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af21-pose3.jpg?v=1"
+          },
+          {
             "label": "Front View",
-            "image": "./images/kaftan2p-af21-p1.jpg?v=2"
+            "image": "./images/kaftan2p-af21-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
-            "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af21-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af21-p4.jpg?v=2"
+            "image": "./images/kaftan2p-af21-pose2.jpg?v=1"
           }
         ]
       }
@@ -3445,6 +3403,239 @@ export const PRODUCTS = [
       "Matching floral & chevron-border printed ice-blue straight trouser included",
       "Lightweight summer 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
+    "showPoseGallery": true,
+    "featured": false
+  },
+  {
+    "id": "AF-KP-09",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream & Maroon Tassel-Neck Medallion Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Tassel V-Placket & Maroon Medallion Print (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af09-p2.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af09-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af09-pose3.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream & Maroon",
+        "hex": "#6E2339",
+        "image": "./images/kaftan2p-af09-p2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af09-p2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af09-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af09-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Elegant long kaftaan-style straight-cut 2-piece self-stripe dobby lawn suit featuring a deep maroon-and-ivory geometric V-neck placket accented with crimson silk tassels, medallion-bordered sleeves and long daman, paired with a matching printed wide trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KP-14",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream & Lavender Floral Royal-Indigo Embroidered Neck Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Royal Indigo Thread-Embroidered Placket & Beaded Tassels (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Floral Printed Trouser",
+    "image": "./images/kaftan2p-af14-p2.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af14-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af14-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af14-pose3.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream, Lavender & Indigo",
+        "hex": "#3B3B78",
+        "image": "./images/kaftan2p-af14-p2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af14-p2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af14-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af14-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Refined long kaftaan-style straight-cut 2-piece warm cream self-stripe dobby lawn suit printed with watercolor lavender-violet and dusty-rose florals, detailed with an intricate royal indigo-blue embroidered collar yoke, diamond-lattice placket, and twin beaded navy silk tassels, paired with a matching floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KP-17",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Espresso Noir, Teal & Crimson Persian Mehrab Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Persian Mehrab Placket & Terracotta Paisley Border (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Paisley Printed Trouser",
+    "image": "./images/kaftan2p-af17-p2.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af17-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af17-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af17-pose3.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Espresso Noir, Teal & Terracotta",
+        "hex": "#2B2220",
+        "image": "./images/kaftan2p-af17-p2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af17-p2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af17-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af17-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-KP-11",
+    "collectionId": "kaftaan-printed-2pcs",
+    "collectionName": "Kaftaan Printed 2 Pcs",
+    "title": "Cream, Maroon & Black Harlequin Diamond Tie-Neck Long Kaftaan-Style 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "printed",
+    "craftLabel": "Rust Dori Tassel Tie & Harlequin Diamond Print (Long 2 Pcs)",
+    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
+    "image": "./images/kaftan2p-af11-pose3.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af11-pose3.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af11-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Cream, Maroon & Black",
+        "hex": "#6B242B",
+        "image": "./images/kaftan2p-af11-pose3.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af11-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af11-p1.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · Long 2 Pcs",
+    "description": "Statement long kaftaan-style straight-cut 2-piece ivory-cream self-stripe lawn suit featuring a slit V-neckline with twisted rust-brown dori tassel ties, a bold deep-maroon central panel, and black-and-cream harlequin diamond stripes, paired with a matching printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
     "showPoseGallery": true
   },
   {
@@ -3469,16 +3660,16 @@ export const PRODUCTS = [
       "L",
       "XL"
     ],
-    "image": "./images/kaftan2p-af22-p1.jpg?v=1",
+    "image": "./images/kaftan2p-af22-pose2.jpg?v=1",
     "ogImage": "./images/og/af-kp-22-ecru-charcoal.jpg",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af22-p1.jpg?v=1"
-      },
-      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af22-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
@@ -3489,23 +3680,19 @@ export const PRODUCTS = [
       {
         "name": "Ecru Cream & Charcoal Black",
         "hex": "#DDD0B6",
-        "image": "./images/kaftan2p-af22-p1.jpg?v=1",
+        "image": "./images/kaftan2p-af22-pose2.jpg?v=1",
         "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af22-p1.jpg?v=1"
-          },
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
           },
           {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af22-p3.jpg?v=1"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af22-p1.jpg?v=1"
           },
           {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af22-p4.jpg?v=1"
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af22-pose3.jpg?v=1"
           }
         ]
       }
@@ -3517,7 +3704,8 @@ export const PRODUCTS = [
       "Matching charcoal lotus-floral printed ecru-cream straight trouser included",
       "Chic monochrome 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "featured": false
   },
   {
     "id": "AF-KP-23",
@@ -3541,16 +3729,16 @@ export const PRODUCTS = [
       "L",
       "XL"
     ],
-    "image": "./images/kaftan2p-af23-p1.jpg?v=1",
+    "image": "./images/kaftan2p-af23-pose2.jpg?v=1",
     "ogImage": "./images/og/af-kp-23-butter-chintz.jpg",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af23-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af23-p1.jpg?v=1"
       },
       {
         "label": "Seated Pose",
@@ -3561,23 +3749,19 @@ export const PRODUCTS = [
       {
         "name": "Butter Cream & Crimson Chintz",
         "hex": "#EFE0BE",
-        "image": "./images/kaftan2p-af23-p1.jpg?v=1",
+        "image": "./images/kaftan2p-af23-pose2.jpg?v=1",
         "gallery": [
           {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af23-p1.jpg?v=2"
-          },
-          {
             "label": "Walking Pose",
-            "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
+            "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
           },
           {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af23-p3.jpg?v=2"
+            "label": "Front View",
+            "image": "./images/kaftan2p-af23-p1.jpg?v=1"
           },
           {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af23-p4.jpg?v=2"
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af23-pose3.jpg?v=1"
           }
         ]
       }
@@ -3589,7 +3773,77 @@ export const PRODUCTS = [
       "Matching botanical-printed pale butter-cream wide-straight trouser included",
       "Refined festive-casual 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "featured": false
+  },
+  {
+    "id": "AF-KP-20",
+    "title": "Oat-Cream Diagonal Geometric & Polka-Ring Printed Long Kaftaan-Style 2 Pcs Suit",
+    "collectionId": "kaftaan-printed-2pcs",
+    "categorySlug": "kaftaan-printed-2pcs",
+    "category": "Kaftaan Printed 2 Pcs",
+    "price": 1850,
+    "comparePrice": 2450,
+    "fabric": "Self-Stripe Dobby Lawn Long Straight Kameez + Polka-Ring & Tribal Border Printed Trouser (2-Piece Set — No Dupatta)",
+    "badge": "New Arrival",
+    "rating": 4.9,
+    "reviews": 27,
+    "stock": 19,
+    "isNew": true,
+    "isBestseller": true,
+    "isStorePhoto": true,
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "image": "./images/kaftan2p-af20-pose3.jpg?v=1",
+    "ogImage": "./images/og/af-kp-20-cream-polka.jpg",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af20-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Oat Cream, Espresso & Slate",
+        "hex": "#DFCFAF",
+        "image": "./images/kaftan2p-af20-pose3.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af20-p1.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "description": "Designer Citi & Mano Pret (LK-175) self-stripe dobby lawn long 2-piece kaftaan-style suit in warm oat-cream printed with diagonal espresso-brown, charcoal-slate, and camel-tan geometric panels, open polka-rings, and botanical motifs, paired with matching polka-ring and tribal-border printed wide-straight trousers (2-piece set, no dupatta).",
+    "highlights": [
+      "Textured self-stripe dobby lawn in warm oat-cream, espresso & charcoal-slate",
+      "Extra-long (~48\") straight kameez with normal stitched shoulders & sleeves",
+      "Matching polka-ring & geometric-border printed oat-cream trouser included",
+      "Easy everyday luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
+    ],
+    "showPoseGallery": true,
+    "featured": false
   },
   {
     "id": "AF-KP-24",
@@ -3613,9 +3867,13 @@ export const PRODUCTS = [
       "L",
       "XL"
     ],
-    "image": "./images/kaftan2p-af24-p1.jpg?v=1",
+    "image": "./images/kaftan2p-af24-pose3.jpg?v=1",
     "ogImage": "./images/og/af-kp-24-cream-espresso-ombre.jpg",
     "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
+      },
       {
         "label": "Front View",
         "image": "./images/kaftan2p-af24-p1.jpg?v=1"
@@ -3623,18 +3881,18 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
       }
     ],
     "colors": [
       {
         "name": "Ivory Cream & Espresso Ombre",
         "hex": "#583E2F",
-        "image": "./images/kaftan2p-af24-p1.jpg?v=1",
+        "image": "./images/kaftan2p-af24-pose3.jpg?v=1",
         "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
+          },
           {
             "label": "Front View",
             "image": "./images/kaftan2p-af24-p1.jpg?v=1"
@@ -3642,14 +3900,6 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af24-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af24-p4.jpg?v=1"
           }
         ]
       }
@@ -3661,459 +3911,8 @@ export const PRODUCTS = [
       "Matching cross-check & ochre-grid printed wide-straight trouser included",
       "Statement modern 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-25",
-    "title": "Terracotta-Rust Kashmiri Paisley & Taupe Paisley-Flame Trouser Long Kaftaan-Style 2 Pcs Suit",
-    "collectionId": "kaftaan-printed-2pcs",
-    "categorySlug": "kaftaan-printed-2pcs",
-    "category": "Kaftaan Printed 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "fabric": "Digital Printed Kashmiri Paisley Lawn Long Straight Kameez + Taupe Paisley-Printed Trouser (2-Piece Set — No Dupatta)",
-    "badge": "New Arrival",
-    "rating": 5,
-    "reviews": 33,
-    "stock": 20,
-    "isNew": true,
-    "isBestseller": true,
-    "isStorePhoto": true,
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "image": "./images/kaftan2p-af25-p1.jpg?v=1",
-    "ogImage": "./images/og/af-kp-25-rust-taupe-paisley.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af25-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af25-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Terracotta Rust & Taupe Paisley",
-        "hex": "#B53D2C",
-        "image": "./images/kaftan2p-af25-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af25-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af25-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af25-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "description": "Rich heritage-inspired Mishal Art's digital printed long 2-piece kaftaan-style lawn suit showcasing an intricate terracotta-rust, crimson-red, and antique-gold Kashmiri paisley shawl print on the long straight kameez, paired with earthy taupe-brown self-stripe straight trousers printed with coral, teal, and ivory paisley-flame motifs (2-piece set, no dupatta).",
-    "highlights": [
-      "Intricate terracotta-rust, crimson & antique-gold Kashmiri paisley shawl print",
-      "Extra-long (~48\") straight kameez with geometric slit placket & crimson daman",
-      "Contrast earthy taupe-brown self-stripe paisley-flame printed trouser included",
-      "Heritage luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-14",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Cream & Lavender Floral Royal-Indigo Embroidered Neck Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "embroidered",
-    "craftLabel": "Royal Indigo Thread-Embroidered Placket & Beaded Tassels (Long 2 Pcs)",
-    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Floral Printed Trouser",
-    "image": "./images/kaftan2p-af14-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af14-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af14-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af14-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Cream, Lavender & Indigo",
-        "hex": "#3B3B78",
-        "image": "./images/kaftan2p-af14-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af14-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af14-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af14-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af14-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · Long 2 Pcs",
-    "description": "Refined long kaftaan-style straight-cut 2-piece warm cream self-stripe dobby lawn suit printed with watercolor lavender-violet and dusty-rose florals, detailed with an intricate royal indigo-blue embroidered collar yoke, diamond-lattice placket, and twin beaded navy silk tassels, paired with a matching floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-15",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Oat Beige & Black Argyle Diamond Hot-Pink Hibiscus Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "printed",
-    "craftLabel": "Argyle Diamond Check, Hibiscus Print & Pink Tassel (Long 2 Pcs)",
-    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Printed Trouser",
-    "image": "./images/kaftan2p-af15-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af15-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af15-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af15-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Oat Beige, Black & Hot Pink",
-        "hex": "#E03174",
-        "image": "./images/kaftan2p-af15-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af15-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af15-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af15-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af15-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · Long 2 Pcs",
-    "description": "Striking long kaftaan-style straight-cut 2-piece self-stripe lawn suit combining bold oat-beige and jet-black argyle diamonds with vibrant hot-pink hibiscus blossoms and a beaded hot-pink silk V-neck tassel, paired with a matching diamond-and-floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-16",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Jet Black & Crimson Rose Garden Gold-Tie Placket Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "printed",
-    "craftLabel": "Crimson Rose Botanical Print & Gold Dori Tie Placket (Long 2 Pcs)",
-    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Rose Printed Trouser",
-    "image": "./images/kaftan2p-af16-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af16-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af16-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af16-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Jet Black & Crimson Red",
-        "hex": "#B82032",
-        "image": "./images/kaftan2p-af16-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af16-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af16-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af16-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af16-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · Long 2 Pcs",
-    "description": "Timeless long kaftaan-style straight-cut 2-piece jet-black self-stripe lawn suit featuring a crisp white-and-red vertical placket with champagne-gold dori tie cords and symmetrical crimson-red blooming roses with lush olive-green stems, paired with a matching crimson-rose printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-KP-17",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2 Pcs",
-    "title": "Espresso Noir, Teal & Crimson Persian Mehrab Long Kaftaan-Style 2 Pcs",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "printed",
-    "craftLabel": "Persian Mehrab Placket & Terracotta Paisley Border (Long 2 Pcs)",
-    "fabric": "Self-Stripe Dobby Lawn Long Shirt + Matching Paisley Printed Trouser",
-    "image": "./images/kaftan2p-af17-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af17-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/kaftan2p-af17-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/kaftan2p-af17-pose3.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Espresso Noir, Teal & Terracotta",
-        "hex": "#2B2220",
-        "image": "./images/kaftan2p-af17-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af17-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/kaftan2p-af17-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/kaftan2p-af17-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2p-af17-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · Long 2 Pcs",
-    "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-JM-09",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Ivory, Violet & Mustard Leaf Pearl-Belt Jorgat Long Maxi (1 Pc)",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "embroidered",
-    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
-    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
-    "image": "./images/jmaxi-af09-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/jmaxi-af09-p1.jpg?v=2"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/jmaxi-af09-p2.jpg?v=2"
-      },
-      {
-        "label": "Twirl Flare",
-        "image": "./images/jmaxi-af09-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/jmaxi-af09-pose4.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Ivory Violet & Mustard",
-        "hex": "#8B75A1",
-        "image": "./images/jmaxi-af09-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/jmaxi-af09-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/jmaxi-af09-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/jmaxi-af09-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/jmaxi-af09-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · 1 Pc Jorgat Maxi",
-    "description": "Graceful single 1-piece ivory, royal violet, and warm mustard autumn-leaf printed georgette floor-length maxi featuring a hand-applied white pearl-studded high waist belt, round scoop neckline, sheer flared bell sleeves, and full pleated ghera with soft inner lining (1 Pc Maxi Only — No Dupatta).",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-JM-10",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Mint Aqua Rose & Fern Pearl-Belt Jorgat Long Maxi (1 Pc)",
-    "price": 1850,
-    "comparePrice": 2450,
-    "craft": "embroidered",
-    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
-    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
-    "image": "./images/jmaxi-af10-p1.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/jmaxi-af10-p1.jpg?v=2"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/jmaxi-af10-p2.jpg?v=2"
-      },
-      {
-        "label": "Twirl Flare",
-        "image": "./images/jmaxi-af10-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/jmaxi-af10-pose4.jpg?v=1"
-      }
-    ],
-    "colors": [
-      {
-        "name": "Mint Aqua",
-        "hex": "#BCE4D8",
-        "image": "./images/jmaxi-af10-p1.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/jmaxi-af10-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/jmaxi-af10-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/jmaxi-af10-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/jmaxi-af10-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New · 1 Pc Jorgat Maxi",
-    "description": "Refreshing single 1-piece pastel mint-aqua georgette floor-length maxi scattered with blush-pink roses, buttercup yellow blossoms, and sage fern leaves, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "featured": false
   },
   {
     "id": "AF-JM-11",
@@ -4125,8 +3924,12 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
     "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
-    "image": "./images/jmaxi-af11-p1.jpg",
+    "image": "./images/jmaxi-af11-pose4.jpg?v=1",
     "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af11-pose4.jpg?v=1"
+      },
       {
         "label": "Front View",
         "image": "./images/jmaxi-af11-p1.jpg?v=2"
@@ -4138,33 +3941,29 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/jmaxi-af11-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/jmaxi-af11-pose4.jpg?v=1"
       }
     ],
     "colors": [
       {
         "name": "Jet Black & White",
         "hex": "#1B1B1E",
-        "image": "./images/jmaxi-af11-p1.jpg",
+        "image": "./images/jmaxi-af11-pose4.jpg?v=1",
         "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/jmaxi-af11-pose4.jpg?v=1"
+          },
           {
             "label": "Front View",
             "image": "./images/jmaxi-af11-p1.jpg?v=2"
           },
           {
-            "label": "Twirl Pose",
+            "label": "Twirl Flare",
             "image": "./images/jmaxi-af11-pose2.jpg?v=2"
           },
           {
-            "label": "Bodice & Belt",
-            "image": "./images/jmaxi-af11-p3.jpg?v=2"
-          },
-          {
-            "label": "Flare & Hem",
-            "image": "./images/jmaxi-af11-p4.jpg?v=2"
+            "label": "Seated Pose",
+            "image": "./images/jmaxi-af11-pose3.jpg?v=1"
           }
         ]
       }
@@ -4182,6 +3981,138 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
+    "id": "AF-JM-10",
+    "collectionId": "jorgat-long-maxi",
+    "collectionName": "Jorgat Long Maxi",
+    "title": "Mint Aqua Rose & Fern Pearl-Belt Jorgat Long Maxi (1 Pc)",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
+    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
+    "image": "./images/jmaxi-af10-pose4.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af10-pose4.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/jmaxi-af10-p1.jpg?v=2"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/jmaxi-af10-p2.jpg?v=2"
+      },
+      {
+        "label": "Twirl Flare",
+        "image": "./images/jmaxi-af10-pose3.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Mint Aqua",
+        "hex": "#BCE4D8",
+        "image": "./images/jmaxi-af10-pose4.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/jmaxi-af10-pose4.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/jmaxi-af10-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/jmaxi-af10-p2.jpg?v=2"
+          },
+          {
+            "label": "Twirl Flare",
+            "image": "./images/jmaxi-af10-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 1 Pc Jorgat Maxi",
+    "description": "Refreshing single 1-piece pastel mint-aqua georgette floor-length maxi scattered with blush-pink roses, buttercup yellow blossoms, and sage fern leaves, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-JM-09",
+    "collectionId": "jorgat-long-maxi",
+    "collectionName": "Jorgat Long Maxi",
+    "title": "Ivory, Violet & Mustard Leaf Pearl-Belt Jorgat Long Maxi (1 Pc)",
+    "price": 1850,
+    "comparePrice": 2450,
+    "craft": "embroidered",
+    "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
+    "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
+    "image": "./images/jmaxi-af09-pose4.jpg?v=1",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af09-pose4.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/jmaxi-af09-p1.jpg?v=2"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/jmaxi-af09-p2.jpg?v=2"
+      },
+      {
+        "label": "Twirl Flare",
+        "image": "./images/jmaxi-af09-pose3.jpg?v=1"
+      }
+    ],
+    "colors": [
+      {
+        "name": "Ivory Violet & Mustard",
+        "hex": "#8B75A1",
+        "image": "./images/jmaxi-af09-pose4.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/jmaxi-af09-pose4.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/jmaxi-af09-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/jmaxi-af09-p2.jpg?v=2"
+          },
+          {
+            "label": "Twirl Flare",
+            "image": "./images/jmaxi-af09-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New · 1 Pc Jorgat Maxi",
+    "description": "Graceful single 1-piece ivory, royal violet, and warm mustard autumn-leaf printed georgette floor-length maxi featuring a hand-applied white pearl-studded high waist belt, round scoop neckline, sheer flared bell sleeves, and full pleated ghera with soft inner lining (1 Pc Maxi Only — No Dupatta).",
+    "showPoseGallery": true
+  },
+  {
     "id": "AF-JM-12",
     "collectionId": "jorgat-long-maxi",
     "collectionName": "Jorgat Long Maxi",
@@ -4191,8 +4122,12 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
     "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
-    "image": "./images/jmaxi-af12-p1.jpg",
+    "image": "./images/jmaxi-af12-pose4.jpg?v=1",
     "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af12-pose4.jpg?v=1"
+      },
       {
         "label": "Front View",
         "image": "./images/jmaxi-af12-p1.jpg?v=2"
@@ -4204,33 +4139,29 @@ export const PRODUCTS = [
       {
         "label": "Twirl Flare",
         "image": "./images/jmaxi-af12-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/jmaxi-af12-pose4.jpg?v=1"
       }
     ],
     "colors": [
       {
         "name": "Misty Grey & Apricot",
         "hex": "#C8B8AD",
-        "image": "./images/jmaxi-af12-p1.jpg",
+        "image": "./images/jmaxi-af12-pose4.jpg?v=1",
         "gallery": [
           {
+            "label": "Walking Pose",
+            "image": "./images/jmaxi-af12-pose4.jpg?v=1"
+          },
+          {
             "label": "Front View",
-            "image": "./images/jmaxi-af12-p1.jpg?v=1"
+            "image": "./images/jmaxi-af12-p1.jpg?v=2"
           },
           {
             "label": "Seated Pose",
-            "image": "./images/jmaxi-af12-p2.jpg?v=1"
+            "image": "./images/jmaxi-af12-p2.jpg?v=2"
           },
           {
-            "label": "Neckline & Print",
-            "image": "./images/jmaxi-af12-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/jmaxi-af12-p4.jpg?v=1"
+            "label": "Twirl Flare",
+            "image": "./images/jmaxi-af12-pose3.jpg?v=1"
           }
         ]
       }
@@ -4248,6 +4179,140 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
+    "id": "AF-3P-01",
+    "collectionId": "lawn-long-maxi-3pcs",
+    "collectionName": "Lawn Long Maxi 3 Pcs",
+    "title": "Royal Cobalt & Ivory Chevron Tassel Lawn Long Maxi 3 Pcs",
+    "price": 2850,
+    "comparePrice": 3450,
+    "craft": "printed",
+    "craftLabel": "Royal Cobalt Chevron & Medallion Print + Tassel Neckline & Gold Cuff Band",
+    "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
+    "image": "./images/maxi-af3p01-pose4.jpg?v=1",
+    "ogImage": "./images/og/af-3p-01-royal-sapphire.jpg",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-af3p01-pose4.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/maxi-af3p01-p1.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-af3p01-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/maxi-af3p01-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Royal Cobalt & Crisp White",
+        "hex": "#223A82",
+        "image": "./images/maxi-af3p01-pose4.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/maxi-af3p01-pose4.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/maxi-af3p01-p1.jpg?v=2"
+          },
+          {
+            "label": "Full Flare",
+            "image": "./images/maxi-af3p01-pose2.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/maxi-af3p01-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New Arrival",
+    "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-LM-13",
+    "collectionId": "lawn-long-maxi-3pcs",
+    "collectionName": "Lawn Long Maxi 3 Pcs",
+    "title": "Ivory & Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs",
+    "price": 2850,
+    "comparePrice": 3450,
+    "craft": "printed",
+    "craftLabel": "Tiered Ruby Paisley Tapestry Print + Scalloped Lace Hem",
+    "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Bordered Dupatta",
+    "image": "./images/maxi-lm13-pose4.jpg?v=1",
+    "ogImage": "./images/og/af-lm-13-ivory-ruby.jpg",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm13-pose4.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/maxi-lm13-p1.jpg?v=2"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/maxi-lm13-p2.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-lm13-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory & Ruby Rose",
+        "hex": "#C84662",
+        "image": "./images/maxi-lm13-pose4.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/maxi-lm13-pose4.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm13-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/maxi-lm13-p2.jpg?v=2"
+          },
+          {
+            "label": "Full Flare",
+            "image": "./images/maxi-lm13-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New Arrival",
+    "description": "Soft ivory-offwhite 3-piece pure lawn gathered long maxi featuring a geometric jaal bodice, tiered ruby-pink Mughal arches and grand paisley medallions finished with white scalloped lace hem, matching trouser, and ruby-bordered sheer ivory dupatta.",
+    "showPoseGallery": true
+  },
+  {
     "id": "AF-LM-09",
     "collectionId": "lawn-long-maxi-3pcs",
     "collectionName": "Lawn Long Maxi 3 Pcs",
@@ -4257,9 +4322,13 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Pleated Kalidar Floral Print + Multi-Band Paisley & Pistachio Hem",
     "fabric": "100% Pure Summer Lawn Flared Long Maxi + Matching Trouser + Printed Dupatta",
-    "image": "./images/maxi-lm09-p1.jpg?v=2",
+    "image": "./images/maxi-lm09-p4.jpg?v=2",
     "ogImage": "./images/og/af-lm-09-midnight-rose.jpg",
     "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm09-p4.jpg?v=2"
+      },
       {
         "label": "Front View",
         "image": "./images/maxi-lm09-p1.jpg?v=2"
@@ -4271,10 +4340,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-lm09-p3.jpg?v=2"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/maxi-lm09-p4.jpg?v=2"
       },
       {
         "label": "Portrait View",
@@ -4291,8 +4356,12 @@ export const PRODUCTS = [
       {
         "name": "Black, Crimson & Pistachio",
         "hex": "#1B191B",
-        "image": "./images/maxi-lm09-p1.jpg?v=2",
+        "image": "./images/maxi-lm09-p4.jpg?v=2",
         "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/maxi-lm09-p4.jpg?v=2"
+          },
           {
             "label": "Front View",
             "image": "./images/maxi-lm09-p1.jpg?v=2"
@@ -4302,15 +4371,11 @@ export const PRODUCTS = [
             "image": "./images/maxi-lm09-p2.jpg?v=2"
           },
           {
-            "label": "Seated Ghera",
+            "label": "Seated Pose",
             "image": "./images/maxi-lm09-p3.jpg?v=2"
           },
           {
-            "label": "Walking View",
-            "image": "./images/maxi-lm09-p4.jpg?v=2"
-          },
-          {
-            "label": "Close Detail",
+            "label": "Portrait View",
             "image": "./images/maxi-lm09-p5.jpg?v=2"
           }
         ]
@@ -4323,6 +4388,73 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
+    "id": "AF-LM-14",
+    "collectionId": "lawn-long-maxi-3pcs",
+    "collectionName": "Lawn Long Maxi 3 Pcs",
+    "title": "Pearl Ivory Crimson Bouquet & Emerald-Teal Border Lawn Long Maxi 3 Pcs",
+    "price": 2850,
+    "comparePrice": 3450,
+    "craft": "printed",
+    "craftLabel": "Teal Paisley Medallions + Crimson Floral Bouquets & Teal-Black Border",
+    "fabric": "100% Pure Summer Lawn Flared Maxi + Matching Trouser + Printed Maroon Dupatta",
+    "image": "./images/maxi-lm14-pose4.jpg?v=1",
+    "ogImage": "./images/og/af-lm-14-ivory-teal.jpg",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm14-pose4.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/maxi-lm14-p1.jpg?v=2"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/maxi-lm14-p2.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-lm14-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Pearl Ivory, Teal & Maroon",
+        "hex": "#145A64",
+        "image": "./images/maxi-lm14-pose4.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/maxi-lm14-pose4.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/maxi-lm14-p1.jpg?v=2"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/maxi-lm14-p2.jpg?v=2"
+          },
+          {
+            "label": "Full Flare",
+            "image": "./images/maxi-lm14-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "badge": "New Arrival",
+    "description": "Crisp pearl-ivory 3-piece pure lawn gathered long maxi designed with a central emerald-teal paisley neckline motif, crimson floral bouquets, wide deep-teal & black geometric border on daman and cuffs, matching trouser, and contrast maroon printed dupatta.",
+    "showPoseGallery": true
+  },
+  {
     "id": "AF-LM-10",
     "collectionId": "lawn-long-maxi-3pcs",
     "collectionName": "Lawn Long Maxi 3 Pcs",
@@ -4332,9 +4464,13 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Mughal Medallion Block Print + White Piping & Tassel Neckline",
     "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
-    "image": "./images/maxi-lm10-p1.jpg?v=3",
+    "image": "./images/maxi-lm10-pose4.jpg?v=1",
     "ogImage": "./images/og/af-lm-10-taupe-plum.jpg",
     "gallery": [
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-lm10-pose4.jpg?v=1"
+      },
       {
         "label": "Front View",
         "image": "./images/maxi-lm10-p1.jpg?v=3"
@@ -4346,10 +4482,6 @@ export const PRODUCTS = [
       {
         "label": "Courtyard Pose",
         "image": "./images/maxi-lm10-p3.jpg?v=2"
-      },
-      {
-        "label": "Full Flare",
-        "image": "./images/maxi-lm10-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4362,23 +4494,23 @@ export const PRODUCTS = [
       {
         "name": "Warm Taupe & Plum",
         "hex": "#9E8473",
-        "image": "./images/maxi-lm10-p1.jpg?v=3",
+        "image": "./images/maxi-lm10-pose4.jpg?v=1",
         "gallery": [
+          {
+            "label": "Full Flare",
+            "image": "./images/maxi-lm10-pose4.jpg?v=1"
+          },
           {
             "label": "Front View",
             "image": "./images/maxi-lm10-p1.jpg?v=3"
           },
           {
-            "label": "Seated View",
+            "label": "Seated Pose",
             "image": "./images/maxi-lm10-p2.jpg?v=2"
           },
           {
-            "label": "Close Portrait",
+            "label": "Courtyard Pose",
             "image": "./images/maxi-lm10-p3.jpg?v=2"
-          },
-          {
-            "label": "Border Detail",
-            "image": "./images/maxi-lm10-p4.jpg?v=2"
           }
         ]
       }
@@ -4390,33 +4522,33 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
-    "id": "AF-LM-11",
+    "id": "AF-LM-15",
     "collectionId": "lawn-long-maxi-3pcs",
     "collectionName": "Lawn Long Maxi 3 Pcs",
-    "title": "Ivory Noir Botanical & Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs",
+    "title": "Jet-Black & White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs",
     "price": 2850,
     "comparePrice": 3450,
     "craft": "printed",
-    "craftLabel": "Fine Black Botanical Floral Print + Ajrak Hem & Contrast Crimson Dupatta",
+    "craftLabel": "Monochrome White Floral Jaal + Contrast White Paisley Cuff & Daman Band",
     "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
-    "image": "./images/maxi-lm11-p1.jpg?v=2",
-    "ogImage": "./images/og/af-lm-11-ivory-crimson.jpg",
+    "image": "./images/maxi-lm15-pose4.jpg?v=1",
+    "ogImage": "./images/og/af-lm-15-noir-paisley.jpg",
     "gallery": [
       {
-        "label": "Front View",
-        "image": "./images/maxi-lm11-p1.jpg?v=2"
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm15-pose4.jpg?v=1"
       },
       {
-        "label": "Seated Pose",
-        "image": "./images/maxi-lm11-p2.jpg?v=2"
+        "label": "Front View",
+        "image": "./images/maxi-lm15-p1.jpg?v=2"
       },
       {
         "label": "Full Flare",
-        "image": "./images/maxi-lm11-pose3.jpg?v=1"
+        "image": "./images/maxi-lm15-pose2.jpg?v=1"
       },
       {
-        "label": "Walking Pose",
-        "image": "./images/maxi-lm11-pose4.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/maxi-lm15-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4427,25 +4559,25 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Ivory, Black & Crimson",
-        "hex": "#8E2622",
-        "image": "./images/maxi-lm11-p1.jpg?v=2",
+        "name": "Jet Black & Crisp White",
+        "hex": "#151619",
+        "image": "./images/maxi-lm15-pose4.jpg?v=1",
         "gallery": [
           {
+            "label": "Walking Pose",
+            "image": "./images/maxi-lm15-pose4.jpg?v=1"
+          },
+          {
             "label": "Front View",
-            "image": "./images/maxi-lm11-p1.jpg?v=2"
+            "image": "./images/maxi-lm15-p1.jpg?v=2"
           },
           {
-            "label": "Seated View",
-            "image": "./images/maxi-lm11-p2.jpg?v=2"
+            "label": "Full Flare",
+            "image": "./images/maxi-lm15-pose2.jpg?v=1"
           },
           {
-            "label": "Close Portrait",
-            "image": "./images/maxi-lm11-p3.jpg?v=2"
-          },
-          {
-            "label": "Border Detail",
-            "image": "./images/maxi-lm11-p4.jpg?v=2"
+            "label": "Seated Pose",
+            "image": "./images/maxi-lm15-pose3.jpg?v=1"
           }
         ]
       }
@@ -4453,7 +4585,7 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Crisp ivory-white 3-piece pure summer lawn gathered long maxi adorned with fine black botanical florals, black lace-trimmed neckline & sleeves, maroon-green ajrak paisley hem border, matching trouser, and sheer rust-crimson dupatta with ivory floral pallu.",
+    "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta.",
     "showPoseGallery": true
   },
   {
@@ -4466,9 +4598,13 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Full-Circle Ghera Palm & Paisley Print + Contrast Royal-Blue Bell Cuffs",
     "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
-    "image": "./images/maxi-lm12-p1.jpg?v=2",
+    "image": "./images/maxi-lm12-p4.jpg?v=2",
     "ogImage": "./images/og/af-lm-12-crimson-palm.jpg",
     "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm12-p4.jpg?v=2"
+      },
       {
         "label": "Front View",
         "image": "./images/maxi-lm12-p1.jpg?v=2"
@@ -4480,10 +4616,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-lm12-p3.jpg?v=2"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/maxi-lm12-p4.jpg?v=2"
       },
       {
         "label": "Portrait View",
@@ -4500,8 +4632,12 @@ export const PRODUCTS = [
       {
         "name": "Crimson Maroon & Royal Blue",
         "hex": "#7C1829",
-        "image": "./images/maxi-lm12-p1.jpg?v=2",
+        "image": "./images/maxi-lm12-p4.jpg?v=2",
         "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/maxi-lm12-p4.jpg?v=2"
+          },
           {
             "label": "Front View",
             "image": "./images/maxi-lm12-p1.jpg?v=2"
@@ -4511,15 +4647,11 @@ export const PRODUCTS = [
             "image": "./images/maxi-lm12-p2.jpg?v=2"
           },
           {
-            "label": "Seated Ghera",
+            "label": "Seated Pose",
             "image": "./images/maxi-lm12-p3.jpg?v=2"
           },
           {
-            "label": "Walking View",
-            "image": "./images/maxi-lm12-p4.jpg?v=2"
-          },
-          {
-            "label": "Close Detail",
+            "label": "Portrait View",
             "image": "./images/maxi-lm12-p5.jpg?v=2"
           }
         ]
@@ -4532,167 +4664,33 @@ export const PRODUCTS = [
     "showPoseGallery": true
   },
   {
-    "id": "AF-LM-13",
+    "id": "AF-LM-11",
     "collectionId": "lawn-long-maxi-3pcs",
     "collectionName": "Lawn Long Maxi 3 Pcs",
-    "title": "Ivory & Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs",
+    "title": "Ivory Noir Botanical & Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs",
     "price": 2850,
     "comparePrice": 3450,
     "craft": "printed",
-    "craftLabel": "Tiered Ruby Paisley Tapestry Print + Scalloped Lace Hem",
-    "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Bordered Dupatta",
-    "image": "./images/maxi-lm13-p1.jpg?v=2",
-    "ogImage": "./images/og/af-lm-13-ivory-ruby.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/maxi-lm13-p1.jpg?v=2"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/maxi-lm13-p2.jpg?v=2"
-      },
-      {
-        "label": "Full Flare",
-        "image": "./images/maxi-lm13-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/maxi-lm13-pose4.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory & Ruby Rose",
-        "hex": "#C84662",
-        "image": "./images/maxi-lm13-p1.jpg?v=2",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/maxi-lm13-p1.jpg?v=2"
-          },
-          {
-            "label": "Seated Ghera",
-            "image": "./images/maxi-lm13-p2.jpg?v=2"
-          },
-          {
-            "label": "Close Portrait",
-            "image": "./images/maxi-lm13-p3.jpg?v=2"
-          },
-          {
-            "label": "Paisley Detail",
-            "image": "./images/maxi-lm13-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New Arrival",
-    "description": "Soft ivory-offwhite 3-piece pure lawn gathered long maxi featuring a geometric jaal bodice, tiered ruby-pink Mughal arches and grand paisley medallions finished with white scalloped lace hem, matching trouser, and ruby-bordered sheer ivory dupatta.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-LM-14",
-    "collectionId": "lawn-long-maxi-3pcs",
-    "collectionName": "Lawn Long Maxi 3 Pcs",
-    "title": "Pearl Ivory Crimson Bouquet & Emerald-Teal Border Lawn Long Maxi 3 Pcs",
-    "price": 2850,
-    "comparePrice": 3450,
-    "craft": "printed",
-    "craftLabel": "Teal Paisley Medallions + Crimson Floral Bouquets & Teal-Black Border",
-    "fabric": "100% Pure Summer Lawn Flared Maxi + Matching Trouser + Printed Maroon Dupatta",
-    "image": "./images/maxi-lm14-p1.jpg?v=2",
-    "ogImage": "./images/og/af-lm-14-ivory-teal.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/maxi-lm14-p1.jpg?v=2"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/maxi-lm14-p2.jpg?v=2"
-      },
-      {
-        "label": "Full Flare",
-        "image": "./images/maxi-lm14-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/maxi-lm14-pose4.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Pearl Ivory, Teal & Maroon",
-        "hex": "#145A64",
-        "image": "./images/maxi-lm14-p1.jpg?v=2",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/maxi-lm14-p1.jpg?v=2"
-          },
-          {
-            "label": "Seated View",
-            "image": "./images/maxi-lm14-p2.jpg?v=2"
-          },
-          {
-            "label": "Close Portrait",
-            "image": "./images/maxi-lm14-p3.jpg?v=2"
-          },
-          {
-            "label": "Border Detail",
-            "image": "./images/maxi-lm14-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New Arrival",
-    "description": "Crisp pearl-ivory 3-piece pure lawn gathered long maxi designed with a central emerald-teal paisley neckline motif, crimson floral bouquets, wide deep-teal & black geometric border on daman and cuffs, matching trouser, and contrast maroon printed dupatta.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-LM-15",
-    "collectionId": "lawn-long-maxi-3pcs",
-    "collectionName": "Lawn Long Maxi 3 Pcs",
-    "title": "Jet-Black & White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs",
-    "price": 2850,
-    "comparePrice": 3450,
-    "craft": "printed",
-    "craftLabel": "Monochrome White Floral Jaal + Contrast White Paisley Cuff & Daman Band",
+    "craftLabel": "Fine Black Botanical Floral Print + Ajrak Hem & Contrast Crimson Dupatta",
     "fabric": "100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta",
-    "image": "./images/maxi-lm15-p1.jpg?v=2",
-    "ogImage": "./images/og/af-lm-15-noir-paisley.jpg",
+    "image": "./images/maxi-lm11-pose4.jpg?v=1",
+    "ogImage": "./images/og/af-lm-11-ivory-crimson.jpg",
     "gallery": [
       {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm11-pose4.jpg?v=1"
+      },
+      {
         "label": "Front View",
-        "image": "./images/maxi-lm15-p1.jpg?v=2"
+        "image": "./images/maxi-lm11-p1.jpg?v=2"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/maxi-lm11-p2.jpg?v=2"
       },
       {
         "label": "Full Flare",
-        "image": "./images/maxi-lm15-pose2.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/maxi-lm15-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/maxi-lm15-pose4.jpg?v=1"
+        "image": "./images/maxi-lm11-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4703,1705 +4701,33 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Jet Black & Crisp White",
-        "hex": "#151619",
-        "image": "./images/maxi-lm15-p1.jpg?v=2",
+        "name": "Ivory, Black & Crimson",
+        "hex": "#8E2622",
+        "image": "./images/maxi-lm11-pose4.jpg?v=1",
         "gallery": [
           {
-            "label": "Front View",
-            "image": "./images/maxi-lm15-p1.jpg?v=2"
+            "label": "Walking Pose",
+            "image": "./images/maxi-lm11-pose4.jpg?v=1"
           },
-          {
-            "label": "3/4 View",
-            "image": "./images/maxi-lm15-p2.jpg?v=2"
-          },
-          {
-            "label": "Close Portrait",
-            "image": "./images/maxi-lm15-p3.jpg?v=2"
-          },
-          {
-            "label": "Paisley Border",
-            "image": "./images/maxi-lm15-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New Arrival",
-    "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-3P-01",
-    "collectionId": "lawn-long-maxi-3pcs",
-    "collectionName": "Lawn Long Maxi 3 Pcs",
-    "title": "Royal Cobalt & Ivory Chevron Tassel Lawn Long Maxi 3 Pcs",
-    "price": 2850,
-    "comparePrice": 3450,
-    "craft": "printed",
-    "craftLabel": "Royal Cobalt Chevron & Medallion Print + Tassel Neckline & Gold Cuff Band",
-    "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
-    "image": "./images/maxi-af3p01-p1.jpg?v=2",
-    "ogImage": "./images/og/af-3p-01-royal-sapphire.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/maxi-af3p01-p1.jpg?v=2"
-      },
-      {
-        "label": "Full Flare",
-        "image": "./images/maxi-af3p01-pose2.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/maxi-af3p01-pose3.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/maxi-af3p01-pose4.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Royal Cobalt & Crisp White",
-        "hex": "#223A82",
-        "image": "./images/maxi-af3p01-p1.jpg?v=2",
-        "gallery": [
           {
             "label": "Front View",
-            "image": "./images/maxi-af3p01-p1.jpg?v=2"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/maxi-af3p01-v2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/maxi-af3p01-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/maxi-af3p01-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "badge": "New Arrival",
-    "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-JN-09",
-    "collectionId": "jeans",
-    "collectionName": "Jeans",
-    "title": "Classic Jet-Black Plain High-Waist Ladies Denim Jeans",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "western",
-    "craftLabel": "High-Rise Clean Plain Black Cut",
-    "fabric": "Premium Comfort-Stretch Solid Jet-Black Denim",
-    "image": "./images/jeans-plain-black.jpg?v=3",
-    "sizes": [
-      "26",
-      "28",
-      "30",
-      "32",
-      "34",
-      "36"
-    ],
-    "colors": [
-      {
-        "name": "Plain Jet Black",
-        "hex": "#141416",
-        "image": "./images/jeans-plain-black.jpg?v=3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/jeans-plain-black.jpg?v=3"
-          },
-          {
-            "label": "Side & Waist Fit",
-            "image": "./images/jeans-plain-black-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Drape",
-            "image": "./images/jeans-plain-black-pose3.jpg?v=3"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "New Arrival",
-    "description": "Solid plain jet-black high-waist ladies denim jeans in smooth comfort-stretch twill with clean tonal stitching and zero distressing — effortless everyday pairing with kurtis, button-down shirts, and western tops.",
-    "showPoseGallery": true,
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/jeans-plain-black.jpg?v=3"
-      },
-      {
-        "label": "Side & Waist Fit",
-        "image": "./images/jeans-plain-black-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Drape",
-        "image": "./images/jeans-plain-black-pose3.jpg?v=3"
-      }
-    ]
-  },
-  {
-    "id": "AF-JN-01",
-    "collectionId": "jeans",
-    "collectionName": "Jeans",
-    "title": "High-Waist Wide-Leg Dark Indigo Denim Jeans",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "western",
-    "craftLabel": "High-Rise Wide-Leg Tailored Cut",
-    "fabric": "Premium Comfort-Stretch Dark Indigo Denim",
-    "image": "./images/premium-jeans-indigo-wide.jpg?v=3",
-    "sizes": [
-      "26",
-      "28",
-      "30",
-      "32",
-      "34",
-      "36"
-    ],
-    "colors": [
-      {
-        "name": "Dark Indigo Wash",
-        "hex": "#1C355E",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
-          },
-          {
-            "label": "Side & Waist Fit",
-            "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Drape",
-            "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
-          }
-        ],
-        "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Denim Bestseller",
-    "description": "Flattering high-waist wide-leg dark indigo denim jeans crafted in breathable stretch cotton — pairs effortlessly with short kurtis, silk shirts, and western tops.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
-      },
-      {
-        "label": "Side & Waist Fit",
-        "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Drape",
-        "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-JN-02",
-    "collectionId": "jeans",
-    "collectionName": "Jeans",
-    "title": "Vintage Ice-Blue Relaxed Palazzo Denim Jeans",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "western",
-    "craftLabel": "Relaxed Baggy / Palazzo Fit",
-    "fabric": "100% Breathable Washed Denim",
-    "image": "./images/jeans-indigo-wide.jpg?v=3",
-    "sizes": [
-      "26",
-      "28",
-      "30",
-      "32",
-      "34",
-      "36"
-    ],
-    "colors": [
-      {
-        "name": "Mid Vintage Blue",
-        "hex": "#5A84B0",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/jeans-indigo-wide.jpg?v=3"
-          },
-          {
-            "label": "Side & Pocket Fit",
-            "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Drape",
-            "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
-          }
-        ],
-        "image": "./images/jeans-indigo-wide.jpg?v=3"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Trendy Cut",
-    "description": "Effortless mid-wash wide-leg denim jeans styled for western tops, short kurtis, and everyday casual wear.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/jeans-indigo-wide.jpg?v=3"
-      },
-      {
-        "label": "Side & Pocket Fit",
-        "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Drape",
-        "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-JN-03",
-    "collectionId": "jeans",
-    "collectionName": "Jeans",
-    "title": "Classic Straight-Fit Mid-Indigo Ladies Jeans",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "western",
-    "craftLabel": "Tailored Straight Ankle Fit",
-    "fabric": "Stretch Denim",
-    "image": "./images/jeans-straight-mid.jpg?v=3",
-    "sizes": [
-      "26",
-      "28",
-      "30",
-      "32",
-      "34",
-      "36"
-    ],
-    "colors": [
-      {
-        "name": "Classic Blue",
-        "hex": "#355886",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/jeans-straight-mid.jpg?v=3"
-          },
-          {
-            "label": "Side & Waist Fit",
-            "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Straight Cut",
-            "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
-          }
-        ],
-        "image": "./images/jeans-straight-mid.jpg?v=3"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Essential Denim",
-    "description": "Clean straight-leg ladies jeans with structured waistband and all-day stretch durability.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/jeans-straight-mid.jpg?v=3"
-      },
-      {
-        "label": "Side & Waist Fit",
-        "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Straight Cut",
-        "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
-      }
-    ],
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-TR-01",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Jet Black Pintuck & Lace-Hem Tailored Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Pintuck Pleats & Lace Cuff",
-    "fabric": "Fine Non-See-Through Cambric Cotton",
-    "image": "./images/trouser-black.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-white.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-white.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-white-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-white-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-white-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "5 Colors Available",
-    "description": "Essential tailored ladies cambric trouser in Jet Black — also available instantly in White, Pink, Purple, and Red! Click any color swatch to preview.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/trouser-black.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-black-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-black-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-black-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-TR-02",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Pearl White Chickenkari Scallop-Hem Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Schiffli Chickenkari Cutwork",
-    "fabric": "Pure Mercerized Cotton Cambric",
-    "image": "./images/trouser-white.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-white.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-white.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-white-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-white-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-white-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Color: White",
-    "description": "Crisp pearl-white cotton trouser finished with intricate floral chickenkari embroidery and scalloped laser-cut ankle border.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/trouser-white.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-white-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-white-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-white-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-TR-03",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Blush Rose Pink Pearl-Slit Cambric Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Pintuck & Pearl Button Slit",
-    "fabric": "Soft Dyed Cambric Cotton",
-    "image": "./images/trouser-pink.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-white.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-white.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-white-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-white-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-white-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Color: Pink",
-    "description": "Graceful rose-blush pink straight trouser featuring crisp horizontal pintucks and pearl-buttoned ankle slit.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/trouser-pink.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-pink-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-pink-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-pink-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-TR-04",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Royal Plum Purple Gold-Lace Silk-Cambric Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Pintuck & Gold Gotta Lace",
-    "fabric": "Silk-Touch Festive Cambric",
-    "image": "./images/trouser-purple.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-white.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-white.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-white-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-white-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-white-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Color: Purple",
-    "description": "Regal plum purple festive trouser elevated with fine tucks and metallic antique gold lace trim at the hem.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/trouser-purple.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-purple-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-purple-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-purple-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-TR-05",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Ruby Crimson Red Festive Gold-Trim Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Pintuck & Gold Lace Edging",
-    "fabric": "Festive Silk-Cambric",
-    "image": "./images/trouser-red.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-white.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-white.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-white-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-white-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-white-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Color: Red",
-    "description": "Rich ruby crimson red tailored trouser with subtle pintucks and golden lace detailing — ideal for kurtis & festive tops.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/trouser-red.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-red-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-red-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-red-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-L2-09",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Ivory Noir Baroque Botanical Culotte Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Monochrome Baroque Botanical Print + Wide-Leg Printed Culotte",
-    "fabric": "100% Pure Summer Lawn Shirt & Matching Printed Palazzo Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af09-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-09-ivory-noir.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af09-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af09-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/lawn2pc-af09-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Cream Ivory & Jet Black",
-        "hex": "#1B1A19",
-        "image": "./images/lawn2pc-af09-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af09-p1.jpg?v=1"
+            "image": "./images/maxi-lm11-p1.jpg?v=2"
           },
           {
             "label": "Seated Pose",
-            "image": "./images/lawn2pc-af09-p2.jpg?v=1"
+            "image": "./images/maxi-lm11-p2.jpg?v=2"
           },
           {
-            "label": "Neckline & Print",
-            "image": "./images/lawn2pc-af09-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/lawn2pc-af09-p4.jpg?v=1"
+            "label": "Full Flare",
+            "image": "./images/maxi-lm11-pose3.jpg?v=1"
           }
         ]
       }
     ],
     "isStorePhoto": true,
     "featured": true,
-    "inStock": true,
-    "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Chic 2-piece pure summer lawn ensemble in crisp cream-ivory and jet-black baroque botanical print, styled with vertical geometric front placket bands, flared 3/4 bell sleeves, subtle warm floral hem accent, and matching wide-leg botanical leaf printed palazzo culotte trousers.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-10",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Ivory Crimson Rose Vine Stripe-Hem Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Crimson & Emerald Rose Vine Print + Candy-Stripe Hem Trim",
-    "fabric": "100% Pure Summer Lawn Shirt & Self-Stripe Straight Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af10-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-10-ivory-crimson.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af10-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af10-p2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/lawn2pc-af10-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory, Crimson & Emerald",
-        "hex": "#A52731",
-        "image": "./images/lawn2pc-af10-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af10-p1.jpg?v=1"
-          },
-          {
-            "label": "Seated Pose",
-            "image": "./images/lawn2pc-af10-p2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/lawn2pc-af10-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/lawn2pc-af10-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Graceful 2-piece pure summer lawn outfit featuring an ivory-cream straight shirt adorned with vertical crimson-red and emerald-green rose vines, floral daman border with red-and-cream diagonal stripe trim, full floral sleeves, and a matching warm beige-cream self-stripe straight lawn trouser.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-11",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Noir Rust Mughal Floral Border Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Mughal Chintz Floral Jaal + Bordered Bell Cuffs & Trouser Hem",
-    "fabric": "100% Pure Summer Lawn Shirt & Bordered Black Lawn Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af11-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-11-noir-rust.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af11-p1.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/lawn2pc-af11-pose2.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af11-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Jet Black & Rust Coral",
-        "hex": "#9E3B2B",
-        "image": "./images/lawn2pc-af11-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af11-p1.jpg?v=2"
-          },
-          {
-            "label": "Walking Pose",
-            "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/lawn2pc-af11-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/lawn2pc-af11-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Statement 2-piece pure summer lawn suit in rich jet-black covered in rust-red, coral, mustard-gold, and sage Mughal floral jaal print with flared bell sleeves, paired with a matching jet-black straight-wide lawn trouser finished with an ornate rust-and-gold floral ankle border.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-12",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Sandstone Teal Baroque Medallion Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Geometric V-Placket + Prussian Teal Baroque Side Medallions",
-    "fabric": "100% Pure Summer Lawn Shirt & Matching Printed Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af12-pose2.jpg?v=2",
-    "ogImage": "./images/lawn2pc-af12-pose2.jpg?v=2",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af12-pose2.jpg?v=1"
-      },
-      {
-        "label": "Courtyard Pose",
-        "image": "./images/lawn2pc-af12-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af12-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Sandstone Beige & Prussian Teal",
-        "hex": "#235264",
-        "image": "./images/lawn2pc-af12-pose2.jpg?v=2",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af12-pose2.jpg?v=2"
-          },
-          {
-            "label": "Courtyard Pose",
-            "image": "./images/lawn2pc-af12-p1.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/lawn2pc-af12-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/lawn2pc-af12-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Refined 2-piece pure summer lawn suit in warm sandstone-beige featuring a black geometric V-slit neckline placket, central motif panel, and bold Prussian teal-blue baroque floral side panels and sleeves, paired with matching teal-and-sandstone printed straight lawn trousers.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-13",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Charcoal Ivory Zebra Wave Co-Ord Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "All-Over Feather-Zebra Print + Contrast Mustard & Crimson Yoke",
-    "fabric": "100% Pure Summer Lawn Co-Ord Shirt & Matching Printed Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af13-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-13-charcoal-ivory.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af13-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af13-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/lawn2pc-af13-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Charcoal, Ivory & Mustard",
-        "hex": "#262628",
-        "image": "./images/lawn2pc-af13-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af13-p1.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-af13-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-af13-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-af13-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Modern 2-piece pure summer lawn co-ord set in charcoal-black and ivory feather-wave print, accented with a mustard-yellow and crimson-red geometric square neckline yoke and matching ankle-bordered wide straight lawn trousers.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-14",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Blush Rose Watercolor Floral Summer Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Soft Watercolor Rose & Botanical Print",
-    "fabric": "100% Pure Summer Lawn Long Shirt & Tailored Straight Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af14-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-14-blush-rose.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af14-p1.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/lawn2pc-af14-pose2.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af14-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Blush Baby Pink & Rose",
-        "hex": "#E6B4BC",
-        "image": "./images/lawn2pc-af14-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af14-p1.jpg?v=2"
-          },
-          {
-            "label": "Walking Pose",
-            "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/lawn2pc-af14-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/lawn2pc-af14-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Soft pastel blush-pink 2-piece pure summer lawn outfit adorned with delicate watercolor rose-pink, coral, and olive-leaf floral bouquets, full-length floral lawn sleeves, and matching soft blush-ivory straight tailored lawn trousers.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-15",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Ivory Turquoise Botanical Sketch Border Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Turquoise V-Slit Placket + Botanical Sketch & Striped Cuffs",
-    "fabric": "100% Pure Summer Lawn Shirt & Ivory Straight Lawn Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af15-pose2.jpg?v=2",
-    "ogImage": "./images/lawn2pc-af15-pose2.jpg?v=2",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af15-pose2.jpg?v=1"
-      },
-      {
-        "label": "Courtyard Pose",
-        "image": "./images/lawn2pc-af15-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af15-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Crisp Ivory & Turquoise Teal",
-        "hex": "#1E8494",
-        "image": "./images/lawn2pc-af15-pose2.jpg?v=2",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af15-pose2.jpg?v=2"
-          },
-          {
-            "label": "Courtyard Pose",
-            "image": "./images/lawn2pc-af15-p1.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/lawn2pc-af15-p3.jpg?v=2"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/lawn2pc-af15-p4.jpg?v=2"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Refreshing crisp ivory 2-piece pure summer lawn suit designed with a turquoise-piped V-slit neckline inside a geometric U-frame, sky-blue floral panels, black botanical sketch daman above a deep-teal border, geometric striped 3/4 cuffs, and ivory straight lawn trousers.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-L2-16",
-    "collectionId": "lawn-2pcs",
-    "collectionName": "Lawn 2 Pcs",
-    "title": "Pastel Pink Peacock Garden Printed Lawn 2 Pcs",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "printed",
-    "craftLabel": "Miniature Peacock & Wildflower Garden Print + Tailored 3/4 Sleeves",
-    "fabric": "100% Pure Summer Lawn Shirt with Sleeves & Matching Pink Trouser (2 Pcs)",
-    "image": "./images/lawn2pc-af16-p1.jpg?v=1",
-    "ogImage": "./images/og/af-l2-16-pastel-pink.jpg",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-af16-p1.jpg?v=1"
-      },
-      {
-        "label": "Seated Pose",
-        "image": "./images/lawn2pc-af16-pose2.jpg?v=1"
-      },
-      {
-        "label": "Walking Pose",
-        "image": "./images/lawn2pc-af16-pose3.jpg?v=1"
-      }
-    ],
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Pastel Blush Pink",
-        "hex": "#EAACB4",
-        "image": "./images/lawn2pc-af16-p1.jpg?v=1",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-af16-p1.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-af16-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-af16-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-af16-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": true,
-    "featured": true,
-    "inStock": true,
-    "stockQty": 20,
-    "badge": "New Arrival",
-    "description": "Charming pastel blush-pink 2-piece pure summer lawn suit covered in miniature emerald-teal peacocks, garden trees, and tiny coral wildflowers, tailored with matching 3/4 printed sleeves, floral-trimmed hem, and matching blush-pink straight lawn trousers.",
-    "showPoseGallery": true
-  },
-  {
-    "id": "AF-JN-04",
-    "collectionId": "jeans",
-    "collectionName": "Jeans",
-    "title": "Raw Midnight Rinse Contrast-Stitch Wide-Leg Jeans",
-    "price": 1499,
-    "comparePrice": 1999,
-    "craft": "western",
-    "craftLabel": "Gold Tobacco Topstitch & Full-Length Wide Cut",
-    "fabric": "Heavyweight Premium Stretch Denim",
-    "image": "./images/jeans-dark-rinse-wide.jpg?v=3",
-    "sizes": [
-      "26",
-      "28",
-      "30",
-      "32",
-      "34",
-      "36"
-    ],
-    "colors": [
-      {
-        "name": "Midnight Raw Indigo",
-        "hex": "#17263C",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
-          },
-          {
-            "label": "Side & Contrast Stitch",
-            "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Drape",
-            "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
-          }
-        ],
-        "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Luxury Denim",
-    "description": "Ultra-sleek dark-rinse tailored wide-leg denim jeans with contrast tobacco-gold stitching and lengthening drape.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
-      },
-      {
-        "label": "Side & Contrast Stitch",
-        "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Drape",
-        "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
-      }
-    ],
+    "description": "Crisp ivory-white 3-piece pure summer lawn gathered long maxi adorned with fine black botanical florals, black lace-trimmed neckline & sleeves, maroon-green ajrak paisley hem border, matching trouser, and sheer rust-crimson dupatta with ivory floral pallu.",
     "showPoseGallery": true
   },
   {
@@ -6414,7 +4740,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "Modest Relaxed Wide-Leg Silhouette",
     "fabric": "Soft Washed 100% Cotton Denim",
-    "image": "./images/jeans-sky-relaxed.jpg?v=3",
+    "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -6429,19 +4755,19 @@ export const PRODUCTS = [
         "hex": "#6E95BE",
         "gallery": [
           {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
+          },
+          {
             "label": "Front View",
             "image": "./images/jeans-sky-relaxed.jpg?v=3"
           },
           {
             "label": "Side & Waist Fit",
             "image": "./images/jeans-sky-relaxed-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Drape",
-            "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-sky-relaxed.jpg?v=3"
+        "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
@@ -6450,31 +4776,31 @@ export const PRODUCTS = [
     "description": "Modest high-waist sky-blue wide-leg baggy jeans finished with a subtle raw hem — a university and weekend favorite.",
     "gallery": [
       {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
+      },
+      {
         "label": "Front View",
         "image": "./images/jeans-sky-relaxed.jpg?v=3"
       },
       {
         "label": "Side & Waist Fit",
         "image": "./images/jeans-sky-relaxed-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Drape",
-        "image": "./images/jeans-sky-relaxed-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
   },
   {
-    "id": "AF-JN-06",
+    "id": "AF-JN-09",
     "collectionId": "jeans",
     "collectionName": "Jeans",
-    "title": "Heritage Mid-Blue Relaxed Straight-Wide Denim Jeans",
+    "title": "Classic Jet-Black Plain High-Waist Ladies Denim Jeans",
     "price": 1499,
     "comparePrice": 1999,
     "craft": "western",
-    "craftLabel": "Structured High Waist & Relaxed Leg",
-    "fabric": "Comfort-Stretch Cotton Denim",
-    "image": "./images/jeans-classic-blue.jpg?v=3",
+    "craftLabel": "High-Rise Clean Plain Black Cut",
+    "fabric": "Premium Comfort-Stretch Solid Jet-Black Denim",
+    "image": "./images/jeans-plain-black-pose3.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -6485,56 +4811,56 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Heritage Mid Blue",
-        "hex": "#3D628C",
+        "name": "Plain Jet Black",
+        "hex": "#141416",
+        "image": "./images/jeans-plain-black-pose3.jpg?v=3",
         "gallery": [
           {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-plain-black-pose3.jpg?v=3"
+          },
+          {
             "label": "Front View",
-            "image": "./images/jeans-classic-blue.jpg?v=3"
+            "image": "./images/jeans-plain-black.jpg?v=3"
           },
           {
             "label": "Side & Waist Fit",
-            "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
-          },
-          {
-            "label": "Stride & Drape",
-            "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
+            "image": "./images/jeans-plain-black-pose2.jpg?v=3"
           }
-        ],
-        "image": "./images/jeans-classic-blue.jpg?v=3"
+        ]
       }
     ],
     "isStorePhoto": false,
-    "featured": false,
-    "badge": "Everyday Fit",
-    "description": "Versatile mid-blue high-rise relaxed denim jeans engineered for all-day comfort with kurtis and western shirts.",
+    "featured": true,
+    "badge": "New Arrival",
+    "description": "Solid plain jet-black high-waist ladies denim jeans in smooth comfort-stretch twill with clean tonal stitching and zero distressing — effortless everyday pairing with kurtis, button-down shirts, and western tops.",
+    "showPoseGallery": true,
     "gallery": [
       {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-plain-black-pose3.jpg?v=3"
+      },
+      {
         "label": "Front View",
-        "image": "./images/jeans-classic-blue.jpg?v=3"
+        "image": "./images/jeans-plain-black.jpg?v=3"
       },
       {
         "label": "Side & Waist Fit",
-        "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
-      },
-      {
-        "label": "Stride & Drape",
-        "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
+        "image": "./images/jeans-plain-black-pose2.jpg?v=3"
       }
-    ],
-    "showPoseGallery": true
+    ]
   },
   {
-    "id": "AF-JN-07",
+    "id": "AF-JN-02",
     "collectionId": "jeans",
     "collectionName": "Jeans",
-    "title": "Royal Indigo Tailored Pleated-Front Trouser Jeans",
+    "title": "Vintage Ice-Blue Relaxed Palazzo Denim Jeans",
     "price": 1499,
     "comparePrice": 1999,
     "craft": "western",
-    "craftLabel": "Tailored Trouser Drape in Soft Denim",
-    "fabric": "Tencel-Blend Luxe Drape Denim",
-    "image": "./images/jeans-indigo-tailored-studio.jpg",
+    "craftLabel": "Relaxed Baggy / Palazzo Fit",
+    "fabric": "100% Breathable Washed Denim",
+    "image": "./images/jeans-indigo-wide-pose3.jpg?v=3",
     "sizes": [
       "26",
       "28",
@@ -6545,51 +4871,44 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Royal Deep Indigo",
-        "hex": "#1B2E52",
+        "name": "Mid Vintage Blue",
+        "hex": "#5A84B0",
         "gallery": [
           {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
+          },
+          {
             "label": "Front View",
-            "image": "./images/jeans-indigo-tailored-studio.jpg?v=1"
+            "image": "./images/jeans-indigo-wide.jpg?v=3"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/jeans-indigo-tailored-studio-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/jeans-indigo-tailored-studio-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/jeans-indigo-tailored-studio-p4.jpg?v=1"
+            "label": "Side & Pocket Fit",
+            "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
           }
         ],
-        "image": "./images/jeans-indigo-tailored-studio.jpg"
+        "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
       }
     ],
     "isStorePhoto": false,
-    "featured": false,
-    "badge": "Boutique Exclusive",
-    "description": "Smart trouser-cut deep indigo jeans combining formal drape with durable stretch denim comfort.",
+    "featured": true,
+    "badge": "Trendy Cut",
+    "description": "Effortless mid-wash wide-leg denim jeans styled for western tops, short kurtis, and everyday casual wear.",
     "gallery": [
       {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-indigo-wide-pose3.jpg?v=3"
+      },
+      {
         "label": "Front View",
-        "image": "./images/jeans-indigo-tailored-studio.jpg?v=1"
+        "image": "./images/jeans-indigo-wide.jpg?v=3"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/jeans-indigo-tailored-studio-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/jeans-indigo-tailored-studio-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/jeans-indigo-tailored-studio-p4.jpg?v=1"
+        "label": "Side & Pocket Fit",
+        "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-08",
@@ -6601,7 +4920,7 @@ export const PRODUCTS = [
     "craft": "western",
     "craftLabel": "Classic Slim-Bootcut Stretch Fit",
     "fabric": "4-Way Stretch Indigo Denim",
-    "image": "./images/premium-jeans-indigo-wide.jpg",
+    "image": "./images/jeans-dark-bootcut-pose3.jpg?v=4",
     "sizes": [
       "26",
       "28",
@@ -6616,204 +4935,342 @@ export const PRODUCTS = [
         "hex": "#1C355E",
         "gallery": [
           {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-dark-bootcut-pose3.jpg?v=4"
+          },
+          {
             "label": "Front View",
-            "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
+            "image": "./images/jeans-dark-bootcut.jpg?v=4"
           },
           {
-            "label": "Waist & Tailoring",
-            "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-dark-bootcut-pose2.jpg?v=4"
           }
         ],
-        "image": "./images/premium-jeans-indigo-wide.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "2 Washes",
-    "description": "Flattering high-waist stretch denim jeans available in Dark Indigo and Jet Black washes.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/premium-jeans-indigo-wide.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/premium-jeans-indigo-wide-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/premium-jeans-indigo-wide-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/premium-jeans-indigo-wide-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-TR-06",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Pearl White Zari-Border Wide-Leg Palazzo Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Subtle Tilla Hem & Relaxed Palazzo Flare",
-    "fabric": "Pure Mercerized Cotton-Silk Cambric",
-    "image": "./images/trouser-ivory-palazzo.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-ivory-palazzo.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-ivory-palazzo.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-ivory-palazzo-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-ivory-palazzo-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
+        "image": "./images/jeans-dark-bootcut-pose3.jpg?v=4"
       }
     ],
     "isStorePhoto": false,
     "featured": true,
-    "badge": "Wide Palazzo",
-    "description": "Breezy wide-leg cotton-cambric palazzo trouser finished with delicate woven zari border — available across all 5 signature shades.",
+    "badge": "Bootcut Fit",
+    "description": "Flattering high-waist dark-wash stretch denim with a slim thigh and graceful bootcut flare, styled with a modest long-sleeve camel blouse.",
     "gallery": [
       {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-dark-bootcut-pose3.jpg?v=4"
+      },
+      {
         "label": "Front View",
-        "image": "./images/trouser-ivory-palazzo.jpg?v=1"
+        "image": "./images/jeans-dark-bootcut.jpg?v=4"
       },
       {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-ivory-palazzo-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-ivory-palazzo-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-dark-bootcut-pose2.jpg?v=4"
       }
-    ]
+    ],
+    "showPoseGallery": true,
+    "ogImage": "./images/og/af-jn-08-signature-dark.jpg"
+  },
+  {
+    "id": "AF-JN-06",
+    "collectionId": "jeans",
+    "collectionName": "Jeans",
+    "title": "Heritage Mid-Blue Relaxed Straight-Wide Denim Jeans",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "western",
+    "craftLabel": "Structured High Waist & Relaxed Leg",
+    "fabric": "Comfort-Stretch Cotton Denim",
+    "image": "./images/jeans-classic-blue-pose3.jpg?v=3",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Heritage Mid Blue",
+        "hex": "#3D628C",
+        "gallery": [
+          {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/jeans-classic-blue.jpg?v=3"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
+          }
+        ],
+        "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Everyday Fit",
+    "description": "Versatile mid-blue high-rise relaxed denim jeans engineered for all-day comfort with kurtis and western shirts.",
+    "gallery": [
+      {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-classic-blue-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/jeans-classic-blue.jpg?v=3"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-JN-07",
+    "collectionId": "jeans",
+    "collectionName": "Jeans",
+    "title": "Royal Indigo Tailored Pleated-Front Trouser Jeans",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "western",
+    "craftLabel": "Tailored Trouser Drape in Soft Denim",
+    "fabric": "Tencel-Blend Luxe Drape Denim",
+    "image": "./images/jeans-indigo-tailored-studio-pose3.jpg?v=4",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Royal Deep Indigo",
+        "hex": "#1B2E52",
+        "gallery": [
+          {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-indigo-tailored-studio-pose3.jpg?v=4"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/jeans-indigo-tailored-studio.jpg?v=4"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-indigo-tailored-studio-pose2.jpg?v=4"
+          }
+        ],
+        "image": "./images/jeans-indigo-tailored-studio-pose3.jpg?v=4"
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Boutique Exclusive",
+    "description": "Smart trouser-cut deep indigo jeans combining formal drape with durable stretch denim comfort.",
+    "gallery": [
+      {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-indigo-tailored-studio-pose3.jpg?v=4"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/jeans-indigo-tailored-studio.jpg?v=4"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-indigo-tailored-studio-pose2.jpg?v=4"
+      }
+    ],
+    "showPoseGallery": true,
+    "ogImage": "./images/og/af-jn-07-royal-indigo.jpg"
+  },
+  {
+    "id": "AF-JN-01",
+    "collectionId": "jeans",
+    "collectionName": "Jeans",
+    "title": "High-Waist Wide-Leg Dark Indigo Denim Jeans",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "western",
+    "craftLabel": "High-Rise Wide-Leg Tailored Cut",
+    "fabric": "Premium Comfort-Stretch Dark Indigo Denim",
+    "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Dark Indigo Wash",
+        "hex": "#1C355E",
+        "gallery": [
+          {
+            "label": "Stride & Drape",
+            "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
+          }
+        ],
+        "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Denim Bestseller",
+    "description": "Flattering high-waist wide-leg dark indigo denim jeans crafted in breathable stretch cotton — pairs effortlessly with short kurtis, silk shirts, and western tops.",
+    "gallery": [
+      {
+        "label": "Stride & Drape",
+        "image": "./images/premium-jeans-indigo-wide-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/premium-jeans-indigo-wide.jpg?v=3"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-JN-03",
+    "collectionId": "jeans",
+    "collectionName": "Jeans",
+    "title": "Classic Straight-Fit Mid-Indigo Ladies Jeans",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "western",
+    "craftLabel": "Tailored Straight Ankle Fit",
+    "fabric": "Stretch Denim",
+    "image": "./images/jeans-straight-mid-pose3.jpg?v=3",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Classic Blue",
+        "hex": "#355886",
+        "gallery": [
+          {
+            "label": "Stride & Straight Cut",
+            "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/jeans-straight-mid.jpg?v=3"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
+          }
+        ],
+        "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": false,
+    "badge": "Essential Denim",
+    "description": "Clean straight-leg ladies jeans with structured waistband and all-day stretch durability.",
+    "gallery": [
+      {
+        "label": "Stride & Straight Cut",
+        "image": "./images/jeans-straight-mid-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/jeans-straight-mid.jpg?v=3"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-JN-04",
+    "collectionId": "jeans",
+    "collectionName": "Jeans",
+    "title": "Raw Midnight Rinse Contrast-Stitch Wide-Leg Jeans",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "western",
+    "craftLabel": "Gold Tobacco Topstitch & Full-Length Wide Cut",
+    "fabric": "Heavyweight Premium Stretch Denim",
+    "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3",
+    "sizes": [
+      "26",
+      "28",
+      "30",
+      "32",
+      "34",
+      "36"
+    ],
+    "colors": [
+      {
+        "name": "Midnight Raw Indigo",
+        "hex": "#17263C",
+        "gallery": [
+          {
+            "label": "Stride & Drape",
+            "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
+          },
+          {
+            "label": "Side & Contrast Stitch",
+            "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
+          }
+        ],
+        "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Luxury Denim",
+    "description": "Ultra-sleek dark-rinse tailored wide-leg denim jeans with contrast tobacco-gold stitching and lengthening drape.",
+    "gallery": [
+      {
+        "label": "Stride & Drape",
+        "image": "./images/jeans-dark-rinse-wide-pose3.jpg?v=3"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/jeans-dark-rinse-wide.jpg?v=3"
+      },
+      {
+        "label": "Side & Contrast Stitch",
+        "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
+      }
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-TR-07",
@@ -6996,15 +5453,643 @@ export const PRODUCTS = [
     ]
   },
   {
-    "id": "AF-TR-08",
+    "id": "AF-TR-05",
     "collectionId": "trouser",
     "collectionName": "Trouser (All Colors)",
-    "title": "Signature Tailored Pintuck Cambric Trouser (All 5 Colors)",
+    "title": "Ruby Crimson Red Festive Gold-Trim Trouser",
     "price": 799,
     "comparePrice": 1099,
     "craft": "embroidered",
-    "craftLabel": "Tailored Straight Cut · Pintuck & Lace Cuff",
-    "fabric": "Pure Non-See-Through Cambric Cotton",
+    "craftLabel": "Pintuck & Gold Lace Edging",
+    "fabric": "Festive Silk-Cambric",
+    "image": "./images/trouser-red.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-white.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-white.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Color: Red",
+    "description": "Rich ruby crimson red tailored trouser with subtle pintucks and golden lace detailing — ideal for kurtis & festive tops.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-red.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-red-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-red-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-red-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-TR-02",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Pearl White Chickenkari Scallop-Hem Trouser",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Schiffli Chickenkari Cutwork",
+    "fabric": "Pure Mercerized Cotton Cambric",
+    "image": "./images/trouser-white.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-white.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-white.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Color: White",
+    "description": "Crisp pearl-white cotton trouser finished with intricate floral chickenkari embroidery and scalloped laser-cut ankle border.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-white.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-white-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-white-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-white-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-TR-04",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Royal Plum Purple Gold-Lace Silk-Cambric Trouser",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Pintuck & Gold Gotta Lace",
+    "fabric": "Silk-Touch Festive Cambric",
+    "image": "./images/trouser-purple.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-white.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-white.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Color: Purple",
+    "description": "Regal plum purple festive trouser elevated with fine tucks and metallic antique gold lace trim at the hem.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-purple.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-purple-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-purple-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-purple-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-TR-03",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Blush Rose Pink Pearl-Slit Cambric Trouser",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Pintuck & Pearl Button Slit",
+    "fabric": "Soft Dyed Cambric Cotton",
+    "image": "./images/trouser-pink.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-white.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-white.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Color: Pink",
+    "description": "Graceful rose-blush pink straight trouser featuring crisp horizontal pintucks and pearl-buttoned ankle slit.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-pink.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-pink-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-pink-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-pink-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-TR-01",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Jet Black Pintuck & Lace-Hem Tailored Trouser",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Pintuck Pleats & Lace Cuff",
+    "fabric": "Fine Non-See-Through Cambric Cotton",
     "image": "./images/trouser-black.jpg",
     "sizes": [
       "S",
@@ -7132,7 +6217,7 @@ export const PRODUCTS = [
     "isStorePhoto": false,
     "featured": true,
     "badge": "5 Colors Available",
-    "description": "Signature Azeem Fashion tailored straight-cut cambric trouser — select any of our 5 essential shades: Black, White, Pink, Purple, or Red.",
+    "description": "Essential tailored ladies cambric trouser in Jet Black — also available instantly in White, Pink, Purple, and Red! Click any color swatch to preview.",
     "gallery": [
       {
         "label": "Front View",
@@ -7151,6 +6236,808 @@ export const PRODUCTS = [
         "image": "./images/trouser-black-p4.jpg?v=1"
       }
     ]
+  },
+  {
+    "id": "AF-TR-06",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Pearl White Zari-Border Wide-Leg Palazzo Trouser",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Subtle Tilla Hem & Relaxed Palazzo Flare",
+    "fabric": "Pure Mercerized Cotton-Silk Cambric",
+    "image": "./images/trouser-ivory-palazzo.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-ivory-palazzo.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-ivory-palazzo.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-ivory-palazzo-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-ivory-palazzo-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "Wide Palazzo",
+    "description": "Breezy wide-leg cotton-cambric palazzo trouser finished with delicate woven zari border — available across all 5 signature shades.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-ivory-palazzo.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-ivory-palazzo-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-ivory-palazzo-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-TR-08",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Signature Tailored Pintuck Cambric Trouser (All 5 Colors)",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Tailored Straight Cut · Pintuck & Lace Cuff",
+    "fabric": "Pure Non-See-Through Cambric Cotton",
+    "image": "./images/trouser-purple.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-white.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-white.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "5 Colors Available",
+    "description": "Signature Azeem Fashion tailored straight-cut cambric trouser — select any of our 5 essential shades: Black, White, Pink, Purple, or Red.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-purple.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-purple-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-purple-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-purple-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-L2-16",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Pastel Pink Peacock Garden Printed Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Miniature Peacock & Wildflower Garden Print + Tailored 3/4 Sleeves",
+    "fabric": "100% Pure Summer Lawn Shirt with Sleeves & Matching Pink Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af16-pose2.jpg?v=1",
+    "ogImage": "./images/og/af-l2-16-pastel-pink.jpg",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af16-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af16-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af16-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Pastel Blush Pink",
+        "hex": "#EAACB4",
+        "image": "./images/lawn2pc-af16-pose2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af16-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af16-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af16-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Charming pastel blush-pink 2-piece pure summer lawn suit covered in miniature emerald-teal peacocks, garden trees, and tiny coral wildflowers, tailored with matching 3/4 printed sleeves, floral-trimmed hem, and matching blush-pink straight lawn trousers.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-11",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Noir Rust Mughal Floral Border Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Mughal Chintz Floral Jaal + Bordered Bell Cuffs & Trouser Hem",
+    "fabric": "100% Pure Summer Lawn Shirt & Bordered Black Lawn Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af11-pose2.jpg?v=1",
+    "ogImage": "./images/og/af-l2-11-noir-rust.jpg",
+    "gallery": [
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af11-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af11-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & Rust Coral",
+        "hex": "#9E3B2B",
+        "image": "./images/lawn2pc-af11-pose2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af11-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af11-p1.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af11-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Statement 2-piece pure summer lawn suit in rich jet-black covered in rust-red, coral, mustard-gold, and sage Mughal floral jaal print with flared bell sleeves, paired with a matching jet-black straight-wide lawn trouser finished with an ornate rust-and-gold floral ankle border.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-15",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Ivory Turquoise Botanical Sketch Border Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Turquoise V-Slit Placket + Botanical Sketch & Striped Cuffs",
+    "fabric": "100% Pure Summer Lawn Shirt & Ivory Straight Lawn Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af15-p1.jpg?v=1",
+    "ogImage": "./images/lawn2pc-af15-pose2.jpg?v=2",
+    "gallery": [
+      {
+        "label": "Courtyard Pose",
+        "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af15-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af15-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Crisp Ivory & Turquoise Teal",
+        "hex": "#1E8494",
+        "image": "./images/lawn2pc-af15-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Courtyard Pose",
+            "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af15-pose2.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af15-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Refreshing crisp ivory 2-piece pure summer lawn suit designed with a turquoise-piped V-slit neckline inside a geometric U-frame, sky-blue floral panels, black botanical sketch daman above a deep-teal border, geometric striped 3/4 cuffs, and ivory straight lawn trousers.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-10",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Ivory Crimson Rose Vine Stripe-Hem Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Crimson & Emerald Rose Vine Print + Candy-Stripe Hem Trim",
+    "fabric": "100% Pure Summer Lawn Shirt & Self-Stripe Straight Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af10-p2.jpg?v=1",
+    "ogImage": "./images/og/af-l2-10-ivory-crimson.jpg",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af10-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af10-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory, Crimson & Emerald",
+        "hex": "#A52731",
+        "image": "./images/lawn2pc-af10-p2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af10-p2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af10-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af10-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Graceful 2-piece pure summer lawn outfit featuring an ivory-cream straight shirt adorned with vertical crimson-red and emerald-green rose vines, floral daman border with red-and-cream diagonal stripe trim, full floral sleeves, and a matching warm beige-cream self-stripe straight lawn trouser.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-14",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Blush Rose Watercolor Floral Summer Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Soft Watercolor Rose & Botanical Print",
+    "fabric": "100% Pure Summer Lawn Long Shirt & Tailored Straight Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af14-pose3.jpg?v=1",
+    "ogImage": "./images/og/af-l2-14-blush-rose.jpg",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af14-pose3.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af14-pose2.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Blush Baby Pink & Rose",
+        "hex": "#E6B4BC",
+        "image": "./images/lawn2pc-af14-pose3.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af14-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af14-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af14-pose2.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Soft pastel blush-pink 2-piece pure summer lawn outfit adorned with delicate watercolor rose-pink, coral, and olive-leaf floral bouquets, full-length floral lawn sleeves, and matching soft blush-ivory straight tailored lawn trousers.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-09",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Ivory Noir Baroque Botanical Culotte Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Monochrome Baroque Botanical Print + Wide-Leg Printed Culotte",
+    "fabric": "100% Pure Summer Lawn Shirt & Matching Printed Palazzo Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af09-p2.jpg?v=1",
+    "ogImage": "./images/og/af-l2-09-ivory-noir.jpg",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af09-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af09-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Cream Ivory & Jet Black",
+        "hex": "#1B1A19",
+        "image": "./images/lawn2pc-af09-p2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af09-p2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af09-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af09-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Chic 2-piece pure summer lawn ensemble in crisp cream-ivory and jet-black baroque botanical print, styled with vertical geometric front placket bands, flared 3/4 bell sleeves, subtle warm floral hem accent, and matching wide-leg botanical leaf printed palazzo culotte trousers.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-12",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Sandstone Teal Baroque Medallion Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "Geometric V-Placket + Prussian Teal Baroque Side Medallions",
+    "fabric": "100% Pure Summer Lawn Shirt & Matching Printed Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af12-p1.jpg?v=1",
+    "ogImage": "./images/lawn2pc-af12-pose2.jpg?v=2",
+    "gallery": [
+      {
+        "label": "Courtyard Pose",
+        "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af12-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af12-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Sandstone Beige & Prussian Teal",
+        "hex": "#235264",
+        "image": "./images/lawn2pc-af12-p1.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Courtyard Pose",
+            "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af12-pose2.jpg?v=1"
+          },
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af12-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Refined 2-piece pure summer lawn suit in warm sandstone-beige featuring a black geometric V-slit neckline placket, central motif panel, and bold Prussian teal-blue baroque floral side panels and sleeves, paired with matching teal-and-sandstone printed straight lawn trousers.",
+    "showPoseGallery": true
+  },
+  {
+    "id": "AF-L2-13",
+    "collectionId": "lawn-2pcs",
+    "collectionName": "Lawn 2 Pcs",
+    "title": "Charcoal Ivory Zebra Wave Co-Ord Lawn 2 Pcs",
+    "price": 1499,
+    "comparePrice": 1999,
+    "craft": "printed",
+    "craftLabel": "All-Over Feather-Zebra Print + Contrast Mustard & Crimson Yoke",
+    "fabric": "100% Pure Summer Lawn Co-Ord Shirt & Matching Printed Trouser (2 Pcs)",
+    "image": "./images/lawn2pc-af13-pose2.jpg?v=1",
+    "ogImage": "./images/og/af-l2-13-charcoal-ivory.jpg",
+    "gallery": [
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af13-pose2.jpg?v=1"
+      },
+      {
+        "label": "Front View",
+        "image": "./images/lawn2pc-af13-p1.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af13-pose3.jpg?v=1"
+      }
+    ],
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Charcoal, Ivory & Mustard",
+        "hex": "#262628",
+        "image": "./images/lawn2pc-af13-pose2.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Seated Pose",
+            "image": "./images/lawn2pc-af13-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/lawn2pc-af13-p1.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/lawn2pc-af13-pose3.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": true,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 20,
+    "badge": "New Arrival",
+    "description": "Modern 2-piece pure summer lawn co-ord set in charcoal-black and ivory feather-wave print, accented with a mustard-yellow and crimson-red geometric square neckline yoke and matching ankle-bordered wide straight lawn trousers.",
+    "showPoseGallery": true
   }
 ];
 
