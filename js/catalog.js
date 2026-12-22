@@ -428,6 +428,10 @@ export const PRODUCTS = [
           {
             "label": "Side Pose",
             "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3"
           }
         ]
       }
@@ -447,6 +451,10 @@ export const PRODUCTS = [
       {
         "label": "Side Pose",
         "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-sage-microfloral-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -461,7 +469,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Vibrant Mughal Paisley & Palmette Print • Band Collar Tunic",
     "fabric": "Stitched Crisp Cambric-Lawn Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-coral-paisley.jpg?v=1",
+    "image": "./images/kurti-999-coral-paisley.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -472,23 +480,19 @@ export const PRODUCTS = [
       {
         "name": "Ivory & Coral Mughal Paisley",
         "hex": "#D95B4E",
-        "image": "./images/kurti-999-coral-paisley.jpg?v=1",
+        "image": "./images/kurti-999-coral-paisley.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-coral-paisley.jpg?v=1"
+            "image": "./images/kurti-999-coral-paisley.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-coral-paisley-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=3"
           },
           {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-coral-paisley-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-coral-paisley-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3"
           }
         ]
       }
@@ -503,21 +507,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-coral-paisley.jpg?v=1"
+        "image": "./images/kurti-999-coral-paisley.jpg?v=3"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-coral-paisley-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=3"
       },
       {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-coral-paisley-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-coral-paisley-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-coral-paisley-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-21",
@@ -547,16 +548,12 @@ export const PRODUCTS = [
             "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-meadow-blacklace-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3"
           },
           {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-meadow-blacklace-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-meadow-blacklace-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
           }
         ]
       }
@@ -574,18 +571,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-meadow-blacklace-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-meadow-blacklace-pose2.jpg?v=3"
       },
       {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-meadow-blacklace-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-meadow-blacklace-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-22",
@@ -615,16 +609,12 @@ export const PRODUCTS = [
             "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-olive-doriloop-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
           },
           {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-olive-doriloop-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-olive-doriloop-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3"
           }
         ]
       }
@@ -642,18 +632,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-olive-doriloop-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
       },
       {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-olive-doriloop-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-olive-doriloop-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-olive-doriloop-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-23",
@@ -683,16 +670,12 @@ export const PRODUCTS = [
             "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-cream-olivebranch-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
           },
           {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-cream-olivebranch-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-cream-olivebranch-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
           }
         ]
       }
@@ -710,18 +693,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-cream-olivebranch-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
       },
       {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-cream-olivebranch-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-cream-olivebranch-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-10",
