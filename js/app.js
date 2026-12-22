@@ -4,16 +4,17 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=93";
+} from "./catalog.js?v=94";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=93";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=93";
+} from "./store-service.js?v=94";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=94";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
+import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=94";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -76,6 +77,7 @@ function showToast(message) {
 
 // Non-blocking background log so Seller Dashboard sees WhatsApp Buy clicks
 function logWhatsAppBuyClick(items) {
+  fbTrackCheckout(items);
   try {
     const subtotal = items.reduce((s, i) => s + Number(i.price) * Number(i.qty || 1), 0);
     const payload = JSON.stringify({
@@ -313,9 +315,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=93" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=93 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=93 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=94" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=94 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=93" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=93 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=93 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=94" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=94 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
@@ -1283,6 +1285,7 @@ function renderEntireStorefront() {
 function hydrateFromState(s) {
   if (!s) return;
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
+  initFacebookPixel(STORE_INFO);
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
   if (Array.isArray(s.collections) && s.collections.length) {
     const defColMap = new Map(DEFAULT_COLLECTIONS.map((c, idx) => [c.id, { ...c, _idx: idx }]));
@@ -1372,6 +1375,7 @@ function initEvents() {
   document.getElementById("catalog-search")?.addEventListener("input", (e) => {
     state.searchQuery = e.target.value;
     renderCatalog();
+    fbTrackSearch(state.searchQuery);
   });
 
   document.querySelectorAll("[data-craft]").forEach((btn) => {

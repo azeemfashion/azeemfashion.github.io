@@ -8,18 +8,19 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=93";
+} from "./catalog.js?v=94";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=93";
-import { responsiveImgAttrs } from "./perf-media.js?v=93";
+} from "./store-service.js?v=94";
+import { responsiveImgAttrs } from "./perf-media.js?v=94";
 
 import { updateCollectionSeoHead } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=94";
 
 scheduleStorefrontVisitorTracking("collection");
 
@@ -278,6 +279,7 @@ function updateCartUI() {
 function hydrateState(s) {
   if (!s) return;
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
+  initFacebookPixel(STORE_INFO);
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
   if (Array.isArray(s.collections) && s.collections.length) {
     const defColMap = new Map(DEFAULT_COLLECTIONS.map((c, idx) => [c.id, { ...c, _idx: idx }]));
@@ -344,6 +346,9 @@ function bindOverlayEvents() {
   };
   document.getElementById("close-cart-btn")?.addEventListener("click", closeAll);
   document.getElementById("modal-backdrop")?.addEventListener("click", closeAll);
+  document.getElementById("cart-direct-wa-btn")?.addEventListener("click", () => {
+    if (Array.isArray(state.cart) && state.cart.length > 0) fbTrackCheckout(state.cart);
+  });
   window.addEventListener("popstate", () => {
     parseCollectionIdFromUrl();
     renderCollectionPage();

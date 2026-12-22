@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=93";
+} from "./catalog.js?v=94";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,10 +12,11 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=93";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=93";
+} from "./store-service.js?v=94";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=94";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=94";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -62,6 +63,7 @@ function saveCart() {
 }
 
 function logWhatsAppBuyClick(items) {
+  fbTrackCheckout(items);
   try {
     const subtotal = items.reduce((s, i) => s + Number(i.price) * Number(i.qty || 1), 0);
     const payload = JSON.stringify({
@@ -1084,6 +1086,7 @@ function addToCart(item) {
   if (existing) existing.qty += item.qty || 1;
   else state.cart.push({ ...item, key, qty: item.qty || 1 });
   saveCart();
+  fbTrackAddToCart(item);
   showToast(`Added "${item.title}" to Bag ✨`);
 }
 
@@ -1771,6 +1774,7 @@ function hydrateFromState(s) {
   const prevSize = state.selectedSize;
   const prevColor = state.selectedColorName || state.requestedColor;
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
+  initFacebookPixel(STORE_INFO);
   if (s.theme) ACTIVE_THEME = { ...DEFAULT_THEME, ...s.theme };
   if (Array.isArray(s.collections) && s.collections.length) {
     const defColMap = new Map(DEFAULT_COLLECTIONS.map((c) => [c.id, c]));
@@ -1795,6 +1799,7 @@ function hydrateFromState(s) {
   if (matched) {
     state.productId = matched.id;
     applyProductDefaults(matched, prevSize, prevColor);
+    fbTrackViewContent(matched, state.selectedColorName);
   }
   renderProductPage();
   updateCartUI();

@@ -357,6 +357,10 @@ const TAB_TITLES = {
     "Marketing",
     "WhatsApp Status campaigns, automated Buy Now templates & store announcement promos",
   ],
+  "facebook-pixel": [
+    "Facebook Pixel",
+    "Meta Pixel connect karein — Facebook ads se aane wali website traffic, product views & Buy Now clicks track honge",
+  ],
   discounts: [
     "Discounts",
     "Manage compare-at sale markdowns & apply collection-wide percentage promotions",
@@ -895,6 +899,7 @@ function renderActiveTab() {
   else if (ui.activeTab === "files") renderFilesTab(root);
   else if (ui.activeTab === "analytics") renderAnalyticsTab(root);
   else if (ui.activeTab === "marketing") renderMarketingTab(root);
+  else if (ui.activeTab === "facebook-pixel") renderFacebookPixelTab(root);
   else if (ui.activeTab === "discounts") renderDiscountsTab(root);
   else if (ui.activeTab === "security") renderSecurityTab(root);
   else if (ui.activeTab === "theme") renderThemeTab(root);
@@ -5008,6 +5013,226 @@ function renderMarketingTab(root) {
 
 
 // ==========================================================================
+// FACEBOOK (META) PIXEL CONNECT TAB
+// ==========================================================================
+function renderFacebookPixelTab(root) {
+  const s = storeState.storeInfo || {};
+  const fp = s.facebookPixel || {};
+  const ev = fp.events || {};
+  const pixelId = String(fp.pixelId || "").replace(/\D/g, "");
+  const validId = /^\d{15,16}$/.test(pixelId);
+  const connected = validId && fp.enabled !== false;
+  const canPublish = isLiveApiConnected() || Boolean(getDecryptedGitHubToken());
+  const siteUrl = `https://${s.domain || "azeemfashion.github.io"}`;
+  const evOn = (k) => (ev[k] !== false ? "checked" : "");
+  let connectedAt = "";
+  try {
+    if (fp.connectedAt)
+      connectedAt = new Date(fp.connectedAt).toLocaleString("en-PK", { timeZone: "Asia/Karachi", dateStyle: "medium", timeStyle: "short" });
+  } catch (_) {}
+
+  const eventRows = [
+    ["pageView", "PageView", "Har page visit (Home, Collection, Product)"],
+    ["viewContent", "ViewContent", "Customer ne koi product page khola"],
+    ["addToCart", "AddToCart", "Product Bag me add kiya"],
+    ["initiateCheckout", "InitiateCheckout", "Gold Buy Now / WhatsApp order button click"],
+    ["lead", "Lead", "Buy Now click = WhatsApp order lead (ads optimize ke liye best)"],
+    ["contact", "Contact", "Floating WhatsApp / call button click"],
+    ["search", "Search", "Homepage search box me design search kiya"],
+  ];
+
+  root.innerHTML = `
+    <div class="fbp-wrap" style="display:grid;gap:14px;max-width:100%;min-width:0;">
+      <div class="s-panel" style="min-width:0;">
+        <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px;">
+          <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+            <span style="flex:0 0 auto;width:38px;height:38px;border-radius:10px;background:#1877F2;display:inline-flex;align-items:center;justify-content:center;">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M13.4 21v-7.6h2.55l.38-2.96H13.4V8.55c0-.86.24-1.44 1.47-1.44h1.57V4.46a21 21 0 0 0-2.29-.12c-2.27 0-3.82 1.38-3.82 3.93v2.17H7.77v2.96h2.56V21h3.07Z"/></svg>
+            </span>
+            <div style="min-width:0;">
+              <h3 class="s-panel-title" style="margin:0;">Facebook Pixel (Meta)</h3>
+              <p style="font-size:0.76rem;color:var(--s-muted);margin:2px 0 0;">Facebook / Instagram ads ki website traffic track karein</p>
+            </div>
+          </div>
+          <span class="sp-badge ${connected ? "active" : validId ? "amber" : "draft"}" id="fbp-status-badge">${
+            connected ? "🟢 Connected" : validId ? "⏸ Paused" : "Not connected"
+          }</span>
+        </div>
+
+        ${
+          connected
+            ? `<div style="padding:10px 12px;border-radius:10px;background:rgba(0,128,96,0.08);border:1px solid rgba(0,128,96,0.28);font-size:0.8rem;margin:8px 0 12px;overflow-wrap:anywhere;">
+                ✅ Pixel <strong style="font-family:monospace;">${esc(pixelId)}</strong> aapki website <strong>${esc(siteUrl)}</strong> par live hai.${
+                  connectedAt ? `<br><span style="color:var(--s-muted);font-size:0.74rem;">Connected: ${esc(connectedAt)}</span>` : ""
+                }
+              </div>`
+            : `<div style="padding:10px 12px;border-radius:10px;background:var(--s-surface-2);border:1px solid var(--s-border);font-size:0.8rem;margin:8px 0 12px;">
+                Abhi koi Pixel connect nahi hai. Neeche apni <strong>Pixel ID</strong> paste karein aur <strong>Connect Pixel</strong> dabayein.
+              </div>`
+        }
+
+        <div class="form-grid-2">
+          <div class="s-field" style="min-width:0;">
+            <label for="fbp-id">Pixel ID / Dataset ID (15–16 digits)</label>
+            <input type="text" id="fbp-id" class="s-input" inputmode="numeric" autocomplete="off" maxlength="20"
+              placeholder="e.g. 123456789012345" value="${esc(pixelId)}" style="font-family:monospace;" />
+            <small id="fbp-id-hint" style="display:block;font-size:0.72rem;color:var(--s-muted);margin-top:4px;">Sirf numbers — Meta Events Manager se copy karein.</small>
+          </div>
+          <div class="s-field" style="min-width:0;">
+            <label for="fbp-test">Test Event Code (optional)</label>
+            <input type="text" id="fbp-test" class="s-input" autocomplete="off" maxlength="40"
+              placeholder="e.g. TEST12345" value="${esc(fp.testEventCode || "")}" style="font-family:monospace;" />
+            <small style="display:block;font-size:0.72rem;color:var(--s-muted);margin-top:4px;">Sirf testing ke waqt. Test ke baad khali kar dein.</small>
+          </div>
+        </div>
+
+        <label class="s-switch" style="margin:6px 0 4px;">
+          <input type="checkbox" id="fbp-enabled" ${fp.enabled !== false ? "checked" : ""} />
+          <strong>Pixel tracking ON rakhein (website par live)</strong>
+        </label>
+
+        ${
+          canPublish
+            ? ""
+            : `<p style="font-size:0.75rem;color:#b26b00;margin:8px 0 0;">⚠️ Live website par publish ke liye pehle <strong>Settings / Security</strong> me GitHub token unlock karein.</p>`
+        }
+
+        <div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;">
+          <button type="button" class="s-btn-gold" id="fbp-save-btn">${connected ? "Save Pixel Settings" : "Connect Pixel"}</button>
+          ${
+            validId
+              ? `<button type="button" class="s-btn-outline" id="fbp-disconnect-btn">Disconnect</button>`
+              : ""
+          }
+          <a class="s-btn-outline" href="https://business.facebook.com/events_manager2/" target="_blank" rel="noopener">Open Events Manager ↗</a>
+        </div>
+      </div>
+
+      <div class="dash-two-col" style="min-width:0;">
+        <div class="s-panel" style="min-width:0;">
+          <h3 class="s-panel-title" style="margin-bottom:4px;">Tracked Events</h3>
+          <p style="font-size:0.76rem;color:var(--s-muted);margin-bottom:10px;">Jo events Facebook ko bhejne hain unhein ON rakhein.</p>
+          <div style="display:grid;gap:8px;">
+            ${eventRows
+              .map(
+                ([key, name, desc]) => `
+              <label class="s-switch" style="display:flex;align-items:flex-start;gap:9px;padding:9px 10px;border:1px solid var(--s-border);border-radius:9px;background:var(--s-surface-2);min-width:0;">
+                <input type="checkbox" data-fbp-ev="${key}" ${evOn(key)} style="margin-top:2px;flex:0 0 auto;" />
+                <span style="min-width:0;overflow-wrap:anywhere;">
+                  <strong style="font-family:monospace;font-size:0.8rem;">${name}</strong><br>
+                  <span style="font-size:0.74rem;color:var(--s-muted);font-weight:400;">${desc}</span>
+                </span>
+              </label>`
+              )
+              .join("")}
+          </div>
+        </div>
+
+        <div class="s-panel" style="min-width:0;">
+          <h3 class="s-panel-title" style="margin-bottom:8px;">Pixel ID kaise milegi?</h3>
+          <ol style="font-size:0.8rem;line-height:1.6;padding-left:18px;margin:0 0 12px;overflow-wrap:anywhere;">
+            <li><strong>business.facebook.com</strong> par login karein → <strong>Events Manager</strong> kholein.</li>
+            <li><strong>Connect data sources</strong> → <strong>Web</strong> → Pixel/Dataset ka naam (e.g. "Azeem Fashion") likh kar create karein.</li>
+            <li>Website URL me <strong>${esc(siteUrl)}</strong> dalein.</li>
+            <li>Setup method me <strong>"Install code manually"</strong> skip karein — sirf upar likhi <strong>Pixel ID</strong> (15–16 digit number) copy karein.</li>
+            <li>Yahan paste karke <strong>Connect Pixel</strong> dabayein. Code khud website ke har page par lag jayega.</li>
+          </ol>
+          <h3 class="s-panel-title" style="margin:14px 0 6px;font-size:0.9rem;">Test kaise karein?</h3>
+          <ol style="font-size:0.8rem;line-height:1.6;padding-left:18px;margin:0;overflow-wrap:anywhere;">
+            <li>Events Manager → apna Pixel → <strong>Test events</strong> tab se code copy karke "Test Event Code" me dalein &amp; Save.</li>
+            <li>Apni website kholein, koi product dekhein aur Buy Now dabayein — events 1–2 minute me wahan nazar aayenge.</li>
+            <li>Test ke baad Test Event Code khali karke dobara Save karein.</li>
+          </ol>
+          <p style="font-size:0.74rem;color:var(--s-muted);margin-top:12px;">Ads banate waqt <strong>Sales / Leads</strong> objective me yahi Pixel select karein aur conversion event <strong>Lead</strong> ya <strong>InitiateCheckout</strong> rakhein.</p>
+        </div>
+      </div>
+    </div>
+  `;
+
+  const idInput = document.getElementById("fbp-id");
+  const hint = document.getElementById("fbp-id-hint");
+  idInput?.addEventListener("input", () => {
+    const v = idInput.value.replace(/\D/g, "");
+    if (idInput.value !== v) idInput.value = v;
+    if (!v) {
+      hint.textContent = "Sirf numbers — Meta Events Manager se copy karein.";
+      hint.style.color = "";
+    } else if (/^\d{15,16}$/.test(v)) {
+      hint.textContent = "✓ Valid Pixel ID";
+      hint.style.color = "#008060";
+    } else {
+      hint.textContent = `Pixel ID 15–16 digits ki hoti hai (abhi ${v.length})`;
+      hint.style.color = "#d72c0d";
+    }
+  });
+
+  const collectEvents = () => {
+    const out = {};
+    root.querySelectorAll("[data-fbp-ev]").forEach((el) => {
+      out[el.getAttribute("data-fbp-ev")] = el.checked;
+    });
+    return out;
+  };
+
+  const persist = async (nextPixel, msg, btn) => {
+    if (btn) {
+      btn.disabled = true;
+      btn.dataset.lbl = btn.textContent;
+      btn.textContent = "Saving…";
+    }
+    try {
+      await saveThemeAndStore({
+        storeInfo: { ...storeState.storeInfo, facebookPixel: nextPixel },
+        theme: storeState.theme,
+      });
+      storeState = await loadStoreState({ includeOrders: true, forceRefresh: true });
+      showToast(msg);
+      renderFacebookPixelTab(root);
+    } catch (err) {
+      showToast(`Save nahi hua: ${err?.message || "error"}`);
+      if (btn) {
+        btn.disabled = false;
+        btn.textContent = btn.dataset.lbl || "Save";
+      }
+    }
+  };
+
+  document.getElementById("fbp-save-btn")?.addEventListener("click", (e) => {
+    const id = (idInput?.value || "").replace(/\D/g, "");
+    if (!/^\d{15,16}$/.test(id)) {
+      showToast("Sahi Pixel ID dalein (15–16 digits).");
+      idInput?.focus();
+      return;
+    }
+    const enabled = document.getElementById("fbp-enabled").checked;
+    const testCode = (document.getElementById("fbp-test")?.value || "").trim().replace(/[^A-Za-z0-9_-]/g, "").slice(0, 40);
+    const prev = storeState.storeInfo?.facebookPixel || {};
+    persist(
+      {
+        pixelId: id,
+        enabled,
+        testEventCode: testCode,
+        events: collectEvents(),
+        connectedAt: prev.pixelId === id && prev.connectedAt ? prev.connectedAt : new Date().toISOString(),
+        updatedAt: new Date().toISOString(),
+      },
+      enabled ? `Facebook Pixel ${id} connected & live ✅` : "Pixel settings saved (tracking OFF)",
+      e.currentTarget
+    );
+  });
+
+  document.getElementById("fbp-disconnect-btn")?.addEventListener("click", (e) => {
+    if (!confirm("Facebook Pixel disconnect karna hai? Website par tracking band ho jayegi.")) return;
+    persist(
+      { pixelId: "", enabled: false, testEventCode: "", events: collectEvents(), updatedAt: new Date().toISOString() },
+      "Facebook Pixel disconnected",
+      e.currentTarget
+    );
+  });
+}
+
+
+// ==========================================================================
 // TAB 5: SHOPIFY-STYLE ONLINE STORE -> THEMES HUB & LIVE VISUAL CUSTOMIZER
 // ==========================================================================
 const shState = {
@@ -7021,6 +7246,7 @@ function renderStoreHubTab(root) {
     { ico: "👥", title: `Customers (${custCount})`, sub: "VIP boutique clients & order spend", tab: "customers" },
     { ico: "📈", title: "Analytics", sub: "Live visitors, sales & catalog mix", tab: "analytics" },
     { ico: "📣", title: "Marketing", sub: "WhatsApp Status links & announcement promos", tab: "marketing" },
+    { ico: "📘", title: "Facebook Pixel", sub: "Meta Pixel connect karein · FB ads traffic tracking", tab: "facebook-pixel" },
     { ico: "🎨", title: "Online Store · Themes", sub: "Live Customize Studio & Couture Themes", tab: "theme" },
     { ico: "📍", title: "Online Store · Pages", sub: "Boutique address, hours & customer reviews", tab: "pages" },
     { ico: "🔒", title: "Security Vault", sub: "Password lock & encrypted GitHub token", tab: "security" },

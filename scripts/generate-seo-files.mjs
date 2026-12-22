@@ -667,7 +667,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=93"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=94"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -686,7 +686,7 @@ for (const col of COLLECTIONS) {
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev https://www.facebook.com https://connect.facebook.net; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
@@ -933,7 +933,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=93"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=94"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -970,7 +970,7 @@ for (const prod of PRODUCTS) {
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev https://www.facebook.com https://connect.facebook.net; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
@@ -1340,7 +1340,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
+      content="default-src 'self'; script-src 'self' 'unsafe-inline' https://connect.facebook.net; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev https://www.facebook.com https://connect.facebook.net; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#070709" />
     <meta name="geo.region" content="PK-SD" />
@@ -1395,15 +1395,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp?v=93"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=93 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=93 1440w"
+      href="./images/webp-hero/hero-banner-1-mob.webp?v=94"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=94 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=93" />
-    <link rel="modulepreload" href="./js/catalog.js?v=93" />
-    <link rel="modulepreload" href="./js/store-service.js?v=93" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=93" />
+    <link rel="modulepreload" href="./js/app.js?v=94" />
+    <link rel="modulepreload" href="./js/catalog.js?v=94" />
+    <link rel="modulepreload" href="./js/store-service.js?v=94" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=94" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1437,8 +1437,8 @@ const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
     idx + 1
   }">
                 <img
-                  src="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=93"
-                  srcset="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=93 1280w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=93 1440w"
+                  src="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=94"
+                  srcset="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=94 1440w"
                   sizes="(max-width: 720px) 96vw, 1280px"
                   width="1280"
                   height="1424"
@@ -1559,7 +1559,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=93"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=94"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
