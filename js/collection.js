@@ -8,15 +8,15 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=85";
+} from "./catalog.js?v=86";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=85";
-import { responsiveImgAttrs } from "./perf-media.js?v=85";
+} from "./store-service.js?v=86";
+import { responsiveImgAttrs } from "./perf-media.js?v=86";
 
 import { updateCollectionSeoHead } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";

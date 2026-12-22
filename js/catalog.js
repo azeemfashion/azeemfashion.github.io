@@ -306,10 +306,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
           }
         ]
       }
@@ -329,10 +325,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -367,10 +359,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-coral-paisley.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=3"
           }
         ]
       }
@@ -390,10 +378,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-coral-paisley.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -408,7 +392,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Modern Geometric Pinwheel Print • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Crisp Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3",
+    "image": "./images/kurti-999-slate-geo.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -419,19 +403,11 @@ export const PRODUCTS = [
       {
         "name": "Slate Indigo & Ice Blue",
         "hex": "#4A6178",
-        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3",
+        "image": "./images/kurti-999-slate-geo.jpg?v=3",
         "gallery": [
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
-          },
           {
             "label": "Front View",
             "image": "./images/kurti-999-slate-geo.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-slate-geo-pose3.jpg?v=3"
           }
         ]
       }
@@ -445,16 +421,8 @@ export const PRODUCTS = [
     "ogImage": "./images/og/af-kr-12-kurti-999-slate-geo.jpg",
     "gallery": [
       {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
-      },
-      {
         "label": "Front View",
         "image": "./images/kurti-999-slate-geo.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -489,10 +457,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
           }
         ]
       }
@@ -512,10 +476,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -733,10 +693,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-beige-paisley.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
           }
         ]
       }
@@ -756,10 +712,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-beige-paisley.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -794,10 +746,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
           }
         ]
       }
@@ -817,10 +765,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -835,7 +779,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Criss-Cross Tab Placket with Latkan Tassel • Beaded Daman Seam",
     "fabric": "Stitched Breathable Cream Cotton Printed Straight Single Kurti",
-    "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3",
+    "image": "./images/kurti-999-cream-olivebranch.jpg?v=1",
     "sizes": [
       "S",
       "M",
@@ -846,12 +790,8 @@ export const PRODUCTS = [
       {
         "name": "Cream & Mustard Olive-Branch",
         "hex": "#EAE3D5",
-        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3",
+        "image": "./images/kurti-999-cream-olivebranch.jpg?v=1",
         "gallery": [
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
-          },
           {
             "label": "Front View",
             "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
@@ -871,10 +811,6 @@ export const PRODUCTS = [
     "description": "Graceful warm cream cotton single kurti printed with trailing sage-grey branches and mustard-olive leaves, accented with a slate tab-laced criss-cross cord placket, fabric diamond latkan tassel, and mustard-tabbed daman.",
     "ogImage": "./images/og/af-kr-23-kurti-999-cream-olivebranch.jpg",
     "gallery": [
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-cream-olivebranch-pose2.jpg?v=3"
-      },
       {
         "label": "Front View",
         "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
@@ -916,10 +852,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
-          },
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
           }
         ]
       }
@@ -939,10 +871,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -957,7 +885,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Fine Ice-Chambray Melange Cotton • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Breathable Chambray-Cotton Single Kurti Shirt",
-    "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3",
+    "image": "./images/kurti-999-chambray-blue.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -968,19 +896,11 @@ export const PRODUCTS = [
       {
         "name": "Ice Chambray Blue",
         "hex": "#9FB6CC",
-        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3",
+        "image": "./images/kurti-999-chambray-blue.jpg?v=3",
         "gallery": [
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
-          },
           {
             "label": "Front View",
             "image": "./images/kurti-999-chambray-blue.jpg?v=3"
-          },
-          {
-            "label": "Candid Pose",
-            "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
           }
         ]
       }
@@ -994,16 +914,8 @@ export const PRODUCTS = [
     "ogImage": "./images/og/af-kr-10-kurti-999-chambray-blue.jpg",
     "gallery": [
       {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
-      },
-      {
         "label": "Front View",
         "image": "./images/kurti-999-chambray-blue.jpg?v=3"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -1018,7 +930,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Smooth Solid Weave • Pearl-Loop Front Placket & 2-Pearl Cuffs",
     "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
-    "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3",
+    "image": "./images/kurti-999-ice-aqua.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -1029,12 +941,8 @@ export const PRODUCTS = [
       {
         "name": "Dusty Ice Aqua",
         "hex": "#93AEB3",
-        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3",
+        "image": "./images/kurti-999-ice-aqua.jpg?v=3",
         "gallery": [
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3"
-          },
           {
             "label": "Front View",
             "image": "./images/kurti-999-ice-aqua.jpg?v=3"
@@ -1054,10 +962,6 @@ export const PRODUCTS = [
     "description": "Minimalist dusty ice-aqua solid single kurti styled with a clean band collar V-notch, fabric-loop white pearl button front placket, wide two-pearl cuffs, and a graceful curved apple-cut hem.",
     "ogImage": "./images/og/af-kr-13-kurti-999-ice-aqua.jpg",
     "gallery": [
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3"
-      },
       {
         "label": "Front View",
         "image": "./images/kurti-999-ice-aqua.jpg?v=3"
@@ -1079,7 +983,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Smooth Solid Weave • Pearl-Loop Placket & Pearl-Button Cuffs",
     "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
-    "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3",
+    "image": "./images/kurti-999-latte-beige.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -1090,12 +994,8 @@ export const PRODUCTS = [
       {
         "name": "Warm Latte Beige",
         "hex": "#BFA88E",
-        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3",
+        "image": "./images/kurti-999-latte-beige.jpg?v=3",
         "gallery": [
-          {
-            "label": "Side Pose",
-            "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
-          },
           {
             "label": "Front View",
             "image": "./images/kurti-999-latte-beige.jpg?v=3"
@@ -1115,10 +1015,6 @@ export const PRODUCTS = [
     "description": "Effortless warm latte sand-beige solid single kurti crafted with a clean band collar V-notch, fabric-loop white pearl button front placket, wide pearl-buttoned cuffs, and a flattering rounded apple-cut hem.",
     "ogImage": "./images/og/af-kr-18-kurti-999-latte-beige.jpg",
     "gallery": [
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
-      },
       {
         "label": "Front View",
         "image": "./images/kurti-999-latte-beige.jpg?v=3"
@@ -1345,7 +1241,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Korean Bubble-Crinkle Texture + Mini Red Cherry All-Over Print",
     "fabric": "Breathable Korean Crinkle-Textured Tunic & Matching Wide-Leg Trouser (2 Pcs)",
-    "image": "./images/coord-af09-pink.jpg?v=3",
+    "image": "./images/coord-af09-pink.jpg?v=p1",
     "ogImage": "./images/og/af-cs-09-cherry-blossom.jpg",
     "sizes": [
       "S",
@@ -1357,11 +1253,11 @@ export const PRODUCTS = [
       {
         "name": "Blossom Baby Pink",
         "hex": "#F0C3CD",
-        "image": "./images/coord-af09-pink.jpg?v=3",
+        "image": "./images/coord-af09-pink.jpg?v=p1",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af09-pink.jpg?v=3"
+            "image": "./images/coord-af09-pink.jpg?v=p1"
           },
           {
             "label": "Seated Pose",
@@ -1369,11 +1265,7 @@ export const PRODUCTS = [
           },
           {
             "label": "Neckline & Print",
-            "image": "./images/coord-af09-pink-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-pink-p4.jpg?v=3"
+            "image": "./images/coord-af09-pink-p3.jpg?v=p1"
           }
         ]
       },
@@ -1389,14 +1281,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-cream-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-cream-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-cream-p4.jpg?v=3"
           }
         ]
       },
@@ -1412,14 +1296,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-mint-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-mint-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-mint-p4.jpg?v=3"
           }
         ]
       },
@@ -1435,14 +1311,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-skyblue-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-skyblue-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-skyblue-p4.jpg?v=3"
           }
         ]
       },
@@ -1458,14 +1326,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-lilac-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-lilac-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-lilac-p4.jpg?v=3"
           }
         ]
       },
@@ -1481,14 +1341,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-peach-pose2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Print",
-            "image": "./images/coord-af09-peach-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/coord-af09-peach-p4.jpg?v=3"
           }
         ]
       }
@@ -1502,7 +1354,7 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/coord-af09-pink.jpg?v=3"
+        "image": "./images/coord-af09-pink.jpg?v=p1"
       },
       {
         "label": "Seated Pose",
@@ -1510,11 +1362,7 @@ export const PRODUCTS = [
       },
       {
         "label": "Neckline & Print",
-        "image": "./images/coord-af09-pink-p3.jpg?v=3"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/coord-af09-pink-p4.jpg?v=3"
+        "image": "./images/coord-af09-pink-p3.jpg?v=p1"
       }
     ]
   },
@@ -1528,7 +1376,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Korean Crinkle Weave + Two-Tone Inverse Rose-Blossom Print",
     "fabric": "Korean Crinkle-Textured Rose Tunic & Inverse-Print White Wide-Leg Trouser (2 Pcs)",
-    "image": "./images/coord-af12-mustard.jpg?v=3",
+    "image": "./images/coord-af12-mustard.jpg?v=p1",
     "ogImage": "./images/og/af-cs-12-contrast-rose.jpg",
     "sizes": [
       "S",
@@ -1540,23 +1388,19 @@ export const PRODUCTS = [
       {
         "name": "Honey Mustard",
         "hex": "#C2A659",
-        "image": "./images/coord-af12-mustard.jpg?v=3",
+        "image": "./images/coord-af12-mustard.jpg?v=p1",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af12-mustard.jpg?v=3"
+            "image": "./images/coord-af12-mustard.jpg?v=p1"
           },
           {
             "label": "Portrait View",
-            "image": "./images/coord-af12-mustard-v2.jpg?v=3"
+            "image": "./images/coord-af12-mustard-v2.jpg?v=p1"
           },
           {
             "label": "Neckline & Craft",
-            "image": "./images/coord-af12-mustard-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/coord-af12-mustard-p4.jpg?v=3"
+            "image": "./images/coord-af12-mustard-p3.jpg?v=p1"
           }
         ]
       },
@@ -1568,18 +1412,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-mistblue.jpg?v=3"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/coord-af12-mistblue-v2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/coord-af12-mistblue-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/coord-af12-mistblue-p4.jpg?v=3"
           }
         ]
       },
@@ -1591,18 +1423,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-peach.jpg?v=3"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/coord-af12-peach-v2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/coord-af12-peach-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/coord-af12-peach-p4.jpg?v=3"
           }
         ]
       },
@@ -1614,18 +1434,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-lilac.jpg?v=3"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/coord-af12-lilac-v2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/coord-af12-lilac-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/coord-af12-lilac-p4.jpg?v=3"
           }
         ]
       },
@@ -1637,18 +1445,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/coord-af12-pink.jpg?v=3"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/coord-af12-pink-v2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/coord-af12-pink-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/coord-af12-pink-p4.jpg?v=3"
           }
         ]
       }
@@ -1662,19 +1458,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/coord-af12-mustard.jpg?v=3"
+        "image": "./images/coord-af12-mustard.jpg?v=p1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/coord-af12-mustard-v2.jpg?v=3"
+        "image": "./images/coord-af12-mustard-v2.jpg?v=p1"
       },
       {
         "label": "Neckline & Craft",
-        "image": "./images/coord-af12-mustard-p3.jpg?v=3"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/coord-af12-mustard-p4.jpg?v=3"
+        "image": "./images/coord-af12-mustard-p3.jpg?v=p1"
       }
     ]
   },
@@ -1688,7 +1480,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Multi-Thread Cross-Stitch & Tassel Kameez · Embroidered White Farshi Shalwar (2 Pcs)",
     "fabric": "Stitched Embroidered Cotton-Lawn Kameez & Gold-Embroidered White Farshi Shalwar (2 Pcs)",
-    "image": "./images/farshi-2pc-mustard-cross.jpg?v=1",
+    "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1",
     "sizes": [
       "S",
       "M",
@@ -1699,19 +1491,19 @@ export const PRODUCTS = [
       {
         "name": "Mustard Gold Yellow",
         "hex": "#C98B1E",
-        "image": "./images/farshi-2pc-mustard-cross.jpg?v=1",
+        "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-2pc-mustard-cross.jpg?v=1"
+            "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1"
           },
           {
             "label": "Portrait View",
-            "image": "./images/farshi-2pc-mustard-cross-v2.jpg?v=1"
+            "image": "./images/farshi-2pc-mustard-cross-v2.jpg?v=p1"
           },
           {
             "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-mustard-cross-p3.jpg?v=1"
+            "image": "./images/farshi-2pc-mustard-cross-p3.jpg?v=p1"
           },
           {
             "label": "Border & Drape",
@@ -1727,14 +1519,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/farshi-2pc-jetblack-cross.jpg?v=2"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-jetblack-cross-v2.jpg?v=2"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-jetblack-cross-p3.jpg?v=2"
           },
           {
             "label": "Border & Drape",
@@ -1753,15 +1537,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-2pc-mustard-cross.jpg?v=1"
+        "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/farshi-2pc-mustard-cross-v2.jpg?v=1"
+        "image": "./images/farshi-2pc-mustard-cross-v2.jpg?v=p1"
       },
       {
         "label": "Neckline & Craft",
-        "image": "./images/farshi-2pc-mustard-cross-p3.jpg?v=1"
+        "image": "./images/farshi-2pc-mustard-cross-p3.jpg?v=p1"
       },
       {
         "label": "Border & Drape",
@@ -1779,7 +1563,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Kashmiri Paisley-Arch & Scallop Daman Resham Work · White Farshi Shalwar (2 Pcs)",
     "fabric": "Stitched Resham-Embroidered Cotton Kameez & Embroidered White Wide Farshi Shalwar (2 Pcs)",
-    "image": "./images/farshi-2pc-plum-paisley.jpg?v=1",
+    "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1",
     "sizes": [
       "S",
       "M",
@@ -1790,19 +1574,15 @@ export const PRODUCTS = [
       {
         "name": "Deep Plum Maroon",
         "hex": "#4C1D30",
-        "image": "./images/farshi-2pc-plum-paisley.jpg?v=1",
+        "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-2pc-plum-paisley.jpg?v=1"
+            "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1"
           },
           {
             "label": "Portrait View",
-            "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-plum-paisley-p3.jpg?v=1"
+            "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=p1"
           },
           {
             "label": "Border & Drape",
@@ -1818,10 +1598,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/farshi-2pc-black-paisley.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-black-paisley-v2.jpg?v=1"
           },
           {
             "label": "Neckline & Craft",
@@ -1843,14 +1619,6 @@ export const PRODUCTS = [
             "image": "./images/farshi-2pc-rose-paisley.jpg?v=1"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/farshi-2pc-rose-paisley-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-2pc-rose-paisley-p3.jpg?v=1"
-          },
-          {
             "label": "Border & Drape",
             "image": "./images/farshi-2pc-rose-paisley-p4.jpg?v=1"
           }
@@ -1867,15 +1635,11 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-2pc-plum-paisley.jpg?v=1"
+        "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-2pc-plum-paisley-p3.jpg?v=1"
+        "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=p1"
       },
       {
         "label": "Border & Drape",
@@ -2850,10 +2614,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af10-p2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af10-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af10-pose3.jpg?v=1"
       }
@@ -2867,10 +2627,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af10-p2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af10-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -2990,10 +2746,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af25-pose3.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af25-p1.jpg?v=1"
-      },
-      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
       }
@@ -3007,10 +2759,6 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af25-pose3.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af25-p1.jpg?v=1"
           },
           {
             "label": "Seated Pose",
@@ -3046,10 +2794,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af15-p2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af15-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af15-pose3.jpg?v=1"
       }
@@ -3063,10 +2807,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af15-p2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af15-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3296,10 +3036,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af12-p2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af12-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af12-pose3.jpg?v=1"
       }
@@ -3313,10 +3049,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af12-p2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af12-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3367,10 +3099,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af21-pose3.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af21-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af21-pose2.jpg?v=1"
       }
@@ -3384,10 +3112,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af21-pose3.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af21-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3423,10 +3147,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af09-p2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af09-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af09-pose3.jpg?v=1"
       }
@@ -3440,10 +3160,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af09-p2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af09-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3481,10 +3197,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af14-p2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af14-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af14-pose3.jpg?v=1"
       }
@@ -3498,10 +3210,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af14-p2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af14-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3539,10 +3247,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af17-p2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af17-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af17-pose3.jpg?v=1"
       }
@@ -3556,10 +3260,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af17-p2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af17-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3597,10 +3297,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af11-pose3.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af11-p1.jpg?v=1"
-      },
-      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af11-p2.jpg?v=1"
       }
@@ -3614,10 +3310,6 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af11-pose3.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af11-p1.jpg?v=1"
           },
           {
             "label": "Seated Pose",
@@ -3668,10 +3360,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af22-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af22-pose3.jpg?v=1"
       }
@@ -3685,10 +3373,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af22-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -3737,10 +3421,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af23-p1.jpg?v=1"
-      },
-      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af23-pose3.jpg?v=1"
       }
@@ -3754,10 +3434,6 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af23-p1.jpg?v=1"
           },
           {
             "label": "Seated Pose",
@@ -3806,10 +3482,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af20-p1.jpg?v=1"
-      },
-      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
       }
@@ -3823,10 +3495,6 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af20-p1.jpg?v=1"
           },
           {
             "label": "Seated Pose",
@@ -3875,10 +3543,6 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
       },
       {
-        "label": "Front View",
-        "image": "./images/kaftan2p-af24-p1.jpg?v=1"
-      },
-      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
       }
@@ -3892,10 +3556,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
-          },
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2p-af24-p1.jpg?v=1"
           },
           {
             "label": "Walking Pose",
@@ -4122,11 +3782,11 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Pearl-Studded Waist Belt & Bell Sleeves (1 Pc Single Maxi)",
     "fabric": "Soft Flowing Chiffon Georgette with Inner Lining (1 Pc — Maxi Only)",
-    "image": "./images/jmaxi-af12-pose4.jpg?v=1",
+    "image": "./images/jmaxi-af12-pose3.jpg?v=1",
     "gallery": [
       {
-        "label": "Walking Pose",
-        "image": "./images/jmaxi-af12-pose4.jpg?v=1"
+        "label": "Twirl Flare",
+        "image": "./images/jmaxi-af12-pose3.jpg?v=1"
       },
       {
         "label": "Front View",
@@ -4135,21 +3795,17 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/jmaxi-af12-p2.jpg?v=2"
-      },
-      {
-        "label": "Twirl Flare",
-        "image": "./images/jmaxi-af12-pose3.jpg?v=1"
       }
     ],
     "colors": [
       {
         "name": "Misty Grey & Apricot",
         "hex": "#C8B8AD",
-        "image": "./images/jmaxi-af12-pose4.jpg?v=1",
+        "image": "./images/jmaxi-af12-pose3.jpg?v=1",
         "gallery": [
           {
-            "label": "Walking Pose",
-            "image": "./images/jmaxi-af12-pose4.jpg?v=1"
+            "label": "Twirl Flare",
+            "image": "./images/jmaxi-af12-pose3.jpg?v=1"
           },
           {
             "label": "Front View",
@@ -4158,10 +3814,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/jmaxi-af12-p2.jpg?v=2"
-          },
-          {
-            "label": "Twirl Flare",
-            "image": "./images/jmaxi-af12-pose3.jpg?v=1"
           }
         ]
       }
@@ -4616,10 +4268,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-lm12-p3.jpg?v=2"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/maxi-lm12-p5.jpg?v=2"
       }
     ],
     "sizes": [
@@ -4649,10 +4297,6 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/maxi-lm12-p3.jpg?v=2"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/maxi-lm12-p5.jpg?v=2"
           }
         ]
       }
@@ -4822,10 +4466,6 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/jeans-plain-black.jpg?v=3"
-          },
-          {
-            "label": "Side & Waist Fit",
-            "image": "./images/jeans-plain-black-pose2.jpg?v=3"
           }
         ]
       }
@@ -4843,10 +4483,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/jeans-plain-black.jpg?v=3"
-      },
-      {
-        "label": "Side & Waist Fit",
-        "image": "./images/jeans-plain-black-pose2.jpg?v=3"
       }
     ]
   },
