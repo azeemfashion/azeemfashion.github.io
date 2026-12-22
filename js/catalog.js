@@ -807,18 +807,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-chambray-blue.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-chambray-blue-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=1"
       },
       {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-chambray-blue-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-chambray-blue-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=1"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-11",
@@ -875,18 +872,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-beige-paisley.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-beige-paisley-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=1"
       },
       {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-beige-paisley-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-beige-paisley-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=1"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-12",
@@ -943,18 +937,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-slate-geo.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-slate-geo-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=1"
       },
       {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-slate-geo-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-slate-geo-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=1"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-13",
@@ -1011,18 +1002,15 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-ice-aqua.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-ice-aqua-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=1"
       },
       {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-ice-aqua-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-ice-aqua-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=1"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-14",
@@ -1079,18 +1067,11 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-ivory-botanical.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-ivory-botanical-v2.jpg?v=1"
-      },
-      {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-ivory-botanical-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-ivory-botanical-p4.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=1"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-15",
@@ -3793,6 +3774,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af25-pose3.jpg?v=1"
       }
     ],
     "colors": [
