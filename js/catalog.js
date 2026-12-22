@@ -286,7 +286,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Organic Zebra-Wave Print • Band Collar & Loop-Button Placket",
     "fabric": "Stitched Soft Cotton-Viscose Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-zebra-mocha.jpg?v=1",
+    "image": "./images/kurti-999-zebra-mocha.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -297,23 +297,19 @@ export const PRODUCTS = [
       {
         "name": "Cream & Mocha Zebra",
         "hex": "#C9AE8C",
-        "image": "./images/kurti-999-zebra-mocha.jpg?v=1",
+        "image": "./images/kurti-999-zebra-mocha.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-zebra-mocha.jpg?v=1"
+            "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-zebra-mocha-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
           },
           {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-zebra-mocha-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-zebra-mocha-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3"
           }
         ]
       }
@@ -328,21 +324,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-zebra-mocha.jpg?v=1"
+        "image": "./images/kurti-999-zebra-mocha.jpg?v=3"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-zebra-mocha-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=3"
       },
       {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-zebra-mocha-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-zebra-mocha-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-zebra-mocha-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-18",
@@ -354,7 +347,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Smooth Solid Weave • Pearl-Loop Placket & Pearl-Button Cuffs",
     "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
-    "image": "./images/kurti-999-latte-beige.jpg?v=1",
+    "image": "./images/kurti-999-latte-beige.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -365,23 +358,19 @@ export const PRODUCTS = [
       {
         "name": "Warm Latte Beige",
         "hex": "#BFA88E",
-        "image": "./images/kurti-999-latte-beige.jpg?v=1",
+        "image": "./images/kurti-999-latte-beige.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-latte-beige.jpg?v=1"
+            "image": "./images/kurti-999-latte-beige.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-latte-beige-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
           },
           {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-latte-beige-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-latte-beige-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
           }
         ]
       }
@@ -396,21 +385,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-latte-beige.jpg?v=1"
+        "image": "./images/kurti-999-latte-beige.jpg?v=3"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-latte-beige-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-latte-beige-pose2.jpg?v=3"
       },
       {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-latte-beige-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-latte-beige-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-19",
@@ -422,7 +408,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "All-Over Micro-Blossom Print • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Breathable Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-sage-microfloral.jpg?v=1",
+    "image": "./images/kurti-999-sage-microfloral.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -433,23 +419,15 @@ export const PRODUCTS = [
       {
         "name": "Sage Celadon Micro-Blossom",
         "hex": "#96A595",
-        "image": "./images/kurti-999-sage-microfloral.jpg?v=1",
+        "image": "./images/kurti-999-sage-microfloral.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-sage-microfloral.jpg?v=1"
+            "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-sage-microfloral-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Placket",
-            "image": "./images/kurti-999-sage-microfloral-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Hem Detail",
-            "image": "./images/kurti-999-sage-microfloral-p4.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
           }
         ]
       }
@@ -464,21 +442,14 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-sage-microfloral.jpg?v=1"
+        "image": "./images/kurti-999-sage-microfloral.jpg?v=3"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-sage-microfloral-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Placket",
-        "image": "./images/kurti-999-sage-microfloral-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Hem Detail",
-        "image": "./images/kurti-999-sage-microfloral-p4.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-20",
@@ -1144,6 +1115,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-denim-trellis.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3"
           }
         ]
       }
@@ -1159,9 +1138,17 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-denim-trellis.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-denim-trellis-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": false
+    "showPoseGallery": true
   },
   {
     "id": "AF-CS-09",
