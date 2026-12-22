@@ -762,7 +762,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Fine Ice-Chambray Melange Cotton • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Breathable Chambray-Cotton Single Kurti Shirt",
-    "image": "./images/kurti-999-chambray-blue.jpg?v=1",
+    "image": "./images/kurti-999-chambray-blue.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -773,23 +773,19 @@ export const PRODUCTS = [
       {
         "name": "Ice Chambray Blue",
         "hex": "#9FB6CC",
-        "image": "./images/kurti-999-chambray-blue.jpg?v=1",
+        "image": "./images/kurti-999-chambray-blue.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-chambray-blue.jpg?v=1"
+            "image": "./images/kurti-999-chambray-blue.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-chambray-blue-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
           },
           {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-chambray-blue-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-chambray-blue-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
           }
         ]
       }
@@ -804,15 +800,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-chambray-blue.jpg?v=1"
+        "image": "./images/kurti-999-chambray-blue.jpg?v=3"
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=2"
+        "image": "./images/kurti-999-chambray-blue-pose2.jpg?v=3"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=2"
+        "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -827,7 +823,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Digital Kashmiri Paisley Print • Band Collar & Pearl-Loop Placket",
     "fabric": "Stitched Soft Cambric-Lawn Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-beige-paisley.jpg?v=1",
+    "image": "./images/kurti-999-beige-paisley.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -838,23 +834,19 @@ export const PRODUCTS = [
       {
         "name": "Taupe & Ivory Paisley",
         "hex": "#B9A585",
-        "image": "./images/kurti-999-beige-paisley.jpg?v=1",
+        "image": "./images/kurti-999-beige-paisley.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-beige-paisley.jpg?v=1"
+            "image": "./images/kurti-999-beige-paisley.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-beige-paisley-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
           },
           {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-beige-paisley-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-beige-paisley-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3"
           }
         ]
       }
@@ -869,15 +861,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-beige-paisley.jpg?v=1"
+        "image": "./images/kurti-999-beige-paisley.jpg?v=3"
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=2"
+        "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=3"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=2"
+        "image": "./images/kurti-999-beige-paisley-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -892,7 +884,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Modern Geometric Pinwheel Print • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Crisp Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-slate-geo.jpg?v=1",
+    "image": "./images/kurti-999-slate-geo.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -903,23 +895,15 @@ export const PRODUCTS = [
       {
         "name": "Slate Indigo & Ice Blue",
         "hex": "#4A6178",
-        "image": "./images/kurti-999-slate-geo.jpg?v=1",
+        "image": "./images/kurti-999-slate-geo.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-slate-geo.jpg?v=1"
+            "image": "./images/kurti-999-slate-geo.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-slate-geo-v2.jpg?v=1"
-          },
-          {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-slate-geo-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-slate-geo-p4.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
           }
         ]
       }
@@ -934,15 +918,11 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-slate-geo.jpg?v=1"
+        "image": "./images/kurti-999-slate-geo.jpg?v=3"
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=2"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=2"
+        "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -957,7 +937,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Smooth Solid Weave • Pearl-Loop Front Placket & 2-Pearl Cuffs",
     "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
-    "image": "./images/kurti-999-ice-aqua.jpg?v=1",
+    "image": "./images/kurti-999-ice-aqua.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -968,23 +948,11 @@ export const PRODUCTS = [
       {
         "name": "Dusty Ice Aqua",
         "hex": "#93AEB3",
-        "image": "./images/kurti-999-ice-aqua.jpg?v=1",
+        "image": "./images/kurti-999-ice-aqua.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-ice-aqua.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-ice-aqua-v2.jpg?v=1"
-          },
-          {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-ice-aqua-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-ice-aqua-p4.jpg?v=1"
+            "image": "./images/kurti-999-ice-aqua.jpg?v=3"
           }
         ]
       }
@@ -999,18 +967,10 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-ice-aqua.jpg?v=1"
-      },
-      {
-        "label": "Side Pose",
-        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=2"
-      },
-      {
-        "label": "Candid Pose",
-        "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=2"
+        "image": "./images/kurti-999-ice-aqua.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": false
   },
   {
     "id": "AF-KR-14",
