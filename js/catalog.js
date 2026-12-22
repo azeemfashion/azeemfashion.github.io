@@ -2904,6 +2904,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af09-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -2962,6 +2966,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af10-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3020,6 +3028,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af11-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af11-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3078,6 +3090,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af12-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af12-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3136,6 +3152,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af13-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af13-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -6099,6 +6119,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/lawn2pc-af13-pose2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af13-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6155,11 +6179,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af14-p1.jpg?v=2"
+        "image": "./images/lawn2pc-af14-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
+        "image": "./images/lawn2pc-af14-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af14-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6216,11 +6244,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af15-pose2.jpg?v=2"
+        "image": "./images/lawn2pc-af15-pose2.jpg?v=1"
       },
       {
         "label": "Courtyard Pose",
-        "image": "./images/lawn2pc-af15-p1.jpg?v=2"
+        "image": "./images/lawn2pc-af15-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af15-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6280,16 +6312,12 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af16-p1.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-af16-v2.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af16-pose2.jpg?v=1"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-af16-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-af16-p4.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af16-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6328,7 +6356,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Charming pastel blush-pink 2-piece pure summer lawn suit covered in miniature emerald-teal peacocks, garden trees, and tiny coral wildflowers, tailored with matching 3/4 printed sleeves, floral-trimmed hem, and matching blush-pink straight lawn trousers."
+    "description": "Charming pastel blush-pink 2-piece pure summer lawn suit covered in miniature emerald-teal peacocks, garden trees, and tiny coral wildflowers, tailored with matching 3/4 printed sleeves, floral-trimmed hem, and matching blush-pink straight lawn trousers.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-04",
