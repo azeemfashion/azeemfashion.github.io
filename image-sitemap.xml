@@ -4,99 +4,606 @@
   xmlns:image="http://www.google.com/schemas/sitemap-image/1.1"
 >
   <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-01-ivory-and-noir-zari-threadwork-kurti/</loc>
+    <loc>https://azeemfashion.github.io/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-ivory-gold.jpg</image:loc>
-      <image:title>Ivory &amp; Noir Zari Threadwork Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Ivory &amp; Noir Zari Threadwork Kurti in Premium Textured Lawn-Cambric — Rs. 2,450 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/hero-banner-1.jpg</image:loc>
+      <image:title>Azeem Fashion Crimson Zari Embroidered 3 Pcs Festive Suit — Luxury Women&apos;s Boutique Karachi</image:title>
+      <image:caption>Signature crimson zari &amp; tilla 3-piece festive suit at Azeem Fashion, Basera Shopping Mall, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/hero-banner-2.jpg</image:loc>
+      <image:title>Azeem Fashion Ivory &amp; Gold Couture Formal Dress — Gulistan-e-Johar Karachi</image:title>
+      <image:caption>Luxury stitched ivory &amp; gold Pakistani formal dress at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/hero-banner-3.jpg</image:loc>
+      <image:title>Azeem Fashion Signature Stitched Lawn &amp; Co-Ord Collection — Basera Shopping Mall Karachi</image:title>
+      <image:caption>Stitched summer lawn 2 pcs, Korean crinkle co-ord sets &amp; 3 pcs suits at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/hero-banner-4.jpg</image:loc>
+      <image:title>Azeem Fashion Royal Festive &amp; Farshi Shalwar Showcase — Karachi Pakistan</image:title>
+      <image:caption>Ready-to-wear Farshi shalwar suits, embroidered kaftans &amp; georgette long maxis at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-3-pcs-suit.jpg</image:loc>
+      <image:title>3 Pcs Suit Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>3 Pcs Suit: Luxury zari, tilla &amp; resham embroidered 3-piece formal &amp; cotton kaftaan suits at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p10-skyblue.jpg</image:loc>
+      <image:title>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion</image:title>
+      <image:caption>Buy Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit (Rs. 2,850) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-lawn-2pcs.jpg</image:loc>
+      <image:title>Lawn 2 Pcs Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Lawn 2 Pcs: Vibrant digital printed &amp; lace-trimmed summer lawn shirt &amp; trouser sets at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af09-p1.jpg</image:loc>
+      <image:title>Ivory Noir Baroque Botanical Culotte Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion</image:title>
+      <image:caption>Buy Ivory Noir Baroque Botanical Culotte Lawn 2 Pcs (Rs. 1,499) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-coat-set.jpg</image:loc>
+      <image:title>Co-Ord Set Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Co-Ord Set: Trendy Korean-style crinkle 2-piece co-ord sets &amp; luxury tailored coat sets at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-cream.jpg</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion</image:title>
+      <image:caption>Buy Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set (Rs. 2,250) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-ladies-kurti.jpg</image:loc>
+      <image:title>Ladies Kurti Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Ladies Kurti: Single stitched designer kurtis with embroidered necklines, lace &amp; printed motifs at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-zebra-mocha.jpg</image:loc>
+      <image:title>Cream &amp; Mocha Zebra-Wave Button-Down Apple-Hem Kurti — Ladies Kurti | Azeem Fashion</image:title>
+      <image:caption>Buy Cream &amp; Mocha Zebra-Wave Button-Down Apple-Hem Kurti (Rs. 999) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-farshi-shalwar-suit.jpg</image:loc>
+      <image:title>Farshi Shalwar Dress Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Farshi Shalwar Dress: Trending wide-flare Farshi Shalwar 2-piece &amp; 3-piece stitched ensembles at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-maroon-garden.jpg</image:loc>
+      <image:title>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Farshi Shalwar Dress | Azeem Fashion</image:title>
+      <image:caption>Buy Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit (Rs. 2,199) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-kaftaan-printed-2pcs.jpg</image:loc>
+      <image:title>Kaftaan Printed 2 Pcs Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Kaftaan Printed 2 Pcs: Long straight kaftan-style printed lawn shirts with matching printed trousers at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af09-p1.jpg</image:loc>
+      <image:title>Cream &amp; Maroon Tassel-Neck Medallion Long Kaftaan-Style 2 Pcs — Kaftaan Printed 2 Pcs | Azeem Fashion</image:title>
+      <image:caption>Buy Cream &amp; Maroon Tassel-Neck Medallion Long Kaftaan-Style 2 Pcs (Rs. 1,850) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-jorgat-long-maxi.jpg</image:loc>
+      <image:title>Jorgat Long Maxi Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Jorgat Long Maxi: Flowing stitched georgette flare long maxis with belt &amp; embroidery detailing at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/jmaxi-af09-p1.jpg</image:loc>
+      <image:title>Ivory, Violet &amp; Mustard Leaf Pearl-Belt Jorgat Long Maxi (1 Pc) — Jorgat Long Maxi | Azeem Fashion</image:title>
+      <image:caption>Buy Ivory, Violet &amp; Mustard Leaf Pearl-Belt Jorgat Long Maxi (1 Pc) (Rs. 1,850) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-lawn-long-maxi-3pcs.jpg</image:loc>
+      <image:title>Lawn Long Maxi 3 Pcs Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Lawn Long Maxi 3 Pcs: Full-ghera printed &amp; embroidered 3-piece breathable lawn long maxis at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm09-p1.jpg</image:loc>
+      <image:title>Midnight Crimson Rose &amp; Pistachio Border Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion</image:title>
+      <image:caption>Buy Midnight Crimson Rose &amp; Pistachio Border Lawn Long Maxi 3 Pcs (Rs. 2,850) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-jeans.jpg</image:loc>
+      <image:title>Jeans Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Jeans: High-waist wide-leg, palazzo &amp; straight-fit stretch denim jeans at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/premium-jeans-indigo-wide.jpg</image:loc>
+      <image:title>High-Waist Wide-Leg Dark Indigo Denim Jeans — Jeans | Azeem Fashion</image:title>
+      <image:caption>Buy High-Waist Wide-Leg Dark Indigo Denim Jeans (Rs. 1,499) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-trouser.jpg</image:loc>
+      <image:title>Trousers Collection — Azeem Fashion Karachi</image:title>
+      <image:caption>Trousers: Tailored cambric &amp; chickenkari trousers in Black, White, Pink, Purple &amp; Red at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Trousers | Azeem Fashion</image:title>
+      <image:caption>Buy Jet Black Pintuck &amp; Lace-Hem Tailored Trouser (Rs. 799) at Azeem Fashion Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/premium-boutique-racks.jpg</image:loc>
+      <image:title>Azeem Fashion Flagship Boutique — Basera Shopping Mall Gulistan-e-Johar Karachi</image:title>
+      <image:caption>Inside Azeem Fashion women&apos;s clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-02-pistachio-kashmiri-paisley-embroidered-kurti/</loc>
+    <loc>https://azeemfashion.github.io/collections/3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-sage-emb.jpg</image:loc>
-      <image:title>Pistachio Kashmiri Paisley Embroidered Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Pistachio Kashmiri Paisley Embroidered Kurti in Soft Breathable Cotton — Rs. 2,650 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-3-pcs-suit.jpg</image:loc>
+      <image:title>3 Pcs Suit — Azeem Fashion Karachi</image:title>
+      <image:caption>3 Pcs Suit: Luxury zari, tilla &amp; resham embroidered 3-piece formal &amp; cotton kaftaan suits at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-03-blush-rosewood-threadwork-summer-kurti/</loc>
+    <loc>https://azeemfashion.github.io/collections/lawn-2pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-pink-lawn.jpg</image:loc>
-      <image:title>Blush Rosewood Threadwork Summer Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Blush Rosewood Threadwork Summer Kurti in Airy Summer Lawn — Rs. 2,150 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-lawn-2pcs.jpg</image:loc>
+      <image:title>Lawn 2 Pcs — Azeem Fashion Karachi</image:title>
+      <image:caption>Lawn 2 Pcs: Vibrant digital printed &amp; lace-trimmed summer lawn shirt &amp; trouser sets at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-04-emerald-botanical-print-and-embroidered-kurti/</loc>
+    <loc>https://azeemfashion.github.io/collections/coat-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-green-print.jpg</image:loc>
-      <image:title>Emerald Botanical Print &amp; Embroidered Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Emerald Botanical Print &amp; Embroidered Kurti in Pure Digital Lawn — Rs. 1,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-coat-set.jpg</image:loc>
+      <image:title>Co-Ord Set — Azeem Fashion Karachi</image:title>
+      <image:caption>Co-Ord Set: Trendy Korean-style crinkle 2-piece co-ord sets &amp; luxury tailored coat sets at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/ladies-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-ladies-kurti.jpg</image:loc>
+      <image:title>Ladies Kurti — Azeem Fashion Karachi</image:title>
+      <image:caption>Ladies Kurti: Single stitched designer kurtis with embroidered necklines, lace &amp; printed motifs at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/farshi-shalwar-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-farshi-shalwar-suit.jpg</image:loc>
+      <image:title>Farshi Shalwar Dress — Azeem Fashion Karachi</image:title>
+      <image:caption>Farshi Shalwar Dress: Trending wide-flare Farshi Shalwar 2-piece &amp; 3-piece stitched ensembles at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/kaftaan-printed-2pcs/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-kaftaan-printed-2pcs.jpg</image:loc>
+      <image:title>Kaftaan Printed 2 Pcs — Azeem Fashion Karachi</image:title>
+      <image:caption>Kaftaan Printed 2 Pcs: Long straight kaftan-style printed lawn shirts with matching printed trousers at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/jorgat-long-maxi/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-jorgat-long-maxi.jpg</image:loc>
+      <image:title>Jorgat Long Maxi — Azeem Fashion Karachi</image:title>
+      <image:caption>Jorgat Long Maxi: Flowing stitched georgette flare long maxis with belt &amp; embroidery detailing at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/lawn-long-maxi-3pcs/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-lawn-long-maxi-3pcs.jpg</image:loc>
+      <image:title>Lawn Long Maxi 3 Pcs — Azeem Fashion Karachi</image:title>
+      <image:caption>Lawn Long Maxi 3 Pcs: Full-ghera printed &amp; embroidered 3-piece breathable lawn long maxis at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/jeans/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-jeans.jpg</image:loc>
+      <image:title>Jeans — Azeem Fashion Karachi</image:title>
+      <image:caption>Jeans: High-waist wide-leg, palazzo &amp; straight-fit stretch denim jeans at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/collections/trouser/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/col-circle-trouser.jpg</image:loc>
+      <image:title>Trousers — Azeem Fashion Karachi</image:title>
+      <image:caption>Trousers: Tailored cambric &amp; chickenkari trousers in Black, White, Pink, Purple &amp; Red at Azeem Fashion, Gulistan-e-Johar, Karachi.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-17-cream-and-mocha-zebra-wave-button-down-apple-hem-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-zebra-mocha.jpg</image:loc>
+      <image:title>Cream &amp; Mocha Zebra-Wave Button-Down Apple-Hem Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Cream &amp; Mocha Zebra-Wave Button-Down Apple-Hem Kurti in Stitched Soft Cotton-Viscose Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-18-warm-latte-beige-pearl-loop-button-apple-hem-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-latte-beige.jpg</image:loc>
+      <image:title>Warm Latte Beige Pearl-Loop Button Apple-Hem Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Warm Latte Beige Pearl-Loop Button Apple-Hem Kurti in Stitched Soft Cotton-Viscose Solid Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-19-sage-celadon-and-ivory-micro-blossom-button-down-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-sage-microfloral.jpg</image:loc>
+      <image:title>Sage-Celadon &amp; Ivory Micro-Blossom Button-Down Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Sage-Celadon &amp; Ivory Micro-Blossom Button-Down Kurti in Stitched Breathable Cotton Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-20-ivory-and-coral-crimson-mughal-paisley-apple-hem-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-coral-paisley.jpg</image:loc>
+      <image:title>Ivory &amp; Coral-Crimson Mughal Paisley Apple-Hem Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory &amp; Coral-Crimson Mughal Paisley Apple-Hem Kurti in Stitched Crisp Cambric-Lawn Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-21-ivory-meadow-floral-samosa-placket-and-organza-lace-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-meadow-blacklace.jpg</image:loc>
+      <image:title>Ivory Meadow Floral Samosa-Placket &amp; Organza-Lace Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory Meadow Floral Samosa-Placket &amp; Organza-Lace Kurti in Stitched Printed Lawn Kurti with Embroidered Black Organza-Lace Daman — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-22-olive-charcoal-botanical-criss-cross-gold-dori-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-olive-doriloop.jpg</image:loc>
+      <image:title>Olive-Charcoal Botanical Criss-Cross Gold-Dori Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Olive-Charcoal Botanical Criss-Cross Gold-Dori Kurti in Stitched Soft Cotton-Lawn Printed Straight Single Kurti — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-23-cream-and-mustard-olive-branch-criss-cross-tassel-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-cream-olivebranch.jpg</image:loc>
+      <image:title>Cream &amp; Mustard-Olive Branch Criss-Cross Tassel Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Cream &amp; Mustard-Olive Branch Criss-Cross Tassel Kurti in Stitched Breathable Cream Cotton Printed Straight Single Kurti — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-10-ice-chambray-pearl-loop-button-apple-hem-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-chambray-blue.jpg</image:loc>
+      <image:title>Ice Chambray Pearl-Loop Button Apple-Hem Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Ice Chambray Pearl-Loop Button Apple-Hem Kurti in Stitched Breathable Chambray-Cotton Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-11-kashmiri-taupe-and-ivory-paisley-button-down-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-beige-paisley.jpg</image:loc>
+      <image:title>Kashmiri Taupe &amp; Ivory Paisley Button-Down Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Kashmiri Taupe &amp; Ivory Paisley Button-Down Kurti in Stitched Soft Cambric-Lawn Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-12-slate-indigo-geometric-pinwheel-apple-hem-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-slate-geo.jpg</image:loc>
+      <image:title>Slate Indigo Geometric Pinwheel Apple-Hem Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Slate Indigo Geometric Pinwheel Apple-Hem Kurti in Stitched Crisp Cotton Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-13-dusty-ice-aqua-pearl-cuff-button-down-tunic-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-ice-aqua.jpg</image:loc>
+      <image:title>Dusty Ice-Aqua Pearl-Cuff Button-Down Tunic Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Dusty Ice-Aqua Pearl-Cuff Button-Down Tunic Kurti in Stitched Soft Cotton-Viscose Solid Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-14-ivory-pressed-botanical-wildflower-apple-hem-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-ivory-botanical.jpg</image:loc>
+      <image:title>Ivory Pressed-Botanical Wildflower Apple-Hem Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory Pressed-Botanical Wildflower Apple-Hem Kurti in Stitched Breathable Ivory Cotton Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-15-dusty-mauve-and-rust-micro-floral-button-down-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-mauve-ditsy.jpg</image:loc>
+      <image:title>Dusty Mauve &amp; Rust Micro-Floral Button-Down Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Dusty Mauve &amp; Rust Micro-Floral Button-Down Kurti in Stitched Soft Cotton Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-kr-16-slate-denim-moroccan-trellis-micro-print-kurti/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kurti-999-denim-trellis.jpg</image:loc>
+      <image:title>Slate-Denim Moroccan Trellis Micro-Print Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
+      <image:caption>Slate-Denim Moroccan Trellis Micro-Print Kurti in Stitched Textured Cotton Printed Single Kurti Shirt — Rs. 999 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-cs-09-cherry-blossom-crinkle-korean-2-pcs-co-ord-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/coord-af09-cream.jpg?v=3</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-cream.jpg</image:loc>
       <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion Karachi</image:title>
       <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-mint.jpg</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Pistachio Mint — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Pistachio Mint in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-skyblue.jpg</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Sky Ice Blue — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Sky Ice Blue in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-pink.jpg</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Blossom Baby Pink — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Blossom Baby Pink in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-lilac.jpg</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Soft Lilac — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Soft Lilac in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af09-peach.jpg</image:loc>
+      <image:title>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Apricot Peach — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Cherry Blossom Crinkle Korean 2 Pcs Co-Ord Set — Apricot Peach in Breathable Korean Crinkle-Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-cs-10-rib-crinkle-solid-textured-korean-2-pcs-co-ord-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/coord-af10-crimson.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/coord-af10-crimson.jpg</image:loc>
       <image:title>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion Karachi</image:title>
       <image:caption>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set in Premium Vertical Bark-Crinkle Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af10-maroon.jpg</image:loc>
+      <image:title>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set — Chocolate Maroon — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set — Chocolate Maroon in Premium Vertical Bark-Crinkle Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af10-denim.jpg</image:loc>
+      <image:title>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set — Denim Slate Blue — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Rib-Crinkle Solid Textured Korean 2 Pcs Co-Ord Set — Denim Slate Blue in Premium Vertical Bark-Crinkle Textured Tunic &amp; Matching Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-cs-11-contrast-wildflower-crinkle-korean-2-pcs-co-ord-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/coord-af11-navy.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/coord-af11-navy.jpg</image:loc>
       <image:title>Contrast Wildflower Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion Karachi</image:title>
       <image:caption>Contrast Wildflower Crinkle Korean 2 Pcs Co-Ord Set in Korean Crinkle-Textured Floral Tunic &amp; Inverse-Print Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af11-charcoal.jpg</image:loc>
+      <image:title>Contrast Wildflower Crinkle Korean 2 Pcs Co-Ord Set — Charcoal Espresso &amp; Cream — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Contrast Wildflower Crinkle Korean 2 Pcs Co-Ord Set — Charcoal Espresso &amp; Cream in Korean Crinkle-Textured Floral Tunic &amp; Inverse-Print Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-cs-12-contrast-rose-silhouette-crinkle-korean-2-pcs-co-ord-set/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/coord-af12-mistblue.jpg?v=3</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-mistblue.jpg</image:loc>
       <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Co-Ord Set | Azeem Fashion Karachi</image:title>
       <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set in Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-peach.jpg</image:loc>
+      <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Dusty Peach Beige — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Dusty Peach Beige in Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-lilac.jpg</image:loc>
+      <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Soft Pastel Lilac — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Soft Pastel Lilac in Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-mustard.jpg</image:loc>
+      <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Honey Mustard — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Honey Mustard in Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/coord-af12-pink.jpg</image:loc>
+      <image:title>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Baby Rose Pink — Co-Ord Set | Azeem Fashion Karachi</image:title>
+      <image:caption>Contrast Rose Silhouette Crinkle Korean 2 Pcs Co-Ord Set — Baby Rose Pink in Korean Crinkle-Textured Rose Tunic &amp; Inverse-Print White Wide-Leg Trouser (2 Pcs) — Rs. 2,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-fs-12-botanical-cross-stitch-and-eyelet-placket-farshi-shalwar-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-maroon-garden.jpg</image:loc>
+      <image:title>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit in Stitched Embroidered Cotton Kameez &amp; Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-rust-garden.jpg</image:loc>
+      <image:title>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Rust Terracotta Orange — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Rust Terracotta Orange in Stitched Embroidered Cotton Kameez &amp; Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-seafoam-garden.jpg</image:loc>
+      <image:title>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Seafoam Ferozi Green — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Seafoam Ferozi Green in Stitched Embroidered Cotton Kameez &amp; Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-black-garden.jpg</image:loc>
+      <image:title>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Jet Black — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Botanical Cross-Stitch &amp; Eyelet Placket Farshi Shalwar 2 Pcs Suit — Jet Black in Stitched Embroidered Cotton Kameez &amp; Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-fs-13-kashmiri-white-resham-and-crimson-tassel-black-farshi-shalwar-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-black-redtassel.jpg</image:loc>
+      <image:title>Kashmiri White Resham &amp; Crimson-Tassel Black Farshi Shalwar 2 Pcs Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Kashmiri White Resham &amp; Crimson-Tassel Black Farshi Shalwar 2 Pcs Suit in Stitched Jet-Black Embroidered Cotton Kameez &amp; Black-Paisley Embroidered White Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-fs-10-cross-stitch-tassel-kameez-and-white-farshi-shalwar-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-mustard-cross.jpg</image:loc>
+      <image:title>Cross-Stitch Tassel Kameez &amp; White Farshi Shalwar 2 Pcs Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Cross-Stitch Tassel Kameez &amp; White Farshi Shalwar 2 Pcs Suit in Stitched Embroidered Cotton-Lawn Kameez &amp; Gold-Embroidered White Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-jetblack-cross.jpg</image:loc>
+      <image:title>Cross-Stitch Tassel Kameez &amp; White Farshi Shalwar 2 Pcs Suit — Jet Black — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Cross-Stitch Tassel Kameez &amp; White Farshi Shalwar 2 Pcs Suit — Jet Black in Stitched Embroidered Cotton-Lawn Kameez &amp; Gold-Embroidered White Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/products/af-fs-11-kashmiri-paisley-arch-resham-and-white-farshi-shalwar-2-pcs-suit/</loc>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-plum-paisley.jpg</image:loc>
+      <image:title>Kashmiri Paisley-Arch Resham &amp; White Farshi Shalwar 2 Pcs Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Kashmiri Paisley-Arch Resham &amp; White Farshi Shalwar 2 Pcs Suit in Stitched Resham-Embroidered Cotton Kameez &amp; Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-black-paisley.jpg</image:loc>
+      <image:title>Kashmiri Paisley-Arch Resham &amp; White Farshi Shalwar 2 Pcs Suit — Jet Black — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Kashmiri Paisley-Arch Resham &amp; White Farshi Shalwar 2 Pcs Suit — Jet Black in Stitched Resham-Embroidered Cotton Kameez &amp; Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-2pc-rose-paisley.jpg</image:loc>
+      <image:title>Kashmiri Paisley-Arch Resham &amp; White Farshi Shalwar 2 Pcs Suit — Dusty Mauve-Rose — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Kashmiri Paisley-Arch Resham &amp; White Farshi Shalwar 2 Pcs Suit — Dusty Mauve-Rose in Stitched Resham-Embroidered Cotton Kameez &amp; Embroidered White Wide Farshi Shalwar (2 Pcs) — Rs. 2,199 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-fs-09-paisley-chikankari-and-white-farshi-shalwar-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-af09-crimson.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/farshi-af09-crimson.jpg</image:loc>
       <image:title>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
       <image:caption>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit in Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar &amp; Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-af09-iceblue.jpg</image:loc>
+      <image:title>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Powder Ice Blue (Asmani) — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Powder Ice Blue (Asmani) in Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar &amp; Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/farshi-af09-tearose.jpg</image:loc>
+      <image:title>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Dusty Tea-Rose Pink — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
+      <image:caption>Paisley Chikankari &amp; White Farshi Shalwar 3 Pcs Suit — Dusty Tea-Rose Pink in Stitched Embroidered Cotton Shirt, Paisley-Border White Farshi Shalwar &amp; Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-10-floral-tassel-scallop-dupatta-cotton-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/suit3p10-skyblue.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/suit3p10-skyblue.jpg</image:loc>
       <image:title>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
       <image:caption>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p10-black.jpg</image:loc>
+      <image:title>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — Jet Black — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — Jet Black in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p10-yellow.jpg</image:loc>
+      <image:title>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — Pastel Lemon Yellow — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — Pastel Lemon Yellow in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p10-ivory.jpg</image:loc>
+      <image:title>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — Crisp Off-White Ivory — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit — Crisp Off-White Ivory in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-11-noir-botanical-vine-cotton-long-kaftaan-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftaan-3pc-black-botanical.jpg?v=3</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftaan-3pc-black-botanical.jpg</image:loc>
       <image:title>Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
       <image:caption>Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -105,16 +612,40 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-12-teardrop-scallop-placket-and-pastel-rose-cotton-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/suit3p12-skyblue.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/suit3p12-skyblue.jpg</image:loc>
       <image:title>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
       <image:caption>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p12-yellow.jpg</image:loc>
+      <image:title>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Pastel Lemon Yellow — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Pastel Lemon Yellow in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p12-pink.jpg</image:loc>
+      <image:title>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Blush Baby Pink — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Blush Baby Pink in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p12-sage.jpg</image:loc>
+      <image:title>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Pistachio Sage Green — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Pistachio Sage Green in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p12-beige.jpg</image:loc>
+      <image:title>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Warm Fawn Beige — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Teardrop Scallop Placket &amp; Pastel Rose Cotton 3 Pcs Suit — Warm Fawn Beige in Pure Soft Cotton Shirt &amp; Trouser with Floral Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-13-lime-indigo-paisley-airline-cotton-long-kaftaan-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftaan-3pc-lime-indigo.jpg?v=4</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftaan-3pc-lime-indigo.jpg</image:loc>
       <image:title>Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
       <image:caption>Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit in Pure Soft Cotton Airline Shirt &amp; Trouser with Printed Dupatta (3 Pcs) — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -123,36 +654,33 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-09-ivory-resham-and-3-tassel-embroidered-cotton-3-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/suit3p09-zinc.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/suit3p09-zinc.jpg</image:loc>
       <image:title>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit in Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser &amp; Embroidered Dupatta (3 Pcs) — Rs. 3,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-01-shahi-black-and-24k-gold-zardozi-farshi-shalwar-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-black-gold.jpg</image:loc>
-      <image:title>Shahi Black &amp; 24K Gold Zardozi Farshi Shalwar Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Shahi Black &amp; 24K Gold Zardozi Farshi Shalwar Suit in Pure Raw Silk Kameez + Trailing Farshi Shalwar + Organza Dupatta — Rs. 7,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/suit3p09-peachrose.jpg</image:loc>
+      <image:title>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Dusty Peach-Rose Pink — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Dusty Peach-Rose Pink in Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser &amp; Embroidered Dupatta (3 Pcs) — Rs. 3,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-02-nawab-heritage-cotton-silk-farshi-shalwar-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-cotton-baroque.jpg</image:loc>
-      <image:title>Nawab Heritage Cotton-Silk Farshi Shalwar Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Nawab Heritage Cotton-Silk Farshi Shalwar Suit in Cotton-Silk Kameez &amp; Authentic Wide Farshi Shalwar — Rs. 6,450 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/suit3p09-charcoal.jpg</image:loc>
+      <image:title>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Dark Charcoal Slate — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Dark Charcoal Slate in Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser &amp; Embroidered Dupatta (3 Pcs) — Rs. 3,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-03-saffron-marigold-embroidered-farshi-cut-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-orange-emb.jpg</image:loc>
-      <image:title>Saffron Marigold Embroidered Farshi Cut Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Saffron Marigold Embroidered Farshi Cut Suit in Festive Textured Lawn-Silk 3pc — Rs. 5,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:loc>https://azeemfashion.github.io/images/suit3p09-mauve.jpg</image:loc>
+      <image:title>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Dusty Mauve Lavender — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Dusty Mauve Lavender in Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser &amp; Embroidered Dupatta (3 Pcs) — Rs. 3,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/suit3p09-emerald.jpg</image:loc>
+      <image:title>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Emerald Bottle Green — 3 Pcs Suit | Azeem Fashion Karachi</image:title>
+      <image:caption>Ivory Resham &amp; 3-Tassel Embroidered Cotton 3 Pcs Suit — Emerald Bottle Green in Pure Soft Cotton — Stitched Long Kaftaan, Cotton Trouser &amp; Embroidered Dupatta (3 Pcs) — Rs. 3,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -209,11 +737,29 @@
       <image:caption>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs in Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af18-seafoam-p1.jpg</image:loc>
+      <image:title>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Seafoam Teal Rose — Kaftaan Printed 2 Pcs | Azeem Fashion Karachi</image:title>
+      <image:caption>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Seafoam Teal Rose in Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af18-peach-p1.jpg</image:loc>
+      <image:title>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Blush Peach — Kaftaan Printed 2 Pcs | Azeem Fashion Karachi</image:title>
+      <image:caption>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Blush Peach in Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af18-pistachio-p1.jpg</image:loc>
+      <image:title>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Pistachio Lime — Kaftaan Printed 2 Pcs | Azeem Fashion Karachi</image:title>
+      <image:caption>White Chikankari Leaf-Vine Embroidered Pastel Tie-Dye Long Kaftaan-Style 2 Pcs — Pistachio Lime in Pastel Tie-Dye / Floral Lawn Embroidered Long Shirt + Matching Printed Trouser — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-19-royal-prussian-blue-and-coral-peach-blooming-floral-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af19-p1.jpg?v=3</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af19-p1.jpg</image:loc>
       <image:title>Royal Prussian Blue &amp; Coral-Peach Blooming Floral Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Royal Prussian Blue &amp; Coral-Peach Blooming Floral Long Kaftaan-Style 2 Pcs Suit in Premium Digital Printed Lawn Long Straight Kameez + Matching Floral Printed Lawn Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -222,7 +768,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-20-oat-cream-diagonal-geometric-and-polka-ring-printed-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af20-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af20-p1.jpg</image:loc>
       <image:title>Oat-Cream Diagonal Geometric &amp; Polka-Ring Printed Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Oat-Cream Diagonal Geometric &amp; Polka-Ring Printed Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Dobby Lawn Long Straight Kameez + Polka-Ring &amp; Tribal Border Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -231,7 +777,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-21-powder-ice-blue-and-mustard-cobalt-medallion-printed-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af21-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af21-p1.jpg</image:loc>
       <image:title>Powder Ice-Blue &amp; Mustard-Cobalt Medallion Printed Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Powder Ice-Blue &amp; Mustard-Cobalt Medallion Printed Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Printed Lawn Long Straight Kameez + Matching Floral-Chevron Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -240,7 +786,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-22-ecru-cream-and-charcoal-baroque-scrollwork-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af22-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af22-p1.jpg</image:loc>
       <image:title>Ecru-Cream &amp; Charcoal Baroque Scrollwork Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Ecru-Cream &amp; Charcoal Baroque Scrollwork Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Dobby Lawn Long Straight Kameez + Charcoal Botanical Lotus Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -249,7 +795,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-23-butter-cream-and-crimson-sage-kashmiri-chintz-floral-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af23-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af23-p1.jpg</image:loc>
       <image:title>Butter-Cream &amp; Crimson-Sage Kashmiri Chintz Floral Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Butter-Cream &amp; Crimson-Sage Kashmiri Chintz Floral Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Dobby Lawn Long Straight Kameez + Matching Botanical Printed Wide Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -258,7 +804,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-24-ivory-cream-to-espresso-chocolate-ombre-geometric-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af24-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af24-p1.jpg</image:loc>
       <image:title>Ivory-Cream to Espresso-Chocolate Ombre Geometric Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory-Cream to Espresso-Chocolate Ombre Geometric Long Kaftaan-Style 2 Pcs Suit in Self-Stripe Ombre Dobby Lawn Long Straight Kameez + Geometric Cross-Check Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -267,7 +813,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-kp-25-terracotta-rust-kashmiri-paisley-and-taupe-paisley-flame-trouser-long-kaftaan-style-2-pcs-suit/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af25-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/kaftan2p-af25-p1.jpg</image:loc>
       <image:title>Terracotta-Rust Kashmiri Paisley &amp; Taupe Paisley-Flame Trouser Long Kaftaan-Style 2 Pcs Suit —  | Azeem Fashion Karachi</image:title>
       <image:caption>Terracotta-Rust Kashmiri Paisley &amp; Taupe Paisley-Flame Trouser Long Kaftaan-Style 2 Pcs Suit in Digital Printed Kashmiri Paisley Lawn Long Straight Kameez + Taupe Paisley-Printed Trouser (2-Piece Set — No Dupatta) — Rs. 1,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -310,51 +856,6 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-01-onyx-emerald-and-gold-baroque-printed-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan-printed-onyx.jpg</image:loc>
-      <image:title>Onyx, Emerald &amp; Gold Baroque Printed Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Onyx, Emerald &amp; Gold Baroque Printed Kaftaan 2pcs in Flowing Silk-Touch Crepe Kaftan + Matching Trouser — Rs. 3,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-02-artisan-motif-grip-silk-printed-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan-grip-print.jpg</image:loc>
-      <image:title>Artisan Motif Grip-Silk Printed Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Artisan Motif Grip-Silk Printed Kaftaan 2pcs in Wrinkle-Free Grip Silk (Kaftan + Trouser) — Rs. 3,650 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-03-midnight-medallion-silk-drape-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan-silk-emb-2.jpg</image:loc>
-      <image:title>Midnight Medallion Silk Drape Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Midnight Medallion Silk Drape Kaftaan 2pcs in Soft Satin-Silk 2 Piece — Rs. 3,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-01-imperial-noir-and-champagne-zari-embroided-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan-embroidered-noir.jpg</image:loc>
-      <image:title>Imperial Noir &amp; Champagne Zari Embroided Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Imperial Noir &amp; Champagne Zari Embroided Kaftaan 3pcs in Pure Silk Kaftan + Embroidered Trouser + Scalloped Organza Dupatta — Rs. 6,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-02-obsidian-sequin-and-cutwork-lace-embroided-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan-premium-3.jpg</image:loc>
-      <image:title>Obsidian Sequin &amp; Cutwork Lace Embroided Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Obsidian Sequin &amp; Cutwork Lace Embroided Kaftaan 3pcs in Premium Silk Kaftan + Trouser + Chiffon Dupatta — Rs. 6,450 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
     <loc>https://azeemfashion.github.io/products/af-jm-09-ivory-violet-and-mustard-leaf-pearl-belt-jorgat-long-maxi-1-pc/</loc>
     <image:image>
       <image:loc>https://azeemfashion.github.io/images/jmaxi-af09-p1.jpg</image:loc>
@@ -391,36 +892,9 @@
     </image:image>
   </url>
   <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-02-pearl-ivory-cutwork-sleeve-jorgat-long-maxi/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/georgette-ivory-maxi.jpg</image:loc>
-      <image:title>Pearl Ivory Cutwork-Sleeve Jorgat Long Maxi — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Pearl Ivory Cutwork-Sleeve Jorgat Long Maxi in Double-Layer Pure Chiffon Georgette — Rs. 6,650 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-03-celadon-silver-embellished-formal-jorgat-gown/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/georgette-mint-emb.jpg</image:loc>
-      <image:title>Celadon Silver-Embellished Formal Jorgat Gown — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Celadon Silver-Embellished Formal Jorgat Gown in Pure Georgette &amp; Organza — Rs. 6,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-04-regal-sequined-formal-jorgat-flared-maxi/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/georgette-formal-3.jpg</image:loc>
-      <image:title>Regal Sequined Formal Jorgat Flared Maxi — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Regal Sequined Formal Jorgat Flared Maxi in Pure Georgette 3pc Gown Set — Rs. 6,450 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
     <loc>https://azeemfashion.github.io/products/af-lm-09-midnight-crimson-rose-and-pistachio-border-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm09-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm09-p1.jpg</image:loc>
       <image:title>Midnight Crimson Rose &amp; Pistachio Border Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Midnight Crimson Rose &amp; Pistachio Border Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Flared Long Maxi + Matching Trouser + Printed Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -429,7 +903,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-lm-10-taupe-and-deep-plum-mughal-medallion-tassel-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm10-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm10-p1.jpg</image:loc>
       <image:title>Taupe &amp; Deep Plum Mughal Medallion Tassel Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Taupe &amp; Deep Plum Mughal Medallion Tassel Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -438,7 +912,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-lm-11-ivory-noir-botanical-and-crimson-contrast-dupatta-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm11-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm11-p1.jpg</image:loc>
       <image:title>Ivory Noir Botanical &amp; Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory Noir Botanical &amp; Crimson Contrast Dupatta Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -447,7 +921,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-lm-12-crimson-maroon-palm-and-cobalt-floral-cuff-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm12-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm12-p1.jpg</image:loc>
       <image:title>Crimson Maroon Palm &amp; Cobalt Floral Cuff Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Crimson Maroon Palm &amp; Cobalt Floral Cuff Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -456,7 +930,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-lm-13-ivory-and-ruby-pink-mughal-scallop-paisley-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm13-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm13-p1.jpg</image:loc>
       <image:title>Ivory &amp; Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory &amp; Ruby-Pink Mughal Scallop Paisley Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Bordered Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -465,7 +939,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-lm-14-pearl-ivory-crimson-bouquet-and-emerald-teal-border-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm14-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm14-p1.jpg</image:loc>
       <image:title>Pearl Ivory Crimson Bouquet &amp; Emerald-Teal Border Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Pearl Ivory Crimson Bouquet &amp; Emerald-Teal Border Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Flared Maxi + Matching Trouser + Printed Maroon Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -474,7 +948,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-lm-15-jet-black-and-white-floral-jaal-paisley-band-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-lm15-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-lm15-p1.jpg</image:loc>
       <image:title>Jet-Black &amp; White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Jet-Black &amp; White Floral Jaal Paisley-Band Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Full-Ghera Maxi + Matching Trouser + Printed Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -483,7 +957,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-3p-01-royal-cobalt-and-ivory-chevron-tassel-lawn-long-maxi-3-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-af3p01-p1.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/maxi-af3p01-p1.jpg</image:loc>
       <image:title>Royal Cobalt &amp; Ivory Chevron Tassel Lawn Long Maxi 3 Pcs — Lawn Long Maxi 3 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Royal Cobalt &amp; Ivory Chevron Tassel Lawn Long Maxi 3 Pcs in 100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta — Rs. 2,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -524,6 +998,30 @@
       <image:caption>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser in Fine Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
+      <image:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — White — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — White in Fine Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Pink in Fine Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Purple in Fine Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Red in Fine Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-tr-02-pearl-white-chickenkari-scallop-hem-trouser/</loc>
@@ -531,6 +1029,30 @@
       <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
       <image:title>Pearl White Chickenkari Scallop-Hem Trouser — Trouser | Azeem Fashion Karachi</image:title>
       <image:caption>Pearl White Chickenkari Scallop-Hem Trouser in Pure Mercerized Cotton Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Pearl White Chickenkari Scallop-Hem Trouser — Black — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Chickenkari Scallop-Hem Trouser — Black in Pure Mercerized Cotton Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Pearl White Chickenkari Scallop-Hem Trouser — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Chickenkari Scallop-Hem Trouser — Pink in Pure Mercerized Cotton Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Pearl White Chickenkari Scallop-Hem Trouser — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Chickenkari Scallop-Hem Trouser — Purple in Pure Mercerized Cotton Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Pearl White Chickenkari Scallop-Hem Trouser — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Chickenkari Scallop-Hem Trouser — Red in Pure Mercerized Cotton Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -542,6 +1064,30 @@
       <image:caption>Blush Rose Pink Pearl-Slit Cambric Trouser in Soft Dyed Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Blush Rose Pink Pearl-Slit Cambric Trouser — Black — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Blush Rose Pink Pearl-Slit Cambric Trouser — Black in Soft Dyed Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
+      <image:title>Blush Rose Pink Pearl-Slit Cambric Trouser — White — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Blush Rose Pink Pearl-Slit Cambric Trouser — White in Soft Dyed Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Blush Rose Pink Pearl-Slit Cambric Trouser — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Blush Rose Pink Pearl-Slit Cambric Trouser — Purple in Soft Dyed Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Blush Rose Pink Pearl-Slit Cambric Trouser — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Blush Rose Pink Pearl-Slit Cambric Trouser — Red in Soft Dyed Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-tr-04-royal-plum-purple-gold-lace-silk-cambric-trouser/</loc>
@@ -549,6 +1095,30 @@
       <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
       <image:title>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Trouser | Azeem Fashion Karachi</image:title>
       <image:caption>Royal Plum Purple Gold-Lace Silk-Cambric Trouser in Silk-Touch Festive Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Black — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Black in Silk-Touch Festive Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
+      <image:title>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — White — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — White in Silk-Touch Festive Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Pink in Silk-Touch Festive Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Royal Plum Purple Gold-Lace Silk-Cambric Trouser — Red in Silk-Touch Festive Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -560,11 +1130,35 @@
       <image:caption>Ruby Crimson Red Festive Gold-Trim Trouser in Festive Silk-Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Ruby Crimson Red Festive Gold-Trim Trouser — Black — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Ruby Crimson Red Festive Gold-Trim Trouser — Black in Festive Silk-Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
+      <image:title>Ruby Crimson Red Festive Gold-Trim Trouser — White — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Ruby Crimson Red Festive Gold-Trim Trouser — White in Festive Silk-Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Ruby Crimson Red Festive Gold-Trim Trouser — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Ruby Crimson Red Festive Gold-Trim Trouser — Pink in Festive Silk-Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Ruby Crimson Red Festive Gold-Trim Trouser — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Ruby Crimson Red Festive Gold-Trim Trouser — Purple in Festive Silk-Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-09-ivory-noir-baroque-botanical-culotte-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af09-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af09-p1.jpg</image:loc>
       <image:title>Ivory Noir Baroque Botanical Culotte Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory Noir Baroque Botanical Culotte Lawn 2 Pcs in 100% Pure Summer Lawn Shirt &amp; Matching Printed Palazzo Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -573,7 +1167,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-10-ivory-crimson-rose-vine-stripe-hem-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af10-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af10-p1.jpg</image:loc>
       <image:title>Ivory Crimson Rose Vine Stripe-Hem Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory Crimson Rose Vine Stripe-Hem Lawn 2 Pcs in 100% Pure Summer Lawn Shirt &amp; Self-Stripe Straight Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -582,7 +1176,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-11-noir-rust-mughal-floral-border-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af11-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af11-p1.jpg</image:loc>
       <image:title>Noir Rust Mughal Floral Border Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Noir Rust Mughal Floral Border Lawn 2 Pcs in 100% Pure Summer Lawn Shirt &amp; Bordered Black Lawn Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -591,7 +1185,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-12-sandstone-teal-baroque-medallion-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af12-pose2.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af12-pose2.jpg</image:loc>
       <image:title>Sandstone Teal Baroque Medallion Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Sandstone Teal Baroque Medallion Lawn 2 Pcs in 100% Pure Summer Lawn Shirt &amp; Matching Printed Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -600,7 +1194,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-13-charcoal-ivory-zebra-wave-co-ord-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af13-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af13-p1.jpg</image:loc>
       <image:title>Charcoal Ivory Zebra Wave Co-Ord Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Charcoal Ivory Zebra Wave Co-Ord Lawn 2 Pcs in 100% Pure Summer Lawn Co-Ord Shirt &amp; Matching Printed Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -609,7 +1203,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-14-blush-rose-watercolor-floral-summer-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af14-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af14-p1.jpg</image:loc>
       <image:title>Blush Rose Watercolor Floral Summer Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Blush Rose Watercolor Floral Summer Lawn 2 Pcs in 100% Pure Summer Lawn Long Shirt &amp; Tailored Straight Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -618,7 +1212,7 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-15-ivory-turquoise-botanical-sketch-border-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af15-pose2.jpg?v=2</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af15-pose2.jpg</image:loc>
       <image:title>Ivory Turquoise Botanical Sketch Border Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Ivory Turquoise Botanical Sketch Border Lawn 2 Pcs in 100% Pure Summer Lawn Shirt &amp; Ivory Straight Lawn Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
@@ -627,234 +1221,9 @@
   <url>
     <loc>https://azeemfashion.github.io/products/af-l2-16-pastel-pink-peacock-garden-printed-lawn-2-pcs/</loc>
     <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af16-p1.jpg?v=1</image:loc>
+      <image:loc>https://azeemfashion.github.io/images/lawn2pc-af16-p1.jpg</image:loc>
       <image:title>Pastel Pink Peacock Garden Printed Lawn 2 Pcs — Lawn 2 Pcs | Azeem Fashion Karachi</image:title>
       <image:caption>Pastel Pink Peacock Garden Printed Lawn 2 Pcs in 100% Pure Summer Lawn Shirt with Sleeves &amp; Matching Pink Trouser (2 Pcs) — Rs. 1,499 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-09-spiced-rust-embroidered-khaddar-lawn-kurti/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-khaddar-emb.jpg</image:loc>
-      <image:title>Spiced Rust Embroidered Khaddar-Lawn Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Spiced Rust Embroidered Khaddar-Lawn Kurti in Textured Cotton-Slub Pret Shirt — Rs. 2,350 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-05-pearl-white-schiffli-cutwork-bell-sleeve-kurti/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-pearl-schiffli.jpg</image:loc>
-      <image:title>Pearl White Schiffli Cutwork Bell-Sleeve Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Pearl White Schiffli Cutwork Bell-Sleeve Kurti in 100% Pure Mercerized Cotton Lawn — Rs. 2,490 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-06-obsidian-black-resham-floral-long-straight-kurti/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-noir-resham.jpg</image:loc>
-      <image:title>Obsidian Black Resham Floral Long Straight Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Obsidian Black Resham Floral Long Straight Kurti in Soft Matte Viscose-Lawn — Rs. 2,650 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-07-ruby-maroon-button-down-flared-angrakha-kurti/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kurti-ruby-frock.jpg</image:loc>
-      <image:title>Ruby Maroon Button-Down Flared Angrakha Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Ruby Maroon Button-Down Flared Angrakha Kurti in Fine Cotton Silk — Rs. 2,590 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kr-08-mint-sage-scallop-hem-schiffli-stitched-kurti/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-sage-schiffli.jpg</image:loc>
-      <image:title>Mint Sage Scallop-Hem Schiffli Stitched Kurti — Ladies Kurti | Azeem Fashion Karachi</image:title>
-      <image:caption>Mint Sage Scallop-Hem Schiffli Stitched Kurti in Breathable Summer Lawn — Rs. 2,290 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-04-royal-plum-silk-tilla-border-farshi-shalwar-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-plum-silk.jpg</image:loc>
-      <image:title>Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs in Pure Katan Silk Shirt, Farshi Shalwar &amp; Organza Dupatta — Rs. 7,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-05-ice-celadon-mirror-and-sequin-silk-farshi-suit/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-ice-sequin.jpg</image:loc>
-      <image:title>Ice Celadon Mirror &amp; Sequin Silk Farshi Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Ice Celadon Mirror &amp; Sequin Silk Farshi Suit in Tissue Raw Silk Shirt + Wide Farshi + Dupatta — Rs. 7,450 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-06-seafoam-shimmer-minimalist-royal-farshi-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-mint-silk.jpg</image:loc>
-      <image:title>Seafoam Shimmer Minimalist Royal Farshi 3pcs — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Seafoam Shimmer Minimalist Royal Farshi 3pcs in Pure Shimmer Raw Silk 3-Piece — Rs. 6,750 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-07-ivory-pearl-angrakha-and-wide-farshi-palazzo-suit/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/farshi-ivory-angrakha.jpg</image:loc>
-      <image:title>Ivory Pearl Angrakha &amp; Wide Farshi Palazzo Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Ivory Pearl Angrakha &amp; Wide Farshi Palazzo Suit in Pure Chanderi Silk &amp; Crinkle Chiffon — Rs. 6,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-fs-08-crimson-velvet-touch-zardozi-heirloom-farshi-suit/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/3pc-maroon-zari.jpg</image:loc>
-      <image:title>Crimson Velvet-Touch Zardozi Heirloom Farshi Suit — Farshi Shalwar Dress | Azeem Fashion Karachi</image:title>
-      <image:caption>Crimson Velvet-Touch Zardozi Heirloom Farshi Suit in Heavy Raw Silk &amp; Organza 3pc — Rs. 7,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-04-obsidian-and-olive-diamond-border-silk-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2pc-noir-diamond.jpg</image:loc>
-      <image:title>Obsidian &amp; Olive Diamond-Border Silk Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Obsidian &amp; Olive Diamond-Border Silk Kaftaan 2pcs in Pure Satin-Crepe Silk 2pc Set — Rs. 4,150 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-05-apricot-peach-and-sage-botanical-flowing-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2pc-apricot-baroque.jpg</image:loc>
-      <image:title>Apricot Peach &amp; Sage Botanical Flowing Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Apricot Peach &amp; Sage Botanical Flowing Kaftaan 2pcs in Soft Medium Silk — Rs. 3,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-06-jewel-emerald-moroccan-printed-silk-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2pc-emerald-silk.jpg</image:loc>
-      <image:title>Jewel Emerald Moroccan Printed Silk Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Jewel Emerald Moroccan Printed Silk Kaftaan 2pcs in Fluid Crepe Silk Kaftan &amp; Trouser — Rs. 3,890 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-07-ivory-and-plum-maroon-paisley-border-tunic-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan2pc-plum-paisley.jpg?v=3</image:loc>
-      <image:title>Ivory &amp; Plum Maroon Paisley Border Tunic Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Ivory &amp; Plum Maroon Paisley Border Tunic Kaftaan 2pcs in Soft Viscose Silk 2pc — Rs. 3,750 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-kp-08-sapphire-and-porcelain-floral-summer-kaftaan-2pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/lawn2pc-cobalt-floral.jpg</image:loc>
-      <image:title>Sapphire &amp; Porcelain Floral Summer Kaftaan 2pcs — Kaftaan Printed 2pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Sapphire &amp; Porcelain Floral Summer Kaftaan 2pcs in Lawn-Silk Blend 2pc — Rs. 3,650 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-03-obsidian-noir-and-24k-gold-zardozi-couture-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan3pc-noir-gold-couture.jpg</image:loc>
-      <image:title>Obsidian Noir &amp; 24K Gold Zardozi Couture Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Obsidian Noir &amp; 24K Gold Zardozi Couture Kaftaan 3pcs in Pure Chiffon Kaftan + Silk Inner/Trouser + Dupatta — Rs. 7,650 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-04-royal-sapphire-cinch-waist-hand-embellished-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan3pc-sapphire-royal.jpg</image:loc>
-      <image:title>Royal Sapphire Cinch-Waist Hand-Embellished Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Royal Sapphire Cinch-Waist Hand-Embellished Kaftaan 3pcs in Pure Silk-Chiffon Kaftan + Silk Trouser + Organza Stole — Rs. 6,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-05-espresso-bronze-cutwork-and-resham-formal-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan3pc-bronze-zari.jpg</image:loc>
-      <image:title>Espresso Bronze Cutwork &amp; Resham Formal Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Espresso Bronze Cutwork &amp; Resham Formal Kaftaan 3pcs in Organza-Silk Kaftan + Raw Silk Trouser + Dupatta — Rs. 6,750 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-06-champagne-gold-sequin-striped-bridal-guest-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/kaftan3pc-champagne-sequin.jpg</image:loc>
-      <image:title>Champagne Gold Sequin-Striped Bridal Guest Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Champagne Gold Sequin-Striped Bridal Guest Kaftaan 3pcs in Pure Georgette Chiffon 3pc Set — Rs. 7,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-07-midnight-velvet-border-gold-zari-formal-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/3pc-black-gold-formal.jpg</image:loc>
-      <image:title>Midnight Velvet-Border Gold Zari Formal Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Midnight Velvet-Border Gold Zari Formal Kaftaan 3pcs in Pure Silk &amp; Organza 3pc — Rs. 7,150 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-ke-08-ivory-gold-pearl-drop-organza-kaftaan-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/3pc-champagne-organza.jpg</image:loc>
-      <image:title>Ivory Gold Pearl-Drop Organza Kaftaan 3pcs — Kaftaan Embroided 3pcs | Azeem Fashion Karachi</image:title>
-      <image:caption>Ivory Gold Pearl-Drop Organza Kaftaan 3pcs in Tissue Organza 3pc Set — Rs. 6,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-05-royal-crimson-and-24k-gold-zardozi-bridal-festive-jorgat-maxi/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-crimson-gold-couture.jpg</image:loc>
-      <image:title>Royal Crimson &amp; 24K Gold Zardozi Bridal-Festive Jorgat Maxi — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Royal Crimson &amp; 24K Gold Zardozi Bridal-Festive Jorgat Maxi in Pure Double-Georgette Kalidar Gown + Trouser + Dupatta — Rs. 7,950 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-06-slate-blue-mirror-and-crimson-trim-jorgat-long-maxi/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-slate-embroidered.jpg</image:loc>
-      <image:title>Slate Blue Mirror &amp; Crimson-Trim Jorgat Long Maxi — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Slate Blue Mirror &amp; Crimson-Trim Jorgat Long Maxi in Pure Georgette Gown + Silk Trouser + Chiffon Dupatta — Rs. 6,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-07-midnight-black-cutwork-lace-dupatta-jorgat-flared-maxi/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/maxi-noir-lace-3pc.jpg</image:loc>
-      <image:title>Midnight Black Cutwork Lace Dupatta Jorgat Flared Maxi — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Midnight Black Cutwork Lace Dupatta Jorgat Flared Maxi in Pure Georgette Anarkali Maxi + Trouser + Cutwork Dupatta — Rs. 6,850 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-  </url>
-  <url>
-    <loc>https://azeemfashion.github.io/products/af-jm-08-champagne-gold-shimmer-formal-jorgat-gown-3pcs/</loc>
-    <image:image>
-      <image:loc>https://azeemfashion.github.io/images/3pc-champagne-organza.jpg</image:loc>
-      <image:title>Champagne Gold Shimmer Formal Jorgat Gown 3pcs — Jorgat Long Maxi | Azeem Fashion Karachi</image:title>
-      <image:caption>Champagne Gold Shimmer Formal Jorgat Gown 3pcs in Pure Chiffon Georgette &amp; Organza — Rs. 7,250 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>
@@ -911,6 +1280,30 @@
       <image:caption>Pearl White Zari-Border Wide-Leg Palazzo Trouser in Pure Mercerized Cotton-Silk Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Black — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Black in Pure Mercerized Cotton-Silk Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Pink in Pure Mercerized Cotton-Silk Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Purple in Pure Mercerized Cotton-Silk Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Red in Pure Mercerized Cotton-Silk Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-tr-07-scalloped-cutwork-criss-cross-ankle-designer-trouser/</loc>
@@ -920,6 +1313,36 @@
       <image:caption>Scalloped Cutwork Criss-Cross Ankle Designer Trouser in Premium Non-See-Through Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
+      <image:title>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Black — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Black in Premium Non-See-Through Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
+      <image:title>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — White — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — White in Premium Non-See-Through Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Pink in Premium Non-See-Through Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Purple in Premium Non-See-Through Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Scalloped Cutwork Criss-Cross Ankle Designer Trouser — Red in Premium Non-See-Through Cambric — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
   </url>
   <url>
     <loc>https://azeemfashion.github.io/products/af-tr-08-signature-tailored-pintuck-cambric-trouser-all-5-colors/</loc>
@@ -927,6 +1350,30 @@
       <image:loc>https://azeemfashion.github.io/images/trouser-black.jpg</image:loc>
       <image:title>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Trouser | Azeem Fashion Karachi</image:title>
       <image:caption>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) in Pure Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-white.jpg</image:loc>
+      <image:title>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — White — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — White in Pure Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-pink.jpg</image:loc>
+      <image:title>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Pink — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Pink in Pure Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-purple.jpg</image:loc>
+      <image:title>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Purple — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Purple in Pure Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>
+    <image:image>
+      <image:loc>https://azeemfashion.github.io/images/trouser-red.jpg</image:loc>
+      <image:title>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Red — Trouser | Azeem Fashion Karachi</image:title>
+      <image:caption>Signature Tailored Pintuck Cambric Trouser (All 5 Colors) — Red in Pure Non-See-Through Cambric Cotton — Rs. 799 at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>

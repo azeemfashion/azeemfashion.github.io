@@ -1,17 +1,16 @@
 // ============================================================================
 // AZEEM FASHION — STATIC SEO INFRASTRUCTURE & PRE-RENDERED URL GENERATOR
 // Generates:
-//  1. /robots.txt
-//  2. /sitemap.xml (120 canonical URLs + hreflang + image metadata)
-//  3. /image-sitemap.xml (Google Images rich metadata + Karachi geo-location)
-//  4. /google-shopping-feed.xml (Google Merchant Center RSS 2.0 PKR feed)
-//  5. /manifest.json (Mobile Web App Manifest)
-//  6. /llms.txt (AI Search / Google AI Overviews / ChatGPT / Perplexity index)
-//  7. /af88e4c2d9104b73a519e602f4c81b9a.txt (IndexNow key)
-//  8. /collections/<id>/index.html (13 pre-rendered collection SEO pages)
-//  9. /products/<slug>/index.html (106 pre-rendered product SEO pages)
-// 10. Enriches /index.html <head> Schema.org @graph & <noscript> crawl links
-//     with ZERO visual / visible title / visible description changes!
+//  1. /robots.txt (Googlebot, Googlebot-Image, Storebot-Google + both sitemaps)
+//  2. /sitemap.xml (115 canonical URLs + hreflang + full high-res image graph)
+//  3. /image-sitemap.xml (240+ main & color-variant photos + Karachi geo-location)
+//  4. /google-shopping-feed.xml (Google Merchant Center RSS 2.0 PKR feed + variant images)
+//  5. /af88e4c2d9104b73a519e602f4c81b9a.txt (IndexNow key) & /llms.txt (AI Search index)
+//  6. /collections/<id>/index.html (11 pre-rendered collection SEO pages with static <img> grid)
+//  7. /products/<slug>/index.html (103 pre-rendered product SEO pages with static <img> + H1 + variants)
+//  8. /s/, /d/, /p/ WhatsApp 1200x1200 square preview cards
+//  9. Enriches /index.html (<head>, real 4-slide hero <img>s, static #catalog & #boutique-photos-grid
+//     for Google's Multi-Image Domain Strip, and <noscript>) with ZERO visible UI change!
 // ============================================================================
 
 import fs from "node:fs";
@@ -23,14 +22,14 @@ import {
   SITE_ORIGIN,
   COLLECTION_SEO_KEYWORDS,
   toProductSlug,
-  toAbsoluteImageUrl,
+  toCleanSeoImageUrl,
   getCollectionCanonicalUrl,
   getProductCanonicalUrl,
 } from "../js/seo-runtime.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
-const TODAY = "2026-12-05";
+const TODAY = "2026-12-21";
 const INDEXNOW_KEY = "af88e4c2d9104b73a519e602f4c81b9a";
 
 function escXml(str) {
@@ -68,6 +67,27 @@ function toShortShareSlug(prod) {
     .slice(0, 2)
     .join("-");
   return `${String(prod?.id || "item").toLowerCase()}${words ? `-${words}` : ""}`;
+}
+
+function getUniqueProductImages(prod) {
+  const seen = new Set();
+  const list = [];
+  const pushImg = (raw, label) => {
+    if (!raw) return;
+    const url = toCleanSeoImageUrl(raw);
+    if (seen.has(url)) return;
+    seen.add(url);
+    list.push({ url, label: label || prod.title });
+  };
+  pushImg(prod.image, prod.title);
+  if (Array.isArray(prod.colors)) {
+    for (const c of prod.colors) {
+      if (c && c.image) {
+        pushImg(c.image, `${prod.title} — ${c.name || "Color Variant"}`);
+      }
+    }
+  }
+  return list;
 }
 
 function buildShippingAndReturnSchema() {
@@ -109,9 +129,6 @@ function buildShippingAndReturnSchema() {
     },
   };
 }
-
-const FAVICON_DATA_URI =
-  "data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2716%27 fill=%27%23070709%27/%3E%3Cdefs%3E%3ClinearGradient id=%27g%27 x1=%270%27 y1=%270%27 x2=%271%27 y2=%271%27%3E%3Cstop offset=%270%25%27 stop-color=%27%239A6D15%27/%3E%3Cstop offset=%2745%25%27 stop-color=%27%23FFF7CC%27/%3E%3Cstop offset=%27100%25%27 stop-color=%27%23D4AF37%27/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d=%27M14 42 L8 26 C12 31.5 16.5 31 20.5 21.5 C24.8 30 29.5 29 32 17.5 C34.5 29 39.2 30 43.5 21.5 C47.5 31 52 31.5 56 26 L50 42 Q32 39.5 14 42 Z%27 fill=%27rgba(212,175,55,0.2)%27 stroke=%27url(%23g)%27 stroke-width=%272.2%27 stroke-linejoin=%27round%27/%3E%3Cpath d=%27M14 45.2 Q32 42.8 50 45.2 L49 49.2 Q32 47 15 49.2 Z%27 stroke=%27url(%23g)%27 stroke-width=%272%27 fill=%27none%27/%3E%3Cpath d=%27M32 10.5 L34.8 13.8 L32 17.1 L29.2 13.8 Z%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2720.5%27 cy=%2718.8%27 r=%271.9%27 fill=%27url(%23g)%27/%3E%3Ccircle cx=%2743.5%27 cy=%2718.8%27 r=%271.9%27 fill=%27url(%23g)%27/%3E%3C/svg%3E";
 
 // ============================================================================
 // 1. ROBOTS.TXT
@@ -171,11 +188,76 @@ Sitemap: ${SITE_ORIGIN}/image-sitemap.xml
 fs.writeFileSync(path.join(ROOT, "robots.txt"), robotsTxt, "utf8");
 
 // ============================================================================
-// 2. SITEMAP.XML (120 Canonical URLs: Home + 13 Collections + 106 Products)
+// 2. SITEMAP.XML (115 Canonical URLs: Home + 11 Collections + 103 Products)
 // ============================================================================
+const HERO_SEO_SLIDES = [
+  {
+    n: "1",
+    url: `${SITE_ORIGIN}/images/hero-banner-1.jpg`,
+    title: "Azeem Fashion Crimson Zari Embroidered 3 Pcs Festive Suit — Luxury Women's Boutique Karachi",
+    caption: "Signature crimson zari & tilla 3-piece festive suit at Azeem Fashion, Basera Shopping Mall, Gulistan-e-Johar, Karachi.",
+  },
+  {
+    n: "2",
+    url: `${SITE_ORIGIN}/images/hero-banner-2.jpg`,
+    title: "Azeem Fashion Ivory & Gold Couture Formal Dress — Gulistan-e-Johar Karachi",
+    caption: "Luxury stitched ivory & gold Pakistani formal dress at Azeem Fashion Karachi.",
+  },
+  {
+    n: "3",
+    url: `${SITE_ORIGIN}/images/hero-banner-3.jpg`,
+    title: "Azeem Fashion Signature Stitched Lawn & Co-Ord Collection — Basera Shopping Mall Karachi",
+    caption: "Stitched summer lawn 2 pcs, Korean crinkle co-ord sets & 3 pcs suits at Azeem Fashion Karachi.",
+  },
+  {
+    n: "4",
+    url: `${SITE_ORIGIN}/images/hero-banner-4.jpg`,
+    title: "Azeem Fashion Royal Festive & Farshi Shalwar Showcase — Karachi Pakistan",
+    caption: "Ready-to-wear Farshi shalwar suits, embroidered kaftans & georgette long maxis at Azeem Fashion Karachi.",
+  },
+];
+
+const homeImageNodes = [];
+const homeSeenImgs = new Set();
+const pushHomeImg = (url, title, caption) => {
+  if (!url || homeSeenImgs.has(url)) return;
+  homeSeenImgs.add(url);
+  homeImageNodes.push(`    <image:image>
+      <image:loc>${escXml(url)}</image:loc>
+      <image:title>${escXml(title)}</image:title>
+      <image:caption>${escXml(caption)}</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>`);
+};
+
+for (const h of HERO_SEO_SLIDES) {
+  pushHomeImg(h.url, h.title, h.caption);
+}
+for (const col of COLLECTIONS) {
+  const cName = cleanColName(col.name);
+  pushHomeImg(
+    toCleanSeoImageUrl(col.cover),
+    `${cName} Collection — Azeem Fashion Karachi`,
+    `${cName}: ${col.shortDesc || "Stitched Pakistani women's collection"} at Azeem Fashion, Gulistan-e-Johar, Karachi.`
+  );
+  const firstProd = PRODUCTS.find((p) => p.collectionId === col.id);
+  if (firstProd) {
+    pushHomeImg(
+      toCleanSeoImageUrl(firstProd.image),
+      `${firstProd.title} — ${cName} | Azeem Fashion`,
+      `Buy ${firstProd.title} (Rs. ${Number(firstProd.price).toLocaleString("en-PK")}) at Azeem Fashion Karachi.`
+    );
+  }
+}
+pushHomeImg(
+  `${SITE_ORIGIN}/images/premium-boutique-racks.jpg`,
+  "Azeem Fashion Flagship Boutique — Basera Shopping Mall Gulistan-e-Johar Karachi",
+  "Inside Azeem Fashion women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi."
+);
+
 const sitemapEntries = [];
 
-// Homepage
+// Homepage with 26+ rich high-res images for Google's Domain Image Carousel
 sitemapEntries.push(`  <url>
     <loc>${SITE_ORIGIN}/</loc>
     <lastmod>${TODAY}</lastmod>
@@ -183,58 +265,75 @@ sitemapEntries.push(`  <url>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="${SITE_ORIGIN}/" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${SITE_ORIGIN}/" />
-    <image:image>
-      <image:loc>${SITE_ORIGIN}/images/hero-banner-1.jpg</image:loc>
-      <image:title>Azeem Fashion — The Smart Choice | Luxury Couture Karachi</image:title>
-      <image:caption>Karachi luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
-    <image:image>
-      <image:loc>${SITE_ORIGIN}/images/premium-boutique-racks.jpg</image:loc>
-      <image:title>Azeem Fashion Flagship Boutique Gallery — Gulistan-e-Johar Karachi</image:title>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
+${homeImageNodes.join("\n")}
   </url>`);
 
-// 13 Collections
+// 11 Collections (with cover + collection product images)
 for (const col of COLLECTIONS) {
   const url = getCollectionCanonicalUrl(col.id);
-  const img = toAbsoluteImageUrl(col.cover);
   const cName = cleanColName(col.name);
+  const colProds = PRODUCTS.filter((p) => p.collectionId === col.id);
+  const colSeen = new Set();
+  const colImgXml = [];
+  const addColImg = (imgUrl, title, caption) => {
+    if (!imgUrl || colSeen.has(imgUrl)) return;
+    colSeen.add(imgUrl);
+    colImgXml.push(`    <image:image>
+      <image:loc>${escXml(imgUrl)}</image:loc>
+      <image:title>${escXml(title)}</image:title>
+      <image:caption>${escXml(caption)}</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>`);
+  };
+  addColImg(
+    toCleanSeoImageUrl(col.cover),
+    `${cName} Collection — Azeem Fashion Karachi`,
+    col.shortDesc || `${cName} at Azeem Fashion Karachi`
+  );
+  for (const p of colProds.slice(0, 20)) {
+    addColImg(
+      toCleanSeoImageUrl(p.image),
+      `${p.title} — ${cName} | Rs. ${Number(p.price).toLocaleString("en-PK")} | Azeem Fashion`,
+      `${p.title} (${p.fabric || "Stitched Luxury Pret"}) in ${cName} at Azeem Fashion Karachi.`
+    );
+  }
   sitemapEntries.push(`  <url>
     <loc>${escXml(url)}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>0.90</priority>
+    <priority>0.92</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="${escXml(url)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(url)}" />
-    <image:image>
-      <image:loc>${escXml(img)}</image:loc>
-      <image:title>${escXml(`${cName} Collection — Azeem Fashion Karachi`)}</image:title>
-      <image:caption>${escXml(col.shortDesc || cName)}</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
+${colImgXml.join("\n")}
   </url>`);
 }
 
-// 106 Products
+// 103 Products (with main image + ALL color-variant images!)
+let totalIndexedProductImages = 0;
 for (const prod of PRODUCTS) {
   const url = getProductCanonicalUrl(prod);
-  const img = toAbsoluteImageUrl(prod.image);
   const cName = cleanColName(prod.collectionName || "");
+  const allImgs = getUniqueProductImages(prod);
+  totalIndexedProductImages += allImgs.length;
+  const imgNodes = allImgs
+    .map(
+      (im) => `    <image:image>
+      <image:loc>${escXml(im.url)}</image:loc>
+      <image:title>${escXml(`${im.label} — ${cName} | Rs. ${Number(prod.price).toLocaleString("en-PK")} | Azeem Fashion`)}</image:title>
+      <image:caption>${escXml(`${im.label} (${prod.fabric || "Luxury Pakistani Couture"}) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.`)}</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>`
+    )
+    .join("\n");
+
   sitemapEntries.push(`  <url>
     <loc>${escXml(url)}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>weekly</changefreq>
-    <priority>0.85</priority>
+    <priority>0.88</priority>
     <xhtml:link rel="alternate" hreflang="en-PK" href="${escXml(url)}" />
     <xhtml:link rel="alternate" hreflang="x-default" href="${escXml(url)}" />
-    <image:image>
-      <image:loc>${escXml(img)}</image:loc>
-      <image:title>${escXml(`${prod.title} — ${cName} | Rs. ${Number(prod.price).toLocaleString("en-PK")} | Azeem Fashion`)}</image:title>
-      <image:caption>${escXml(`${prod.title} (${prod.fabric || "Luxury Pakistani Couture"}) at Azeem Fashion, Basera Shopping Mall Gulistan-e-Johar Karachi.`)}</image:caption>
-      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
-    </image:image>
+${imgNodes}
   </url>`);
 }
 
@@ -250,22 +349,46 @@ ${sitemapEntries.join("\n")}
 fs.writeFileSync(path.join(ROOT, "sitemap.xml"), sitemapXml, "utf8");
 
 // ============================================================================
-// 3. IMAGE-SITEMAP.XML (Dedicated Google Image Search Index)
+// 3. IMAGE-SITEMAP.XML (Dedicated Google Image Search Index — Home + Collections + All Variants)
 // ============================================================================
-const imageSitemapEntries = PRODUCTS.map((prod) => {
-  const url = getProductCanonicalUrl(prod);
-  const img = toAbsoluteImageUrl(prod.image);
-  const cName = cleanColName(prod.collectionName || "");
-  return `  <url>
+const imageSitemapEntries = [
+  `  <url>
+    <loc>${SITE_ORIGIN}/</loc>
+${homeImageNodes.join("\n")}
+  </url>`,
+  ...COLLECTIONS.map((col) => {
+    const url = getCollectionCanonicalUrl(col.id);
+    const cName = cleanColName(col.name);
+    const img = toCleanSeoImageUrl(col.cover);
+    return `  <url>
     <loc>${escXml(url)}</loc>
     <image:image>
       <image:loc>${escXml(img)}</image:loc>
-      <image:title>${escXml(`${prod.title} — ${cName} | Azeem Fashion Karachi`)}</image:title>
-      <image:caption>${escXml(`${prod.title} in ${prod.fabric || "stitched luxury fabric"} — Rs. ${Number(prod.price).toLocaleString("en-PK")} at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.`)}</image:caption>
+      <image:title>${escXml(`${cName} — Azeem Fashion Karachi`)}</image:title>
+      <image:caption>${escXml(`${cName}: ${col.shortDesc || "Stitched luxury pret"} at Azeem Fashion, Gulistan-e-Johar, Karachi.`)}</image:caption>
       <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
     </image:image>
   </url>`;
-});
+  }),
+  ...PRODUCTS.map((prod) => {
+    const url = getProductCanonicalUrl(prod);
+    const cName = cleanColName(prod.collectionName || "");
+    const allImgs = getUniqueProductImages(prod);
+    return `  <url>
+    <loc>${escXml(url)}</loc>
+${allImgs
+  .map(
+    (im) => `    <image:image>
+      <image:loc>${escXml(im.url)}</image:loc>
+      <image:title>${escXml(`${im.label} — ${cName} | Azeem Fashion Karachi`)}</image:title>
+      <image:caption>${escXml(`${im.label} in ${prod.fabric || "stitched luxury fabric"} — Rs. ${Number(prod.price).toLocaleString("en-PK")} at Azeem Fashion, Gulistan-e-Johar, Karachi, Pakistan.`)}</image:caption>
+      <image:geo_location>Karachi, Sindh, Pakistan</image:geo_location>
+    </image:image>`
+  )
+  .join("\n")}
+  </url>`;
+  }),
+];
 
 const imageSitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
@@ -278,19 +401,30 @@ ${imageSitemapEntries.join("\n")}
 fs.writeFileSync(path.join(ROOT, "image-sitemap.xml"), imageSitemapXml, "utf8");
 
 // ============================================================================
-// 4. GOOGLE-SHOPPING-FEED.XML (Google Merchant Center Free Listings Feed)
+// 4. GOOGLE-SHOPPING-FEED.XML (Google Merchant Center Free Listings Feed + Additional Color Images)
 // ============================================================================
 const shoppingItemsXml = PRODUCTS.map((prod) => {
   const url = getProductCanonicalUrl(prod);
-  const img = toAbsoluteImageUrl(prod.image);
+  const allImgs = getUniqueProductImages(prod);
+  const mainImg = allImgs[0]?.url || toCleanSeoImageUrl(prod.image);
+  const extraImgTags = allImgs
+    .slice(1, 10)
+    .map((im) => `\n      <g:additional_image_link>${escXml(im.url)}</g:additional_image_link>`)
+    .join("");
   const cName = cleanColName(prod.collectionName || "Pakistani Luxury Pret");
   const priceNum = Number(prod.price || 0);
   const cmpNum = Number(prod.comparePrice || 0);
   const hasSale = cmpNum > priceNum;
   const basePriceStr = `${hasSale ? cmpNum : priceNum} PKR`;
   const saleTag = hasSale ? `\n      <g:sale_price>${priceNum} PKR</g:sale_price>` : "";
-  const colorName =
-    (Array.isArray(prod.colors) && prod.colors[0] && prod.colors[0].name) || "Signature Shade";
+  const colorNames =
+    Array.isArray(prod.colors) && prod.colors.length
+      ? prod.colors
+          .map((c) => c?.name)
+          .filter(Boolean)
+          .slice(0, 3)
+          .join("/")
+      : "Signature Shade";
   const sizesStr = (Array.isArray(prod.sizes) ? prod.sizes : ["S", "M", "L", "XL"])
     .filter((s) => !/unstitch/i.test(String(s || "")))
     .join("/");
@@ -300,7 +434,7 @@ const shoppingItemsXml = PRODUCTS.map((prod) => {
       <g:title>${escXml(`${prod.title} — ${cName} | Azeem Fashion`)}</g:title>
       <g:description>${escXml(`${prod.description || prod.title} Crafted in ${prod.fabric || "premium stitched fabric"}. Available in sizes ${sizesStr} at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.`)}</g:description>
       <g:link>${escXml(url)}</g:link>
-      <g:image_link>${escXml(img)}</g:image_link>
+      <g:image_link>${escXml(mainImg)}</g:image_link>${extraImgTags}
       <g:condition>new</g:condition>
       <g:availability>${prod.inStock === false ? "out_of_stock" : "in_stock"}</g:availability>
       <g:price>${basePriceStr}</g:price>${saleTag}
@@ -311,7 +445,7 @@ const shoppingItemsXml = PRODUCTS.map((prod) => {
       <g:product_type>${escXml(`Women's Fashion > Pakistani Couture > ${cName}`)}</g:product_type>
       <g:gender>female</g:gender>
       <g:age_group>adult</g:age_group>
-      <g:color>${escXml(colorName)}</g:color>
+      <g:color>${escXml(colorNames)}</g:color>
       <g:size>${escXml(sizesStr || "S/M/L/XL")}</g:size>
       <g:material>${escXml(prod.fabric || "Cotton Lawn & Luxury Couture")}</g:material>
       <g:shipping>
@@ -327,7 +461,7 @@ const shoppingFeedXml = `<?xml version="1.0" encoding="UTF-8"?>
   <channel>
     <title>Azeem Fashion — Official Google Shopping Catalog (Karachi, Pakistan)</title>
     <link>${SITE_ORIGIN}/</link>
-    <description>13 signature Pakistani women's fashion collections &amp; 106 stitched luxury designs by Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi.</description>
+    <description>${COLLECTIONS.length} signature Pakistani women's fashion collections &amp; ${PRODUCTS.length} stitched luxury designs by Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi.</description>
 ${shoppingItemsXml}
   </channel>
 </rss>
@@ -335,7 +469,7 @@ ${shoppingItemsXml}
 fs.writeFileSync(path.join(ROOT, "google-shopping-feed.xml"), shoppingFeedXml, "utf8");
 
 // ============================================================================
-// 5. INDEXNOW KEY & LLMS.TXT (NO PWA MANIFEST — PREVENTS "INSTALL APP" POPUP)
+// 5. INDEXNOW KEY & LLMS.TXT
 // ============================================================================
 if (fs.existsSync(path.join(ROOT, "manifest.json"))) {
   fs.unlinkSync(path.join(ROOT, "manifest.json"));
@@ -351,13 +485,13 @@ const llmsLines = [
   `> Hours: Monday–Saturday 12:00 PM – 11:00 PM PKT | Google Rating: ${STORE_INFO.rating}/5 (${STORE_INFO.reviewCount} reviews)`,
   `> Delivery: Karachi Rs. ${STORE_INFO.deliveryKarachi}, Nationwide Pakistan Rs. ${STORE_INFO.deliveryNationwide}, Free Delivery above Rs. ${STORE_INFO.freeDeliveryThreshold} (Cash on Delivery available)`,
   "",
-  "## 13 Signature Collections",
+  `## ${COLLECTIONS.length} Signature Collections`,
   ...COLLECTIONS.map((c) => {
     const count = PRODUCTS.filter((p) => p.collectionId === c.id).length;
     return `- [${cleanColName(c.name)} (${count} Designs)](${getCollectionCanonicalUrl(c.id)}): ${c.shortDesc}`;
   }),
   "",
-  "## Complete Product Catalog (106 Stitched Luxury Designs)",
+  `## Complete Product Catalog (${PRODUCTS.length} Stitched Luxury Designs)`,
   ...PRODUCTS.map(
     (p) =>
       `- [${p.title} (${p.id})](${getProductCanonicalUrl(p)}): Rs. ${Number(p.price).toLocaleString(
@@ -380,23 +514,39 @@ const collectionBodyTemplate = collectionBodyMatch[0];
 
 const merchantExtras = buildShippingAndReturnSchema();
 
+function renderStaticProductCard(prod, cName) {
+  const pUrl = getProductCanonicalUrl(prod);
+  const pImg = toCleanSeoImageUrl(prod.image);
+  const priceStr = `Rs. ${Number(prod.price || 0).toLocaleString("en-PK")}`;
+  const alt = `${prod.title} — ${cName} | Azeem Fashion Karachi`;
+  return `<article class="product-card" data-seo-prerender="1">
+    <a href="${escHtml(pUrl)}" class="product-media">
+      <img src="${escHtml(pImg)}" width="900" height="1125" loading="lazy" decoding="async" alt="${escHtml(alt)}" />
+    </a>
+    <div class="product-body">
+      <h3 class="product-title"><a href="${escHtml(pUrl)}">${escHtml(prod.title)}</a></h3>
+      <div class="product-price-row"><span class="product-price">${escHtml(priceStr)}</span></div>
+    </div>
+  </article>`;
+}
+
 for (const col of COLLECTIONS) {
   const cName = cleanColName(col.name);
   const items = PRODUCTS.filter((p) => p.collectionId === col.id);
   const canonical = getCollectionCanonicalUrl(col.id);
-  const coverUrl = toAbsoluteImageUrl(col.cover || items[0]?.image);
+  const coverUrl = toCleanSeoImageUrl(col.cover || items[0]?.image);
   const prices = items.map((p) => Number(p.price || 0)).filter((n) => n > 0);
   const minPrice = prices.length ? Math.min(...prices) : 799;
   const maxPrice = prices.length ? Math.max(...prices) : 8950;
 
-  const pageTitle = `${cName} (${items.length} Designs) — Azeem Fashion`;
+  const pageTitle = `${cName} (${items.length} Stitched Designs) — Buy Online | Azeem Fashion Karachi`;
   const pageDesc = `Shop ${cName} (${items.length} signature stitched designs from Rs. ${minPrice.toLocaleString(
     "en-PK"
   )}) at Azeem Fashion — Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. ${
     col.shortDesc || ""
   }. Fast Cash on Delivery across Karachi & Pakistan.`;
   const kw = `${COLLECTION_SEO_KEYWORDS[col.id] || cName}, ${items
-    .slice(0, 8)
+    .slice(0, 10)
     .map((p) => p.title)
     .join(", ")}, Azeem Fashion Karachi, Basera Shopping Mall Gulistan-e-Johar`;
 
@@ -420,7 +570,8 @@ for (const col of COLLECTIONS) {
         inLanguage: "en-PK",
         isPartOf: { "@id": `${SITE_ORIGIN}/#website` },
         about: { "@id": `${SITE_ORIGIN}/#store` },
-        primaryImageOfPage: { "@type": "ImageObject", url: coverUrl },
+        primaryImageOfPage: { "@type": "ImageObject", url: coverUrl, width: 900, height: 1125 },
+        image: [coverUrl, ...items.slice(0, 12).map((p) => toCleanSeoImageUrl(p.image))],
         mainEntity: {
           "@type": "ItemList",
           numberOfItems: items.length,
@@ -433,7 +584,7 @@ for (const col of COLLECTIONS) {
               "@type": "Product",
               sku: p.id,
               name: p.title,
-              image: toAbsoluteImageUrl(p.image),
+              image: getUniqueProductImages(p).map((im) => im.url),
               description:
                 p.description || `${p.title} crafted in ${p.fabric || "luxury fabric"} at Azeem Fashion Karachi.`,
               brand: { "@type": "Brand", name: "Azeem Fashion" },
@@ -468,9 +619,18 @@ for (const col of COLLECTIONS) {
     ],
   };
 
+  const staticSwitcherHtml = COLLECTIONS.map((sc) => {
+    const active = sc.id === col.id ? " active" : "";
+    return `<a href="${escHtml(getCollectionCanonicalUrl(sc.id))}" class="col-pill-btn${active}">${escHtml(
+      cleanColName(sc.name)
+    )}</a>`;
+  }).join("");
+
+  const staticGridHtml = items.map((p) => renderStaticProductCard(p, cName)).join("\n");
+
   const noscriptLinks = `<noscript>
       <section aria-label="${escHtml(cName)} Catalog Directory">
-        <h1>${escHtml(cName)} — Azeem Fashion (${items.length} Designs)</h1>
+        <h2>${escHtml(cName)} — Azeem Fashion (${items.length} Designs)</h2>
         <p>${escHtml(pageDesc)}</p>
         <ul>
           ${items
@@ -486,14 +646,31 @@ for (const col of COLLECTIONS) {
       </section>
     </noscript>`;
 
-  const bodyWithHooks = collectionBodyTemplate.replace(
-    /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
-    `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
-      col.id
-    )};</script>\n    <script type="module" src="./js/collection.js?v=64"></script>`
-  );
+  let bodyWithHooks = collectionBodyTemplate
+    .replace(
+      /<h1 class="collection-page-title gold-text" id="col-page-title">[\s\S]*?<\/h1>/i,
+      `<h1 class="collection-page-title gold-text" id="col-page-title">${escHtml(cName)}</h1>`
+    )
+    .replace(
+      /<span class="collection-page-count" id="col-page-count">[\s\S]*?<\/span>/i,
+      `<span class="collection-page-count" id="col-page-count">${items.length} Stitched Designs</span>`
+    )
+    .replace(
+      /<div class="col-switcher-scroll" id="col-switcher-pills"([^>]*)><\/div>/i,
+      `<div class="col-switcher-scroll" id="col-switcher-pills"$1>${staticSwitcherHtml}</div>`
+    )
+    .replace(
+      /<div class="product-grid collection-full-grid" id="col-products-grid"><\/div>/i,
+      `<div class="product-grid collection-full-grid" id="col-products-grid">${staticGridHtml}</div>`
+    )
+    .replace(
+      /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
+      `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
+        col.id
+      )};</script>\n    <script type="module" src="./js/collection.js?v=70"></script>`
+    );
 
-  const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=3`;
+  const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
 
   const html = `<!DOCTYPE html>
 <html lang="en">
@@ -506,7 +683,7 @@ for (const col of COLLECTIONS) {
     <meta name="keywords" content="${escHtml(kw)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
@@ -533,6 +710,7 @@ for (const col of COLLECTIONS) {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="${escHtml(`${cName} — Azeem Fashion Karachi`)}" />
+    <meta property="og:image" content="${escHtml(coverUrl)}" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="${escHtml(pageTitle)}" />
     <meta name="twitter:description" content="${escHtml(pageDesc)}" />
@@ -559,7 +737,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=33" />
+    <link rel="stylesheet" href="./css/styles.css?v=34" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -587,15 +765,18 @@ for (const prod of PRODUCTS) {
   const slug = toProductSlug(prod);
   const canonical = getProductCanonicalUrl(prod);
   const colCanonical = getCollectionCanonicalUrl(col.id);
-  const imgUrl = toAbsoluteImageUrl(prod.image);
+  const allImgs = getUniqueProductImages(prod);
+  const imgUrl = allImgs[0]?.url || toCleanSeoImageUrl(prod.image);
   const priceNum = Number(prod.price || 0);
   const sizesList = (Array.isArray(prod.sizes) ? prod.sizes : ["S", "M", "L", "XL"])
     .filter((s) => !/unstitch/i.test(String(s || "")))
     .join(", ");
-  const colorName =
-    (Array.isArray(prod.colors) && prod.colors[0] && prod.colors[0].name) || "Signature Shade";
+  const colorNamesArr = Array.isArray(prod.colors)
+    ? prod.colors.map((c) => c?.name).filter(Boolean)
+    : [];
+  const colorName = colorNamesArr[0] || "Signature Shade";
 
-  const pageTitle = `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`;
+  const pageTitle = `${prod.title} — ${cName} | Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`;
   const pageDesc = `Buy ${prod.title} (${cName}) for Rs. ${priceNum.toLocaleString(
     "en-PK"
   )} at Azeem Fashion — Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. ${
@@ -603,9 +784,18 @@ for (const prod of PRODUCTS) {
   } Fabric: ${prod.fabric || "Premium Couture"}. Sizes: ${
     sizesList || "S, M, L, XL"
   }. Fast Cash on Delivery across Pakistan.`;
-  const kw = `${prod.title}, ${prod.id}, ${cName}, ${prod.fabric || ""}, ${
-    prod.craftLabel || ""
-  }, ${colorName}, ${COLLECTION_SEO_KEYWORDS[col.id] || cName}, Azeem Fashion Karachi`;
+  const kw = [
+    prod.title,
+    prod.id,
+    cName,
+    prod.fabric || "",
+    prod.craftLabel || "",
+    ...colorNamesArr,
+    COLLECTION_SEO_KEYWORDS[col.id] || cName,
+    "Azeem Fashion Karachi",
+  ]
+    .filter(Boolean)
+    .join(", ");
 
   const schemaObj = {
     "@context": "https://schema.org",
@@ -626,11 +816,11 @@ for (const prod of PRODUCTS) {
         mpn: prod.id,
         name: prod.title,
         description: pageDesc,
-        image: [imgUrl],
+        image: allImgs.map((im) => im.url),
         url: canonical,
         category: cName,
         material: prod.fabric || "Premium Pakistani Couture Fabric",
-        color: colorName,
+        color: colorNamesArr.length > 1 ? colorNamesArr : colorName,
         size: sizesList ? sizesList.split(", ") : ["S", "M", "L", "XL"],
         audience: { "@type": "PeopleAudience", suggestedGender: "female" },
         brand: { "@type": "Brand", name: "Azeem Fashion", slogan: "The Smart Choice" },
@@ -666,14 +856,14 @@ for (const prod of PRODUCTS) {
   const siblings = PRODUCTS.filter((x) => x.collectionId === prod.collectionId && x.id !== prod.id).slice(0, 6);
   const noscriptBlock = `<noscript>
       <article aria-label="${escHtml(prod.title)}">
-        <h1>${escHtml(prod.title)} — Rs. ${priceNum.toLocaleString("en-PK")}</h1>
+        <h2>${escHtml(prod.title)} — Rs. ${priceNum.toLocaleString("en-PK")}</h2>
         <p>${escHtml(pageDesc)}</p>
         <p>SKU: ${escHtml(prod.id)} | Collection: <a href="${escHtml(colCanonical)}">${escHtml(cName)}</a> | Boutique: Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi (${escHtml(
     STORE_INFO.phoneDisplay
   )})</p>
         ${
           siblings.length
-            ? `<h2>More Designs in ${escHtml(cName)}</h2><ul>${siblings
+            ? `<h3>More Designs in ${escHtml(cName)}</h3><ul>${siblings
                 .map(
                   (s) =>
                     `<li><a href="${escHtml(getProductCanonicalUrl(s))}">${escHtml(
@@ -686,15 +876,68 @@ for (const prod of PRODUCTS) {
       </article>
     </noscript>`;
 
-  const bodyWithHooks = productBodyTemplate.replace(
-    /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
-    `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
-      prod.id
-    )};</script>\n    <script type="module" src="./js/product.js?v=64"></script>`
-  );
+  const variantStripStatic =
+    allImgs.length > 1
+      ? allImgs
+          .map(
+            (im) =>
+              `<img src="${escHtml(im.url)}" width="900" height="1125" loading="lazy" decoding="async" alt="${escHtml(
+                `${im.label} | Azeem Fashion Karachi`
+              )}" />`
+          )
+          .join("")
+      : "";
+
+  const bodyWithHooks = productBodyTemplate
+    .replace(
+      /<a href="\.\/#catalog" id="pdp-bc-collection">Collection<\/a>/i,
+      `<a href="${escHtml(colCanonical)}" id="pdp-bc-collection">${escHtml(cName)}</a>`
+    )
+    .replace(
+      /<span class="current" id="pdp-bc-title">Loading\.\.\.<\/span>/i,
+      `<span class="current" id="pdp-bc-title">${escHtml(prod.title)}</span>`
+    )
+    .replace(
+      /<img id="pdp-main-img" src="" alt="Azeem Fashion Outfit" draggable="false" \/>/i,
+      `<img id="pdp-main-img" src="${escHtml(imgUrl)}" width="900" height="1125" fetchpriority="high" alt="${escHtml(
+        `${prod.title} — ${cName} | Azeem Fashion Karachi`
+      )}" draggable="false" />`
+    )
+    .replace(
+      /<a href="\.\/#catalog" class="pdp-col-tag" id="pdp-col-tag">COLLECTION<\/a>/i,
+      `<a href="${escHtml(colCanonical)}" class="pdp-col-tag" id="pdp-col-tag">${escHtml(cName)}</a>`
+    )
+    .replace(
+      /<span class="pdp-sku-code" id="pdp-sku-code">SKU: AF-01<\/span>/i,
+      `<span class="pdp-sku-code" id="pdp-sku-code">SKU: ${escHtml(prod.id)}</span>`
+    )
+    .replace(
+      /<h1 class="pdp-title" id="pdp-title">Loading Luxury Design\.\.\.<\/h1>/i,
+      `<h1 class="pdp-title" id="pdp-title">${escHtml(prod.title)}</h1>`
+    )
+    .replace(
+      /<span class="pdp-price-current" id="pdp-price-current">Rs\. 0<\/span>/i,
+      `<span class="pdp-price-current" id="pdp-price-current">Rs. ${priceNum.toLocaleString("en-PK")}</span>`
+    )
+    .replace(
+      /<p class="pdp-short-desc" id="pdp-description"><\/p>/i,
+      `<p class="pdp-short-desc" id="pdp-description">${escHtml(
+        prod.description || `${prod.title} in ${prod.fabric || "stitched luxury fabric"}.`
+      )}</p>`
+    )
+    .replace(
+      /<div class="pdp-designs-strip" id="pdp-designs-strip"><\/div>/i,
+      `<div class="pdp-designs-strip" id="pdp-designs-strip">${variantStripStatic}</div>`
+    )
+    .replace(
+      /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
+      `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
+        prod.id
+      )};</script>\n    <script type="module" src="./js/product.js?v=70"></script>`
+    );
 
   const shortShareSlug = toShortShareSlug(prod);
-  const ogThumbUrl = `${SITE_ORIGIN}/images/og/${shortShareSlug}.jpg?v=4`;
+  const ogThumbUrl = `${SITE_ORIGIN}/images/og/${shortShareSlug}.jpg?v=5`;
   const shortShareUrlS = `${SITE_ORIGIN}/s/${shortShareSlug}/`;
   const shortShareUrlD = `${SITE_ORIGIN}/d/${shortShareSlug}/`;
   const shortShareUrlP = `${SITE_ORIGIN}/p/${shortShareSlug}/`;
@@ -718,12 +961,13 @@ for (const prod of PRODUCTS) {
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="${escHtml(`${prod.title} — Azeem Fashion`)}" />
+    <meta property="og:image" content="${escHtml(imgUrl)}" />
     <base href="../../" />
     <meta name="description" content="${escHtml(pageDesc)}" />
     <meta name="keywords" content="${escHtml(kw)}" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
@@ -764,7 +1008,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=33" />
+    <link rel="stylesheet" href="./css/styles.css?v=34" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -805,29 +1049,24 @@ ${safeJsonLd(schemaObj)}
 </html>
 `;
 
-  const sDir = path.join(ROOT, "s", shortShareSlug);
-  fs.mkdirSync(sDir, { recursive: true });
-  fs.writeFileSync(path.join(sDir, "index.html"), makeWaCardHtml(shortShareUrlS), "utf8");
-
-  const dDir = path.join(ROOT, "d", shortShareSlug);
-  fs.mkdirSync(dDir, { recursive: true });
-  fs.writeFileSync(path.join(dDir, "index.html"), makeWaCardHtml(shortShareUrlD), "utf8");
-
-  const pDir = path.join(ROOT, "p", shortShareSlug);
-  fs.mkdirSync(pDir, { recursive: true });
-  fs.writeFileSync(path.join(pDir, "index.html"), makeWaCardHtml(shortShareUrlP), "utf8");
+  for (const prefix of ["s", "d", "p"]) {
+    const u = prefix === "s" ? shortShareUrlS : prefix === "d" ? shortShareUrlD : shortShareUrlP;
+    const dir = path.join(ROOT, prefix, shortShareSlug);
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(path.join(dir, "index.html"), makeWaCardHtml(u), "utf8");
+  }
 }
 
 // ============================================================================
-// 8. ENRICH INDEX.HTML <HEAD> & <NOSCRIPT> (ZERO VISUAL CHANGES!)
+// 8. ENRICH INDEX.HTML (<HEAD>, HERO SLIDES, #CATALOG & #BOUTIQUE-PHOTOS-GRID)
 // ============================================================================
 let indexHtml = fs.readFileSync(path.join(ROOT, "index.html"), "utf8");
 
-// Pick 2 flagship items per collection (26 featured offers) for homepage @graph
+// Pick 3 flagship items per collection (33 featured offers) for homepage @graph
 const featuredProducts = [];
 for (const col of COLLECTIONS) {
   const colItems = PRODUCTS.filter((p) => p.collectionId === col.id);
-  featuredProducts.push(...colItems.slice(0, 2));
+  featuredProducts.push(...colItems.slice(0, 3));
 }
 
 const websiteSiteNameSchema = {
@@ -839,6 +1078,16 @@ const websiteSiteNameSchema = {
   url: `${SITE_ORIGIN}/`,
 };
 
+const storeHeroAndCollectionImages = [
+  ...HERO_SEO_SLIDES.map((h) => h.url),
+  ...COLLECTIONS.map((c) => {
+    const fp = PRODUCTS.find((p) => p.collectionId === c.id);
+    return toCleanSeoImageUrl(fp ? fp.image : c.cover);
+  }),
+  `${SITE_ORIGIN}/images/premium-boutique-racks.jpg`,
+  `${SITE_ORIGIN}/images/premium-boutique-display.jpg`,
+];
+
 const homeGraph = {
   "@context": "https://schema.org",
   "@graph": [
@@ -848,20 +1097,16 @@ const homeGraph = {
       name: "Azeem Fashion",
       slogan: "The Smart Choice",
       description:
-        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 11 signature collections & 103 stitched designs including 3 Pcs Formal Suits, Lawn 2 Pcs, Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & 5-Color Trousers.",
+        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 11 signature collections & 103 stitched designs including 3 Pcs Formal Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Dresses, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & 5-Color Trousers.",
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
       priceRange: "PKR 799 - PKR 8,950",
       currenciesAccepted: "PKR",
       paymentAccepted: "Cash, Cash on Delivery (COD), Bank Transfer, Easypaisa, JazzCash",
-      image: [
-        `${SITE_ORIGIN}/images/hero-banner-1.jpg?v=2`,
-        `${SITE_ORIGIN}/images/premium-boutique-racks.jpg?v=2`,
-        `${SITE_ORIGIN}/images/premium-boutique-display.jpg?v=2`,
-      ],
+      image: storeHeroAndCollectionImages,
       logo: {
         "@type": "ImageObject",
-        url: `${SITE_ORIGIN}/images/brand-logo-512.png?v=2`,
+        url: `${SITE_ORIGIN}/images/brand-logo-512.png`,
         width: 512,
         height: 512,
       },
@@ -917,7 +1162,7 @@ const homeGraph = {
       })),
       hasOfferCatalog: {
         "@type": "OfferCatalog",
-        name: "Azeem Fashion — 13 Signature Women's Couture Collections",
+        name: `Azeem Fashion — ${COLLECTIONS.length} Signature Women's Couture Collections`,
         itemListElement: COLLECTIONS.map((c) => ({
           "@type": "OfferCatalog",
           name: cleanColName(c.name),
@@ -929,7 +1174,7 @@ const homeGraph = {
     {
       "@type": "ItemList",
       "@id": `${SITE_ORIGIN}/#collections`,
-      name: "Azeem Fashion 13 Signature Collections",
+      name: `Azeem Fashion ${COLLECTIONS.length} Signature Collections`,
       numberOfItems: COLLECTIONS.length,
       itemListElement: COLLECTIONS.map((c, i) => ({
         "@type": "ListItem",
@@ -951,7 +1196,7 @@ const homeGraph = {
           "@type": "Product",
           sku: p.id,
           name: p.title,
-          image: toAbsoluteImageUrl(p.image),
+          image: getUniqueProductImages(p).map((im) => im.url),
           description: p.description,
           brand: { "@type": "Brand", name: "Azeem Fashion" },
           category: cleanColName(p.collectionName),
@@ -985,7 +1230,7 @@ const homeGraph = {
           name: "What women's clothing collections are available at Azeem Fashion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion offers 11 stitched women's collections (103 designs): 3 Pcs Formal Suits, Lawn 2 Pcs, Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Dresses, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
+            text: "Azeem Fashion offers 11 stitched women's collections (103 designs): 3 Pcs Formal Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Dresses, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
           },
         },
         {
@@ -998,18 +1243,18 @@ const homeGraph = {
         },
         {
           "@type": "Question",
-          name: "What sizes are available in Azeem Fashion stitched suits, maxis, kurtis, and jeans?",
+          name: "What sizes are available in Azeem Fashion stitched suits, maxis, co-ord sets, kurtis, and jeans?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "All Azeem Fashion ready-to-wear suits, Farshi shalwar dresses, kaftans, maxis, coat sets, kurtis, tops, jeans, and trousers are available in stitched sizes Small (S), Medium (M), Large (L), and Extra Large (XL).",
+            text: "All Azeem Fashion ready-to-wear 3 Pcs suits, Farshi shalwar dresses, kaftans, long maxis, co-ord sets, ladies kurtis, jeans, and trousers are available in stitched sizes Small (S), Medium (M), Large (L), and Extra Large (XL).",
           },
         },
         {
           "@type": "Question",
-          name: "What is the price of stitched Lawn 2 Pcs, 3 Pcs Suits, and Farshi Shalwar Suits at Azeem Fashion?",
+          name: "What is the price of stitched Lawn 2 Pcs, Co-Ord Sets, 3 Pcs Suits, and Farshi Shalwar Suits at Azeem Fashion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "At Azeem Fashion Karachi, stitched Trousers start from Rs. 799, Jeans at Rs. 1,499, Ladies Kurtis & Tops from Rs. 1,950, Lawn 2 Pcs & Coat Sets from Rs. 2,950, Jorgat Long Maxis & Kaftans from Rs. 3,950, and luxury embroidered 3 Pcs & Farshi Shalwar Suits up to Rs. 8,950.",
+            text: "At Azeem Fashion Karachi, stitched Trousers start from Rs. 799, High-Waist Jeans at Rs. 1,499, Ladies Kurtis from Rs. 1,950, Lawn 2 Pcs & Korean Crinkle Co-Ord Sets from Rs. 2,350, Lawn & Jorgat Long Maxis & Kaftans from Rs. 2,850, and luxury embroidered 3 Pcs & Farshi Shalwar Suits up to Rs. 8,950.",
           },
         },
         {
@@ -1022,10 +1267,10 @@ const homeGraph = {
         },
         {
           "@type": "Question",
-          name: "Which boutique in Basera Shopping Mall Gulistan-e-Johar has stitched Farshi Shalwar suits and Kaftans?",
+          name: "Which boutique in Basera Shopping Mall Gulistan-e-Johar has stitched Farshi Shalwar suits, Co-Ord Sets, and Kaftans?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi stocks ready-to-wear Farshi Shalwar Dresses, Embroidered & Printed Kaftans, Jorgat Long Maxis, Lawn 2 Pcs & 3 Pcs Suits.",
+            text: "Azeem Fashion at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi stocks ready-to-wear Farshi Shalwar Dresses, Embroidered & Printed Kaftans, Jorgat & Lawn Long Maxis, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Lawn 2 Pcs & 3 Pcs Suits.",
           },
         },
         {
@@ -1047,28 +1292,30 @@ const masterKeywords = [
   "Azeem Fashion Gulistan-e-Johar",
   "Basera Shopping Mall boutique Karachi",
   "Johar Chowrangi ladies boutique",
-  "Lawn 2 Pcs suit Pakistan",
   "3 Pcs Suit stitched Karachi",
-  "Lawn 3 Pcs embroidered suit",
+  "Cotton Kaftan Lace Suit 3 Pcs",
+  "Lawn 2 Pcs suit Pakistan",
+  "Co-Ord Set women Pakistan",
+  "Korean Crinkle Co-Ord Set Karachi",
   "Coat Set women Pakistan",
-  "Co-ord sets Karachi",
   "Ladies Kurti stitched online",
-  "Farshi Shalwar Suit",
   "Farshi Shalwar Dress Karachi",
+  "Farshi Shalwar Suit Pakistan",
   "Kaftaan Printed 2 Pcs",
   "Embroidered Kaftan 3 Pcs Pakistan",
   "Jorgat Long Maxi",
   "Georgette Long Maxi dress Pakistan",
   "Lawn Long Maxi 3 Pcs",
-  "Ladies Western Tops Karachi",
   "High Waist Wide Leg Ladies Jeans Pakistan",
   "Ladies Cambric Chickenkari Trousers",
   "Pakistani ready to wear luxury pret online",
   "Cash on Delivery ladies dresses Karachi Pakistan",
+  "تھری پیس سوٹ",
   "فرشی شلوار ڈریس",
   "لان 2 پیس",
-  "لان 3 پیس",
+  "کو آرڈ سیٹ",
   "جارجٹ لانگ میکسی",
+  "لان لانگ میکسی",
   "کافتان",
   "لیڈیز کُرتی",
 ].join(", ");
@@ -1083,14 +1330,14 @@ ${safeJsonLd(websiteSiteNameSchema)}
     </script>
     <meta
       name="description"
-      content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched designer collections with Cash on Delivery across Pakistan."
+      content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched designer collections & 103 luxury outfits with Cash on Delivery across Pakistan."
     />
 
     <meta name="keywords" content="${escHtml(masterKeywords)}" />
     <meta name="author" content="Azeem Fashion" />
     <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
     <meta name="googlebot" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
-        <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https://api.github.com https://abacus.jasoncameron.dev; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
@@ -1112,23 +1359,27 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <meta property="og:title" content="Azeem Fashion" />
     <meta
       property="og:description"
-      content="Explore 11 signature collections & 103 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, ladies kurtis, co-ord sets, lawn 2pcs, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
+      content="Explore 11 signature collections & 103 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, ladies kurtis, Korean co-ord sets, lawn 2pcs, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
-    <meta property="og:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
-    <meta property="og:image:secure_url" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=5" />
+    <meta property="og:image:secure_url" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=5" />
     <meta property="og:image:type" content="image/jpeg" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="1200" />
     <meta property="og:image:alt" content="Azeem Fashion — Luxury Women's Boutique Karachi" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-1.jpg" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-2.jpg" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-3.jpg" />
+    <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-4.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="Azeem Fashion" />
     <meta
       name="twitter:description"
       content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched collections with Cash on Delivery across Pakistan."
     />
-    <meta name="twitter:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=3" />
+    <meta name="twitter:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=5" />
 
     <!-- Bespoke 24K Gold Royal Crown Crest Favicon (No Letters) -->
     <meta name="application-name" content="Azeem Fashion" />
@@ -1144,15 +1395,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp?v=67"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=67 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=67 1440w"
+      href="./images/webp-hero/hero-banner-1-mob.webp?v=70"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=70 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=70 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=68" />
-    <link rel="modulepreload" href="./js/catalog.js?v=64" />
-    <link rel="modulepreload" href="./js/store-service.js?v=64" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=61" />
+    <link rel="modulepreload" href="./js/app.js?v=70" />
+    <link rel="modulepreload" href="./js/catalog.js?v=70" />
+    <link rel="modulepreload" href="./js/store-service.js?v=70" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=70" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1169,7 +1420,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=33" />
+    <link rel="stylesheet" href="./css/styles.css?v=34" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1178,7 +1429,31 @@ ${safeJsonLd(homeGraph)}
 
 indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 
-// Pre-render 13 Collection Slide Cards & Carousel Dots directly in index.html so CLS = 0.000!
+// 8A. Pre-render all 4 Hero Slides with REAL crawlable high-res <img> URLs (NO 1x1 GIF!)
+const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
+  const priorityAttrs =
+    idx === 0 ? `fetchpriority="high"` : `loading="lazy" decoding="async"`;
+  return `              <a href="#catalog" class="hero-slide" data-default-hero="${idx}" aria-label="Explore Collection Slide ${
+    idx + 1
+  }">
+                <img
+                  src="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=70"
+                  srcset="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=70 1280w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=70 1440w"
+                  sizes="(max-width: 720px) 96vw, 1280px"
+                  width="1280"
+                  height="1424"
+                  alt="${escHtml(h.title)}"
+                  ${priorityAttrs}
+                />
+              </a>`;
+}).join("\n");
+
+indexHtml = indexHtml.replace(
+  /<div class="hero-slider-track" id="hero-slider-track">[\s\S]*?<\/div>\s*(?=<button type="button" class="hero-arrow prev")/i,
+  `<div class="hero-slider-track" id="hero-slider-track">\n${prerenderedHeroSlides}\n            </div>\n\n            `
+);
+
+// 8B. Pre-render 11 Collection Slide Cards & Carousel Dots directly in index.html
 const prerenderedCollectionsCards = COLLECTIONS.map((col) => {
   const cleanName = cleanColName(col.name);
   const m = String(col.cover || "").match(/images\/([^/?#]+)\.(jpe?g|png)(?:\?[^#]*)?$/i);
@@ -1189,7 +1464,7 @@ const prerenderedCollectionsCards = COLLECTIONS.map((col) => {
     col.id
   )}"><div class="collection-slide-img-wrap"><img ${imgAttrs} alt="${escHtml(
     cleanName
-  )} — Azeem Fashion" /></div><span class="collection-slide-name">${escHtml(
+  )} — Azeem Fashion Karachi" /></div><span class="collection-slide-name">${escHtml(
     cleanName
   )}</span></button>`;
 }).join("");
@@ -1203,16 +1478,62 @@ const prerenderedColDots = Array.from({ length: Math.ceil(COLLECTIONS.length / 3
 
 indexHtml = indexHtml.replace(
   /<div class="collections-carousel-track" id="collections-bento"([^>]*)>[\s\S]*?<\/div>\s*(?=<button\s+type="button"\s+class="carousel-nav-btn next")/i,
-  `<div class="collections-carousel-track" id="collections-bento"$1>${prerenderedCollectionsCards}</div>\n\n            `
+  `<div class="collections-carousel-track" id="collections-bento" role="region" aria-label="11 Collections Carousel">${prerenderedCollectionsCards}</div>\n\n            `
 );
 indexHtml = indexHtml.replace(
   /<div class="collections-carousel-dots" id="collections-carousel-dots"([^>]*)>[\s\S]*?<\/div>/i,
   `<div class="collections-carousel-dots" id="collections-carousel-dots"$1>${prerenderedColDots}</div>`
 );
 
+// 8C. Pre-render crawlable high-res (900x1125) Collection & Product cards inside #catalog
+//     so Google Mobile Search immediately builds the Multi-Image Domain Carousel under azeemfashion.github.io!
+//     (js/app.js hydrates #catalog seamlessly on load with zero visual change for shoppers.)
+const prerenderedHomeCatalog = COLLECTIONS.map((col) => {
+  const cName = cleanColName(col.name);
+  const colUrl = getCollectionCanonicalUrl(col.id);
+  const topItems = PRODUCTS.filter((p) => p.collectionId === col.id).slice(0, 4);
+  const cardsHtml = topItems.map((p) => renderStaticProductCard(p, cName)).join("\n          ");
+  return `        <section class="category-showcase-section" data-seo-col="${escHtml(col.id)}">
+          <div class="container">
+            <div class="category-section-head">
+              <div>
+                <h2 class="category-section-title"><a href="${escHtml(colUrl)}">${escHtml(cName)}</a></h2>
+                <p class="category-section-sub">${escHtml(col.shortDesc || "")}</p>
+              </div>
+              <a href="${escHtml(colUrl)}" class="btn-view-all-col">View All ${escHtml(cName)} →</a>
+            </div>
+            <div class="product-grid">
+          ${cardsHtml}
+            </div>
+          </div>
+        </section>`;
+}).join("\n");
+
+indexHtml = indexHtml.replace(
+  /<div id="catalog" class="category-sections-root">[\s\S]*?<\/div>\s*(?=<!--\s*6\.\s*CUSTOMER REVIEWS)/i,
+  `<div id="catalog" class="category-sections-root">\n${prerenderedHomeCatalog}\n      </div>\n\n      `
+);
+
+// 8D. Pre-render Boutique Gallery high-res images inside #boutique-photos-grid
+const boutiqueGalleryItems = Array.isArray(STORE_INFO.gallery) ? STORE_INFO.gallery.slice(0, 6) : [];
+const prerenderedBoutiqueHtml = boutiqueGalleryItems
+  .map((g) => {
+    const gUrl = toCleanSeoImageUrl(g.image || g);
+    const gTitle = g.title || "Azeem Fashion Boutique — Basera Shopping Mall Gulistan-e-Johar Karachi";
+    return `<figure class="boutique-photo-card"><img src="${escHtml(
+      gUrl
+    )}" width="900" height="1125" loading="lazy" decoding="async" alt="${escHtml(gTitle)}" /></figure>`;
+  })
+  .join("");
+
+indexHtml = indexHtml.replace(
+  /<div class="boutique-photos-grid" id="boutique-photos-grid">[\s\S]*?<\/div>\s*(?=<!--\s*Compact Store Location)/i,
+  `<div class="boutique-photos-grid" id="boutique-photos-grid">${prerenderedBoutiqueHtml}</div>\n\n          `
+);
+
 const homeNoscript = `<noscript id="af-seo-noscript-directory">
       <section aria-label="Azeem Fashion Complete Store Directory">
-        <h2>Azeem Fashion — 11 Signature Collections (Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi)</h2>
+        <h2>Azeem Fashion — ${COLLECTIONS.length} Signature Collections (Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi)</h2>
         <ul>
           ${COLLECTIONS.map(
             (c) =>
@@ -1221,7 +1542,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
               )} — ${escHtml(c.shortDesc)}</a></li>`
           ).join("\n          ")}
         </ul>
-        <h2>All 103 Stitched Luxury Designs</h2>
+        <h2>All ${PRODUCTS.length} Stitched Luxury Designs</h2>
         <ul>
           ${PRODUCTS.map(
             (p) =>
@@ -1238,7 +1559,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=68"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=70"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
@@ -1246,9 +1567,9 @@ fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
 console.log(
   `✅ Generated SEO suite: robots.txt, sitemap.xml (${
     1 + COLLECTIONS.length + PRODUCTS.length
-  } URLs), image-sitemap.xml (${PRODUCTS.length} images), google-shopping-feed.xml (${
+  } URLs, ${homeImageNodes.length} homepage images, ${totalIndexedProductImages} product+variant images), image-sitemap.xml, google-shopping-feed.xml (${
     PRODUCTS.length
-  } PKR items), manifest.json, llms.txt, ${COLLECTIONS.length} /collections/* pages, and ${
+  } PKR items), llms.txt, ${COLLECTIONS.length} /collections/* pages, and ${
     PRODUCTS.length
   } /products/* pages.`
 );

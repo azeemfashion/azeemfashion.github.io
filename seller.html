@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-    <title>Shopify Admin · Azeem Fashion</title>
+    <title>Seller Dashboard · Azeem Fashion</title>
     <meta name="robots" content="noindex, nofollow, noarchive, nosnippet" />
     <meta name="googlebot" content="noindex, nofollow, noarchive, nosnippet" />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
@@ -12,8 +12,8 @@
       content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; connect-src 'self' https:; frame-src 'self' https://www.google.com https://maps.google.com; object-src 'none'; base-uri 'self'; form-action 'self' https://wa.me https://api.whatsapp.com;"
     />
     <meta name="theme-color" content="#1a1a1a" />
-    <meta name="application-name" content="Azeem Fashion Admin" />
-    <meta name="apple-mobile-web-app-title" content="AF Admin" />
+    <meta name="application-name" content="Seller Dashboard · Azeem Fashion" />
+    <meta name="apple-mobile-web-app-title" content="Seller Dashboard" />
     <link rel="icon" type="image/png" sizes="96x96" href="https://azeemfashion.github.io/favicon-96x96.png" />
     <link rel="icon" type="image/png" sizes="192x192" href="https://azeemfashion.github.io/favicon-192x192.png" />
     <link rel="icon" type="image/png" sizes="48x48" href="https://azeemfashion.github.io/favicon-48x48.png" />
@@ -25,22 +25,22 @@
       href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="./css/seller.css?v=36" />
+    <link rel="stylesheet" href="./css/seller.css?v=38" />
   </head>
   <body class="seller-locked">
-    <!-- SHOPIFY-STYLE ADMIN SIGN-IN / VAULT UNLOCK OVERLAY -->
+    <!-- SELLER DASHBOARD SIGN-IN / VAULT UNLOCK OVERLAY -->
     <div class="pin-lock-overlay open" id="pin-lock-overlay">
       <div class="pin-card">
         <div class="sp-login-head">
           <span class="sp-shopify-glyph" aria-hidden="true">
-            <svg width="30" height="34" viewBox="0 0 32 36" fill="none">
-              <path d="M27.4 7.7c-.1-.6-.6-.9-1.1-.9-.5 0-3.9-.1-3.9-.1s-2.9-2.8-3.2-3.1c-.3-.3-.9-.2-1.1-.1l-1.5.5C15.9 2.2 14.6.8 12.6.8c-.2 0-.4 0-.6.1C11.3.3 10.6 0 9.9 0 6.8 0 5.3 3.9 4.8 5.9l-3.2 1c-1 .3-1 .4-1.2 1.3C.3 8.9 0 31.8 0 31.8L22.5 36l9.5-2.1S27.5 8.3 27.4 7.7ZM19.2 5.3l-2.4.7c0-.4.1-.9 0-1.5-.1-1-.5-1.8-1.1-2.3 1.5.2 2.8 1.7 3.5 3.1Zm-4.9 1.5-5.1 1.6c.5-1.9 1.5-3.8 3.3-4.3.6.5 1.3 1.4 1.8 2.7Zm-2.5-5.3c.4 0 .7.1 1 .3-1.4.7-2.6 2.5-3.2 5l-3.9 1.2C6.2 5.9 7.5 1.5 11.8 1.5Z" fill="#95BF47"/>
-              <path d="M26.3 6.8c-.5 0-3.9-.1-3.9-.1s-2.9-2.8-3.2-3.1c-.1-.1-.3-.2-.4-.2L22.5 36l9.5-2.1S27.5 8.3 27.4 7.7c-.1-.6-.6-.9-1.1-.9Z" fill="#5E8E3E"/>
-              <path d="M15.4 13.4l-1.3 3.9s-1.2-.6-2.6-.6c-2.1 0-2.2 1.3-2.2 1.6 0 1.8 4.7 2.5 4.7 6.7 0 3.3-2.1 5.5-5 5.5-3.4 0-5.2-2.1-5.2-2.1l.9-3s1.8 1.5 3.3 1.5c1 0 1.4-.8 1.4-1.4 0-2.3-3.8-2.4-3.8-6.3 0-3.2 2.3-6.4 7-6.4 1.8 0 2.8.6 2.8.6Z" fill="#FFFFFF"/>
+            <svg width="30" height="32" viewBox="0 0 28 30" fill="none">
+              <rect x="2" y="7" width="24" height="21" rx="5" fill="#22C55E"/>
+              <path d="M9.5 7V5.8a4.5 4.5 0 0 1 9 0V7" stroke="#22C55E" stroke-width="2.4" stroke-linecap="round"/>
+              <path d="M9.5 13a4.5 4.5 0 0 0 9 0" stroke="#052E16" stroke-width="2.2" stroke-linecap="round"/>
             </svg>
           </span>
           <div style="text-align:left;">
-            <div style="font-size:1.12rem;font-weight:800;letter-spacing:-0.02em;color:var(--s-text);">shopify <span style="font-weight:500;color:var(--s-muted);font-size:0.86rem;">admin</span></div>
+            <div style="font-size:1.08rem;font-weight:800;letter-spacing:-0.02em;color:var(--s-text);">Seller Dashboard</div>
             <div style="font-size:0.74rem;color:var(--s-muted);">azeemfashion.github.io</div>
           </div>
         </div>
@@ -108,15 +108,15 @@
           </svg>
         </button>
 
-        <button type="button" class="sgb-brand-btn" data-tab="dashboard" title="Shopify Admin Home">
+        <button type="button" class="sgb-brand-btn" data-tab="dashboard" title="Seller Dashboard Home">
           <span class="sgb-bag-icon" aria-hidden="true">
-            <svg width="22" height="25" viewBox="0 0 32 36" fill="none">
-              <path d="M27.4 7.7c-.1-.6-.6-.9-1.1-.9-.5 0-3.9-.1-3.9-.1s-2.9-2.8-3.2-3.1c-.3-.3-.9-.2-1.1-.1l-1.5.5C15.9 2.2 14.6.8 12.6.8c-.2 0-.4 0-.6.1C11.3.3 10.6 0 9.9 0 6.8 0 5.3 3.9 4.8 5.9l-3.2 1c-1 .3-1 .4-1.2 1.3C.3 8.9 0 31.8 0 31.8L22.5 36l9.5-2.1S27.5 8.3 27.4 7.7ZM19.2 5.3l-2.4.7c0-.4.1-.9 0-1.5-.1-1-.5-1.8-1.1-2.3 1.5.2 2.8 1.7 3.5 3.1Zm-4.9 1.5-5.1 1.6c.5-1.9 1.5-3.8 3.3-4.3.6.5 1.3 1.4 1.8 2.7Zm-2.5-5.3c.4 0 .7.1 1 .3-1.4.7-2.6 2.5-3.2 5l-3.9 1.2C6.2 5.9 7.5 1.5 11.8 1.5Z" fill="#95BF47"/>
-              <path d="M26.3 6.8c-.5 0-3.9-.1-3.9-.1s-2.9-2.8-3.2-3.1c-.1-.1-.3-.2-.4-.2L22.5 36l9.5-2.1S27.5 8.3 27.4 7.7c-.1-.6-.6-.9-1.1-.9Z" fill="#5E8E3E"/>
-              <path d="M15.4 13.4l-1.3 3.9s-1.2-.6-2.6-.6c-2.1 0-2.2 1.3-2.2 1.6 0 1.8 4.7 2.5 4.7 6.7 0 3.3-2.1 5.5-5 5.5-3.4 0-5.2-2.1-5.2-2.1l.9-3s1.8 1.5 3.3 1.5c1 0 1.4-.8 1.4-1.4 0-2.3-3.8-2.4-3.8-6.3 0-3.2 2.3-6.4 7-6.4 1.8 0 2.8.6 2.8.6Z" fill="#FFFFFF"/>
+            <svg width="21" height="23" viewBox="0 0 28 30" fill="none">
+              <rect x="2" y="7" width="24" height="21" rx="5" fill="#22C55E"/>
+              <path d="M9.5 7V5.8a4.5 4.5 0 0 1 9 0V7" stroke="#22C55E" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M9.5 13a4.5 4.5 0 0 0 9 0" stroke="#052E16" stroke-width="2.3" stroke-linecap="round"/>
             </svg>
           </span>
-          <span class="sgb-brand-name">shopify</span>
+          <span class="sgb-brand-name">Seller Dashboard</span>
         </button>
       </div>
 
@@ -188,7 +188,7 @@
          ===================================================================== -->
     <div class="seller-shell" id="seller-shell-wrap" hidden>
       <aside class="seller-sidebar" id="seller-sidebar">
-        <nav class="s-nav" aria-label="Shopify Admin Navigation">
+        <nav class="s-nav" aria-label="Seller Dashboard Navigation">
           <button type="button" class="s-nav-btn active" data-tab="dashboard">
             <span class="s-nav-btn-left">
               <span class="s-nav-ico">
@@ -364,7 +364,7 @@
     <!-- =====================================================================
          SHOPIFY MOBILE APP 5-TAB BOTTOM BAR
          ===================================================================== -->
-    <nav class="mobile-bottom-nav" id="seller-mobile-nav" aria-label="Shopify Mobile Navigation" hidden>
+    <nav class="mobile-bottom-nav" id="seller-mobile-nav" aria-label="Seller Dashboard Mobile Navigation" hidden>
       <button type="button" class="mob-tab-btn active" data-tab="dashboard">
         <span class="mob-ico"><svg width="19" height="19" viewBox="0 0 20 20" fill="none"><path d="M3.5 8.2 10 3l6.5 5.2v7.8a1 1 0 0 1-1 1h-3.8v-4.8H8.3V17H4.5a1 1 0 0 1-1-1V8.2Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg></span>
         <span>Home</span>
@@ -448,6 +448,6 @@
     <!-- TOAST -->
     <div class="s-toast" id="s-toast" role="status" aria-live="polite"></div>
 
-    <script type="module" src="./js/seller.js?v=36"></script>
+    <script type="module" src="./js/seller.js?v=37"></script>
   </body>
 </html>

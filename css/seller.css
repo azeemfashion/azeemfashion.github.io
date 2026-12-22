@@ -4208,25 +4208,333 @@ body.admin-dark .sp-seo-title {
   gap: 5px;
 }
 
-@media (max-width: 900px) {
+/* Strict containment & responsive Editor classes */
+.seller-shell,
+.seller-main,
+.seller-content,
+.seller-page-header,
+#seller-view-root,
+.sp-pe-wrap,
+.sp-pe-layout,
+.sp-pe-layout > *,
+.sp-card,
+.sp-index-card,
+.s-panel,
+.s-field {
+  min-width: 0;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.s-input,
+.s-select,
+.s-textarea {
+  max-width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
+.sp-pe-category-box {
+  height: auto !important;
+  min-height: 38px;
+  padding: 8px 11px !important;
+  background: var(--s-surface-2);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  font-size: 0.79rem;
+  line-height: 1.38;
+  word-break: break-word;
+}
+
+.sp-pe-color-row {
+  display: grid;
+  grid-template-columns: 36px minmax(105px, 1fr) minmax(130px, 1.4fr) auto auto;
+  gap: 7px;
+  align-items: center;
+}
+
+@media (max-width: 980px) {
+  .seller-main {
+    max-width: 100vw;
+    overflow-x: hidden;
+  }
+
+  .seller-page-header {
+    padding: 12px 12px 8px;
+  }
+
+  .seller-content {
+    padding: 6px 12px calc(94px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
   .sp-pe-layout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
   }
+
   .sp-insights-bar {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
+
   .sp-insight-cell {
     border-right: none;
     border-bottom: 1px solid var(--s-border);
+    padding: 10px 13px;
   }
+
   .sp-insight-cell:last-child {
     border-bottom: none;
   }
-  .seller-page-header,
-  .seller-content {
-    padding-left: 14px;
-    padding-right: 14px;
+
+  .sp-floating-bulk {
+    bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+    max-width: 100%;
+    padding: 8px 10px;
   }
 }
+
+@media (max-width: 720px) {
+  /* Clean Mobile Top Global Bar — Seller Dashboard full label + icon search (no squished pill) */
+  .shopify-global-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 52px;
+    padding: 0 8px;
+    gap: 6px;
+  }
+
+  .sgb-left {
+    gap: 4px;
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  .sgb-brand-btn {
+    padding: 4px 5px;
+    gap: 6px;
+    min-width: 0;
+  }
+
+  .sgb-brand-name {
+    font-size: 0.84rem !important;
+    font-weight: 800;
+    max-width: none !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .sgb-search-wrap {
+    width: auto !important;
+    flex: 0 0 auto;
+    margin-left: auto;
+  }
+
+  .sgb-search-trigger {
+    width: 32px !important;
+    height: 32px !important;
+    padding: 0 !important;
+    justify-content: center;
+    border-radius: 8px;
+  }
+
+  .sgb-search-trigger span,
+  .sgb-kbd {
+    display: none !important;
+  }
+
+  .sgb-right {
+    gap: 4px;
+    flex: 0 0 auto;
+  }
+
+  .sgb-icon-btn,
+  .sgb-view-store-btn,
+  .sgb-sync-pill {
+    width: 30px;
+    height: 30px;
+    padding: 0;
+    justify-content: center;
+  }
+
+  .sgb-avatar {
+    width: 26px;
+    height: 26px;
+    font-size: 0.68rem;
+  }
+
+  /* Product Editor Mobile Layout */
+  .sp-save-bar {
+    top: 56px;
+    padding: 8px 10px;
+    border-radius: 10px;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .sp-pe-header {
+    gap: 8px;
+    margin-bottom: 12px;
+  }
+
+  .sp-pe-title-left {
+    width: 100%;
+    align-items: flex-start;
+  }
+
+  .sp-pe-title-left h2 {
+    font-size: 1.02rem;
+    white-space: normal;
+    line-height: 1.28;
+    max-width: 100%;
+  }
+
+  .sp-card {
+    padding: 13px 12px;
+    border-radius: 11px;
+    margin-bottom: 12px;
+  }
+
+  .sp-media-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sp-media-tile.is-primary {
+    grid-column: span 2;
+    grid-row: span 1;
+    aspect-ratio: 4 / 4.2;
+  }
+
+  .sp-media-dropzone {
+    grid-column: span 2 !important;
+    min-height: 92px;
+    padding: 12px 10px;
+  }
+
+  .form-grid-2 {
+    grid-template-columns: minmax(0, 1fr) !important;
+    gap: 10px;
+  }
+
+  .sp-profit-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+  }
+
+  .sp-profit-grid > .s-field:first-child {
+    grid-column: span 2;
+  }
+
+  .sp-pe-color-row {
+    grid-template-columns: 36px minmax(0, 1fr) auto auto;
+    gap: 6px;
+    padding: 8px;
+    border: 1px solid var(--s-border);
+    border-radius: 9px;
+    background: var(--s-surface-2);
+  }
+
+  .sp-pe-color-row .pm-c-img {
+    grid-column: 1 / -1;
+  }
+
+  .sp-pe-color-row .sp-color-rm-empty {
+    display: none;
+  }
+
+  /* Products Index, Home & Pagination Mobile Fit */
+  .sp-home-top-pills {
+    gap: 6px;
+    margin: 6px 0 10px;
+  }
+
+  .sp-home-pill-group {
+    width: 100%;
+    gap: 6px;
+  }
+
+  .sp-home-chip {
+    height: 30px;
+    padding: 0 9px;
+    font-size: 0.74rem;
+  }
+
+  .sp-index-top {
+    padding: 7px 8px;
+    gap: 6px;
+  }
+
+  .sp-index-tools {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .sp-index-tools select {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .sp-search-field {
+    min-width: 100%;
+  }
+
+  .sp-pagination-bar {
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 9px 10px;
+    justify-content: space-between;
+  }
+
+  .sp-files-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px;
+    padding: 10px;
+  }
+}
+
+@media (max-width: 430px) {
+  .shopify-global-bar {
+    padding: 0 6px !important;
+    gap: 4px !important;
+  }
+  .sgb-left,
+  .sgb-right {
+    gap: 3px !important;
+  }
+  .sgb-brand-btn {
+    gap: 5px !important;
+    padding: 4px 3px !important;
+  }
+  .sgb-bag-icon svg {
+    width: 18px !important;
+    height: 20px !important;
+  }
+  .sgb-brand-name {
+    font-size: 0.77rem !important;
+    letter-spacing: -0.02em !important;
+    max-width: none !important;
+    white-space: nowrap !important;
+  }
+  .sgb-icon-btn,
+  .sgb-search-trigger {
+    width: 29px !important;
+    height: 29px !important;
+    min-width: 29px !important;
+    padding: 0 !important;
+  }
+  .sgb-sync-pill {
+    padding: 0 6px !important;
+    height: 28px !important;
+  }
+  .sgb-view-store-btn {
+    display: none !important;
+  }
+}
+
 
 

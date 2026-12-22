@@ -387,7 +387,7 @@ const TAB_TITLES = {
   ],
   "store-hub": [
     "Menu",
-    "All Shopify Admin sections & sales channels",
+    "All Seller Dashboard sections & sales channels",
   ],
 };
 
@@ -683,7 +683,7 @@ function renderCommandResults(query) {
 
   const quickActions = [
     { label: "➕ Add new product", sub: "Create a new suit or outfit listing", act: "add-prod" },
-    { label: "🎨 Customize Online Store Theme", sub: "Open live Shopify OS 2.0 Visual Customizer", act: "customize" },
+    { label: "🎨 Customize Online Store Theme", sub: "Open live Seller Dashboard Visual Customizer", act: "customize" },
     { label: "🔒 Security · Seller Dashboard Password", sub: "Change Seller Dashboard password", tab: "security" },
     { label: "📥 Create manual / walk-in order", sub: "Log a WhatsApp or boutique sale", act: "add-order" },
     { label: "📊 Open Bulk Inventory & Price Matrix", sub: "Edit prices & stock across all products", tab: "inventory" },
@@ -1424,7 +1424,7 @@ function renderDashboardTab(root) {
               <div>✅ <strong>106 Couture Products Listed</strong> across all 13 collections</div>
               <div>✅ <strong>Direct WhatsApp Buy Now</strong> active (${esc(storeState.storeInfo?.phoneDisplay || "+92 331 2206617")})</div>
               <div>✅ <strong>Free Lifetime Domain</strong> live on <code>azeemfashion.github.io</code></div>
-              <div>✅ <strong>Shopify Visual Theme Customizer</strong> enabled with live preview</div>
+              <div>✅ <strong>Seller Dashboard Visual Theme Customizer</strong> enabled with live preview</div>
               <div>${hasGhToken ? "✅" : "⚡"} <strong>GitHub Cloud Sync:</strong> ${hasGhToken ? "Connected & pushing live" : "Open Settings to connect token"}</div>
             </div>`
           : ""
@@ -2087,7 +2087,7 @@ function renderProductsTab(root, { preserveSearchFocus = false, cursorPos = null
 
   document.getElementById("prod-export-csv-btn")?.addEventListener("click", () => {
     downloadCsv(
-      "azeem-fashion-shopify-products.csv",
+      "azeem-fashion-seller-dashboard-products.csv",
       ["SKU", "Title", "CollectionId", "Collection", "Status", "Price_PKR", "ComparePrice_PKR", "Craft", "Fabric", "Sizes", "Image"],
       sorted.map((p) => [
         p.id,
@@ -2485,9 +2485,9 @@ function renderProductEditorTab(root) {
             <div class="sp-card-head" style="margin-bottom:6px;">
               <span class="sp-card-title">Category</span>
             </div>
-            <div class="s-input" style="background:var(--s-surface-2);display:flex;align-items:center;justify-content:space-between;font-size:0.8rem;">
+            <div class="s-input sp-pe-category-box">
               <span>${esc(taxonomyLabel)}</span>
-              <span style="font-size:0.7rem;color:var(--s-green);font-weight:600;">Auto-matched · ${esc(selectedColObj?.name || "")}</span>
+              <span style="font-size:0.7rem;color:var(--s-green);font-weight:600;white-space:nowrap;">Auto-matched · ${esc(selectedColObj?.name || "")}</span>
             </div>
             <div style="font-size:0.72rem;color:var(--s-muted);margin-top:5px;">
               Determines Google Merchant taxonomy &amp; structured product schema on azeemfashion.github.io.
@@ -2638,7 +2638,7 @@ function renderProductEditorTab(root) {
             </div>
 
             <div class="s-field" style="margin-bottom:10px;">
-              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+              <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;margin-bottom:8px;">
                 <label style="margin:0;">Option 2 · Color &amp; Variant Photo</label>
                 <button type="button" class="s-btn-outline" style="padding:4px 10px;font-size:0.74rem;" id="pm-add-color-btn">
                   + Add another color
@@ -2648,7 +2648,7 @@ function renderProductEditorTab(root) {
                 ${draft.colors
                   .map(
                     (c, idx) => `
-                    <div class="color-row-item" data-color-idx="${idx}" style="display:grid;grid-template-columns:36px minmax(110px,1fr) minmax(140px,1.4fr) auto auto;gap:7px;align-items:center;">
+                    <div class="color-row-item sp-pe-color-row" data-color-idx="${idx}">
                       <input type="color" class="pm-c-hex" value="${esc(
                         c.hex || "#d4af37"
                       )}" style="width:36px;height:34px;border:1px solid var(--s-border-strong);border-radius:7px;background:none;cursor:pointer;" />
@@ -2658,14 +2658,14 @@ function renderProductEditorTab(root) {
                       <input type="text" class="s-input pm-c-img" value="${esc(
                         c.image || ""
                       )}" placeholder="Variant photo URL (optional)" />
-                      <label class="s-btn-outline" style="cursor:pointer;padding:5px 8px;font-size:0.72rem;white-space:nowrap;" title="Upload photo for this color">
+                      <label class="s-btn-outline sp-color-up-btn" style="cursor:pointer;padding:5px 8px;font-size:0.72rem;white-space:nowrap;" title="Upload photo for this color">
                         Upload
                         <input type="file" accept="image/*" data-upload-color-idx="${idx}" style="display:none;" />
                       </label>
                       ${
                         draft.colors.length > 1
-                          ? `<button type="button" class="s-btn-outline" style="padding:5px 8px;color:var(--s-red);" data-rm-color="${idx}" title="Remove color">✕</button>`
-                          : `<span></span>`
+                          ? `<button type="button" class="s-btn-outline sp-color-rm-btn" style="padding:5px 8px;color:var(--s-red);" data-rm-color="${idx}" title="Remove color">✕</button>`
+                          : `<span class="sp-color-rm-empty"></span>`
                       }
                     </div>
                   `
@@ -2674,40 +2674,42 @@ function renderProductEditorTab(root) {
               </div>
             </div>
 
-            <!-- LIVE SHOPIFY VARIANT MATRIX TABLE -->
-            <table class="sp-variant-matrix">
-              <thead>
-                <tr>
-                  <th style="width:44px;">Image</th>
-                  <th>Color variant</th>
-                  <th>Sizes</th>
-                  <th>Price</th>
-                  <th>Available</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${draft.colors
-                  .map(
-                    (c, idx) => `
+            <!-- LIVE VARIANT MATRIX TABLE -->
+            <div class="s-table-wrap">
+              <table class="sp-variant-matrix">
+                <thead>
                   <tr>
-                    <td>
-                      <img src="${esc((c.image || "").trim() || draft.image)}" class="sp-thumb-40" style="width:34px;height:34px;" alt="" />
-                    </td>
-                    <td style="font-weight:600;color:var(--s-text);">
-                      <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(
-                        c.hex || "#d4af37"
-                      )};margin-right:5px;border:1px solid rgba(0,0,0,0.2);"></span>
-                      ${esc(c.name || `Variant ${idx + 1}`)}
-                    </td>
-                    <td style="color:var(--s-muted);">${esc((draft.sizes || []).join(", "))}</td>
-                    <td>Rs ${priceNum.toLocaleString("en-PK")}</td>
-                    <td>${draft.inStock === false ? 0 : Number(draft.stockQty ?? 15)}</td>
+                    <th style="width:44px;">Image</th>
+                    <th>Color variant</th>
+                    <th>Sizes</th>
+                    <th>Price</th>
+                    <th>Available</th>
                   </tr>
-                `
-                  )
-                  .join("")}
-              </tbody>
-            </table>
+                </thead>
+                <tbody>
+                  ${draft.colors
+                    .map(
+                      (c, idx) => `
+                    <tr>
+                      <td>
+                        <img src="${esc((c.image || "").trim() || draft.image)}" class="sp-thumb-40" style="width:34px;height:34px;" alt="" />
+                      </td>
+                      <td style="font-weight:600;color:var(--s-text);white-space:nowrap;">
+                        <span style="display:inline-block;width:9px;height:9px;border-radius:50%;background:${esc(
+                          c.hex || "#d4af37"
+                        )};margin-right:5px;border:1px solid rgba(0,0,0,0.2);"></span>
+                        ${esc(c.name || `Variant ${idx + 1}`)}
+                      </td>
+                      <td style="color:var(--s-muted);white-space:nowrap;">${esc((draft.sizes || []).join(", "))}</td>
+                      <td style="white-space:nowrap;">Rs ${priceNum.toLocaleString("en-PK")}</td>
+                      <td>${draft.inStock === false ? 0 : Number(draft.stockQty ?? 15)}</td>
+                    </tr>
+                  `
+                    )
+                    .join("")}
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <!-- 8. SEARCH ENGINE LISTING (GOOGLE SNIPPET PREVIEW) -->
@@ -3862,7 +3864,7 @@ function openManualOrderModal() {
         city: document.getElementById("mo-city").value.trim(),
         address: document.getElementById("mo-address").value.trim(),
         paymentMethod: document.getElementById("mo-method").value,
-        notes: "Created in Shopify Store Admin",
+        notes: "Created in Seller Dashboard",
       },
       items: [
         {
@@ -5075,7 +5077,7 @@ function renderThemeTab(root) {
             <span class="sh-live-pill">Live on ${esc(s.domain || "azeemfashion.github.io")}</span>
           </div>
           <h2 style="font-family:var(--s-font-serif);font-size:1.55rem;color:var(--s-text);">
-            Azeem Couture Theme Studio (Shopify OS 2.0)
+            Azeem Couture Theme Studio (Seller Dashboard)
           </h2>
           <p style="font-size:0.8rem;color:var(--s-muted);">
             Customize every section, banner slide, layout count, color scheme, font &amp; button with live mobile/desktop preview.
@@ -5288,7 +5290,7 @@ function renderThemeTab(root) {
     a.href = URL.createObjectURL(blob);
     a.download = `azeem-fashion-theme-${Date.now()}.json`;
     a.click();
-    showToast("Exported Shopify-style theme JSON file!");
+    showToast("Exported Seller Dashboard theme JSON file!");
   });
 
   // Import Theme JSON
@@ -7010,7 +7012,7 @@ function renderStoreHubTab(root) {
   const custCount = getMergedCustomers().length;
 
   const tiles = [
-    { ico: "🏷️", title: `Products (${prodCount})`, sub: "Full-page Shopify Product Editor & bulk tools", tab: "products" },
+    { ico: "🏷️", title: `Products (${prodCount})`, sub: "Full-page Seller Dashboard Product Editor & bulk tools", tab: "products" },
     { ico: "🗂️", title: `Collections (${colCount})`, sub: `Manage all ${colCount} signature collections`, tab: "collections" },
     { ico: "📊", title: `Inventory (${prodCount})`, sub: "Bulk edit prices, compare-at & stock", tab: "inventory" },
     { ico: "％", title: "Discounts & Sales", sub: "Collection-wide % sale & compare-at markdowns", tab: "discounts" },
@@ -8349,7 +8351,7 @@ function renderSettingsTab(root) {
             <thead><tr><th>Channel</th><th>Live URL</th></tr></thead>
             <tbody>
               <tr><td>Online Store</td><td><code>https://${esc(s.domain || "azeemfashion.github.io")}/</code></td></tr>
-              <tr><td>Shopify Admin</td><td><code>https://${esc(s.domain || "azeemfashion.github.io")}/seller.html</code></td></tr>
+              <tr><td>Seller Dashboard</td><td><code>https://${esc(s.domain || "azeemfashion.github.io")}/seller.html</code></td></tr>
               <tr><td>GitHub Repo</td><td><code>azeemfashion/azeemfashion.github.io</code></td></tr>
             </tbody>
           </table>
@@ -8371,7 +8373,7 @@ function renderSettingsTab(root) {
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
           <button type="button" class="s-btn-gold" id="open-security-tab-btn">🔒 Security &amp; 2FA Center</button>
           <button type="button" class="s-btn-outline" id="settings-toggle-dark">
-            ${ui.adminDark ? "☀️ Switch to Shopify Light UI" : "🌙 Switch to Couture Dark UI"}
+            ${ui.adminDark ? "☀️ Switch to Seller Dashboard Light UI" : "🌙 Switch to Couture Dark UI"}
           </button>
         </div>
       </div>
@@ -8663,7 +8665,7 @@ function renderSettingsTab(root) {
           "Content-Type": "application/json",
         },
         body: JSON.stringify({
-          message: "Update Azeem Fashion products & theme from Shopify Admin",
+          message: "Update Azeem Fashion products & theme from Seller Dashboard",
           content: contentBase64,
           branch,
           ...(sha ? { sha } : {}),

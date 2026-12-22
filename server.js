@@ -427,7 +427,9 @@ function buildInitialDb() {
 let db = null;
 
 function persistDb() {
-  db.updatedAt = new Date().toISOString();
+  const prevTs = Date.parse(db.updatedAt || "") || 0;
+  db.updatedAt = new Date(Math.max(Date.now(), prevTs + 1000)).toISOString();
+  db.version = Math.max(Number(db.version || 0), 70);
   fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), { encoding: "utf8", mode: 0o600 });
   const publicSnapshot = {
     version: db.version,
@@ -442,9 +444,19 @@ function persistDb() {
 }
 
 function loadDb() {
+  const retiredIdRe = /^(af-jm-0[1-8]|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8]|af-tp-0[1-8]|af-l3-0[1-8]|af-kr-0[1-9]|af-fs-0[1-8]|af-kp-0[1-8]|af-ke-0[1-8])$/i;
+  const retiredCols = new Set(["top", "lawn-3pcs", "kaftaan-embroided-3pcs"]);
   if (fs.existsSync(DB_FILE)) {
     try {
       const parsed = JSON.parse(fs.readFileSync(DB_FILE, "utf8"));
+      if (Array.isArray(parsed.collections)) {
+        parsed.collections = parsed.collections.filter((c) => !retiredCols.has(String(c?.id || "").toLowerCase()));
+      }
+      if (Array.isArray(parsed.products)) {
+        parsed.products = parsed.products.filter(
+          (p) => !retiredIdRe.test(String(p?.id || "")) && !retiredCols.has(String(p?.collectionId || "").toLowerCase())
+        );
+      }
       const defaults = buildInitialDb();
       db = {
         ...defaults,

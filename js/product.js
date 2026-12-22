@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=64";
+} from "./catalog.js?v=70";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,8 +12,8 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=64";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=63";
+} from "./store-service.js?v=70";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=70";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
 
@@ -367,7 +367,14 @@ function renderProductPage() {
   const prevArrowEl = document.getElementById("pdp-gallery-prev");
   const nextArrowEl = document.getElementById("pdp-gallery-next");
   const swipeDotsEl = document.getElementById("pdp-swipe-color-dots");
-  const zoomHintEl = document.getElementById("pdp-zoom-hint");
+  const loupeEl = document.getElementById("pdp-magnifier-loupe");
+  if (loupeEl) {
+    const hiResSrc = state.selectedImage || p.image || "";
+    loupeEl.dataset.zoomSrc = hiResSrc;
+    if (!loupeEl.hidden && hiResSrc) {
+      loupeEl.style.backgroundImage = `url("${hiResSrc.replace(/"/g, '\\"')}")`;
+    }
+  }
 
   if (colorOptions.length > 1) {
     if (angleCounterEl) {
@@ -383,9 +390,6 @@ function renderProductPage() {
     if (nextArrowEl) {
       nextArrowEl.hidden = false;
       nextArrowEl.style.display = "grid";
-    }
-    if (zoomHintEl) {
-      zoomHintEl.textContent = "⇆ Swipe to change color";
     }
     if (swipeDotsEl) {
       swipeDotsEl.hidden = false;
@@ -433,9 +437,6 @@ function renderProductPage() {
     if (nextArrowEl) {
       nextArrowEl.hidden = true;
       nextArrowEl.style.display = "none";
-    }
-    if (zoomHintEl) {
-      zoomHintEl.textContent = "Tap photo to zoom";
     }
     if (swipeDotsEl) {
       swipeDotsEl.hidden = true;
@@ -1163,8 +1164,243 @@ function initProductEvents() {
     stepProductColor(1);
   });
 
-  let suppressZoomClickUntil = 0;
   const zoomTriggerEl = document.getElementById("pdp-zoom-trigger");
+  const lensBtnEl = document.getElementById("pdp-lens-btn");
+  const loupeEl = document.getElementById("pdp-magnifier-loupe");
+
+  // Interactive Draggable Magnifying Lens (Bottom-Right Lens Icon -> Drag across outfit to zoom embroidery 2.8x)
+  let isLensDragging = false;
+  let isLensPinned = false;
+
+  if (zoomTriggerEl && lensBtnEl && loupeEl) {
+    const ZOOM_SCALE = 2.8;
+    let focalX = 0;
+    let focalY = 0;
+    let grabOffsetX = 0;
+    let grabOffsetY = 0;
+    let downClientX = 0;
+    let downClientY = 0;
+    let movedDist = 0;
+    let dragOrigin = ""; // "btn" | "loupe" | "stage"
+
+    const ensureZoomBg = () => {
+      const p = getCurrentProduct();
+      const src = loupeEl.dataset.zoomSrc || state.selectedImage || p?.image || "";
+      if (src) {
+        const wanted = `url("${src.replace(/"/g, '\\"')}")`;
+        if (loupeEl.style.backgroundImage !== wanted) {
+          loupeEl.style.backgroundImage = wanted;
+        }
+      }
+    };
+
+    const positionLoupeAt = (fx, fy) => {
+      const rect = zoomTriggerEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      const clampedX = Math.max(0, Math.min(rect.width, fx));
+      const clampedY = Math.max(0, Math.min(rect.height, fy));
+      focalX = clampedX;
+      focalY = clampedY;
+
+      const loupeW = loupeEl.offsetWidth || 160;
+      const loupeH = loupeEl.offsetHeight || 160;
+
+      // Keep circular loupe comfortably inside/near the image card while centering on (clampedX, clampedY)
+      const leftPx = Math.max(-loupeW * 0.22, Math.min(rect.width - loupeW * 0.78, clampedX - loupeW / 2));
+      const topPx = Math.max(-loupeH * 0.22, Math.min(rect.height - loupeH * 0.78, clampedY - loupeH / 2));
+      loupeEl.style.transform = `translate3d(${leftPx.toFixed(1)}px, ${topPx.toFixed(1)}px, 0)`;
+
+      // Compute exact rendered image geometry for object-fit: cover; object-position: top center (50% 0%)
+      const mainImg = document.getElementById("pdp-main-img");
+      const natW = mainImg?.naturalWidth || rect.width;
+      const natH = mainImg?.naturalHeight || rect.height;
+      const coverScale = Math.max(rect.width / natW, rect.height / natH);
+      const drawW = natW * coverScale;
+      const drawH = natH * coverScale;
+      const imgOffX = (rect.width - drawW) * 0.5;
+      const imgOffY = 0;
+
+      const imgX = clampedX - imgOffX;
+      const imgY = clampedY - imgOffY;
+
+      loupeEl.style.backgroundSize = `${(drawW * ZOOM_SCALE).toFixed(1)}px ${(drawH * ZOOM_SCALE).toFixed(1)}px`;
+      loupeEl.style.backgroundPosition = `${(loupeW / 2 - imgX * ZOOM_SCALE).toFixed(1)}px ${(loupeH / 2 - imgY * ZOOM_SCALE).toFixed(1)}px`;
+    };
+
+    const openLoupe = (fx, fy) => {
+      ensureZoomBg();
+      loupeEl.hidden = false;
+      zoomTriggerEl.classList.add("is-lens-active");
+      positionLoupeAt(fx, fy);
+    };
+
+    const closeLoupe = () => {
+      isLensDragging = false;
+      isLensPinned = false;
+      loupeEl.hidden = true;
+      lensBtnEl.classList.remove("is-dragging", "is-pinned");
+      zoomTriggerEl.classList.remove("is-lens-active");
+    };
+
+    const startLensDrag = (clientX, clientY, origin, isTouch) => {
+      const rect = zoomTriggerEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      downClientX = clientX;
+      downClientY = clientY;
+      movedDist = 0;
+      dragOrigin = origin;
+      isLensDragging = true;
+
+      const relX = clientX - rect.left;
+      const relY = clientY - rect.top;
+
+      if (origin === "loupe" && !loupeEl.hidden) {
+        grabOffsetX = focalX - relX;
+        grabOffsetY = focalY - relY;
+      } else {
+        grabOffsetX = 0;
+        grabOffsetY = isTouch ? -36 : 0;
+        if (origin === "stage") {
+          openLoupe(relX + grabOffsetX, relY + grabOffsetY);
+        }
+      }
+    };
+
+    const moveLensDrag = (clientX, clientY) => {
+      if (!isLensDragging) return;
+      const dx = clientX - downClientX;
+      const dy = clientY - downClientY;
+      movedDist = Math.hypot(dx, dy);
+
+      const rect = zoomTriggerEl.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+
+      if (dragOrigin === "btn" && loupeEl.hidden) {
+        if (movedDist < 5) return;
+        lensBtnEl.classList.add("is-dragging");
+        openLoupe(clientX - rect.left + grabOffsetX, clientY - rect.top + grabOffsetY);
+        return;
+      }
+
+      if (!loupeEl.hidden) {
+        positionLoupeAt(clientX - rect.left + grabOffsetX, clientY - rect.top + grabOffsetY);
+      }
+    };
+
+    const endLensDrag = () => {
+      if (!isLensDragging) return;
+      isLensDragging = false;
+      lensBtnEl.classList.remove("is-dragging");
+
+      if (dragOrigin === "btn") {
+        if (movedDist < 6) {
+          // Quick tap on the Lens button toggles Pinned Lens Mode ON/OFF
+          if (isLensPinned) {
+            closeLoupe();
+          } else {
+            isLensPinned = true;
+            lensBtnEl.classList.add("is-pinned");
+            const rect = zoomTriggerEl.getBoundingClientRect();
+            openLoupe(rect.width * 0.5, rect.height * 0.36);
+          }
+        } else if (!isLensPinned) {
+          // Hold-and-drag from corner button finished -> dock lens cleanly back to bottom-right button
+          closeLoupe();
+        }
+      }
+      dragOrigin = "";
+    };
+
+    // Pointer / Touch / Mouse bindings on #pdp-lens-btn
+    lensBtnEl.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      startLensDrag(e.clientX, e.clientY, "btn", false);
+    });
+
+    lensBtnEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        e.stopPropagation();
+        startLensDrag(e.touches[0].clientX, e.touches[0].clientY, "btn", true);
+      },
+      { passive: true }
+    );
+
+    // Dragging the pinned loupe directly or dragging anywhere on stage while pinned
+    loupeEl.addEventListener("mousedown", (e) => {
+      if (e.button !== 0) return;
+      e.preventDefault();
+      e.stopPropagation();
+      startLensDrag(e.clientX, e.clientY, "loupe", false);
+    });
+
+    loupeEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (e.touches.length !== 1) return;
+        e.stopPropagation();
+        startLensDrag(e.touches[0].clientX, e.touches[0].clientY, "loupe", true);
+      },
+      { passive: true }
+    );
+
+    zoomTriggerEl.addEventListener("mousedown", (e) => {
+      if (!isLensPinned || e.button !== 0) return;
+      if (
+        e.target.closest("#pdp-lens-btn") ||
+        e.target.closest("#pdp-magnifier-loupe") ||
+        e.target.closest("#pdp-wish-btn") ||
+        e.target.closest(".pdp-gallery-arrow") ||
+        e.target.closest(".pdp-swipe-color-dots")
+      ) {
+        return;
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      startLensDrag(e.clientX, e.clientY, "stage", false);
+    });
+
+    zoomTriggerEl.addEventListener(
+      "touchstart",
+      (e) => {
+        if (!isLensPinned || e.touches.length !== 1) return;
+        if (
+          e.target.closest("#pdp-lens-btn") ||
+          e.target.closest("#pdp-magnifier-loupe") ||
+          e.target.closest("#pdp-wish-btn") ||
+          e.target.closest(".pdp-gallery-arrow") ||
+          e.target.closest(".pdp-swipe-color-dots")
+        ) {
+          return;
+        }
+        startLensDrag(e.touches[0].clientX, e.touches[0].clientY, "stage", true);
+      },
+      { passive: true }
+    );
+
+    window.addEventListener("mousemove", (e) => {
+      if (!isLensDragging) return;
+      moveLensDrag(e.clientX, e.clientY);
+    });
+
+    window.addEventListener(
+      "touchmove",
+      (e) => {
+        if (!isLensDragging || e.touches.length !== 1) return;
+        if (e.cancelable) e.preventDefault();
+        moveLensDrag(e.touches[0].clientX, e.touches[0].clientY);
+      },
+      { passive: false }
+    );
+
+    window.addEventListener("mouseup", endLensDrag);
+    window.addEventListener("touchend", endLensDrag, { passive: true });
+    window.addEventListener("touchcancel", endLensDrag, { passive: true });
+  }
 
   if (zoomTriggerEl) {
     let startX = 0;
@@ -1174,6 +1410,10 @@ function initProductEvents() {
     let isHorizontalSwipe = false;
 
     const beginSwipe = (x, y) => {
+      if (isLensDragging || isLensPinned) {
+        isTracking = false;
+        return;
+      }
       const p = getCurrentProduct();
       if (!p || buildColorOptionsForProduct(p).length <= 1) {
         isTracking = false;
@@ -1187,7 +1427,7 @@ function initProductEvents() {
     };
 
     const moveSwipe = (x, y) => {
-      if (!isTracking) return;
+      if (!isTracking || isLensDragging || isLensPinned) return;
       const dx = x - startX;
       const dy = y - startY;
       deltaX = dx;
@@ -1221,7 +1461,6 @@ function initProductEvents() {
       if (img) img.style.transform = "";
 
       if (isHorizontalSwipe) {
-        suppressZoomClickUntil = Date.now() + 420;
         if (Math.abs(deltaX) >= 34) {
           // Swipe Left (deltaX < 0) -> Next Color (+1); Swipe Right (deltaX > 0) -> Previous Color (-1)
           stepProductColor(deltaX < 0 ? 1 : -1);
@@ -1235,6 +1474,10 @@ function initProductEvents() {
       "touchstart",
       (e) => {
         if (
+          isLensDragging ||
+          isLensPinned ||
+          e.target.closest("#pdp-lens-btn") ||
+          e.target.closest("#pdp-magnifier-loupe") ||
           e.target.closest("#pdp-wish-btn") ||
           e.target.closest(".pdp-gallery-arrow") ||
           e.target.closest(".pdp-swipe-color-dots")
@@ -1250,7 +1493,7 @@ function initProductEvents() {
     zoomTriggerEl.addEventListener(
       "touchmove",
       (e) => {
-        if (!isTracking || e.touches.length !== 1) return;
+        if (!isTracking || isLensDragging || isLensPinned || e.touches.length !== 1) return;
         moveSwipe(e.touches[0].clientX, e.touches[0].clientY);
         if (isHorizontalSwipe && e.cancelable) {
           e.preventDefault();
@@ -1266,6 +1509,10 @@ function initProductEvents() {
     zoomTriggerEl.addEventListener("mousedown", (e) => {
       if (
         e.button !== 0 ||
+        isLensDragging ||
+        isLensPinned ||
+        e.target.closest("#pdp-lens-btn") ||
+        e.target.closest("#pdp-magnifier-loupe") ||
         e.target.closest("#pdp-wish-btn") ||
         e.target.closest(".pdp-gallery-arrow") ||
         e.target.closest(".pdp-swipe-color-dots")
@@ -1282,24 +1529,6 @@ function initProductEvents() {
 
     window.addEventListener("mouseup", () => {
       if (isTracking) finishSwipe();
-    });
-
-    zoomTriggerEl.addEventListener("click", (e) => {
-      if (Date.now() < suppressZoomClickUntil) return;
-      if (
-        e.target.closest("#pdp-wish-btn") ||
-        e.target.closest(".pdp-gallery-arrow") ||
-        e.target.closest(".pdp-swipe-color-dots")
-      ) {
-        return;
-      }
-      const lb = document.getElementById("pdp-lightbox");
-      const lbImg = document.getElementById("pdp-lightbox-img");
-      const p = getCurrentProduct();
-      if (lb && lbImg && p) {
-        lbImg.src = state.selectedImage || p.image;
-        lb.hidden = false;
-      }
     });
   }
 

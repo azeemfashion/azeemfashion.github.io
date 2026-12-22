@@ -9,12 +9,12 @@ import {
   PRODUCTS,
   DEFAULT_THEME,
   THEME_PRESETS,
-} from "./catalog.js?v=64";
+} from "./catalog.js?v=70";
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
-const RETIRED_INITIAL_ID_RE = /^(af-jm-01|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8]|af-tp-0[1-8]|af-l3-0[1-8])$/i;
-const RETIRED_COLLECTION_IDS = new Set(["top", "lawn-3pcs"]);
+const RETIRED_INITIAL_ID_RE = /^(af-jm-0[1-8]|af-3p-0[2-8]|af-l2-0[1-8]|af-cs-0[1-8]|af-lm-0[1-8]|af-tp-0[1-8]|af-l3-0[1-8]|af-kr-0[1-9]|af-fs-0[1-8]|af-kp-0[1-8]|af-ke-0[1-8])$/i;
+const RETIRED_COLLECTION_IDS = new Set(["top", "lawn-3pcs", "kaftaan-embroided-3pcs"]);
 
 function stripRetiredCatalogEntries(obj) {
   if (!obj || typeof obj !== "object") return obj;

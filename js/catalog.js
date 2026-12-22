@@ -1,4 +1,4 @@
-// Azeem's Fashion — Official Storefront Catalog (?v=64)
+// Azeem Fashion — Official Storefront Catalog (Cleaned Real Inventory + Jeans & Trousers)
 export const STORE_INFO = {
   "name": "Azeem Fashion",
   "legalName": "Azeem Fashion",
@@ -156,18 +156,18 @@ export const COLLECTIONS = [
     "id": "ladies-kurti",
     "name": "Ladies Kurti",
     "urduHint": "لیڈیز کُرتی • Printed & Embroidered",
-    "shortDesc": "Daily luxury lawn, cambric & zari-embroidered stitched kurtis",
-    "cover": "./images/col-circle-ladies-kurti.jpg?v=1",
-    "badge": "Bestseller",
+    "shortDesc": "Single stitched designer kurtis with embroidered necklines, lace & printed motifs",
+    "cover": "./images/col-circle-ladies-kurti.jpg?v=2",
+    "badge": "Rs. 999 Kurtis",
     "searchTerms": "kurti kurta tunic single shirt stitched"
   },
   {
     "id": "farshi-shalwar-suit",
     "name": "Farshi Shalwar Dress",
     "urduHint": "فرشی شلوار ڈریس",
-    "shortDesc": "Regal heritage Farshi shalwar suits with zardozi & gotta work",
+    "shortDesc": "Trending wide-flare Farshi Shalwar 2-piece & 3-piece stitched ensembles",
     "cover": "./images/col-circle-farshi-shalwar-suit.jpg?v=2",
-    "badge": "Royal Couture",
+    "badge": "2 Pcs & 3 Pcs Suits",
     "searchTerms": "farshi shalwar dress royal bridal wedding"
   },
   {
@@ -180,21 +180,12 @@ export const COLLECTIONS = [
     "searchTerms": "kaftaan kaftan style long kameez printed 2pcs two piece lawn"
   },
   {
-    "id": "kaftaan-embroided-3pcs",
-    "name": "Kaftaan Embroided 3 Pcs",
-    "urduHint": "کافتان ایمبرائیڈڈ 3 پیس",
-    "shortDesc": "Hand-embellished zari & pearl 3-piece kaftan with dupatta & trouser",
-    "cover": "./images/col-circle-kaftaan-embroided-3pcs.jpg?v=1",
-    "badge": "Luxury Formal",
-    "searchTerms": "kaftaan kaftan embroided embroidered 3pcs formal"
-  },
-  {
     "id": "jorgat-long-maxi",
     "name": "Jorgat Long Maxi",
     "urduHint": "جارجٹ لانگ میکسی",
-    "shortDesc": "Pure flowing georgette pearl-belt & embroidered floor-length maxis",
+    "shortDesc": "Flowing stitched georgette flare long maxis with belt & embroidery detailing",
     "cover": "./images/col-circle-jorgat-long-maxi.jpg?v=2",
-    "badge": "Rs. 1,850 Single Maxis",
+    "badge": "Rs. 1,850 Maxis",
     "searchTerms": "jorgat georgette chiffon long maxi gown anarkali frock single"
   },
   {
@@ -286,16 +277,16 @@ export const TROUSER_COLOR_VARIANTS = [
 
 export const PRODUCTS = [
   {
-    "id": "AF-KR-01",
+    "id": "AF-KR-17",
     "collectionId": "ladies-kurti",
     "collectionName": "Ladies Kurti",
-    "title": "Ivory & Noir Zari Threadwork Kurti",
-    "price": 2450,
-    "comparePrice": 2950,
-    "craft": "embroidered",
-    "craftLabel": "Zari & Resham Embroidery",
-    "fabric": "Premium Textured Lawn-Cambric",
-    "image": "./images/kurti-ivory-gold.jpg",
+    "title": "Cream & Mocha Zebra-Wave Button-Down Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Organic Zebra-Wave Print • Band Collar & Loop-Button Placket",
+    "fabric": "Stitched Soft Cotton-Viscose Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-zebra-mocha.jpg?v=1",
     "sizes": [
       "S",
       "M",
@@ -304,193 +295,66 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Ivory & Black-Gold",
-        "hex": "#EFECE4",
+        "name": "Cream & Mocha Zebra",
+        "hex": "#C9AE8C",
+        "image": "./images/kurti-999-zebra-mocha.jpg?v=1",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-ivory-gold.jpg?v=1"
+            "image": "./images/kurti-999-zebra-mocha.jpg?v=1"
           },
           {
             "label": "Portrait View",
-            "image": "./images/kurti-ivory-gold-v2.jpg?v=1"
+            "image": "./images/kurti-999-zebra-mocha-v2.jpg?v=1"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-ivory-gold-p3.jpg?v=1"
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-zebra-mocha-p3.jpg?v=1"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/kurti-ivory-gold-p4.jpg?v=1"
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-zebra-mocha-p4.jpg?v=1"
           }
-        ],
-        "image": "./images/kurti-ivory-gold.jpg"
+        ]
       }
     ],
     "isStorePhoto": false,
     "featured": true,
-    "badge": "Best Seller",
-    "description": "Intricate black and antique gold threadwork neckline paired with botanical sleeve motifs and scalloped gold-lace bell cuffs.",
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Chic warm cream-sand single kurti printed with espresso mocha-brown organic zebra-wave stripes, tailored with a band collar V-notch, loop-button front placket, wide 2-button cuffs, and a curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-17-kurti-999-zebra-mocha.jpg",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-ivory-gold.jpg?v=1"
+        "image": "./images/kurti-999-zebra-mocha.jpg?v=1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/kurti-ivory-gold-v2.jpg?v=1"
+        "image": "./images/kurti-999-zebra-mocha-v2.jpg?v=1"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-ivory-gold-p3.jpg?v=1"
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-zebra-mocha-p3.jpg?v=1"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/kurti-ivory-gold-p4.jpg?v=1"
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-zebra-mocha-p4.jpg?v=1"
       }
     ]
   },
   {
-    "id": "AF-KR-02",
+    "id": "AF-KR-18",
     "collectionId": "ladies-kurti",
     "collectionName": "Ladies Kurti",
-    "title": "Pistachio Kashmiri Paisley Embroidered Kurti",
-    "price": 2650,
-    "comparePrice": 3100,
-    "craft": "embroidered",
-    "craftLabel": "Kashmiri Aari Embroidery",
-    "fabric": "Soft Breathable Cotton",
-    "image": "./images/kurti-sage-emb.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Pistachio Sage",
-        "hex": "#769B7B",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-sage-emb.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-sage-emb-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-sage-emb-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kurti-sage-emb-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kurti-sage-emb.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Handcrafted Look",
-    "description": "Refined sage green straight-cut kurti adorned with heritage paisley neckline embroidery and scattered leaf motifs.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-sage-emb.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-sage-emb-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-sage-emb-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kurti-sage-emb-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KR-03",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Blush Rosewood Threadwork Summer Kurti",
-    "price": 2150,
-    "comparePrice": 2500,
-    "craft": "embroidered",
-    "craftLabel": "Minimalist Threadwork",
-    "fabric": "Airy Summer Lawn",
-    "image": "./images/kurti-pink-lawn.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Dusty Pink",
-        "hex": "#D99AA8",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-pink-lawn.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-pink-lawn-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-pink-lawn-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kurti-pink-lawn-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kurti-pink-lawn.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Daily Pret",
-    "description": "Lightweight summer lawn stitched kurti featuring delicate tonal neckline embroidery for effortless everyday elegance.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-pink-lawn.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-pink-lawn-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-pink-lawn-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kurti-pink-lawn-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KR-04",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Emerald Botanical Print & Embroidered Kurti",
-    "price": 1950,
-    "comparePrice": 2350,
+    "title": "Warm Latte Beige Pearl-Loop Button Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
     "craft": "printed",
-    "craftLabel": "Digital Print + Placket Embroidery",
-    "fabric": "Pure Digital Lawn",
-    "image": "./images/kurti-green-print.jpg",
+    "craftLabel": "Smooth Solid Weave • Pearl-Loop Placket & Pearl-Button Cuffs",
+    "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
+    "image": "./images/kurti-999-latte-beige.jpg?v=1",
     "sizes": [
       "S",
       "M",
@@ -499,49 +363,868 @@ export const PRODUCTS = [
     ],
     "colors": [
       {
-        "name": "Emerald Green",
-        "hex": "#236B4E",
+        "name": "Warm Latte Beige",
+        "hex": "#BFA88E",
+        "image": "./images/kurti-999-latte-beige.jpg?v=1",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-green-print.jpg?v=1"
+            "image": "./images/kurti-999-latte-beige.jpg?v=1"
           },
           {
             "label": "Portrait View",
-            "image": "./images/kurti-green-print-v2.jpg?v=1"
+            "image": "./images/kurti-999-latte-beige-v2.jpg?v=1"
           },
           {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-green-print-p3.jpg?v=1"
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-latte-beige-p3.jpg?v=1"
           },
           {
-            "label": "Border & Drape",
-            "image": "./images/kurti-green-print-p4.jpg?v=1"
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-latte-beige-p4.jpg?v=1"
           }
-        ],
-        "image": "./images/kurti-green-print.jpg"
+        ]
       }
     ],
     "isStorePhoto": false,
-    "featured": false,
-    "badge": "Vibrant Print",
-    "description": "Fresh emerald botanical digital print elevated with neat embroidered neckline detailing and comfortable straight fit.",
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Effortless warm latte sand-beige solid single kurti crafted with a clean band collar V-notch, fabric-loop white pearl button front placket, wide pearl-buttoned cuffs, and a flattering rounded apple-cut hem.",
+    "ogImage": "./images/og/af-kr-18-kurti-999-latte-beige.jpg",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-green-print.jpg?v=1"
+        "image": "./images/kurti-999-latte-beige.jpg?v=1"
       },
       {
         "label": "Portrait View",
-        "image": "./images/kurti-green-print-v2.jpg?v=1"
+        "image": "./images/kurti-999-latte-beige-v2.jpg?v=1"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-green-print-p3.jpg?v=1"
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-latte-beige-p3.jpg?v=1"
       },
       {
-        "label": "Border & Drape",
-        "image": "./images/kurti-green-print-p4.jpg?v=1"
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-latte-beige-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-19",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Sage-Celadon & Ivory Micro-Blossom Button-Down Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "All-Over Micro-Blossom Print • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Breathable Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-sage-microfloral.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Sage Celadon Micro-Blossom",
+        "hex": "#96A595",
+        "image": "./images/kurti-999-sage-microfloral.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-sage-microfloral.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-sage-microfloral-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-sage-microfloral-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-sage-microfloral-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Refreshing muted sage-celadon green single kurti densely printed with tiny ivory-cream micro-blossom flowers, finished with a band collar V-notch, white pearl-loop front buttons, wide cuffs, and a curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-19-kurti-999-sage-microfloral.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-sage-microfloral.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-sage-microfloral-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-sage-microfloral-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-sage-microfloral-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-20",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ivory & Coral-Crimson Mughal Paisley Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Vibrant Mughal Paisley & Palmette Print • Band Collar Tunic",
+    "fabric": "Stitched Crisp Cambric-Lawn Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-coral-paisley.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory & Coral Mughal Paisley",
+        "hex": "#D95B4E",
+        "image": "./images/kurti-999-coral-paisley.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-coral-paisley.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-coral-paisley-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-coral-paisley-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-coral-paisley-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Vibrant ivory single kurti adorned with coral-crimson, warm ochre-gold, and slate Mughal paisley palmettes, styled with a band collar V-notch, loop-button front placket, wide cuffs, and a rounded apple-cut hem.",
+    "ogImage": "./images/og/af-kr-20-kurti-999-coral-paisley.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-coral-paisley.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-coral-paisley-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-coral-paisley-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-coral-paisley-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-21",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ivory Meadow Floral Samosa-Placket & Organza-Lace Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Mustard Chevron Samosa Placket • Sheer Black Embroidered Lace Daman",
+    "fabric": "Stitched Printed Lawn Kurti with Embroidered Black Organza-Lace Daman",
+    "image": "./images/kurti-999-meadow-blacklace.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory Meadow & Black Lace",
+        "hex": "#EDE4D8",
+        "image": "./images/kurti-999-meadow-blacklace.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-meadow-blacklace-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-meadow-blacklace-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-meadow-blacklace-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Charming cream-ivory meadow wildflower printed single kurti featuring a charcoal placket with mustard samosa chevron piping, black-beaded kalidar seams, and a wide sheer black floral-embroidered organza lace daman insert.",
+    "ogImage": "./images/og/af-kr-21-kurti-999-meadow-blacklace.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-meadow-blacklace.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-meadow-blacklace-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-meadow-blacklace-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-meadow-blacklace-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-22",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Olive-Charcoal Botanical Criss-Cross Gold-Dori Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Mustard Tab Criss-Cross Dori Neckline • Botanical Lotus Print",
+    "fabric": "Stitched Soft Cotton-Lawn Printed Straight Single Kurti",
+    "image": "./images/kurti-999-olive-doriloop.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Olive Charcoal Botanical",
+        "hex": "#4A4E41",
+        "image": "./images/kurti-999-olive-doriloop.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-olive-doriloop-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-olive-doriloop-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-olive-doriloop-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Rich olive-charcoal botanical printed single kurti showcasing ivory-sage foliage and blush lotus blooms, detailed with four pairs of mustard fabric tabs laced with a golden criss-cross dori cord at the neckline.",
+    "ogImage": "./images/og/af-kr-22-kurti-999-olive-doriloop.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-olive-doriloop.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-olive-doriloop-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-olive-doriloop-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-olive-doriloop-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-23",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Cream & Mustard-Olive Branch Criss-Cross Tassel Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Criss-Cross Tab Placket with Latkan Tassel • Beaded Daman Seam",
+    "fabric": "Stitched Breathable Cream Cotton Printed Straight Single Kurti",
+    "image": "./images/kurti-999-cream-olivebranch.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Cream & Mustard Olive-Branch",
+        "hex": "#EAE3D5",
+        "image": "./images/kurti-999-cream-olivebranch.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-cream-olivebranch-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Placket",
+            "image": "./images/kurti-999-cream-olivebranch-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Hem Detail",
+            "image": "./images/kurti-999-cream-olivebranch-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Graceful warm cream cotton single kurti printed with trailing sage-grey branches and mustard-olive leaves, accented with a slate tab-laced criss-cross cord placket, fabric diamond latkan tassel, and mustard-tabbed daman.",
+    "ogImage": "./images/og/af-kr-23-kurti-999-cream-olivebranch.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-cream-olivebranch.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-cream-olivebranch-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Placket",
+        "image": "./images/kurti-999-cream-olivebranch-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Hem Detail",
+        "image": "./images/kurti-999-cream-olivebranch-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-10",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ice Chambray Pearl-Loop Button Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Fine Ice-Chambray Melange Cotton • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Breathable Chambray-Cotton Single Kurti Shirt",
+    "image": "./images/kurti-999-chambray-blue.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ice Chambray Blue",
+        "hex": "#9FB6CC",
+        "image": "./images/kurti-999-chambray-blue.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-chambray-blue.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-chambray-blue-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-chambray-blue-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-chambray-blue-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Smart casual ice-chambray melange cotton single kurti tailored with a band collar V-notch, fabric-loop pearl button front placket, wide pearl-buttoned cuffs, and a flattering curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-10-kurti-999-chambray-blue.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-chambray-blue.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-chambray-blue-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-chambray-blue-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-chambray-blue-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-11",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Kashmiri Taupe & Ivory Paisley Button-Down Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Digital Kashmiri Paisley Print • Band Collar & Pearl-Loop Placket",
+    "fabric": "Stitched Soft Cambric-Lawn Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-beige-paisley.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Taupe & Ivory Paisley",
+        "hex": "#B9A585",
+        "image": "./images/kurti-999-beige-paisley.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-beige-paisley.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-beige-paisley-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-beige-paisley-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-beige-paisley-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Refined ivory, warm taupe-gold, and muted sage Kashmiri paisley printed single kurti featuring a neat band collar V-notch, pearl-loop front placket, wide buttoned cuffs, and a curved apple-cut shirt hem.",
+    "ogImage": "./images/og/af-kr-11-kurti-999-beige-paisley.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-beige-paisley.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-beige-paisley-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-beige-paisley-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-beige-paisley-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-12",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Slate Indigo Geometric Pinwheel Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Modern Geometric Pinwheel Print • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Crisp Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-slate-geo.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Slate Indigo & Ice Blue",
+        "hex": "#4A6178",
+        "image": "./images/kurti-999-slate-geo.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-slate-geo.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-slate-geo-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-slate-geo-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-slate-geo-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Contemporary slate-indigo and pale ice-blue geometric semicircle pinwheel printed single kurti finished with a band collar V-notch, fabric-loop pearl buttons, wide 2-button cuffs, and a rounded apple-cut hem.",
+    "ogImage": "./images/og/af-kr-12-kurti-999-slate-geo.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-slate-geo.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-slate-geo-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-slate-geo-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-slate-geo-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-13",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Dusty Ice-Aqua Pearl-Cuff Button-Down Tunic Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Smooth Solid Weave • Pearl-Loop Front Placket & 2-Pearl Cuffs",
+    "fabric": "Stitched Soft Cotton-Viscose Solid Single Kurti Shirt",
+    "image": "./images/kurti-999-ice-aqua.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Dusty Ice Aqua",
+        "hex": "#93AEB3",
+        "image": "./images/kurti-999-ice-aqua.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-ice-aqua.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-ice-aqua-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-ice-aqua-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-ice-aqua-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Minimalist dusty ice-aqua solid single kurti styled with a clean band collar V-notch, fabric-loop white pearl button front placket, wide two-pearl cuffs, and a graceful curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-13-kurti-999-ice-aqua.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-ice-aqua.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-ice-aqua-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-ice-aqua-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-ice-aqua-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-14",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Ivory Pressed-Botanical Wildflower Apple-Hem Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Pressed Botanical Wildflower Print • Pearl-Loop Placket & Cuffs",
+    "fabric": "Stitched Breathable Ivory Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-ivory-botanical.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Ivory Pressed Wildflower",
+        "hex": "#EAE3D9",
+        "image": "./images/kurti-999-ivory-botanical.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-ivory-botanical.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-ivory-botanical-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-ivory-botanical-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-ivory-botanical-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Fresh off-white ivory cotton single kurti adorned with delicate pressed wildflower stems in plum, olive, and warm taupe, finished with a band collar V-notch, pearl-loop buttons, wide cuffs, and a curved apple-cut hem.",
+    "ogImage": "./images/og/af-kr-14-kurti-999-ivory-botanical.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-ivory-botanical.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-ivory-botanical-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-ivory-botanical-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-ivory-botanical-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-15",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Dusty Mauve & Rust Micro-Floral Button-Down Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "All-Over Ditsy Floral Print • Band Collar & Pearl-Loop Placket",
+    "fabric": "Stitched Soft Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-mauve-ditsy.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Dusty Mauve & Rust Ditsy",
+        "hex": "#9A8289",
+        "image": "./images/kurti-999-mauve-ditsy.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-mauve-ditsy.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-mauve-ditsy-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-mauve-ditsy-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-mauve-ditsy-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Graceful dusty mauve-lilac single kurti with all-over rust-terracotta and charcoal micro-ditsy florals, tailored with a band collar V-notch, white pearl-loop front buttons, 2-pearl cuffs, and a rounded apple-cut hem.",
+    "ogImage": "./images/og/af-kr-15-kurti-999-mauve-ditsy.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-mauve-ditsy.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-mauve-ditsy-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-mauve-ditsy-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-mauve-ditsy-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-KR-16",
+    "collectionId": "ladies-kurti",
+    "collectionName": "Ladies Kurti",
+    "title": "Slate-Denim Moroccan Trellis Micro-Print Kurti",
+    "price": 999,
+    "comparePrice": 1450,
+    "craft": "printed",
+    "craftLabel": "Fine Geometric Trellis Micro-Print • Loop-Button Placket & Cuffs",
+    "fabric": "Stitched Textured Cotton Printed Single Kurti Shirt",
+    "image": "./images/kurti-999-denim-trellis.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Slate Denim Moroccan Trellis",
+        "hex": "#4C627A",
+        "image": "./images/kurti-999-denim-trellis.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/kurti-999-denim-trellis.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/kurti-999-denim-trellis-v2.jpg?v=1"
+          },
+          {
+            "label": "Collar & Placket",
+            "image": "./images/kurti-999-denim-trellis-p3.jpg?v=1"
+          },
+          {
+            "label": "Cuff & Curved Hem",
+            "image": "./images/kurti-999-denim-trellis-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "Rs. 999 Casual Kurti",
+    "description": "Chic slate-denim blue single kurti featuring a fine silver-white interlocking Moroccan trellis micro-print, band collar V-notch, loop-button front placket, wide 2-button cuffs, and a curved apple-cut shirt hem.",
+    "ogImage": "./images/og/af-kr-16-kurti-999-denim-trellis.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/kurti-999-denim-trellis.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/kurti-999-denim-trellis-v2.jpg?v=1"
+      },
+      {
+        "label": "Collar & Placket",
+        "image": "./images/kurti-999-denim-trellis-p3.jpg?v=1"
+      },
+      {
+        "label": "Cuff & Curved Hem",
+        "image": "./images/kurti-999-denim-trellis-p4.jpg?v=1"
       }
     ]
   },
@@ -1094,6 +1777,416 @@ export const PRODUCTS = [
     ]
   },
   {
+    "id": "AF-FS-12",
+    "collectionId": "farshi-shalwar-suit",
+    "collectionName": "Farshi Shalwar Dress",
+    "title": "Botanical Cross-Stitch & Eyelet Placket Farshi Shalwar 2 Pcs Suit",
+    "price": 2199,
+    "comparePrice": 2799,
+    "craft": "embroidered",
+    "craftLabel": "Circular Eyelet Placket & Multi-Thread Cross-Stitch Florals · Embroidered White Farshi Shalwar (2 Pcs)",
+    "fabric": "Stitched Embroidered Cotton Kameez & Tulip-Embroidered White Wide Farshi Shalwar (2 Pcs)",
+    "image": "./images/farshi-2pc-maroon-garden.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Deep Chocolate Maroon",
+        "hex": "#4E1F1D",
+        "image": "./images/farshi-2pc-maroon-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-maroon-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-maroon-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-maroon-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-maroon-garden-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Rust Terracotta Orange",
+        "hex": "#B83318",
+        "image": "./images/farshi-2pc-rust-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-rust-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-rust-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-rust-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-rust-garden-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Seafoam Ferozi Green",
+        "hex": "#3BA094",
+        "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-seafoam-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-seafoam-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-seafoam-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-seafoam-garden-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#121316",
+        "image": "./images/farshi-2pc-black-garden.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-black-garden.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-black-garden-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-black-garden-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-black-garden-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 35,
+    "badge": "4 Colors • 2 Pcs",
+    "description": "Vibrant 2-piece Farshi Shalwar suit featuring a concentric circular-eyelet placket with white braided dori tassel, dainty 4-ring clover bootis, bold multicolor cross-stitch hibiscus and starburst florals, scalloped eyelet cuffs and daman, and crisp white wide Farshi shalwar embroidered with pastel tulip buds — available in Deep Chocolate Maroon, Rust Terracotta Orange, Seafoam Ferozi Green, and Jet Black.",
+    "ogImage": "./images/og/af-fs-12-botanical-eyelet-2pc.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/farshi-2pc-maroon-garden.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/farshi-2pc-maroon-garden-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-2pc-maroon-garden-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-2pc-maroon-garden-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-FS-13",
+    "collectionId": "farshi-shalwar-suit",
+    "collectionName": "Farshi Shalwar Dress",
+    "title": "Kashmiri White Resham & Crimson-Tassel Black Farshi Shalwar 2 Pcs Suit",
+    "price": 2199,
+    "comparePrice": 2799,
+    "craft": "embroidered",
+    "craftLabel": "Heavy White Resham Winged-Paisley Gala & Crimson Tassel · Black-Motif White Farshi Shalwar (2 Pcs)",
+    "fabric": "Stitched Jet-Black Embroidered Cotton Kameez & Black-Paisley Embroidered White Farshi Shalwar (2 Pcs)",
+    "image": "./images/farshi-2pc-black-redtassel.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Jet Black & White (Crimson Tassel)",
+        "hex": "#121316",
+        "image": "./images/farshi-2pc-black-redtassel.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-black-redtassel-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-black-redtassel-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-black-redtassel-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 25,
+    "badge": "New • 2 Pcs",
+    "description": "Statement 2-piece Farshi Shalwar suit in deep jet-black stitched cotton showcasing an intricate white resham Kashmiri winged-paisley neckline tied with a crimson-red silk dori tassel, scattered white floral bootis, scalloped white paisley daman border, and crisp white wide Farshi shalwar with bold black floral teardrop paisley motifs.",
+    "ogImage": "./images/og/af-fs-13-black-resham-redtassel-2pc.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/farshi-2pc-black-redtassel-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-2pc-black-redtassel-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-2pc-black-redtassel-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-FS-10",
+    "collectionId": "farshi-shalwar-suit",
+    "collectionName": "Farshi Shalwar Dress",
+    "title": "Cross-Stitch Tassel Kameez & White Farshi Shalwar 2 Pcs Suit",
+    "price": 2199,
+    "comparePrice": 2799,
+    "craft": "embroidered",
+    "craftLabel": "Multi-Thread Cross-Stitch & Tassel Kameez · Embroidered White Farshi Shalwar (2 Pcs)",
+    "fabric": "Stitched Embroidered Cotton-Lawn Kameez & Gold-Embroidered White Farshi Shalwar (2 Pcs)",
+    "image": "./images/farshi-2pc-mustard-cross.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Mustard Gold Yellow",
+        "hex": "#C98B1E",
+        "image": "./images/farshi-2pc-mustard-cross.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-mustard-cross.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-mustard-cross-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-mustard-cross-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-mustard-cross-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#141418",
+        "image": "./images/farshi-2pc-jetblack-cross.jpg?v=2",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-jetblack-cross.jpg?v=2"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-jetblack-cross-v2.jpg?v=2"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-jetblack-cross-p3.jpg?v=2"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-jetblack-cross-p4.jpg?v=2"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 25,
+    "badge": "2 Colors • 2 Pcs",
+    "description": "Signature 2-piece Farshi Shalwar suit featuring multi-thread floral cross-stitch kameez with bow-and-pearl tassel placket, vertical kalidar cross-stitch tracks, folk-art embroidered cuffs, and crisp white gold-embroidered wide Farshi shalwar — available in Mustard Gold Yellow and Jet Black.",
+    "ogImage": "./images/og/af-fs-10-cross-stitch-2pc.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/farshi-2pc-mustard-cross.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/farshi-2pc-mustard-cross-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-2pc-mustard-cross-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-2pc-mustard-cross-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-FS-11",
+    "collectionId": "farshi-shalwar-suit",
+    "collectionName": "Farshi Shalwar Dress",
+    "title": "Kashmiri Paisley-Arch Resham & White Farshi Shalwar 2 Pcs Suit",
+    "price": 2199,
+    "comparePrice": 2799,
+    "craft": "embroidered",
+    "craftLabel": "Kashmiri Paisley-Arch & Scallop Daman Resham Work · White Farshi Shalwar (2 Pcs)",
+    "fabric": "Stitched Resham-Embroidered Cotton Kameez & Embroidered White Wide Farshi Shalwar (2 Pcs)",
+    "image": "./images/farshi-2pc-plum-paisley.jpg?v=1",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Deep Plum Maroon",
+        "hex": "#4C1D30",
+        "image": "./images/farshi-2pc-plum-paisley.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-plum-paisley.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-plum-paisley-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-plum-paisley-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Jet Black",
+        "hex": "#151518",
+        "image": "./images/farshi-2pc-black-paisley.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-black-paisley.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-black-paisley-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-black-paisley-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-black-paisley-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Dusty Mauve-Rose",
+        "hex": "#9E6472",
+        "image": "./images/farshi-2pc-rose-paisley.jpg?v=1",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/farshi-2pc-rose-paisley.jpg?v=1"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/farshi-2pc-rose-paisley-v2.jpg?v=1"
+          },
+          {
+            "label": "Neckline & Craft",
+            "image": "./images/farshi-2pc-rose-paisley-p3.jpg?v=1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/farshi-2pc-rose-paisley-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "inStock": true,
+    "stockQty": 30,
+    "badge": "3 Colors • 2 Pcs",
+    "description": "Elegant 2-piece Farshi Shalwar suit crafted in stitched cotton with intricate Kashmiri paisley-arch neckline resham embroidery, dual front paisley motifs, scalloped paisley daman border, and embroidered white wide-flared Farshi shalwar — available in Deep Plum Maroon, Jet Black, and Dusty Mauve-Rose.",
+    "ogImage": "./images/og/af-fs-11-paisley-resham-2pc.jpg",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/farshi-2pc-plum-paisley.jpg?v=1"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/farshi-2pc-plum-paisley-v2.jpg?v=1"
+      },
+      {
+        "label": "Neckline & Craft",
+        "image": "./images/farshi-2pc-plum-paisley-p3.jpg?v=1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/farshi-2pc-plum-paisley-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
     "id": "AF-FS-09",
     "collectionId": "farshi-shalwar-suit",
     "collectionName": "Farshi Shalwar Dress",
@@ -1214,9 +2307,6 @@ export const PRODUCTS = [
     "id": "AF-3P-10",
     "collectionId": "3-pcs-suit",
     "collectionName": "3 Pcs Suit",
-    "alsoInCollections": [
-      "kaftaan-embroided-3pcs"
-    ],
     "title": "Floral Tassel Scallop Dupatta Cotton 3 Pcs Suit",
     "price": 2850,
     "comparePrice": 3450,
@@ -1354,9 +2444,6 @@ export const PRODUCTS = [
     "id": "AF-3P-11",
     "collectionId": "3-pcs-suit",
     "collectionName": "3 Pcs Suit",
-    "alsoInCollections": [
-      "kaftaan-embroided-3pcs"
-    ],
     "title": "Noir Botanical Vine Cotton Long Kaftaan 3 Pcs Suit",
     "price": 2850,
     "comparePrice": 3450,
@@ -1424,9 +2511,6 @@ export const PRODUCTS = [
     "id": "AF-3P-12",
     "collectionId": "3-pcs-suit",
     "collectionName": "3 Pcs Suit",
-    "alsoInCollections": [
-      "kaftaan-embroided-3pcs"
-    ],
     "title": "Teardrop Scallop Placket & Pastel Rose Cotton 3 Pcs Suit",
     "price": 2850,
     "comparePrice": 3450,
@@ -1587,9 +2671,6 @@ export const PRODUCTS = [
     "id": "AF-3P-13",
     "collectionId": "3-pcs-suit",
     "collectionName": "3 Pcs Suit",
-    "alsoInCollections": [
-      "kaftaan-embroided-3pcs"
-    ],
     "title": "Lime Indigo Paisley Airline Cotton Long Kaftaan 3 Pcs Suit",
     "price": 2850,
     "comparePrice": 3450,
@@ -1657,9 +2738,6 @@ export const PRODUCTS = [
     "id": "AF-3P-09",
     "collectionId": "3-pcs-suit",
     "collectionName": "3 Pcs Suit",
-    "alsoInCollections": [
-      "kaftaan-embroided-3pcs"
-    ],
     "title": "Ivory Resham & 3-Tassel Embroidered Cotton 3 Pcs Suit",
     "price": 3250,
     "comparePrice": 3950,
@@ -1813,201 +2891,6 @@ export const PRODUCTS = [
       {
         "label": "Border & Drape",
         "image": "./images/suit3p09-zinc-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-01",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Shahi Black & 24K Gold Zardozi Farshi Shalwar Suit",
-    "price": 7950,
-    "comparePrice": 9500,
-    "craft": "embroidered",
-    "craftLabel": "Heavy Zardozi, Dabka & Tilla",
-    "fabric": "Pure Raw Silk Kameez + Trailing Farshi Shalwar + Organza Dupatta",
-    "image": "./images/farshi-black-gold.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Obsidian Black & Antique Gold",
-        "hex": "#141210",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-black-gold.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-black-gold-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-black-gold-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-black-gold-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-black-gold.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Crown Jewel",
-    "description": "Showstopping royal Farshi shalwar dress in deep obsidian silk encrusted with antique 24K gold tilla, scallop-edged kameez, and grand trailing Farshi flare.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-black-gold.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-black-gold-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-black-gold-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-black-gold-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-02",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Nawab Heritage Cotton-Silk Farshi Shalwar Suit",
-    "price": 6450,
-    "comparePrice": 7600,
-    "craft": "embroidered",
-    "craftLabel": "Traditional Gotta & Threadwork",
-    "fabric": "Cotton-Silk Kameez & Authentic Wide Farshi Shalwar",
-    "image": "./images/farshi-cotton-baroque.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory & Gold",
-        "hex": "#EAE2D3",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-cotton-baroque.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-cotton-baroque-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-cotton-baroque-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-cotton-baroque-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-cotton-baroque.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Festive Classic",
-    "description": "Timeless Pakistani festive silhouette pairing an embroidered kameez with voluminous pleated Farshi shalwar.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-cotton-baroque.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-cotton-baroque-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-cotton-baroque-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-cotton-baroque-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-03",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Saffron Marigold Embroidered Farshi Cut Suit",
-    "price": 5850,
-    "comparePrice": 6800,
-    "craft": "embroidered",
-    "craftLabel": "Mehndi & Festive Resham Work",
-    "fabric": "Festive Textured Lawn-Silk 3pc",
-    "image": "./images/farshi-orange-emb.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Marigold Amber",
-        "hex": "#D97A2B",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-orange-emb.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-orange-emb-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-orange-emb-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-orange-emb-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-orange-emb.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Mehndi / Eid",
-    "description": "Vibrant festive shade crafted for Mehndi, Mayun, and Eid gatherings with traditional wide-hem Farshi shalwar drape.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-orange-emb.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-orange-emb-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-orange-emb-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-orange-emb-p4.jpg?v=1"
       }
     ]
   },
@@ -3256,321 +4139,6 @@ export const PRODUCTS = [
     "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
   },
   {
-    "id": "AF-KP-01",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Onyx, Emerald & Gold Baroque Printed Kaftaan 2pcs",
-    "price": 3850,
-    "comparePrice": 4600,
-    "craft": "printed",
-    "craftLabel": "Baroque Botanical Digital Print",
-    "fabric": "Flowing Silk-Touch Crepe Kaftan + Matching Trouser",
-    "image": "./images/kaftan-printed-onyx.jpg",
-    "sizes": [
-      "Free Size (S–L)",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Onyx, Gold & Emerald",
-        "hex": "#1B2921",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan-printed-onyx.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan-printed-onyx-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan-printed-onyx-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan-printed-onyx-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan-printed-onyx.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Hot Seller",
-    "description": "Effortlessly glamorous 2-piece printed kaftan set featuring baroque gold & emerald foliage over jet black drape with matching printed border trouser.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan-printed-onyx.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan-printed-onyx-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan-printed-onyx-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan-printed-onyx-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-02",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Artisan Motif Grip-Silk Printed Kaftaan 2pcs",
-    "price": 3650,
-    "comparePrice": 4300,
-    "craft": "printed",
-    "craftLabel": "All-Over Digital Silk Print",
-    "fabric": "Wrinkle-Free Grip Silk (Kaftan + Trouser)",
-    "image": "./images/kaftan-grip-print.jpg",
-    "sizes": [
-      "Free Size (S–L)",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Multi Jewel Print",
-        "hex": "#384B59",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan-grip-print.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan-grip-print-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan-grip-print-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan-grip-print-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan-grip-print.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Resort Pret",
-    "description": "Fluid wrinkle-free grip-silk 2-piece kaftan designed for graceful movement, brunches, and evening get-togethers.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan-grip-print.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan-grip-print-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan-grip-print-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan-grip-print-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-03",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Midnight Medallion Silk Drape Kaftaan 2pcs",
-    "price": 3950,
-    "comparePrice": 4650,
-    "craft": "printed",
-    "craftLabel": "Medallion Print + Neckline Trim",
-    "fabric": "Soft Satin-Silk 2 Piece",
-    "image": "./images/kaftan-silk-emb-2.jpg",
-    "sizes": [
-      "Free Size (S–L)",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Midnight & Gold",
-        "hex": "#232533",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan-silk-emb-2.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan-silk-emb-2-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan-silk-emb-2-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan-silk-emb-2-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan-silk-emb-2.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Luxury Drape",
-    "description": "Richly patterned 2-piece silk kaftan paired with straight-cut matching trousers for effortless dawat styling.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan-silk-emb-2.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan-silk-emb-2-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan-silk-emb-2-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan-silk-emb-2-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-01",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Imperial Noir & Champagne Zari Embroided Kaftaan 3pcs",
-    "price": 6950,
-    "comparePrice": 8400,
-    "craft": "embroidered",
-    "craftLabel": "Pearl, Dabka & 24K Tilla Embroidery",
-    "fabric": "Pure Silk Kaftan + Embroidered Trouser + Scalloped Organza Dupatta",
-    "image": "./images/kaftan-embroidered-noir.jpg",
-    "sizes": [
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Noir & Champagne Gold",
-        "hex": "#151412",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan-embroidered-noir.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan-embroidered-noir-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan-embroidered-noir-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan-embroidered-noir-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan-embroidered-noir.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Signature Luxury",
-    "description": "Opulent 3-piece formal embroidered kaftan with hand-finished pearl neckline, four-side gold zari border, embroidered ankle cuffs, and trailing organza dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan-embroidered-noir.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan-embroidered-noir-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan-embroidered-noir-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan-embroidered-noir-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-02",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Obsidian Sequin & Cutwork Lace Embroided Kaftaan 3pcs",
-    "price": 6450,
-    "comparePrice": 7750,
-    "craft": "embroidered",
-    "craftLabel": "Tonal Sequins & Cutwork Lace Hem",
-    "fabric": "Premium Silk Kaftan + Trouser + Chiffon Dupatta",
-    "image": "./images/kaftan-premium-3.jpg",
-    "sizes": [
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Jet Black Shimmer",
-        "hex": "#101014",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan-premium-3.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan-premium-3-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan-premium-3-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan-premium-3-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan-premium-3.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Evening Couture",
-    "description": "Sophisticated black-on-black sequin and intricate cutwork lace 3-piece formal kaftan for weddings and formal dinners.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan-premium-3.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan-premium-3-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan-premium-3-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan-premium-3-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
     "id": "AF-JM-09",
     "collectionId": "jorgat-long-maxi",
     "collectionName": "Jorgat Long Maxi",
@@ -3831,201 +4399,6 @@ export const PRODUCTS = [
     "description": "Dreamy single 1-piece misty dove-grey georgette floor-length maxi painted with soft apricot-peach and warm terracotta watercolor florals, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
   },
   {
-    "id": "AF-JM-02",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Pearl Ivory Cutwork-Sleeve Jorgat Long Maxi",
-    "price": 6650,
-    "comparePrice": 7800,
-    "craft": "embroidered",
-    "craftLabel": "Cutwork Lace Cuffs & Tassel Back",
-    "fabric": "Double-Layer Pure Chiffon Georgette",
-    "image": "./images/georgette-ivory-maxi.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Pearl Ivory",
-        "hex": "#F3EFE8",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/georgette-ivory-maxi.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/georgette-ivory-maxi-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/georgette-ivory-maxi-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/georgette-ivory-maxi-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/georgette-ivory-maxi.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Nikah / Festive",
-    "description": "Ethereal floor-sweeping pearl ivory georgette maxi featuring sheer embroidered sleeves and handmade pearl dori tassels.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/georgette-ivory-maxi.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/georgette-ivory-maxi-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/georgette-ivory-maxi-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/georgette-ivory-maxi-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-JM-03",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Celadon Silver-Embellished Formal Jorgat Gown",
-    "price": 6950,
-    "comparePrice": 8200,
-    "craft": "embroidered",
-    "craftLabel": "Silver Kora, Sequins & Butterfly Dupatta",
-    "fabric": "Pure Georgette & Organza",
-    "image": "./images/georgette-mint-emb.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Celadon Mint",
-        "hex": "#B7CEC4",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/georgette-mint-emb.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/georgette-mint-emb-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/georgette-mint-emb-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/georgette-mint-emb-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/georgette-mint-emb.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Party Wear",
-    "description": "Graceful pastel celadon georgette formal long outfit intricate with silver hand-style neckline work and 3D floral organza dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/georgette-mint-emb.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/georgette-mint-emb-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/georgette-mint-emb-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/georgette-mint-emb-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-JM-04",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Regal Sequined Formal Jorgat Flared Maxi",
-    "price": 6450,
-    "comparePrice": 7500,
-    "craft": "embroidered",
-    "craftLabel": "All-Over Resham & Sequins",
-    "fabric": "Pure Georgette 3pc Gown Set",
-    "image": "./images/georgette-formal-3.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Champagne Rose",
-        "hex": "#D6BEB8",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/georgette-formal-3.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/georgette-formal-3-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/georgette-formal-3-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/georgette-formal-3-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/georgette-formal-3.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Wedding Guest",
-    "description": "Luxuriously flared georgette formal maxi crafted for wedding receptions, engagements, and festive evenings.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/georgette-formal-3.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/georgette-formal-3-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/georgette-formal-3-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/georgette-formal-3-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
     "id": "AF-LM-09",
     "collectionId": "lawn-long-maxi-3pcs",
     "collectionName": "Lawn Long Maxi 3 Pcs",
@@ -4109,12 +4482,12 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Mughal Medallion Block Print + White Piping & Tassel Neckline",
     "fabric": "100% Pure Summer Lawn Flared Maxi + Printed Trouser + Printed Dupatta",
-    "image": "./images/maxi-lm10-p1.jpg?v=2",
+    "image": "./images/maxi-lm10-p1.jpg?v=3",
     "ogImage": "./images/og/af-lm-10-taupe-plum.jpg",
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/maxi-lm10-p1.jpg?v=2"
+        "image": "./images/maxi-lm10-p1.jpg?v=3"
       },
       {
         "label": "Seated View",
@@ -4139,11 +4512,11 @@ export const PRODUCTS = [
       {
         "name": "Warm Taupe & Plum",
         "hex": "#9E8473",
-        "image": "./images/maxi-lm10-p1.jpg?v=2",
+        "image": "./images/maxi-lm10-p1.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/maxi-lm10-p1.jpg?v=2"
+            "image": "./images/maxi-lm10-p1.jpg?v=3"
           },
           {
             "label": "Seated View",
@@ -6100,1620 +6473,6 @@ export const PRODUCTS = [
     "description": "Charming pastel blush-pink 2-piece pure summer lawn suit covered in miniature emerald-teal peacocks, garden trees, and tiny coral wildflowers, tailored with matching 3/4 printed sleeves, floral-trimmed hem, and matching blush-pink straight lawn trousers."
   },
   {
-    "id": "AF-KR-09",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Spiced Rust Embroidered Khaddar-Lawn Kurti",
-    "price": 2350,
-    "comparePrice": 2850,
-    "craft": "embroidered",
-    "craftLabel": "Geometric Threadwork Neckline & Cuffs",
-    "fabric": "Textured Cotton-Slub Pret Shirt",
-    "image": "./images/kurti-khaddar-emb.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Spiced Rust",
-        "hex": "#9E462E",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-khaddar-emb.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-khaddar-emb-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-khaddar-emb-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kurti-khaddar-emb-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kurti-khaddar-emb.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Daily Bestseller",
-    "description": "Rich rust-toned stitched single kurti featuring crisp ivory geometric embroidery along the placket and sleeves.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-khaddar-emb.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-khaddar-emb-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-khaddar-emb-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kurti-khaddar-emb-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KR-05",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Pearl White Schiffli Cutwork Bell-Sleeve Kurti",
-    "price": 2490,
-    "comparePrice": 2990,
-    "craft": "embroidered",
-    "craftLabel": "All-Over Schiffli Chickenkari & Scallop Cuffs",
-    "fabric": "100% Pure Mercerized Cotton Lawn",
-    "image": "./images/kurti-pearl-schiffli.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Pearl White",
-        "hex": "#F5F2EA",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-pearl-schiffli.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-pearl-schiffli-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-pearl-schiffli-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kurti-pearl-schiffli-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kurti-pearl-schiffli.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Chickenkari Classic",
-    "description": "Timeless pearl-white chickenkari kurti with delicate laser-cut bell sleeves — pairs effortlessly with any of our 5 trouser colors or denim jeans.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-pearl-schiffli.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-pearl-schiffli-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-pearl-schiffli-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kurti-pearl-schiffli-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KR-06",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Obsidian Black Resham Floral Long Straight Kurti",
-    "price": 2650,
-    "comparePrice": 3200,
-    "craft": "embroidered",
-    "craftLabel": "Scalloped Hem & Kashmiri Floral Embroidery",
-    "fabric": "Soft Matte Viscose-Lawn",
-    "image": "./images/kurti-noir-resham.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Jet Black & Ruby",
-        "hex": "#141418",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-noir-resham.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-noir-resham-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-noir-resham-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kurti-noir-resham-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kurti-noir-resham.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Festive Kurti",
-    "description": "Statement black straight-cut stitched kurti accented with ruby and ivory resham embroidery.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-noir-resham.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-noir-resham-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-noir-resham-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kurti-noir-resham-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KR-07",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Ruby Maroon Button-Down Flared Angrakha Kurti",
-    "price": 2590,
-    "comparePrice": 3150,
-    "craft": "embroidered",
-    "craftLabel": "Botanical Stem Embroidery + Wooden Buttons",
-    "fabric": "Fine Cotton Silk",
-    "image": "./images/kurti-ruby-frock.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ruby Maroon & Gold",
-        "hex": "#6F1724",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kurti-ruby-frock.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-ruby-frock-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kurti-ruby-frock-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kurti-ruby-frock-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kurti-ruby-frock.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Flared Cut",
-    "description": "Flattering pleated A-line maroon frock kurti embellished with golden wheat-and-blossom threadwork.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kurti-ruby-frock.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-ruby-frock-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kurti-ruby-frock-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kurti-ruby-frock-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KR-08",
-    "collectionId": "ladies-kurti",
-    "collectionName": "Ladies Kurti",
-    "title": "Mint Sage Scallop-Hem Schiffli Stitched Kurti",
-    "price": 2290,
-    "comparePrice": 2790,
-    "craft": "embroidered",
-    "craftLabel": "Boring Schiffli Lace Border",
-    "fabric": "Breathable Summer Lawn",
-    "image": "./images/lawn2pc-sage-schiffli.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Mint Sage",
-        "hex": "#A8C0A6",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-sage-schiffli.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-sage-schiffli-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-sage-schiffli-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-sage-schiffli-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/lawn2pc-sage-schiffli.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Summer Essential",
-    "description": "Breezy pastel sage embroidered kurti tailored for university, office, and cool everyday summer wear.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-sage-schiffli.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-sage-schiffli-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-sage-schiffli-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-sage-schiffli-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-04",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Royal Plum Silk Tilla-Border Farshi Shalwar 3pcs",
-    "price": 7250,
-    "comparePrice": 8600,
-    "craft": "embroidered",
-    "craftLabel": "Ivory Tilla Daman & Sleeves + Flowing Farshi",
-    "fabric": "Pure Katan Silk Shirt, Farshi Shalwar & Organza Dupatta",
-    "image": "./images/farshi-plum-silk.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Royal Plum",
-        "hex": "#5D2F46",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-plum-silk.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-plum-silk-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-plum-silk-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-plum-silk-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-plum-silk.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Trending Farshi",
-    "description": "Lustrous plum-purple Katan silk short kameez paired with sweeping traditional Farshi shalwar and embroidered organza shawl.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-plum-silk.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-plum-silk-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-plum-silk-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-plum-silk-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-05",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Ice Celadon Mirror & Sequin Silk Farshi Suit",
-    "price": 7450,
-    "comparePrice": 8900,
-    "craft": "embroidered",
-    "craftLabel": "Silver Sequin, Kora & Draped Organza Dupatta",
-    "fabric": "Tissue Raw Silk Shirt + Wide Farshi + Dupatta",
-    "image": "./images/farshi-ice-sequin.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ice Celadon Silver",
-        "hex": "#C8DCD8",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-ice-sequin.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-ice-sequin-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-ice-sequin-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-ice-sequin-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-ice-sequin.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Wedding Couture",
-    "description": "Showstopping ice-mint shimmer silk Farshi ensemble embellished with silver sequins and lilac mirror accents.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-ice-sequin.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-ice-sequin-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-ice-sequin-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-ice-sequin-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-06",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Seafoam Shimmer Minimalist Royal Farshi 3pcs",
-    "price": 6750,
-    "comparePrice": 7950,
-    "craft": "embroidered",
-    "craftLabel": "Pearl Placket & Floor-Grazing Farshi Drape",
-    "fabric": "Pure Shimmer Raw Silk 3-Piece",
-    "image": "./images/farshi-mint-silk.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Seafoam Aqua",
-        "hex": "#9EC2C0",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-mint-silk.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-mint-silk-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-mint-silk-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-mint-silk-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-mint-silk.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Modern Heritage",
-    "description": "Understated luxury seafoam-aqua silk Farshi suit with fluid wide-pleated drape and matching tissue dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-mint-silk.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-mint-silk-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-mint-silk-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-mint-silk-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-07",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Ivory Pearl Angrakha & Wide Farshi Palazzo Suit",
-    "price": 6950,
-    "comparePrice": 8250,
-    "craft": "embroidered",
-    "craftLabel": "Scallop Lace Angrakha + Full-Flair Farshi",
-    "fabric": "Pure Chanderi Silk & Crinkle Chiffon",
-    "image": "./images/farshi-ivory-angrakha.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory & Rose Gold",
-        "hex": "#F2EDE4",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/farshi-ivory-angrakha.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/farshi-ivory-angrakha-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/farshi-ivory-angrakha-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/farshi-ivory-angrakha-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/farshi-ivory-angrakha.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Nikah Special",
-    "description": "Regal ivory crossover angrakha paired with sweeping floor-length Farshi culottes for Nikah and Eid festivities.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/farshi-ivory-angrakha.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/farshi-ivory-angrakha-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-ivory-angrakha-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-ivory-angrakha-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-FS-08",
-    "collectionId": "farshi-shalwar-suit",
-    "collectionName": "Farshi Shalwar Dress",
-    "title": "Crimson Velvet-Touch Zardozi Heirloom Farshi Suit",
-    "price": 7850,
-    "comparePrice": 9200,
-    "craft": "embroidered",
-    "craftLabel": "24K Gold Tilla Gala & Four-Side Jaal Dupatta",
-    "fabric": "Heavy Raw Silk & Organza 3pc",
-    "image": "./images/3pc-maroon-zari.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Crimson & Antique Gold",
-        "hex": "#681321",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/3pc-maroon-zari.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/3pc-maroon-zari-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/3pc-maroon-zari-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/3pc-maroon-zari-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/3pc-maroon-zari.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Bridal / Barat",
-    "description": "Opulent deep-crimson and antique-gold zardozi formal suit crafted for Barat, Walima, and wedding family events.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/3pc-maroon-zari.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/3pc-maroon-zari-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/3pc-maroon-zari-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/3pc-maroon-zari-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-04",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Obsidian & Olive Diamond-Border Silk Kaftaan 2pcs",
-    "price": 4150,
-    "comparePrice": 4890,
-    "craft": "printed",
-    "craftLabel": "Foil-Touched Geometric Kaftan + Printed Trouser",
-    "fabric": "Pure Satin-Crepe Silk 2pc Set",
-    "image": "./images/kaftan2pc-noir-diamond.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Obsidian Black & Olive Gold",
-        "hex": "#191A18",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2pc-noir-diamond.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan2pc-noir-diamond-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2pc-noir-diamond-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2pc-noir-diamond-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan2pc-noir-diamond.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Bestseller 2pc",
-    "description": "Dramatic black and antique-olive diamond-border silk kaftan paired with matching printed wide-leg palazzo trousers.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2pc-noir-diamond.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan2pc-noir-diamond-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2pc-noir-diamond-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2pc-noir-diamond-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-05",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Apricot Peach & Sage Botanical Flowing Kaftaan 2pcs",
-    "price": 3950,
-    "comparePrice": 4650,
-    "craft": "printed",
-    "craftLabel": "Full-Length Botanical Drape + Inner Trouser",
-    "fabric": "Soft Medium Silk",
-    "image": "./images/kaftan2pc-apricot-baroque.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Apricot & Sage",
-        "hex": "#E59A63",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2pc-apricot-baroque.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan2pc-apricot-baroque-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2pc-apricot-baroque-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2pc-apricot-baroque-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan2pc-apricot-baroque.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Resort Luxe",
-    "description": "Sunlit apricot-peach floral silk kaftan 2-piece set with vertical slimming border panels and matching straight trousers.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2pc-apricot-baroque.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan2pc-apricot-baroque-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2pc-apricot-baroque-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2pc-apricot-baroque-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-06",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Jewel Emerald Moroccan Printed Silk Kaftaan 2pcs",
-    "price": 3890,
-    "comparePrice": 4590,
-    "craft": "printed",
-    "craftLabel": "Moroccan Medallion Silk Print",
-    "fabric": "Fluid Crepe Silk Kaftan & Trouser",
-    "image": "./images/kaftan2pc-emerald-silk.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Emerald Teal",
-        "hex": "#17594A",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2pc-emerald-silk.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan2pc-emerald-silk-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan2pc-emerald-silk-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan2pc-emerald-silk-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan2pc-emerald-silk.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Evening Pret",
-    "description": "Graceful jewel-toned printed silk kaftan 2-piece outfit designed for effortless evening hosting and dawat wear.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2pc-emerald-silk.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan2pc-emerald-silk-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan2pc-emerald-silk-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan2pc-emerald-silk-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-07",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Ivory & Plum Maroon Paisley Border Tunic Kaftaan 2pcs",
-    "price": 3750,
-    "comparePrice": 4450,
-    "craft": "printed",
-    "craftLabel": "Kashmiri Paisley Border + Tailored Trouser",
-    "fabric": "Soft Viscose Silk 2pc",
-    "image": "./images/kaftan2pc-plum-paisley.jpg?v=3",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory & Plum Maroon",
-        "hex": "#631D33",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=3"
-          },
-          {
-            "label": "Neckline & Paisley",
-            "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=3"
-          },
-          {
-            "label": "Border & Trouser",
-            "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=3"
-          }
-        ],
-        "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Modest Chic",
-    "description": "Ivory Kashmiri paisley printed 2-piece kaftan-style long tunic shirt paired with crisp tailored ivory straight trousers and deep plum-maroon border accents (2 Pcs — Shirt & Trouser).",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan2pc-plum-paisley.jpg?v=3"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan2pc-plum-paisley-v2.jpg?v=3"
-      },
-      {
-        "label": "Neckline & Paisley",
-        "image": "./images/kaftan2pc-plum-paisley-p3.jpg?v=3"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2pc-plum-paisley-p4.jpg?v=3"
-      }
-    ]
-  },
-  {
-    "id": "AF-KP-08",
-    "collectionId": "kaftaan-printed-2pcs",
-    "collectionName": "Kaftaan Printed 2pcs",
-    "title": "Sapphire & Porcelain Floral Summer Kaftaan 2pcs",
-    "price": 3650,
-    "comparePrice": 4300,
-    "craft": "printed",
-    "craftLabel": "Porcelain Floral Print + Lace Trim",
-    "fabric": "Lawn-Silk Blend 2pc",
-    "image": "./images/lawn2pc-cobalt-floral.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Sapphire & Ivory",
-        "hex": "#214685",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/lawn2pc-cobalt-floral.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/lawn2pc-cobalt-floral-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/lawn2pc-cobalt-floral-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/lawn2pc-cobalt-floral-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/lawn2pc-cobalt-floral.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Summer Drape",
-    "description": "Cool sapphire-blue and porcelain-white floral 2-piece kaftan set crafted for humid Karachi afternoons.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/lawn2pc-cobalt-floral.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-cobalt-floral-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-cobalt-floral-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-cobalt-floral-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-03",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Obsidian Noir & 24K Gold Zardozi Couture Kaftaan 3pcs",
-    "price": 7650,
-    "comparePrice": 8950,
-    "craft": "embroidered",
-    "craftLabel": "Heavy Gold Kora, Dabka & Four-Side Border",
-    "fabric": "Pure Chiffon Kaftan + Silk Inner/Trouser + Dupatta",
-    "image": "./images/kaftan3pc-noir-gold-couture.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Obsidian Black & 24K Gold",
-        "hex": "#0E0E12",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan3pc-noir-gold-couture.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan3pc-noir-gold-couture-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan3pc-noir-gold-couture-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan3pc-noir-gold-couture-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan3pc-noir-gold-couture.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Flagship Couture",
-    "description": "Azeem Fashion's crown-jewel black chiffon 3-piece formal kaftan drenched in antique 24K gold zardozi borders and neckline work.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan3pc-noir-gold-couture.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan3pc-noir-gold-couture-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan3pc-noir-gold-couture-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan3pc-noir-gold-couture-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-04",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Royal Sapphire Cinch-Waist Hand-Embellished Kaftaan 3pcs",
-    "price": 6950,
-    "comparePrice": 8200,
-    "craft": "embroidered",
-    "craftLabel": "Crystal, Silver Tilla & Sculpted Waist",
-    "fabric": "Pure Silk-Chiffon Kaftan + Silk Trouser + Organza Stole",
-    "image": "./images/kaftan3pc-sapphire-royal.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Royal Sapphire Blue",
-        "hex": "#0F4C8A",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan3pc-sapphire-royal.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan3pc-sapphire-royal-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan3pc-sapphire-royal-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan3pc-sapphire-royal-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan3pc-sapphire-royal.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Party Bestseller",
-    "description": "Regal cobalt-sapphire 3-piece formal kaftan featuring silver crystal waist detailing and fluid Grecian drape.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan3pc-sapphire-royal.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan3pc-sapphire-royal-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan3pc-sapphire-royal-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan3pc-sapphire-royal-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-05",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Espresso Bronze Cutwork & Resham Formal Kaftaan 3pcs",
-    "price": 6750,
-    "comparePrice": 7950,
-    "craft": "embroidered",
-    "craftLabel": "Laser Cutwork Hem & Ivory Tilla Gala",
-    "fabric": "Organza-Silk Kaftan + Raw Silk Trouser + Dupatta",
-    "image": "./images/kaftan3pc-bronze-zari.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Espresso Bronze & Gold",
-        "hex": "#4A3222",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan3pc-bronze-zari.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan3pc-bronze-zari-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan3pc-bronze-zari-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan3pc-bronze-zari-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan3pc-bronze-zari.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Designer Edition",
-    "description": "Statement espresso-brown and antique-amber embroidered 3-piece kaftan finished with intricate cutwork lace borders.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan3pc-bronze-zari.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan3pc-bronze-zari-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan3pc-bronze-zari-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan3pc-bronze-zari-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-06",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Champagne Gold Sequin-Striped Bridal Guest Kaftaan 3pcs",
-    "price": 7250,
-    "comparePrice": 8500,
-    "craft": "embroidered",
-    "craftLabel": "All-Over Gold Sequin Lines & Zari Neckline",
-    "fabric": "Pure Georgette Chiffon 3pc Set",
-    "image": "./images/kaftan3pc-champagne-sequin.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Champagne Gold",
-        "hex": "#DEC9A4",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/kaftan3pc-champagne-sequin.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kaftan3pc-champagne-sequin-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/kaftan3pc-champagne-sequin-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/kaftan3pc-champagne-sequin-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/kaftan3pc-champagne-sequin.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Wedding Guest",
-    "description": "Shimmering champagne-beige 3-piece formal kaftan illuminated with vertical gold sequin trails and zardozi V-neck.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/kaftan3pc-champagne-sequin.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kaftan3pc-champagne-sequin-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/kaftan3pc-champagne-sequin-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/kaftan3pc-champagne-sequin-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-07",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Midnight Velvet-Border Gold Zari Formal Kaftaan 3pcs",
-    "price": 7150,
-    "comparePrice": 8400,
-    "craft": "embroidered",
-    "craftLabel": "Antique Gold Zari & Scallop Shawl",
-    "fabric": "Pure Silk & Organza 3pc",
-    "image": "./images/3pc-black-gold-formal.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Jet Black & Gold",
-        "hex": "#141418",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/3pc-black-gold-formal.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/3pc-black-gold-formal-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/3pc-black-gold-formal-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/3pc-black-gold-formal-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/3pc-black-gold-formal.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Evening Glam",
-    "description": "Formal black and metallic-gold embroidered 3-piece ensemble crafted for winter weddings and formal dinners.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/3pc-black-gold-formal.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/3pc-black-gold-formal-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/3pc-black-gold-formal-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/3pc-black-gold-formal-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-KE-08",
-    "collectionId": "kaftaan-embroided-3pcs",
-    "collectionName": "Kaftaan Embroided 3pcs",
-    "title": "Ivory Gold Pearl-Drop Organza Kaftaan 3pcs",
-    "price": 6850,
-    "comparePrice": 7990,
-    "craft": "embroidered",
-    "craftLabel": "Pearl Tassels & Resham Embroidery",
-    "fabric": "Tissue Organza 3pc Set",
-    "image": "./images/3pc-champagne-organza.jpg",
-    "sizes": [
-      "Free Size",
-      "S/M",
-      "L/XL"
-    ],
-    "colors": [
-      {
-        "name": "Ivory Champagne",
-        "hex": "#EAE0CE",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/3pc-champagne-organza.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/3pc-champagne-organza.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Nikah / Engagement",
-    "description": "Delicate ivory-champagne 3-piece embroidered outfit with luminous pearl and tilla detailing.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/3pc-champagne-organza.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-JM-05",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Royal Crimson & 24K Gold Zardozi Bridal-Festive Jorgat Maxi",
-    "price": 7950,
-    "comparePrice": 9500,
-    "craft": "embroidered",
-    "craftLabel": "Full Kalidar Zardozi, Sequins & Belted Bodice",
-    "fabric": "Pure Double-Georgette Kalidar Gown + Trouser + Dupatta",
-    "image": "./images/maxi-crimson-gold-couture.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Royal Crimson & Gold",
-        "hex": "#6B111C",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/maxi-crimson-gold-couture.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/maxi-crimson-gold-couture-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/maxi-crimson-gold-couture-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/maxi-crimson-gold-couture-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/maxi-crimson-gold-couture.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Showstopper Gown",
-    "description": "Breathtaking floor-length crimson georgette kalidar maxi lavished with head-to-hem antique gold zardozi and sequin work.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/maxi-crimson-gold-couture.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/maxi-crimson-gold-couture-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/maxi-crimson-gold-couture-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/maxi-crimson-gold-couture-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-JM-06",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Slate Blue Mirror & Crimson-Trim Jorgat Long Maxi",
-    "price": 6250,
-    "comparePrice": 7400,
-    "craft": "embroidered",
-    "craftLabel": "Mirror Placket & Tie-Dye Silk Chiffon Dupatta",
-    "fabric": "Pure Georgette Gown + Silk Trouser + Chiffon Dupatta",
-    "image": "./images/maxi-slate-embroidered.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Slate Blue & Ruby",
-        "hex": "#35495E",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/maxi-slate-embroidered.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/maxi-slate-embroidered-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/maxi-slate-embroidered-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/maxi-slate-embroidered-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/maxi-slate-embroidered.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Festive Evening",
-    "description": "Graceful slate-blue embroidered georgette long outfit paired with a sweeping crimson-bordered chiffon dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/maxi-slate-embroidered.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/maxi-slate-embroidered-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/maxi-slate-embroidered-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/maxi-slate-embroidered-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-JM-07",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Midnight Black Cutwork Lace Dupatta Jorgat Flared Maxi",
-    "price": 6850,
-    "comparePrice": 8100,
-    "craft": "embroidered",
-    "craftLabel": "Ivory Tilla Booti + Scalloped Cutwork Net Dupatta",
-    "fabric": "Pure Georgette Anarkali Maxi + Trouser + Cutwork Dupatta",
-    "image": "./images/maxi-noir-lace-3pc.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Obsidian Black & Ivory",
-        "hex": "#141418",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/maxi-noir-lace-3pc.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/maxi-noir-lace-3pc-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/maxi-noir-lace-3pc-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/maxi-noir-lace-3pc-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/maxi-noir-lace-3pc.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "Bestseller Maxi",
-    "description": "Dramatic black flared long maxi adorned with ivory-gold tilla motifs and a showstopping floral cutwork organza-net dupatta.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/maxi-noir-lace-3pc.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/maxi-noir-lace-3pc-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/maxi-noir-lace-3pc-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/maxi-noir-lace-3pc-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
-    "id": "AF-JM-08",
-    "collectionId": "jorgat-long-maxi",
-    "collectionName": "Jorgat Long Maxi",
-    "title": "Champagne Gold Shimmer Formal Jorgat Gown 3pcs",
-    "price": 7250,
-    "comparePrice": 8500,
-    "craft": "embroidered",
-    "craftLabel": "Crystal, Pearl & Silver-Gold Threadwork",
-    "fabric": "Pure Chiffon Georgette & Organza",
-    "image": "./images/3pc-champagne-organza.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Champagne Gold",
-        "hex": "#DFC9A6",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/3pc-champagne-organza.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
-          },
-          {
-            "label": "Neckline & Craft",
-            "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
-          },
-          {
-            "label": "Border & Drape",
-            "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
-          }
-        ],
-        "image": "./images/3pc-champagne-organza.jpg"
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": false,
-    "badge": "Engagement Wear",
-    "description": "Luminous champagne-gold formal long ensemble designed for engagements, Nikah ceremonies, and formal receptions.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/3pc-champagne-organza.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/3pc-champagne-organza-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/3pc-champagne-organza-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/3pc-champagne-organza-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
     "id": "AF-JN-04",
     "collectionId": "jeans",
     "collectionName": "Jeans",
@@ -8695,7 +7454,7 @@ export const DEFAULT_THEME = {
   "heroHeightPreset": "tall",
   "heroPill": "Basera Shopping Mall · Block 17 Gulistan-e-Johar, Karachi",
   "heroHeadline": "Where Regal <span class=\"gold-text\">Black &amp; Gold</span> Meets Pakistani Couture.",
-  "heroLead": "Discover <strong>Azeem Fashion's</strong> 11 signature women's collections — from <strong>Farshi Shalwar Suits, Embroided &amp; Printed Kaftaans, Jorgat &amp; Lawn Long Maxis</strong> to everyday <strong>Ladies Kurtis, Co-Ord Sets, Jeans, Trousers (all 5 colors), and Lawn 2 Pcs</strong>.",
+  "heroLead": "Discover <strong>Azeem Fashion's</strong> 10 signature women's collections — from <strong>Farshi Shalwar Suits, Printed Kaftaan 2 Pcs, Jorgat &amp; Lawn Long Maxis</strong> to everyday <strong>Rs. 999 Ladies Kurtis, Co-Ord Sets, Jeans, Trousers (all 5 colors), and Lawn 2 Pcs</strong>.",
   "heroMainImage": "./images/hero-banner-1.jpg",
   "heroBanners": [
     "./images/hero-banner-1.jpg",
@@ -8743,6 +7502,6 @@ export const DEFAULT_THEME = {
   "socialFacebook": "",
   "socialTiktok": "",
   "seoTitle": "Azeem Fashion",
-  "seoDescription": "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 11 signature collections.",
+  "seoDescription": "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 10 signature collections.",
   "customCss": ""
 };
