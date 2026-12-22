@@ -1370,6 +1370,10 @@ export const PRODUCTS = [
           {
             "label": "Neckline & Print",
             "image": "./images/coord-af09-pink-p3.jpg?v=p1"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-pink-p4.jpg?v=p7"
           }
         ]
       },
@@ -1385,6 +1389,14 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-cream-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-cream-p3.jpg?v=p7"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-cream-p4.jpg?v=p7"
           }
         ]
       },
@@ -1400,6 +1412,14 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-mint-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-mint-p3.jpg?v=p7"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-mint-p4.jpg?v=p7"
           }
         ]
       },
@@ -1415,6 +1435,14 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-skyblue-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-skyblue-p3.jpg?v=p7"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-skyblue-p4.jpg?v=p7"
           }
         ]
       },
@@ -1430,6 +1458,14 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-lilac-pose2.jpg?v=3"
+          },
+          {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-lilac-p3.jpg?v=p7"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-lilac-p4.jpg?v=p7"
           }
         ]
       },
@@ -1445,6 +1481,10 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/coord-af09-peach-pose2.jpg?v=3"
+          },
+          {
+            "label": "Border & Trouser",
+            "image": "./images/coord-af09-peach-p4.jpg?v=p7"
           }
         ]
       }
@@ -1467,6 +1507,10 @@ export const PRODUCTS = [
       {
         "label": "Neckline & Print",
         "image": "./images/coord-af09-pink-p3.jpg?v=p1"
+      },
+      {
+        "label": "Border & Trouser",
+        "image": "./images/coord-af09-pink-p4.jpg?v=p7"
       }
     ]
   },
@@ -1505,6 +1549,10 @@ export const PRODUCTS = [
           {
             "label": "Neckline & Craft",
             "image": "./images/coord-af12-mustard-p3.jpg?v=p1"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-mustard-p4.jpg?v=p7"
           }
         ]
       },
@@ -1524,6 +1572,10 @@ export const PRODUCTS = [
           {
             "label": "Neckline & Craft",
             "image": "./images/coord-af12-mistblue-p3.jpg?v=p4"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-mistblue-p4.jpg?v=p7"
           }
         ]
       },
@@ -1543,6 +1595,10 @@ export const PRODUCTS = [
           {
             "label": "Neckline & Craft",
             "image": "./images/coord-af12-peach-p3.jpg?v=p4"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-peach-p4.jpg?v=p7"
           }
         ]
       },
@@ -1562,6 +1618,10 @@ export const PRODUCTS = [
           {
             "label": "Neckline & Craft",
             "image": "./images/coord-af12-lilac-p3.jpg?v=p4"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-lilac-p4.jpg?v=p7"
           }
         ]
       },
@@ -1581,6 +1641,10 @@ export const PRODUCTS = [
           {
             "label": "Neckline & Craft",
             "image": "./images/coord-af12-pink-p3.jpg?v=p4"
+          },
+          {
+            "label": "Border & Drape",
+            "image": "./images/coord-af12-pink-p4.jpg?v=p7"
           }
         ]
       }
@@ -1603,6 +1667,10 @@ export const PRODUCTS = [
       {
         "label": "Neckline & Craft",
         "image": "./images/coord-af12-mustard-p3.jpg?v=p1"
+      },
+      {
+        "label": "Border & Drape",
+        "image": "./images/coord-af12-mustard-p4.jpg?v=p7"
       }
     ]
   },
@@ -3665,6 +3733,10 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
       },
       {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af23-p1.jpg?v=p7"
+      },
+      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af23-pose3.jpg?v=1"
       }
@@ -3678,6 +3750,10 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af23-p1.jpg?v=p7"
           },
           {
             "label": "Seated Pose",
@@ -3726,6 +3802,10 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
       },
       {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af20-p1.jpg?v=p7"
+      },
+      {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
       }
@@ -3739,6 +3819,10 @@ export const PRODUCTS = [
           {
             "label": "Walking Pose",
             "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af20-p1.jpg?v=p7"
           },
           {
             "label": "Seated Pose",
@@ -3787,6 +3871,10 @@ export const PRODUCTS = [
         "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
       },
       {
+        "label": "Front View",
+        "image": "./images/kaftan2p-af24-p1.jpg?v=p7"
+      },
+      {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
       }
@@ -3800,6 +3888,10 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
+          },
+          {
+            "label": "Front View",
+            "image": "./images/kaftan2p-af24-p1.jpg?v=p7"
           },
           {
             "label": "Walking Pose",
@@ -4033,6 +4125,10 @@ export const PRODUCTS = [
         "image": "./images/jmaxi-af12-pose3.jpg?v=1"
       },
       {
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af12-pose4.jpg?v=p7"
+      },
+      {
         "label": "Front View",
         "image": "./images/jmaxi-af12-p1.jpg?v=2"
       },
@@ -4050,6 +4146,10 @@ export const PRODUCTS = [
           {
             "label": "Twirl Flare",
             "image": "./images/jmaxi-af12-pose3.jpg?v=1"
+          },
+          {
+            "label": "Walking Pose",
+            "image": "./images/jmaxi-af12-pose4.jpg?v=p7"
           },
           {
             "label": "Front View",
@@ -4512,6 +4612,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-lm12-p3.jpg?v=2"
+      },
+      {
+        "label": "Portrait View",
+        "image": "./images/maxi-lm12-p5.jpg?v=p7"
       }
     ],
     "sizes": [
@@ -4541,6 +4645,10 @@ export const PRODUCTS = [
           {
             "label": "Seated Pose",
             "image": "./images/maxi-lm12-p3.jpg?v=2"
+          },
+          {
+            "label": "Portrait View",
+            "image": "./images/maxi-lm12-p5.jpg?v=p7"
           }
         ]
       }
@@ -4710,6 +4818,10 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/jeans-plain-black.jpg?v=3"
+          },
+          {
+            "label": "Side & Waist Fit",
+            "image": "./images/jeans-plain-black-pose2.jpg?v=p7"
           }
         ]
       }
@@ -4727,6 +4839,10 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/jeans-plain-black.jpg?v=3"
+      },
+      {
+        "label": "Side & Waist Fit",
+        "image": "./images/jeans-plain-black-pose2.jpg?v=p7"
       }
     ]
   },
