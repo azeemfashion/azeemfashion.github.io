@@ -3356,11 +3356,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af19-p1.jpg?v=3"
+        "image": "./images/kaftan2p-af19-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
+        "image": "./images/kaftan2p-af19-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af19-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3429,6 +3433,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af20-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3492,11 +3500,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af21-p1.jpg?v=2"
+        "image": "./images/kaftan2p-af21-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
+        "image": "./images/kaftan2p-af21-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af21-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3565,6 +3577,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af22-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3628,11 +3644,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftan2p-af23-p1.jpg?v=2"
+        "image": "./images/kaftan2p-af23-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
+        "image": "./images/kaftan2p-af23-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af23-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3701,6 +3721,10 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/kaftan2p-af24-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3824,6 +3848,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af14-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af14-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3882,6 +3910,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af15-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af15-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3940,6 +3972,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af16-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af16-pose3.jpg?v=1"
       }
     ],
     "colors": [
@@ -3998,6 +4034,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af17-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftan2p-af17-pose3.jpg?v=1"
       }
     ],
     "colors": [
