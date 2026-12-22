@@ -904,6 +904,10 @@ export const PRODUCTS = [
           {
             "label": "Side Pose",
             "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-slate-geo-pose3.jpg?v=3"
           }
         ]
       }
@@ -923,6 +927,10 @@ export const PRODUCTS = [
       {
         "label": "Side Pose",
         "image": "./images/kurti-999-slate-geo-pose2.jpg?v=3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-slate-geo-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -953,6 +961,14 @@ export const PRODUCTS = [
           {
             "label": "Front View",
             "image": "./images/kurti-999-ice-aqua.jpg?v=3"
+          },
+          {
+            "label": "Side Pose",
+            "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3"
+          },
+          {
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=3"
           }
         ]
       }
@@ -968,9 +984,17 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/kurti-999-ice-aqua.jpg?v=3"
+      },
+      {
+        "label": "Side Pose",
+        "image": "./images/kurti-999-ice-aqua-pose2.jpg?v=3"
+      },
+      {
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": false
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-14",
@@ -982,7 +1006,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Pressed Botanical Wildflower Print • Pearl-Loop Placket & Cuffs",
     "fabric": "Stitched Breathable Ivory Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-ivory-botanical.jpg?v=1",
+    "image": "./images/kurti-999-ivory-botanical.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -993,23 +1017,19 @@ export const PRODUCTS = [
       {
         "name": "Ivory Pressed Wildflower",
         "hex": "#EAE3D9",
-        "image": "./images/kurti-999-ivory-botanical.jpg?v=1",
+        "image": "./images/kurti-999-ivory-botanical.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-ivory-botanical.jpg?v=1"
+            "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-ivory-botanical-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
           },
           {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-ivory-botanical-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-ivory-botanical-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3"
           }
         ]
       }
@@ -1024,15 +1044,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-ivory-botanical.jpg?v=1"
+        "image": "./images/kurti-999-ivory-botanical.jpg?v=3"
       },
       {
         "label": "Side Pose",
-        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=2"
+        "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=3"
       },
       {
         "label": "Candid Pose",
-        "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=2"
+        "image": "./images/kurti-999-ivory-botanical-pose3.jpg?v=3"
       }
     ],
     "showPoseGallery": true
@@ -1047,7 +1067,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "All-Over Ditsy Floral Print • Band Collar & Pearl-Loop Placket",
     "fabric": "Stitched Soft Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-mauve-ditsy.jpg?v=1",
+    "image": "./images/kurti-999-mauve-ditsy.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -1058,23 +1078,19 @@ export const PRODUCTS = [
       {
         "name": "Dusty Mauve & Rust Ditsy",
         "hex": "#9A8289",
-        "image": "./images/kurti-999-mauve-ditsy.jpg?v=1",
+        "image": "./images/kurti-999-mauve-ditsy.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-mauve-ditsy.jpg?v=1"
+            "image": "./images/kurti-999-mauve-ditsy.jpg?v=3"
           },
           {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-mauve-ditsy-v2.jpg?v=1"
+            "label": "Side Pose",
+            "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
           },
           {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-mauve-ditsy-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-mauve-ditsy-p4.jpg?v=1"
+            "label": "Candid Pose",
+            "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3"
           }
         ]
       }
@@ -1089,21 +1105,18 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-mauve-ditsy.jpg?v=1"
+        "image": "./images/kurti-999-mauve-ditsy.jpg?v=3"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-mauve-ditsy-v2.jpg?v=1"
+        "label": "Side Pose",
+        "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
       },
       {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-mauve-ditsy-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-mauve-ditsy-p4.jpg?v=1"
+        "label": "Candid Pose",
+        "image": "./images/kurti-999-mauve-ditsy-pose3.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KR-16",
@@ -1115,7 +1128,7 @@ export const PRODUCTS = [
     "craft": "printed",
     "craftLabel": "Fine Geometric Trellis Micro-Print • Loop-Button Placket & Cuffs",
     "fabric": "Stitched Textured Cotton Printed Single Kurti Shirt",
-    "image": "./images/kurti-999-denim-trellis.jpg?v=1",
+    "image": "./images/kurti-999-denim-trellis.jpg?v=3",
     "sizes": [
       "S",
       "M",
@@ -1126,23 +1139,11 @@ export const PRODUCTS = [
       {
         "name": "Slate Denim Moroccan Trellis",
         "hex": "#4C627A",
-        "image": "./images/kurti-999-denim-trellis.jpg?v=1",
+        "image": "./images/kurti-999-denim-trellis.jpg?v=3",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/kurti-999-denim-trellis.jpg?v=1"
-          },
-          {
-            "label": "Portrait View",
-            "image": "./images/kurti-999-denim-trellis-v2.jpg?v=1"
-          },
-          {
-            "label": "Collar & Placket",
-            "image": "./images/kurti-999-denim-trellis-p3.jpg?v=1"
-          },
-          {
-            "label": "Cuff & Curved Hem",
-            "image": "./images/kurti-999-denim-trellis-p4.jpg?v=1"
+            "image": "./images/kurti-999-denim-trellis.jpg?v=3"
           }
         ]
       }
@@ -1157,21 +1158,10 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kurti-999-denim-trellis.jpg?v=1"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/kurti-999-denim-trellis-v2.jpg?v=1"
-      },
-      {
-        "label": "Collar & Placket",
-        "image": "./images/kurti-999-denim-trellis-p3.jpg?v=1"
-      },
-      {
-        "label": "Cuff & Curved Hem",
-        "image": "./images/kurti-999-denim-trellis-p4.jpg?v=1"
+        "image": "./images/kurti-999-denim-trellis.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": false
   },
   {
     "id": "AF-CS-09",
