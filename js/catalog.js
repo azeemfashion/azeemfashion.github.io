@@ -1272,11 +1272,11 @@ export const PRODUCTS = [
       {
         "name": "Cream Ivory",
         "hex": "#F2EADF",
-        "image": "./images/coord-af09-cream.jpg?v=3",
+        "image": "./images/coord-af09-cream.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af09-cream.jpg?v=3"
+            "image": "./images/coord-af09-cream.jpg?v=p2"
           },
           {
             "label": "Seated Pose",
@@ -1287,11 +1287,11 @@ export const PRODUCTS = [
       {
         "name": "Pistachio Mint",
         "hex": "#CBE0B8",
-        "image": "./images/coord-af09-mint.jpg?v=3",
+        "image": "./images/coord-af09-mint.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af09-mint.jpg?v=3"
+            "image": "./images/coord-af09-mint.jpg?v=p2"
           },
           {
             "label": "Seated Pose",
@@ -1302,11 +1302,11 @@ export const PRODUCTS = [
       {
         "name": "Sky Ice Blue",
         "hex": "#B9D3E4",
-        "image": "./images/coord-af09-skyblue.jpg?v=3",
+        "image": "./images/coord-af09-skyblue.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af09-skyblue.jpg?v=3"
+            "image": "./images/coord-af09-skyblue.jpg?v=p2"
           },
           {
             "label": "Seated Pose",
@@ -1317,11 +1317,11 @@ export const PRODUCTS = [
       {
         "name": "Soft Lilac",
         "hex": "#D4C2E3",
-        "image": "./images/coord-af09-lilac.jpg?v=3",
+        "image": "./images/coord-af09-lilac.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af09-lilac.jpg?v=3"
+            "image": "./images/coord-af09-lilac.jpg?v=p2"
           },
           {
             "label": "Seated Pose",
@@ -1332,11 +1332,11 @@ export const PRODUCTS = [
       {
         "name": "Apricot Peach",
         "hex": "#F3C6AE",
-        "image": "./images/coord-af09-peach.jpg?v=3",
+        "image": "./images/coord-af09-peach.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af09-peach.jpg?v=3"
+            "image": "./images/coord-af09-peach.jpg?v=p2"
           },
           {
             "label": "Seated Pose",
@@ -1407,11 +1407,11 @@ export const PRODUCTS = [
       {
         "name": "Powder Mist Blue",
         "hex": "#A8BAC4",
-        "image": "./images/coord-af12-mistblue.jpg?v=3",
+        "image": "./images/coord-af12-mistblue.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/coord-af12-mistblue.jpg?v=3"
+            "image": "./images/coord-af12-mistblue.jpg?v=p2"
           }
         ]
       },
@@ -1480,7 +1480,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Multi-Thread Cross-Stitch & Tassel Kameez · Embroidered White Farshi Shalwar (2 Pcs)",
     "fabric": "Stitched Embroidered Cotton-Lawn Kameez & Gold-Embroidered White Farshi Shalwar (2 Pcs)",
-    "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1",
+    "image": "./images/farshi-2pc-mustard-cross.jpg?v=p2",
     "sizes": [
       "S",
       "M",
@@ -1491,11 +1491,11 @@ export const PRODUCTS = [
       {
         "name": "Mustard Gold Yellow",
         "hex": "#C98B1E",
-        "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1",
+        "image": "./images/farshi-2pc-mustard-cross.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1"
+            "image": "./images/farshi-2pc-mustard-cross.jpg?v=p2"
           },
           {
             "label": "Portrait View",
@@ -1514,11 +1514,11 @@ export const PRODUCTS = [
       {
         "name": "Jet Black",
         "hex": "#141418",
-        "image": "./images/farshi-2pc-jetblack-cross.jpg?v=2",
+        "image": "./images/farshi-2pc-jetblack-cross.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-2pc-jetblack-cross.jpg?v=2"
+            "image": "./images/farshi-2pc-jetblack-cross.jpg?v=p2"
           },
           {
             "label": "Border & Drape",
@@ -1537,7 +1537,7 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-2pc-mustard-cross.jpg?v=p1"
+        "image": "./images/farshi-2pc-mustard-cross.jpg?v=p2"
       },
       {
         "label": "Portrait View",
@@ -1563,7 +1563,7 @@ export const PRODUCTS = [
     "craft": "embroidered",
     "craftLabel": "Kashmiri Paisley-Arch & Scallop Daman Resham Work · White Farshi Shalwar (2 Pcs)",
     "fabric": "Stitched Resham-Embroidered Cotton Kameez & Embroidered White Wide Farshi Shalwar (2 Pcs)",
-    "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1",
+    "image": "./images/farshi-2pc-plum-paisley.jpg?v=p2",
     "sizes": [
       "S",
       "M",
@@ -1574,11 +1574,11 @@ export const PRODUCTS = [
       {
         "name": "Deep Plum Maroon",
         "hex": "#4C1D30",
-        "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1",
+        "image": "./images/farshi-2pc-plum-paisley.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1"
+            "image": "./images/farshi-2pc-plum-paisley.jpg?v=p2"
           },
           {
             "label": "Portrait View",
@@ -1593,11 +1593,11 @@ export const PRODUCTS = [
       {
         "name": "Jet Black",
         "hex": "#151518",
-        "image": "./images/farshi-2pc-black-paisley.jpg?v=1",
+        "image": "./images/farshi-2pc-black-paisley.jpg?v=p2",
         "gallery": [
           {
             "label": "Front View",
-            "image": "./images/farshi-2pc-black-paisley.jpg?v=1"
+            "image": "./images/farshi-2pc-black-paisley.jpg?v=p2"
           },
           {
             "label": "Neckline & Craft",
@@ -1635,7 +1635,7 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/farshi-2pc-plum-paisley.jpg?v=p1"
+        "image": "./images/farshi-2pc-plum-paisley.jpg?v=p2"
       },
       {
         "label": "Portrait View",
