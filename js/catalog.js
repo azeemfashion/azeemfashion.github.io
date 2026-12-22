@@ -1,4 +1,4 @@
-// Azeem Fashion — Official Storefront Catalog (Cleaned Real Inventory + Multi-Pose Maxi Showcase)
+// Azeem Fashion — Official Storefront Catalog (Cleaned Real Inventory + Multi-Pose Galleries)
 export const STORE_INFO = {
   "name": "Azeem Fashion",
   "legalName": "Azeem Fashion",
@@ -2496,16 +2496,9 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=3"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftaan-3pc-black-botanical-p3.jpg?v=3"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftaan-3pc-black-botanical-p4.jpg?v=3"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-3P-12",
@@ -2723,16 +2716,9 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=4"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftaan-3pc-lime-indigo-p3.jpg?v=4"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftaan-3pc-lime-indigo-p4.jpg?v=4"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-3P-09",
@@ -2913,14 +2899,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af09-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af09-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af09-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -2957,7 +2935,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Elegant long kaftaan-style straight-cut 2-piece self-stripe dobby lawn suit featuring a deep maroon-and-ivory geometric V-neck placket accented with crimson silk tassels, medallion-bordered sleeves and long daman, paired with a matching printed wide trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Elegant long kaftaan-style straight-cut 2-piece self-stripe dobby lawn suit featuring a deep maroon-and-ivory geometric V-neck placket accented with crimson silk tassels, medallion-bordered sleeves and long daman, paired with a matching printed wide trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-10",
@@ -2978,14 +2957,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af10-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af10-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af10-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3022,7 +2993,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Graceful long kaftaan-style straight-cut 2-piece cream self-stripe dobby lawn suit adorned with a curved rani-pink floral vine V-neck placket, symmetrical Mughal floral bootis, and vertical floral borders, paired with a matching rani-pink floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Graceful long kaftaan-style straight-cut 2-piece cream self-stripe dobby lawn suit adorned with a curved rani-pink floral vine V-neck placket, symmetrical Mughal floral bootis, and vertical floral borders, paired with a matching rani-pink floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-11",
@@ -3043,14 +3015,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af11-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af11-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af11-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3087,7 +3051,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Statement long kaftaan-style straight-cut 2-piece ivory-cream self-stripe lawn suit featuring a slit V-neckline with twisted rust-brown dori tassel ties, a bold deep-maroon central panel, and black-and-cream harlequin diamond stripes, paired with a matching printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Statement long kaftaan-style straight-cut 2-piece ivory-cream self-stripe lawn suit featuring a slit V-neckline with twisted rust-brown dori tassel ties, a bold deep-maroon central panel, and black-and-cream harlequin diamond stripes, paired with a matching printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-12",
@@ -3108,14 +3073,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af12-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af12-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af12-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3152,7 +3109,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Regal long kaftaan-style straight-cut 2-piece jet-black lawn suit richly printed with symmetrical champagne-beige and antique-gold baroque arches and medallions, paired with a matching jet-black and cream geometric circle-and-line printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Regal long kaftaan-style straight-cut 2-piece jet-black lawn suit richly printed with symmetrical champagne-beige and antique-gold baroque arches and medallions, paired with a matching jet-black and cream geometric circle-and-line printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-13",
@@ -3173,14 +3131,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af13-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af13-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af13-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3217,7 +3167,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-18",
@@ -3385,14 +3336,6 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af19-pose2.jpg?v=3"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af19-p3.jpg?v=3"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af19-p4.jpg?v=3"
       }
     ],
     "colors": [
@@ -3426,7 +3369,8 @@ export const PRODUCTS = [
       "Ornate coral-terracotta & mustard-gold V-neck placket with floral daman border",
       "Matching coral & white floral printed royal-blue straight lawn trouser included",
       "Breathable summer lawn 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-20",
@@ -3460,14 +3404,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af20-pose2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af20-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af20-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3501,7 +3437,8 @@ export const PRODUCTS = [
       "Extra-long (~48\") straight kameez with normal stitched shoulders & sleeves",
       "Matching polka-ring & geometric-border printed oat-cream trouser included",
       "Easy everyday luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-21",
@@ -3535,14 +3472,6 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af21-pose2.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af21-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af21-p4.jpg?v=2"
       }
     ],
     "colors": [
@@ -3576,7 +3505,8 @@ export const PRODUCTS = [
       "Extra-long (~47\") straight kameez with chevron-floral cuffs & daman border",
       "Matching floral & chevron-border printed ice-blue straight trouser included",
       "Lightweight summer 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-22",
@@ -3610,14 +3540,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af22-pose2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af22-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af22-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3651,7 +3573,8 @@ export const PRODUCTS = [
       "Extra-long (~48\") straight kameez with tailored stitched shoulders & sleeves",
       "Matching charcoal lotus-floral printed ecru-cream straight trouser included",
       "Chic monochrome 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-23",
@@ -3685,14 +3608,6 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af23-pose2.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af23-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af23-p4.jpg?v=2"
       }
     ],
     "colors": [
@@ -3726,7 +3641,8 @@ export const PRODUCTS = [
       "Extra-long (~47\") straight kameez with scalloped chintz daman & cuff finish",
       "Matching botanical-printed pale butter-cream wide-straight trouser included",
       "Refined festive-casual 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-24",
@@ -3760,14 +3676,6 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/kaftan2p-af24-pose2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af24-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af24-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3801,7 +3709,8 @@ export const PRODUCTS = [
       "Extra-long (~48\") straight kameez with pointed geometric neckline placket",
       "Matching cross-check & ochre-grid printed wide-straight trouser included",
       "Statement modern 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-25",
@@ -3835,14 +3744,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af25-pose2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af25-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af25-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3876,7 +3777,8 @@ export const PRODUCTS = [
       "Extra-long (~48\") straight kameez with geometric slit placket & crimson daman",
       "Contrast earthy taupe-brown self-stripe paisley-flame printed trouser included",
       "Heritage luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-14",
@@ -3897,14 +3799,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af14-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af14-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af14-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -3941,7 +3835,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Refined long kaftaan-style straight-cut 2-piece warm cream self-stripe dobby lawn suit printed with watercolor lavender-violet and dusty-rose florals, detailed with an intricate royal indigo-blue embroidered collar yoke, diamond-lattice placket, and twin beaded navy silk tassels, paired with a matching floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Refined long kaftaan-style straight-cut 2-piece warm cream self-stripe dobby lawn suit printed with watercolor lavender-violet and dusty-rose florals, detailed with an intricate royal indigo-blue embroidered collar yoke, diamond-lattice placket, and twin beaded navy silk tassels, paired with a matching floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-15",
@@ -3962,14 +3857,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af15-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af15-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af15-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4006,7 +3893,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Striking long kaftaan-style straight-cut 2-piece self-stripe lawn suit combining bold oat-beige and jet-black argyle diamonds with vibrant hot-pink hibiscus blossoms and a beaded hot-pink silk V-neck tassel, paired with a matching diamond-and-floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Striking long kaftaan-style straight-cut 2-piece self-stripe lawn suit combining bold oat-beige and jet-black argyle diamonds with vibrant hot-pink hibiscus blossoms and a beaded hot-pink silk V-neck tassel, paired with a matching diamond-and-floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-16",
@@ -4027,14 +3915,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af16-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af16-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af16-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4071,7 +3951,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Timeless long kaftaan-style straight-cut 2-piece jet-black self-stripe lawn suit featuring a crisp white-and-red vertical placket with champagne-gold dori tie cords and symmetrical crimson-red blooming roses with lush olive-green stems, paired with a matching crimson-rose printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Timeless long kaftaan-style straight-cut 2-piece jet-black self-stripe lawn suit featuring a crisp white-and-red vertical placket with champagne-gold dori tie cords and symmetrical crimson-red blooming roses with lush olive-green stems, paired with a matching crimson-rose printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-KP-17",
@@ -4092,14 +3973,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/kaftan2p-af17-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/kaftan2p-af17-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/kaftan2p-af17-p4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4136,7 +4009,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · Long 2 Pcs",
-    "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-JM-09",
@@ -4568,6 +4442,10 @@ export const PRODUCTS = [
       {
         "label": "Full Flare",
         "image": "./images/maxi-lm11-pose3.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm11-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4702,6 +4580,14 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-lm13-p2.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-lm13-pose3.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm13-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4761,6 +4647,14 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-lm14-p2.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-lm14-pose3.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm14-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4816,6 +4710,18 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/maxi-lm15-p1.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-lm15-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/maxi-lm15-pose3.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-lm15-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4853,7 +4759,7 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta.",
-    "showPoseGallery": false
+    "showPoseGallery": true
   },
   {
     "id": "AF-3P-01",
@@ -4871,6 +4777,14 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/maxi-af3p01-p1.jpg?v=2"
+      },
+      {
+        "label": "Full Flare",
+        "image": "./images/maxi-af3p01-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/maxi-af3p01-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4908,7 +4822,7 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta.",
-    "showPoseGallery": false
+    "showPoseGallery": true
   },
   {
     "id": "AF-JN-01",
@@ -5916,14 +5830,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/lawn2pc-af09-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/lawn2pc-af09-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/lawn2pc-af09-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -5962,7 +5868,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Chic 2-piece pure summer lawn ensemble in crisp cream-ivory and jet-black baroque botanical print, styled with vertical geometric front placket bands, flared 3/4 bell sleeves, subtle warm floral hem accent, and matching wide-leg botanical leaf printed palazzo culotte trousers."
+    "description": "Chic 2-piece pure summer lawn ensemble in crisp cream-ivory and jet-black baroque botanical print, styled with vertical geometric front placket bands, flared 3/4 bell sleeves, subtle warm floral hem accent, and matching wide-leg botanical leaf printed palazzo culotte trousers.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-10",
@@ -5984,14 +5891,6 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/lawn2pc-af10-p2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/lawn2pc-af10-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/lawn2pc-af10-p4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6030,7 +5929,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Graceful 2-piece pure summer lawn outfit featuring an ivory-cream straight shirt adorned with vertical crimson-red and emerald-green rose vines, floral daman border with red-and-cream diagonal stripe trim, full floral sleeves, and a matching warm beige-cream self-stripe straight lawn trouser."
+    "description": "Graceful 2-piece pure summer lawn outfit featuring an ivory-cream straight shirt adorned with vertical crimson-red and emerald-green rose vines, floral daman border with red-and-cream diagonal stripe trim, full floral sleeves, and a matching warm beige-cream self-stripe straight lawn trouser.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-11",
@@ -6052,14 +5952,6 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/lawn2pc-af11-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/lawn2pc-af11-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -6098,7 +5990,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Statement 2-piece pure summer lawn suit in rich jet-black covered in rust-red, coral, mustard-gold, and sage Mughal floral jaal print with flared bell sleeves, paired with a matching jet-black straight-wide lawn trouser finished with an ornate rust-and-gold floral ankle border."
+    "description": "Statement 2-piece pure summer lawn suit in rich jet-black covered in rust-red, coral, mustard-gold, and sage Mughal floral jaal print with flared bell sleeves, paired with a matching jet-black straight-wide lawn trouser finished with an ornate rust-and-gold floral ankle border.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-12",
@@ -6120,14 +6013,6 @@ export const PRODUCTS = [
       {
         "label": "Courtyard Pose",
         "image": "./images/lawn2pc-af12-p1.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/lawn2pc-af12-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/lawn2pc-af12-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -6166,7 +6051,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Refined 2-piece pure summer lawn suit in warm sandstone-beige featuring a black geometric V-slit neckline placket, central motif panel, and bold Prussian teal-blue baroque floral side panels and sleeves, paired with matching teal-and-sandstone printed straight lawn trousers."
+    "description": "Refined 2-piece pure summer lawn suit in warm sandstone-beige featuring a black geometric V-slit neckline placket, central motif panel, and bold Prussian teal-blue baroque floral side panels and sleeves, paired with matching teal-and-sandstone printed straight lawn trousers.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-13",
@@ -6256,14 +6142,6 @@ export const PRODUCTS = [
       {
         "label": "Walking Pose",
         "image": "./images/lawn2pc-af14-pose2.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/lawn2pc-af14-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/lawn2pc-af14-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -6302,7 +6180,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Soft pastel blush-pink 2-piece pure summer lawn outfit adorned with delicate watercolor rose-pink, coral, and olive-leaf floral bouquets, full-length floral lawn sleeves, and matching soft blush-ivory straight tailored lawn trousers."
+    "description": "Soft pastel blush-pink 2-piece pure summer lawn outfit adorned with delicate watercolor rose-pink, coral, and olive-leaf floral bouquets, full-length floral lawn sleeves, and matching soft blush-ivory straight tailored lawn trousers.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-15",
@@ -6324,14 +6203,6 @@ export const PRODUCTS = [
       {
         "label": "Courtyard Pose",
         "image": "./images/lawn2pc-af15-p1.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Print",
-        "image": "./images/lawn2pc-af15-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Trouser",
-        "image": "./images/lawn2pc-af15-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -6370,7 +6241,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Refreshing crisp ivory 2-piece pure summer lawn suit designed with a turquoise-piped V-slit neckline inside a geometric U-frame, sky-blue floral panels, black botanical sketch daman above a deep-teal border, geometric striped 3/4 cuffs, and ivory straight lawn trousers."
+    "description": "Refreshing crisp ivory 2-piece pure summer lawn suit designed with a turquoise-piped V-slit neckline inside a geometric U-frame, sky-blue floral panels, black botanical sketch daman above a deep-teal border, geometric striped 3/4 cuffs, and ivory straight lawn trousers.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-16",

@@ -429,7 +429,7 @@ let db = null;
 function persistDb() {
   const prevTs = Date.parse(db.updatedAt || "") || 0;
   db.updatedAt = new Date(Math.max(Date.now(), prevTs + 1000)).toISOString();
-  db.version = Math.max(Number(db.version || 0), 71);
+  db.version = Math.max(Number(db.version || 0), 72);
   fs.writeFileSync(DB_FILE, JSON.stringify(db, null, 2), { encoding: "utf8", mode: 0o600 });
   const publicSnapshot = {
     version: db.version,
