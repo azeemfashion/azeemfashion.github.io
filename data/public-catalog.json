@@ -1,6 +1,6 @@
 {
-  "version": 92,
-  "updatedAt": "2026-12-24T09:00:00.000Z",
+  "version": 93,
+  "updatedAt": "2026-12-24T09:30:01.000Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -1579,6 +1579,10 @@
             {
               "label": "Seated Pose",
               "image": "./images/coord-af09-peach-pose2.jpg?v=3"
+            },
+            {
+              "label": "Neckline & Print",
+              "image": "./images/coord-af09-peach-p3.jpg?v=p8"
             },
             {
               "label": "Border & Trouser",

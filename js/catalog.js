@@ -1483,6 +1483,10 @@ export const PRODUCTS = [
             "image": "./images/coord-af09-peach-pose2.jpg?v=3"
           },
           {
+            "label": "Neckline & Print",
+            "image": "./images/coord-af09-peach-p3.jpg?v=p8"
+          },
+          {
             "label": "Border & Trouser",
             "image": "./images/coord-af09-peach-p4.jpg?v=p7"
           }
