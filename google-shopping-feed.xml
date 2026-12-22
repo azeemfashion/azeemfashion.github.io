@@ -1906,36 +1906,6 @@
       </g:shipping>
     </item>
     <item>
-      <g:id>AF-TR-01</g:id>
-      <g:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Trouser | Azeem Fashion</g:title>
-      <g:description>Essential tailored ladies cambric trouser in Jet Black — also available instantly in White, Pink, Purple, and Red! Click any color swatch to preview. Crafted in Fine Non-See-Through Cambric Cotton. Available in sizes S/M/L/XL at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.</g:description>
-      <g:link>https://azeemfashion.github.io/products/af-tr-01-jet-black-pintuck-and-lace-hem-tailored-trouser/</g:link>
-      <g:image_link>https://azeemfashion.github.io/images/trouser-black.jpg</g:image_link>
-      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-white.jpg</g:additional_image_link>
-      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-pink.jpg</g:additional_image_link>
-      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-purple.jpg</g:additional_image_link>
-      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-red.jpg</g:additional_image_link>
-      <g:condition>new</g:condition>
-      <g:availability>in_stock</g:availability>
-      <g:price>1099 PKR</g:price>
-      <g:sale_price>799 PKR</g:sale_price>
-      <g:brand>Azeem Fashion</g:brand>
-      <g:identifier_exists>no</g:identifier_exists>
-      <g:mpn>AF-TR-01</g:mpn>
-      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Traditional &amp; Ceremonial Clothing</g:google_product_category>
-      <g:product_type>Women&apos;s Fashion &gt; Pakistani Couture &gt; Trouser</g:product_type>
-      <g:gender>female</g:gender>
-      <g:age_group>adult</g:age_group>
-      <g:color>Black/White/Pink</g:color>
-      <g:size>S/M/L/XL</g:size>
-      <g:material>Fine Non-See-Through Cambric Cotton</g:material>
-      <g:shipping>
-        <g:country>PK</g:country>
-        <g:service>Cash on Delivery</g:service>
-        <g:price>250 PKR</g:price>
-      </g:shipping>
-    </item>
-    <item>
       <g:id>AF-TR-06</g:id>
       <g:title>Pearl White Zari-Border Wide-Leg Palazzo Trouser — Trouser | Azeem Fashion</g:title>
       <g:description>Breezy wide-leg cotton-cambric palazzo trouser finished with delicate woven zari border — available across all 5 signature shades. Crafted in Pure Mercerized Cotton-Silk Cambric. Available in sizes S/M/L/XL at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.</g:description>
@@ -1959,6 +1929,36 @@
       <g:color>White/Black/Pink</g:color>
       <g:size>S/M/L/XL</g:size>
       <g:material>Pure Mercerized Cotton-Silk Cambric</g:material>
+      <g:shipping>
+        <g:country>PK</g:country>
+        <g:service>Cash on Delivery</g:service>
+        <g:price>250 PKR</g:price>
+      </g:shipping>
+    </item>
+    <item>
+      <g:id>AF-TR-01</g:id>
+      <g:title>Jet Black Pintuck &amp; Lace-Hem Tailored Trouser — Trouser | Azeem Fashion</g:title>
+      <g:description>Essential tailored ladies cambric trouser in Jet Black — also available instantly in White, Pink, Purple, and Red! Click any color swatch to preview. Crafted in Fine Non-See-Through Cambric Cotton. Available in sizes S/M/L/XL at Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. Cash on Delivery across Pakistan.</g:description>
+      <g:link>https://azeemfashion.github.io/products/af-tr-01-jet-black-pintuck-and-lace-hem-tailored-trouser/</g:link>
+      <g:image_link>https://azeemfashion.github.io/images/trouser-black.jpg</g:image_link>
+      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-white.jpg</g:additional_image_link>
+      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-pink.jpg</g:additional_image_link>
+      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-purple.jpg</g:additional_image_link>
+      <g:additional_image_link>https://azeemfashion.github.io/images/trouser-red.jpg</g:additional_image_link>
+      <g:condition>new</g:condition>
+      <g:availability>in_stock</g:availability>
+      <g:price>1099 PKR</g:price>
+      <g:sale_price>799 PKR</g:sale_price>
+      <g:brand>Azeem Fashion</g:brand>
+      <g:identifier_exists>no</g:identifier_exists>
+      <g:mpn>AF-TR-01</g:mpn>
+      <g:google_product_category>Apparel &amp; Accessories &gt; Clothing &gt; Traditional &amp; Ceremonial Clothing</g:google_product_category>
+      <g:product_type>Women&apos;s Fashion &gt; Pakistani Couture &gt; Trouser</g:product_type>
+      <g:gender>female</g:gender>
+      <g:age_group>adult</g:age_group>
+      <g:color>Black/White/Pink</g:color>
+      <g:size>S/M/L/XL</g:size>
+      <g:material>Fine Non-See-Through Cambric Cotton</g:material>
       <g:shipping>
         <g:country>PK</g:country>
         <g:service>Cash on Delivery</g:service>

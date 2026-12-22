@@ -6081,163 +6081,6 @@ export const PRODUCTS = [
     ]
   },
   {
-    "id": "AF-TR-01",
-    "collectionId": "trouser",
-    "collectionName": "Trouser (All Colors)",
-    "title": "Jet Black Pintuck & Lace-Hem Tailored Trouser",
-    "price": 799,
-    "comparePrice": 1099,
-    "craft": "embroidered",
-    "craftLabel": "Pintuck Pleats & Lace Cuff",
-    "fabric": "Fine Non-See-Through Cambric Cotton",
-    "image": "./images/trouser-black.jpg",
-    "sizes": [
-      "S",
-      "M",
-      "L",
-      "XL"
-    ],
-    "colors": [
-      {
-        "name": "Black",
-        "hex": "#141418",
-        "image": "./images/trouser-black.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-black.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-black-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-black-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-black-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "White",
-        "hex": "#F6F3EC",
-        "image": "./images/trouser-white.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-white.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-white-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-white-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-white-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Pink",
-        "hex": "#E59EB0",
-        "image": "./images/trouser-pink.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-pink.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-pink-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-pink-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-pink-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Purple",
-        "hex": "#5D2452",
-        "image": "./images/trouser-purple.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-purple.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-purple-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-purple-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-purple-p4.jpg?v=1"
-          }
-        ]
-      },
-      {
-        "name": "Red",
-        "hex": "#9B1B24",
-        "image": "./images/trouser-red.jpg",
-        "gallery": [
-          {
-            "label": "Front View",
-            "image": "./images/trouser-red.jpg?v=1"
-          },
-          {
-            "label": "Waist & Tailoring",
-            "image": "./images/trouser-red-v2.jpg?v=1"
-          },
-          {
-            "label": "Fabric & Seam",
-            "image": "./images/trouser-red-p3.jpg?v=1"
-          },
-          {
-            "label": "Hem & Fit",
-            "image": "./images/trouser-red-p4.jpg?v=1"
-          }
-        ]
-      }
-    ],
-    "isStorePhoto": false,
-    "featured": true,
-    "badge": "5 Colors Available",
-    "description": "Essential tailored ladies cambric trouser in Jet Black — also available instantly in White, Pink, Purple, and Red! Click any color swatch to preview.",
-    "gallery": [
-      {
-        "label": "Front View",
-        "image": "./images/trouser-black.jpg?v=1"
-      },
-      {
-        "label": "Waist & Tailoring",
-        "image": "./images/trouser-black-v2.jpg?v=1"
-      },
-      {
-        "label": "Fabric & Seam",
-        "image": "./images/trouser-black-p3.jpg?v=1"
-      },
-      {
-        "label": "Hem & Fit",
-        "image": "./images/trouser-black-p4.jpg?v=1"
-      }
-    ]
-  },
-  {
     "id": "AF-TR-06",
     "collectionId": "trouser",
     "collectionName": "Trouser (All Colors)",
@@ -6391,6 +6234,163 @@ export const PRODUCTS = [
       {
         "label": "Hem & Fit",
         "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
+      }
+    ]
+  },
+  {
+    "id": "AF-TR-01",
+    "collectionId": "trouser",
+    "collectionName": "Trouser (All Colors)",
+    "title": "Jet Black Pintuck & Lace-Hem Tailored Trouser",
+    "price": 799,
+    "comparePrice": 1099,
+    "craft": "embroidered",
+    "craftLabel": "Pintuck Pleats & Lace Cuff",
+    "fabric": "Fine Non-See-Through Cambric Cotton",
+    "image": "./images/trouser-black.jpg",
+    "sizes": [
+      "S",
+      "M",
+      "L",
+      "XL"
+    ],
+    "colors": [
+      {
+        "name": "Black",
+        "hex": "#141418",
+        "image": "./images/trouser-black.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-black.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-black-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-black-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-black-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "White",
+        "hex": "#F6F3EC",
+        "image": "./images/trouser-white.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-white.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-white-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-white-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-white-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Pink",
+        "hex": "#E59EB0",
+        "image": "./images/trouser-pink.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-pink.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-pink-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-pink-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-pink-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Purple",
+        "hex": "#5D2452",
+        "image": "./images/trouser-purple.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-purple.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-purple-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-purple-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-purple-p4.jpg?v=1"
+          }
+        ]
+      },
+      {
+        "name": "Red",
+        "hex": "#9B1B24",
+        "image": "./images/trouser-red.jpg",
+        "gallery": [
+          {
+            "label": "Front View",
+            "image": "./images/trouser-red.jpg?v=1"
+          },
+          {
+            "label": "Waist & Tailoring",
+            "image": "./images/trouser-red-v2.jpg?v=1"
+          },
+          {
+            "label": "Fabric & Seam",
+            "image": "./images/trouser-red-p3.jpg?v=1"
+          },
+          {
+            "label": "Hem & Fit",
+            "image": "./images/trouser-red-p4.jpg?v=1"
+          }
+        ]
+      }
+    ],
+    "isStorePhoto": false,
+    "featured": true,
+    "badge": "5 Colors Available",
+    "description": "Essential tailored ladies cambric trouser in Jet Black — also available instantly in White, Pink, Purple, and Red! Click any color swatch to preview.",
+    "gallery": [
+      {
+        "label": "Front View",
+        "image": "./images/trouser-black.jpg?v=1"
+      },
+      {
+        "label": "Waist & Tailoring",
+        "image": "./images/trouser-black-v2.jpg?v=1"
+      },
+      {
+        "label": "Fabric & Seam",
+        "image": "./images/trouser-black-p3.jpg?v=1"
+      },
+      {
+        "label": "Hem & Fit",
+        "image": "./images/trouser-black-p4.jpg?v=1"
       }
     ]
   },
