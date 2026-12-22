@@ -667,7 +667,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=70"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=71"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -737,7 +737,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=34" />
+    <link rel="stylesheet" href="./css/styles.css?v=35" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -933,7 +933,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=70"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=71"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1008,7 +1008,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=34" />
+    <link rel="stylesheet" href="./css/styles.css?v=35" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1395,15 +1395,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp?v=70"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=70 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=70 1440w"
+      href="./images/webp-hero/hero-banner-1-mob.webp?v=71"
+      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=71 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=71 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=70" />
-    <link rel="modulepreload" href="./js/catalog.js?v=70" />
-    <link rel="modulepreload" href="./js/store-service.js?v=70" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=70" />
+    <link rel="modulepreload" href="./js/app.js?v=71" />
+    <link rel="modulepreload" href="./js/catalog.js?v=71" />
+    <link rel="modulepreload" href="./js/store-service.js?v=71" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=71" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1420,7 +1420,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=34" />
+    <link rel="stylesheet" href="./css/styles.css?v=35" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1437,8 +1437,8 @@ const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
     idx + 1
   }">
                 <img
-                  src="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=70"
-                  srcset="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=70 1280w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=70 1440w"
+                  src="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=71"
+                  srcset="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=71 1280w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=71 1440w"
                   sizes="(max-width: 720px) 96vw, 1280px"
                   width="1280"
                   height="1424"
@@ -1559,7 +1559,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=70"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=71"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

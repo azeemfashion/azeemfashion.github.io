@@ -1,4 +1,4 @@
-// Azeem Fashion — Official Storefront Catalog (Cleaned Real Inventory + Jeans & Trousers)
+// Azeem Fashion — Official Storefront Catalog (Cleaned Real Inventory + Multi-Pose Maxi Showcase)
 export const STORE_INFO = {
   "name": "Azeem Fashion",
   "legalName": "Azeem Fashion",
@@ -4152,19 +4152,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jmaxi-af09-p1.jpg?v=1"
+        "image": "./images/jmaxi-af09-p1.jpg?v=2"
       },
       {
         "label": "Seated Pose",
-        "image": "./images/jmaxi-af09-p2.jpg?v=1"
+        "image": "./images/jmaxi-af09-p2.jpg?v=2"
       },
       {
-        "label": "Neckline & Print",
-        "image": "./images/jmaxi-af09-p3.jpg?v=1"
+        "label": "Twirl Flare",
+        "image": "./images/jmaxi-af09-pose3.jpg?v=1"
       },
       {
-        "label": "Border & Trouser",
-        "image": "./images/jmaxi-af09-p4.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af09-pose4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4201,7 +4201,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
-    "description": "Graceful single 1-piece ivory, royal violet, and warm mustard autumn-leaf printed georgette floor-length maxi featuring a hand-applied white pearl-studded high waist belt, round scoop neckline, sheer flared bell sleeves, and full pleated ghera with soft inner lining (1 Pc Maxi Only — No Dupatta)."
+    "description": "Graceful single 1-piece ivory, royal violet, and warm mustard autumn-leaf printed georgette floor-length maxi featuring a hand-applied white pearl-studded high waist belt, round scoop neckline, sheer flared bell sleeves, and full pleated ghera with soft inner lining (1 Pc Maxi Only — No Dupatta).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-JM-10",
@@ -4217,19 +4218,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jmaxi-af10-p1.jpg?v=1"
+        "image": "./images/jmaxi-af10-p1.jpg?v=2"
       },
       {
         "label": "Seated Pose",
-        "image": "./images/jmaxi-af10-p2.jpg?v=1"
+        "image": "./images/jmaxi-af10-p2.jpg?v=2"
       },
       {
-        "label": "Neckline & Print",
-        "image": "./images/jmaxi-af10-p3.jpg?v=1"
+        "label": "Twirl Flare",
+        "image": "./images/jmaxi-af10-pose3.jpg?v=1"
       },
       {
-        "label": "Border & Trouser",
-        "image": "./images/jmaxi-af10-p4.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af10-pose4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4266,7 +4267,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
-    "description": "Refreshing single 1-piece pastel mint-aqua georgette floor-length maxi scattered with blush-pink roses, buttercup yellow blossoms, and sage fern leaves, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
+    "description": "Refreshing single 1-piece pastel mint-aqua georgette floor-length maxi scattered with blush-pink roses, buttercup yellow blossoms, and sage fern leaves, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-JM-11",
@@ -4285,16 +4287,16 @@ export const PRODUCTS = [
         "image": "./images/jmaxi-af11-p1.jpg?v=2"
       },
       {
-        "label": "Twirl Pose",
+        "label": "Twirl Flare",
         "image": "./images/jmaxi-af11-pose2.jpg?v=2"
       },
       {
-        "label": "Bodice & Belt",
-        "image": "./images/jmaxi-af11-p3.jpg?v=2"
+        "label": "Seated Pose",
+        "image": "./images/jmaxi-af11-pose3.jpg?v=1"
       },
       {
-        "label": "Flare & Hem",
-        "image": "./images/jmaxi-af11-p4.jpg?v=2"
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af11-pose4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4331,7 +4333,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
-    "description": "Classic single 1-piece jet-black georgette floor-length maxi printed all over with crisp white five-petal wildflowers, accented with a pearl-studded waist belt, round neckline, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
+    "description": "Classic single 1-piece jet-black georgette floor-length maxi printed all over with crisp white five-petal wildflowers, accented with a pearl-studded waist belt, round neckline, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-JM-12",
@@ -4347,19 +4350,19 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/jmaxi-af12-p1.jpg?v=1"
+        "image": "./images/jmaxi-af12-p1.jpg?v=2"
       },
       {
         "label": "Seated Pose",
-        "image": "./images/jmaxi-af12-p2.jpg?v=1"
+        "image": "./images/jmaxi-af12-p2.jpg?v=2"
       },
       {
-        "label": "Neckline & Print",
-        "image": "./images/jmaxi-af12-p3.jpg?v=1"
+        "label": "Twirl Flare",
+        "image": "./images/jmaxi-af12-pose3.jpg?v=1"
       },
       {
-        "label": "Border & Trouser",
-        "image": "./images/jmaxi-af12-p4.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/jmaxi-af12-pose4.jpg?v=1"
       }
     ],
     "colors": [
@@ -4396,7 +4399,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
-    "description": "Dreamy single 1-piece misty dove-grey georgette floor-length maxi painted with soft apricot-peach and warm terracotta watercolor florals, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta)."
+    "description": "Dreamy single 1-piece misty dove-grey georgette floor-length maxi painted with soft apricot-peach and warm terracotta watercolor florals, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-09",
@@ -4420,15 +4424,15 @@ export const PRODUCTS = [
         "image": "./images/maxi-lm09-p2.jpg?v=2"
       },
       {
-        "label": "Seated Ghera",
+        "label": "Seated Pose",
         "image": "./images/maxi-lm09-p3.jpg?v=2"
       },
       {
-        "label": "Walking View",
+        "label": "Walking Pose",
         "image": "./images/maxi-lm09-p4.jpg?v=2"
       },
       {
-        "label": "Close Detail",
+        "label": "Portrait View",
         "image": "./images/maxi-lm09-p5.jpg?v=2"
       }
     ],
@@ -4470,7 +4474,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Signature jet-black 3-piece pure summer lawn long maxi featuring rich crimson rose & cream wildflower kalidar panels, traditional 5-band paisley daman, contrast pistachio-sage hem & cuffs, matching trouser, and printed maroon-black dupatta."
+    "description": "Signature jet-black 3-piece pure summer lawn long maxi featuring rich crimson rose & cream wildflower kalidar panels, traditional 5-band paisley daman, contrast pistachio-sage hem & cuffs, matching trouser, and printed maroon-black dupatta.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-10",
@@ -4490,16 +4495,16 @@ export const PRODUCTS = [
         "image": "./images/maxi-lm10-p1.jpg?v=3"
       },
       {
-        "label": "Seated View",
+        "label": "Seated Pose",
         "image": "./images/maxi-lm10-p2.jpg?v=2"
       },
       {
-        "label": "Close Portrait",
+        "label": "Courtyard Pose",
         "image": "./images/maxi-lm10-p3.jpg?v=2"
       },
       {
-        "label": "Border Detail",
-        "image": "./images/maxi-lm10-p4.jpg?v=2"
+        "label": "Full Flare",
+        "image": "./images/maxi-lm10-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4536,7 +4541,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Graceful warm taupe-beige and deep-plum 3-piece pure lawn long maxi styled with a white tassel tie neckline, vertical white piping panels, olive-and-maroon geometric borders, matching diamond-printed straight trouser, and printed lawn dupatta."
+    "description": "Graceful warm taupe-beige and deep-plum 3-piece pure lawn long maxi styled with a white tassel tie neckline, vertical white piping panels, olive-and-maroon geometric borders, matching diamond-printed straight trouser, and printed lawn dupatta.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-11",
@@ -4556,16 +4562,12 @@ export const PRODUCTS = [
         "image": "./images/maxi-lm11-p1.jpg?v=2"
       },
       {
-        "label": "Seated View",
+        "label": "Seated Pose",
         "image": "./images/maxi-lm11-p2.jpg?v=2"
       },
       {
-        "label": "Close Portrait",
-        "image": "./images/maxi-lm11-p3.jpg?v=2"
-      },
-      {
-        "label": "Border Detail",
-        "image": "./images/maxi-lm11-p4.jpg?v=2"
+        "label": "Full Flare",
+        "image": "./images/maxi-lm11-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -4602,7 +4604,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Crisp ivory-white 3-piece pure summer lawn gathered long maxi adorned with fine black botanical florals, black lace-trimmed neckline & sleeves, maroon-green ajrak paisley hem border, matching trouser, and sheer rust-crimson dupatta with ivory floral pallu."
+    "description": "Crisp ivory-white 3-piece pure summer lawn gathered long maxi adorned with fine black botanical florals, black lace-trimmed neckline & sleeves, maroon-green ajrak paisley hem border, matching trouser, and sheer rust-crimson dupatta with ivory floral pallu.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-12",
@@ -4626,15 +4629,15 @@ export const PRODUCTS = [
         "image": "./images/maxi-lm12-p2.jpg?v=2"
       },
       {
-        "label": "Seated Ghera",
+        "label": "Seated Pose",
         "image": "./images/maxi-lm12-p3.jpg?v=2"
       },
       {
-        "label": "Walking View",
+        "label": "Walking Pose",
         "image": "./images/maxi-lm12-p4.jpg?v=2"
       },
       {
-        "label": "Close Detail",
+        "label": "Portrait View",
         "image": "./images/maxi-lm12-p5.jpg?v=2"
       }
     ],
@@ -4676,7 +4679,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Sweeping full-ghera crimson-maroon 3-piece pure lawn long maxi detailed with crochet-trimmed square neckline, botanical palm & cobalt floral print, rust-gold paisley panels, contrast royal-blue floral bell cuffs, matching trouser, and printed dupatta."
+    "description": "Sweeping full-ghera crimson-maroon 3-piece pure lawn long maxi detailed with crochet-trimmed square neckline, botanical palm & cobalt floral print, rust-gold paisley panels, contrast royal-blue floral bell cuffs, matching trouser, and printed dupatta.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-13",
@@ -4696,16 +4700,8 @@ export const PRODUCTS = [
         "image": "./images/maxi-lm13-p1.jpg?v=2"
       },
       {
-        "label": "Seated Ghera",
+        "label": "Seated Pose",
         "image": "./images/maxi-lm13-p2.jpg?v=2"
-      },
-      {
-        "label": "Close Portrait",
-        "image": "./images/maxi-lm13-p3.jpg?v=2"
-      },
-      {
-        "label": "Paisley Detail",
-        "image": "./images/maxi-lm13-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -4742,7 +4738,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Soft ivory-offwhite 3-piece pure lawn gathered long maxi featuring a geometric jaal bodice, tiered ruby-pink Mughal arches and grand paisley medallions finished with white scalloped lace hem, matching trouser, and ruby-bordered sheer ivory dupatta."
+    "description": "Soft ivory-offwhite 3-piece pure lawn gathered long maxi featuring a geometric jaal bodice, tiered ruby-pink Mughal arches and grand paisley medallions finished with white scalloped lace hem, matching trouser, and ruby-bordered sheer ivory dupatta.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-14",
@@ -4762,16 +4759,8 @@ export const PRODUCTS = [
         "image": "./images/maxi-lm14-p1.jpg?v=2"
       },
       {
-        "label": "Seated View",
+        "label": "Seated Pose",
         "image": "./images/maxi-lm14-p2.jpg?v=2"
-      },
-      {
-        "label": "Close Portrait",
-        "image": "./images/maxi-lm14-p3.jpg?v=2"
-      },
-      {
-        "label": "Border Detail",
-        "image": "./images/maxi-lm14-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -4808,7 +4797,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Crisp pearl-ivory 3-piece pure lawn gathered long maxi designed with a central emerald-teal paisley neckline motif, crimson floral bouquets, wide deep-teal & black geometric border on daman and cuffs, matching trouser, and contrast maroon printed dupatta."
+    "description": "Crisp pearl-ivory 3-piece pure lawn gathered long maxi designed with a central emerald-teal paisley neckline motif, crimson floral bouquets, wide deep-teal & black geometric border on daman and cuffs, matching trouser, and contrast maroon printed dupatta.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-LM-15",
@@ -4826,18 +4816,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/maxi-lm15-p1.jpg?v=2"
-      },
-      {
-        "label": "3/4 View",
-        "image": "./images/maxi-lm15-p2.jpg?v=2"
-      },
-      {
-        "label": "Close Portrait",
-        "image": "./images/maxi-lm15-p3.jpg?v=2"
-      },
-      {
-        "label": "Paisley Border",
-        "image": "./images/maxi-lm15-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -4874,7 +4852,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta."
+    "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta.",
+    "showPoseGallery": false
   },
   {
     "id": "AF-3P-01",
@@ -4892,18 +4871,6 @@ export const PRODUCTS = [
       {
         "label": "Front View",
         "image": "./images/maxi-af3p01-p1.jpg?v=2"
-      },
-      {
-        "label": "Portrait View",
-        "image": "./images/maxi-af3p01-v2.jpg?v=2"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/maxi-af3p01-p3.jpg?v=2"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/maxi-af3p01-p4.jpg?v=2"
       }
     ],
     "sizes": [
@@ -4940,7 +4907,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New Arrival",
-    "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta."
+    "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta.",
+    "showPoseGallery": false
   },
   {
     "id": "AF-JN-01",

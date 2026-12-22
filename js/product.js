@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=70";
+} from "./catalog.js?v=71";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,8 +12,8 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=70";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=70";
+} from "./store-service.js?v=71";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=71";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
 
@@ -247,20 +247,51 @@ function preloadAdjacentColorImages(opts, activeIdx) {
   });
 }
 
+function buildPoseOptionsForProduct(p) {
+  if (!p) return [];
+  const isMaxiCol = p.collectionId === "jorgat-long-maxi" || p.collectionId === "lawn-long-maxi-3pcs";
+  if (!p.showPoseGallery && !isMaxiCol) return [];
+  if (!Array.isArray(p.gallery) || p.gallery.length <= 1) return [];
+  const seen = new Set();
+  const out = [];
+  p.gallery.forEach((g, i) => {
+    const img = String(g?.image || "").trim();
+    if (!img) return;
+    const cleanKey = img.split("?")[0];
+    if (seen.has(cleanKey)) return;
+    seen.add(cleanKey);
+    out.push({
+      poseIndex: out.length,
+      label: String(g?.label || `Pose ${i + 1}`).trim(),
+      image: img,
+    });
+  });
+  return out.length > 1 ? out : [];
+}
+
 function stepProductColor(direction = 1) {
   const p = getCurrentProduct();
   if (!p) return false;
   const opts = buildColorOptionsForProduct(p);
-  if (opts.length <= 1) return false;
   const step = direction >= 0 ? 1 : -1;
-  const nextIdx = (state.colorIndex + step + opts.length) % opts.length;
-  state.colorIndex = opts[nextIdx].colorIndex;
-  state.galleryIndex = 0;
-  state.lastSwipeDir = step;
-  state.selectedColorName = opts[nextIdx].name;
-  state.selectedImage = opts[nextIdx].image || p.image;
-  syncUrlBar();
-  renderProductPage();
+  if (opts.length > 1) {
+    const nextIdx = (state.colorIndex + step + opts.length) % opts.length;
+    state.colorIndex = opts[nextIdx].colorIndex;
+    state.galleryIndex = 0;
+    state.lastSwipeDir = step;
+    state.selectedColorName = opts[nextIdx].name;
+    state.selectedImage = opts[nextIdx].image || p.image;
+    syncUrlBar();
+    renderProductPage();
+  } else {
+    const poses = buildPoseOptionsForProduct(p);
+    if (poses.length <= 1) return false;
+    const nextPose = (state.galleryIndex + step + poses.length) % poses.length;
+    state.galleryIndex = nextPose;
+    state.lastSwipeDir = step;
+    state.selectedImage = poses[nextPose].image || p.image;
+    renderProductPage();
+  }
 
   const lb = document.getElementById("pdp-lightbox");
   const lbImg = document.getElementById("pdp-lightbox-img");
@@ -319,11 +350,17 @@ function renderProductPage() {
   const skuEl = document.getElementById("pdp-sku-code");
   if (skuEl) skuEl.textContent = `SKU: ${p.id}`;
 
-  // Build ONLY this exact dress's color options (Swipe Left/Right changes Dress Color; NO cropped angle cards)
+  // Build color options (multi-color suits) & pose options (multi-pose Maxi showcase)
   const colorOptions = buildColorOptionsForProduct(p);
+  const poseOptions = colorOptions.length <= 1 ? buildPoseOptionsForProduct(p) : [];
+
   if (colorOptions.length > 0 && (state.colorIndex < 0 || state.colorIndex >= colorOptions.length)) {
     state.colorIndex = 0;
   }
+  if (poseOptions.length > 0 && (state.galleryIndex < 0 || state.galleryIndex >= poseOptions.length)) {
+    state.galleryIndex = 0;
+  }
+
   const activeColorOpt = colorOptions[state.colorIndex] || colorOptions[0] || null;
   if (activeColorOpt) {
     state.selectedColorName = activeColorOpt.name;
@@ -332,9 +369,14 @@ function renderProductPage() {
     state.selectedImage = p.image;
   }
 
+  const activePoseOpt = poseOptions.length > 1 ? poseOptions[state.galleryIndex] || poseOptions[0] : null;
+  if (activePoseOpt) {
+    state.selectedImage = activePoseOpt.image || state.selectedImage || p.image;
+  }
+
   const mainMediaEl = document.getElementById("pdp-zoom-trigger");
   if (mainMediaEl) {
-    mainMediaEl.classList.toggle("is-color-swipeable", colorOptions.length > 1);
+    mainMediaEl.classList.toggle("is-color-swipeable", colorOptions.length > 1 || poseOptions.length > 1);
   }
 
   const mainImg = document.getElementById("pdp-main-img");
@@ -342,7 +384,7 @@ function renderProductPage() {
     mainImg.style.transform = "";
     applyResponsiveAttrsToElement(mainImg, state.selectedImage || p.image, { eager: true });
     mainImg.alt = `${p.title}${
-      state.selectedColorName ? ` (${state.selectedColorName})` : ""
+      activePoseOpt ? ` — ${activePoseOpt.label}` : state.selectedColorName ? ` (${state.selectedColorName})` : ""
     } — Azeem Fashion`;
     if (state.lastSwipeDir !== 0) {
       const cls = state.lastSwipeDir > 0 ? "pdp-img-slide-next" : "pdp-img-slide-prev";
@@ -353,14 +395,51 @@ function renderProductPage() {
     }
   }
 
-  preloadAdjacentColorImages(colorOptions, state.colorIndex);
+  if (colorOptions.length > 1) {
+    preloadAdjacentColorImages(colorOptions, state.colorIndex);
+  } else if (poseOptions.length > 1) {
+    preloadAdjacentColorImages(poseOptions, state.galleryIndex);
+  }
 
-  // Hide legacy multi-angle thumbnail strip; show Color Counter + Prev/Next Color Arrows + Color Dots when multiple colors exist
   const angleThumbsEl = document.getElementById("pdp-angle-thumbs");
   if (angleThumbsEl) {
-    angleThumbsEl.hidden = true;
-    angleThumbsEl.style.display = "none";
-    angleThumbsEl.innerHTML = "";
+    if (poseOptions.length > 1) {
+      angleThumbsEl.hidden = false;
+      angleThumbsEl.style.display = "";
+      angleThumbsEl.classList.add("is-pose-strip");
+      angleThumbsEl.innerHTML = poseOptions
+        .map(
+          (po, idx) => `
+            <button
+              type="button"
+              class="pdp-pose-thumb ${idx === state.galleryIndex ? "active" : ""}"
+              data-pose-thumb="${idx}"
+              aria-label="${po.label}"
+              title="${po.label}"
+            >
+              <img ${responsiveImgAttrs(po.image, { sizes: "96px", lazy: idx > 1 })} alt="${p.title} — ${po.label}" />
+              <span class="pdp-pose-thumb-label">${po.label}</span>
+            </button>
+          `
+        )
+        .join("");
+
+      angleThumbsEl.querySelectorAll("[data-pose-thumb]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const idx = Number(btn.getAttribute("data-pose-thumb"));
+          if (Number.isNaN(idx) || idx === state.galleryIndex || !poseOptions[idx]) return;
+          state.lastSwipeDir = idx > state.galleryIndex ? 1 : -1;
+          state.galleryIndex = idx;
+          state.selectedImage = poseOptions[idx].image || p.image;
+          renderProductPage();
+        });
+      });
+    } else {
+      angleThumbsEl.hidden = true;
+      angleThumbsEl.style.display = "none";
+      angleThumbsEl.classList.remove("is-pose-strip");
+      angleThumbsEl.innerHTML = "";
+    }
   }
 
   const angleCounterEl = document.getElementById("pdp-angle-counter");
@@ -421,6 +500,52 @@ function renderProductPage() {
           state.selectedColorName = opt.name;
           state.selectedImage = opt.image || p.image;
           syncUrlBar();
+          renderProductPage();
+        });
+      });
+    }
+  } else if (poseOptions.length > 1) {
+    if (angleCounterEl) {
+      angleCounterEl.hidden = false;
+      angleCounterEl.style.display = "";
+      angleCounterEl.textContent = `${state.galleryIndex + 1} / ${poseOptions.length} · ${poseOptions[state.galleryIndex].label}`;
+      angleCounterEl.title = poseOptions[state.galleryIndex].label || "";
+    }
+    if (prevArrowEl) {
+      prevArrowEl.hidden = false;
+      prevArrowEl.style.display = "grid";
+    }
+    if (nextArrowEl) {
+      nextArrowEl.hidden = false;
+      nextArrowEl.style.display = "grid";
+    }
+    if (swipeDotsEl) {
+      swipeDotsEl.hidden = false;
+      swipeDotsEl.style.display = "inline-flex";
+      swipeDotsEl.innerHTML = poseOptions
+        .map(
+          (po, idx) => `
+            <button
+              type="button"
+              class="pdp-swipe-dot ${idx === state.galleryIndex ? "active" : ""}"
+              data-swipe-pose-dot="${idx}"
+              style="background:${idx === state.galleryIndex ? "#f5d67b" : "rgba(255,255,255,0.45)"};"
+              aria-label="${po.label}"
+              title="${po.label}"
+            ></button>
+          `
+        )
+        .join("");
+
+      swipeDotsEl.querySelectorAll("[data-swipe-pose-dot]").forEach((dotBtn) => {
+        dotBtn.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const idx = Number(dotBtn.getAttribute("data-swipe-pose-dot"));
+          const po = poseOptions[idx];
+          if (!po || idx === state.galleryIndex) return;
+          state.lastSwipeDir = idx > state.galleryIndex ? 1 : -1;
+          state.galleryIndex = idx;
+          state.selectedImage = po.image || p.image;
           renderProductPage();
         });
       });
@@ -1415,7 +1540,7 @@ function initProductEvents() {
         return;
       }
       const p = getCurrentProduct();
-      if (!p || buildColorOptionsForProduct(p).length <= 1) {
+      if (!p || (buildColorOptionsForProduct(p).length <= 1 && buildPoseOptionsForProduct(p).length <= 1)) {
         isTracking = false;
         return;
       }
