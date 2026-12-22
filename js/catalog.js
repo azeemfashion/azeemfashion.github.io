@@ -1968,18 +1968,15 @@ export const PRODUCTS = [
         "image": "./images/farshi-2pc-black-redtassel.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/farshi-2pc-black-redtassel-v2.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/farshi-2pc-black-redtassel-pose2.jpg?v=1"
       },
       {
-        "label": "Neckline & Craft",
-        "image": "./images/farshi-2pc-black-redtassel-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/farshi-2pc-black-redtassel-p4.jpg?v=1"
+        "label": "Walking Pose",
+        "image": "./images/farshi-2pc-black-redtassel-pose3.jpg?v=1"
       }
-    ]
+    ],
+    "showPoseGallery": true
   },
   {
     "id": "AF-FS-10",
@@ -2491,11 +2488,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftaan-3pc-black-botanical.jpg?v=3"
+        "image": "./images/kaftaan-3pc-black-botanical.jpg?v=1"
       },
       {
         "label": "Seated Pose",
-        "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=3"
+        "image": "./images/kaftaan-3pc-black-botanical-pose2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftaan-3pc-black-botanical-pose3.jpg?v=1"
       }
     ],
     "showPoseGallery": true
@@ -2711,11 +2712,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=4"
+        "image": "./images/kaftaan-3pc-lime-indigo.jpg?v=1"
       },
       {
         "label": "Seated Pose",
-        "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=4"
+        "image": "./images/kaftaan-3pc-lime-indigo-pose2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/kaftaan-3pc-lime-indigo-pose3.jpg?v=1"
       }
     ],
     "showPoseGallery": true
@@ -4785,6 +4790,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/maxi-af3p01-pose3.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/maxi-af3p01-pose4.jpg?v=1"
       }
     ],
     "sizes": [
@@ -5830,6 +5839,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/lawn2pc-af09-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af09-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -5891,6 +5904,10 @@ export const PRODUCTS = [
       {
         "label": "Seated Pose",
         "image": "./images/lawn2pc-af10-p2.jpg?v=1"
+      },
+      {
+        "label": "Walking Pose",
+        "image": "./images/lawn2pc-af10-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -5947,11 +5964,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af11-p1.jpg?v=2"
+        "image": "./images/lawn2pc-af11-p1.jpg?v=1"
       },
       {
         "label": "Walking Pose",
-        "image": "./images/lawn2pc-af11-pose2.jpg?v=2"
+        "image": "./images/lawn2pc-af11-pose2.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af11-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6008,11 +6029,15 @@ export const PRODUCTS = [
     "gallery": [
       {
         "label": "Front View",
-        "image": "./images/lawn2pc-af12-pose2.jpg?v=2"
+        "image": "./images/lawn2pc-af12-pose2.jpg?v=1"
       },
       {
         "label": "Courtyard Pose",
-        "image": "./images/lawn2pc-af12-p1.jpg?v=2"
+        "image": "./images/lawn2pc-af12-p1.jpg?v=1"
+      },
+      {
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af12-pose3.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6072,16 +6097,8 @@ export const PRODUCTS = [
         "image": "./images/lawn2pc-af13-p1.jpg?v=1"
       },
       {
-        "label": "Portrait View",
-        "image": "./images/lawn2pc-af13-v2.jpg?v=1"
-      },
-      {
-        "label": "Neckline & Craft",
-        "image": "./images/lawn2pc-af13-p3.jpg?v=1"
-      },
-      {
-        "label": "Border & Drape",
-        "image": "./images/lawn2pc-af13-p4.jpg?v=1"
+        "label": "Seated Pose",
+        "image": "./images/lawn2pc-af13-pose2.jpg?v=1"
       }
     ],
     "sizes": [
@@ -6120,7 +6137,8 @@ export const PRODUCTS = [
     "inStock": true,
     "stockQty": 20,
     "badge": "New Arrival",
-    "description": "Modern 2-piece pure summer lawn co-ord set in charcoal-black and ivory feather-wave print, accented with a mustard-yellow and crimson-red geometric square neckline yoke and matching ankle-bordered wide straight lawn trousers."
+    "description": "Modern 2-piece pure summer lawn co-ord set in charcoal-black and ivory feather-wave print, accented with a mustard-yellow and crimson-red geometric square neckline yoke and matching ankle-bordered wide straight lawn trousers.",
+    "showPoseGallery": true
   },
   {
     "id": "AF-L2-14",
