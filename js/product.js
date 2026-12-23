@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=95";
+} from "./catalog.js?v=96";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,11 +12,11 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=95";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=95";
+} from "./store-service.js?v=96";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=96";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=95";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=96";
 
 scheduleStorefrontVisitorTracking("product");
 

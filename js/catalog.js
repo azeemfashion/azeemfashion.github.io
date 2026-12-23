@@ -7220,3 +7220,17 @@ export const DEFAULT_THEME = {
   "seoDescription": "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 10 signature collections.",
   "customCss": ""
 };
+
+// Homepage category-section order override (seller request): show Ladies Kurti directly above Jeans.
+export const HOME_SECTION_MOVES = [{ id: "ladies-kurti", before: "jeans" }];
+export function orderHomeSections(cols) {
+  let list = Array.isArray(cols) ? [...cols] : [];
+  for (const mv of HOME_SECTION_MOVES) {
+    const from = list.findIndex((c) => c && c.id === mv.id);
+    if (from < 0 || !list.some((c) => c && c.id === mv.before)) continue;
+    const [item] = list.splice(from, 1);
+    const to = list.findIndex((c) => c && c.id === mv.before);
+    list.splice(to, 0, item);
+  }
+  return list;
+}

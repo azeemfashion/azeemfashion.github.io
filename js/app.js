@@ -4,17 +4,18 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=95";
+  orderHomeSections,
+} from "./catalog.js?v=96";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=95";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=95";
+} from "./store-service.js?v=96";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=96";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=95";
+import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=96";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -315,9 +316,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=95 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=96" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=96 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=96 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=95 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=96" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=96 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=96 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
@@ -861,7 +862,7 @@ function renderCatalog({ chunked = false } = {}) {
 
   // Render dedicated Category-by-Category Sections:
   // Default formula: 6 products + 1 big single spotlight product below them + compact "View All" button -> collection.html
-  const sectionsArr = COLLECTIONS.map((col) => {
+  const sectionsArr = orderHomeSections(COLLECTIONS).map((col) => {
     const colItems = PRODUCTS.filter(
       (p) =>
         p.collectionId === col.id ||
