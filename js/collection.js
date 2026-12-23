@@ -8,19 +8,19 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=94";
+} from "./catalog.js?v=95";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=94";
-import { responsiveImgAttrs } from "./perf-media.js?v=94";
+} from "./store-service.js?v=95";
+import { responsiveImgAttrs } from "./perf-media.js?v=95";
 
 import { updateCollectionSeoHead } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=94";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=95";
 
 scheduleStorefrontVisitorTracking("collection");
 
@@ -35,7 +35,8 @@ const state = {
 };
 
 function formatPKR(n) {
-  return `Rs. ${Number(n || 0).toLocaleString("en-PK")}`;
+  const v = String(Math.round(Number(n || 0)));
+  return `Rs. ${v.replace(/\B(?=(\d{3})+(?!\d))/g, ",")}`;
 }
 
 function saveCart() {

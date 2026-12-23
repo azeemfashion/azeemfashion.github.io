@@ -1006,3 +1006,11 @@ export function applyResponsiveAttrsToElement(imgEl, src, { eager = false, sizes
   imgEl.src = `./images/webp-md/${base}.webp${q}`;
   if (eager) imgEl.setAttribute("fetchpriority", "high");
 }
+
+/** Returns {sm, md} WebP URLs (with original ?v= suffix) for a catalog image, or null if no WebP exists. */
+export function webpVariantUrls(src) {
+  const base = extractKnownBase(src);
+  if (!base) return null;
+  const q = extractQuerySuffix(src);
+  return { sm: `./images/webp-sm/${base}.webp${q}`, md: `./images/webp-md/${base}.webp${q}` };
+}

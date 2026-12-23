@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=94";
+} from "./catalog.js?v=95";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,11 +12,11 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=94";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=94";
+} from "./store-service.js?v=95";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=95";
 import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=94";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=95";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -241,12 +241,18 @@ function preloadAdjacentColorImages(opts, activeIdx) {
     opts[(activeIdx + 1) % opts.length],
     opts[(activeIdx - 1 + opts.length) % opts.length],
   ];
-  neighbors.forEach((opt) => {
-    if (opt && opt.image) {
-      const pre = new Image();
-      pre.src = opt.image;
-    }
-  });
+  // Warm the exact WebP the gallery will show (not the heavy JPG), and only once the page is idle
+  const warm = () =>
+    neighbors.forEach((opt) => {
+      if (opt && opt.image) {
+        const w = webpVariantUrls(opt.image);
+        const pre = new Image();
+        pre.decoding = "async";
+        pre.src = w ? (window.innerWidth <= 720 && (window.devicePixelRatio || 1) < 2 ? w.sm : w.md) : opt.image;
+      }
+    });
+  if (document.readyState === "complete") setTimeout(warm, 1200);
+  else window.addEventListener("load", () => setTimeout(warm, 1800), { once: true });
 }
 
 function buildPoseOptionsForProduct(p) {

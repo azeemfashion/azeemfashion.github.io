@@ -9,7 +9,7 @@ import {
   PRODUCTS,
   DEFAULT_THEME,
   THEME_PRESETS,
-} from "./catalog.js?v=94";
+} from "./catalog.js?v=95";
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
@@ -215,6 +215,20 @@ function writeLocalState(stateObj) {
   }
 }
 
+// Perf: storefront visitors only need the local cache for next visit — write it when the browser is idle
+function writeLocalStateDeferred(stateObj) {
+  const run = () => writeLocalState(stateObj);
+  try {
+    if (typeof window !== "undefined" && typeof window.requestIdleCallback === "function") {
+      window.requestIdleCallback(run, { timeout: 4000 });
+    } else {
+      setTimeout(run, 1500);
+    }
+  } catch (_) {
+    run();
+  }
+}
+
 function notifyBroadcast(type = "state-updated") {
   try {
     if (syncChannel) {
@@ -410,7 +424,7 @@ export async function loadStoreState({ includeOrders = false, forceRefresh = fal
         orders: localSaved?.orders || base.orders,
         settings: { ...base.settings, ...(localSaved?.settings || {}) },
       });
-      writeLocalState(cachedState);
+      writeLocalStateDeferred(cachedState);
       return cachedState;
     }
   } catch (_) {}
@@ -714,8 +728,19 @@ export function formatPKTDateTime(date = new Date()) {
   }
 }
 
+// Perf: plain-JS thousands grouping (same output as toLocaleString("en-PK") e.g. 150,000).
+// Avoids Intl/ICU initialisation, which was the single slowest call during homepage render.
+function groupThousands(n) {
+  const num = Number(n) || 0;
+  const neg = num < 0;
+  const abs = Math.abs(num);
+  const rounded = Math.round(abs * 1000) / 1000;
+  const [intPart, decPart] = String(rounded).split(".");
+  const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+  return (neg ? "-" : "") + grouped + (decPart ? "." + decPart : "");
+}
 export function formatPKR(amount) {
-  return "Rs. " + Number(amount || 0).toLocaleString("en-PK");
+  return "Rs. " + groupThousands(amount || 0);
 }
 
 function toCleanProductSlug(prod) {

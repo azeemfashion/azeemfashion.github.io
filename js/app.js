@@ -4,17 +4,17 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=94";
+} from "./catalog.js?v=95";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=94";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=94";
+} from "./store-service.js?v=95";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=95";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=94";
+import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=95";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -315,9 +315,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=94" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=94 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=95 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mob.webp?v=94" srcset="./images/webp-hero/hero-banner-${n}-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=94 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=95 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=95 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
@@ -846,9 +846,11 @@ function computeSpotlightSet(total) {
   return set;
 }
 
-function renderCatalog() {
+let catalogRenderToken = 0;
+function renderCatalog({ chunked = false } = {}) {
   const root = document.getElementById("catalog");
   if (!root) return;
+  const myToken = ++catalogRenderToken;
 
   const basePairCount = Math.max(2, Number(ACTIVE_THEME.sectionProductsCount || 6));
   const wantSpotlight = ACTIVE_THEME.sectionShowSpotlight !== false;
@@ -859,7 +861,7 @@ function renderCatalog() {
 
   // Render dedicated Category-by-Category Sections:
   // Default formula: 6 products + 1 big single spotlight product below them + compact "View All" button -> collection.html
-  const sectionsHtml = COLLECTIONS.map((col) => {
+  const sectionsArr = COLLECTIONS.map((col) => {
     const colItems = PRODUCTS.filter(
       (p) =>
         p.collectionId === col.id ||
@@ -937,9 +939,21 @@ function renderCatalog() {
         </div>
       </section>
     `;
-  }).join("");
+  });
 
-  root.innerHTML = sectionsHtml;
+  if (!chunked) {
+    root.innerHTML = sectionsArr.join("");
+    return;
+  }
+  // First paint: top 2 sections now, the rest in small batches so the main thread stays responsive
+  root.innerHTML = sectionsArr.slice(0, 2).join("");
+  return (async () => {
+    for (let i = 2; i < sectionsArr.length; i += 3) {
+      await yieldToMain();
+      if (myToken !== catalogRenderToken) return;
+      root.insertAdjacentHTML("beforeend", sectionsArr.slice(i, i + 3).join(""));
+    }
+  })();
 }
 
 // Redirect legacy ?product=AF-... links directly to the new dedicated Product Page (product.html)
@@ -1114,7 +1128,12 @@ function renderStoreGalleryAndHours() {
       .join("");
   }
 
-  const nowPKT = new Date(new Date().toLocaleString("en-US", { timeZone: "Asia/Karachi" }));
+  // Pakistan Standard Time is fixed UTC+5 (no DST) — avoids slow Intl timezone initialisation on page load
+  const _pk = new Date(Date.now() + 5 * 3600 * 1000);
+  const nowPKT = new Date(
+    _pk.getUTCFullYear(), _pk.getUTCMonth(), _pk.getUTCDate(),
+    _pk.getUTCHours(), _pk.getUTCMinutes(), _pk.getUTCSeconds()
+  );
   const dayIndex = nowPKT.getDay();
   const hour = nowPKT.getHours();
   const isSunday = dayIndex === 0;
@@ -1282,6 +1301,34 @@ function renderEntireStorefront() {
   lastRenderedSignature = computeRenderSignature();
 }
 
+// Perf: split the first storefront paint into small main-thread tasks (lower TBT / faster input response)
+const yieldToMain = () =>
+  new Promise((resolve) => {
+    if (globalThis.scheduler && typeof globalThis.scheduler.yield === "function") {
+      globalThis.scheduler.yield().then(resolve, () => setTimeout(resolve, 0));
+    } else {
+      setTimeout(resolve, 0);
+    }
+  });
+
+async function renderEntireStorefrontChunked() {
+  applyDynamicStoreShell();
+  updateCartUI();
+  updateWishlistBadge();
+  handleUrlDeepLink();
+  await yieldToMain();
+  renderCollectionsGrid();
+  await yieldToMain();
+  await renderCatalog({ chunked: true });
+  await yieldToMain();
+  renderTrouserStudio();
+  renderCategoryPills();
+  renderCraftButtons();
+  await yieldToMain();
+  renderStoreGalleryAndHours();
+  lastRenderedSignature = computeRenderSignature();
+}
+
 function hydrateFromState(s) {
   if (!s) return;
   if (s.storeInfo) STORE_INFO = { ...DEFAULT_STORE_INFO, ...s.storeInfo };
@@ -1341,7 +1388,8 @@ function hydrateFromState(s) {
   }
   const nextSig = computeRenderSignature();
   if (nextSig !== lastRenderedSignature) {
-    renderEntireStorefront();
+    lastRenderedSignature = nextSig;
+    renderEntireStorefrontChunked();
   }
 }
 
@@ -1427,11 +1475,13 @@ function initEvents() {
 
 document.addEventListener("DOMContentLoaded", async () => {
   handleUrlDeepLink();
-  renderEntireStorefront();
+  const liveStatePromise = loadStoreState({ includeOrders: false });
+  await renderEntireStorefrontChunked();
   initEvents();
   setupLazyGoogleMap();
 
-  const liveState = await loadStoreState({ includeOrders: false });
+  const liveState = await liveStatePromise;
+  await yieldToMain();
   hydrateFromState(liveState);
 
   subscribeToLiveUpdates((updatedState) => {

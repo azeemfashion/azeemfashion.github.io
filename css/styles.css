@@ -4363,3 +4363,13 @@ body.theme-light-mode .io-field textarea {
 
 
 
+
+/* ===== Perf: skip rendering work for off-screen homepage sections (v95) ===== */
+.cat-showcase-block,
+.category-showcase-section,
+.reviews-section,
+.boutique-section,
+.site-footer {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 1100px;
+}

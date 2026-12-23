@@ -7210,7 +7210,7 @@ export const DEFAULT_THEME = {
   "buyNowLabel": "Buy Now",
   "showSizeGuideNote": true,
   "footerCopyright": "© 2026 Azeem Fashion — The Smart Choice.",
-  "showSellerFooterLink": true,
+  "showSellerFooterLink": false,
   "floatingWaPosition": "right",
   "showFloatingWhatsApp": true,
   "socialInstagram": "",

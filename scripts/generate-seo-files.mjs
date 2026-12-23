@@ -26,6 +26,7 @@ import {
   getCollectionCanonicalUrl,
   getProductCanonicalUrl,
 } from "../js/seo-runtime.js";
+import { responsiveImgAttrs, webpVariantUrls } from "../js/perf-media.js";
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
@@ -521,7 +522,7 @@ function renderStaticProductCard(prod, cName) {
   const alt = `${prod.title} — ${cName} | Azeem Fashion Karachi`;
   return `<article class="product-card" data-seo-prerender="1">
     <a href="${escHtml(pUrl)}" class="product-media">
-      <img src="${escHtml(pImg)}" width="900" height="1125" loading="lazy" decoding="async" alt="${escHtml(alt)}" />
+      <img ${responsiveImgAttrs(prod.image)} width="900" height="1125" alt="${escHtml(alt)}" />
     </a>
     <div class="product-body">
       <h3 class="product-title"><a href="${escHtml(pUrl)}">${escHtml(prod.title)}</a></h3>
@@ -667,7 +668,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=94"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=95"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -737,7 +738,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=35" />
+    <link rel="stylesheet" href="./css/styles.css?v=36" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -881,7 +882,7 @@ for (const prod of PRODUCTS) {
       ? allImgs
           .map(
             (im) =>
-              `<img src="${escHtml(im.url)}" width="900" height="1125" loading="lazy" decoding="async" alt="${escHtml(
+              `<img ${responsiveImgAttrs(im.raw || im.url)} width="900" height="1125" alt="${escHtml(
                 `${im.label} | Azeem Fashion Karachi`
               )}" />`
           )
@@ -899,7 +900,13 @@ for (const prod of PRODUCTS) {
     )
     .replace(
       /<img id="pdp-main-img" src="" alt="Azeem Fashion Outfit" draggable="false" \/>/i,
-      `<img id="pdp-main-img" src="${escHtml(imgUrl)}" width="900" height="1125" fetchpriority="high" alt="${escHtml(
+      `<img id="pdp-main-img" ${(() => {
+        // Must match product.js applyResponsiveAttrsToElement() exactly so the LCP image is fetched only once
+        const w = webpVariantUrls(prod.image);
+        return w
+          ? `src="${escHtml(w.md)}" srcset="${escHtml(w.sm)} 340w, ${escHtml(w.md)} 660w" sizes="(max-width: 720px) 94vw, 560px"`
+          : `src="${escHtml(imgUrl)}"`;
+      })()} width="900" height="1125" fetchpriority="high" alt="${escHtml(
         `${prod.title} — ${cName} | Azeem Fashion Karachi`
       )}" draggable="false" />`
     )
@@ -933,7 +940,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=94"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=95"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1008,7 +1015,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=35" />
+    <link rel="stylesheet" href="./css/styles.css?v=36" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1395,15 +1402,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mob.webp?v=94"
-      imagesrcset="./images/webp-hero/hero-banner-1-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-1-desk.webp?v=94 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=95"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=95 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=95 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=94" />
-    <link rel="modulepreload" href="./js/catalog.js?v=94" />
-    <link rel="modulepreload" href="./js/store-service.js?v=94" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=94" />
+    <link rel="modulepreload" href="./js/app.js?v=95" />
+    <link rel="modulepreload" href="./js/catalog.js?v=95" />
+    <link rel="modulepreload" href="./js/store-service.js?v=95" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=95" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1420,7 +1427,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=35" />
+    <link rel="stylesheet" href="./css/styles.css?v=36" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1429,21 +1436,33 @@ ${safeJsonLd(homeGraph)}
 
 indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 
-// 8A. Pre-render all 4 Hero Slides with REAL crawlable high-res <img> URLs (NO 1x1 GIF!)
+// 8A. Pre-render Hero Slides. Slide 1 = real eager LCP image (portrait mobile crop "mobp" 728w).
+// Slides 2-4 are deferred (data-hero-src) so they don't steal mobile bandwidth from the LCP image;
+// app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
+const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const priorityAttrs =
-    idx === 0 ? `fetchpriority="high"` : `loading="lazy" decoding="async"`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=95`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=95 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=95 1440w`;
+  const sizes = "(max-width: 720px) 96vw, 1280px";
+  const imgAttrs =
+    idx === 0
+      ? `src="${src}"
+                  srcset="${srcset}"
+                  sizes="${sizes}"
+                  fetchpriority="high"`
+      : `src="${HERO_BLANK_GIF}"
+                  data-hero-src="${src}"
+                  data-hero-srcset="${srcset}"
+                  data-hero-sizes="${sizes}"
+                  loading="lazy" decoding="async"`;
   return `              <a href="#catalog" class="hero-slide" data-default-hero="${idx}" aria-label="Explore Collection Slide ${
     idx + 1
   }">
                 <img
-                  src="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=94"
-                  srcset="./images/webp-hero/hero-banner-${h.n}-mob.webp?v=94 1280w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=94 1440w"
-                  sizes="(max-width: 720px) 96vw, 1280px"
+                  ${imgAttrs}
                   width="1280"
                   height="1424"
                   alt="${escHtml(h.title)}"
-                  ${priorityAttrs}
                 />
               </a>`;
 }).join("\n");
@@ -1559,7 +1578,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=94"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=95"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
