@@ -13,7 +13,7 @@ import {
   productSeoDescription,
   getCollectionFaq,
   shortKeywordsFor,
-} from "./seo-keywords.js?v=103";
+} from "./seo-keywords.js?v=104";
 
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 

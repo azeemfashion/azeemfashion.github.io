@@ -8,20 +8,20 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=103";
+} from "./catalog.js?v=104";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=103";
-import { responsiveImgAttrs } from "./perf-media.js?v=103";
+} from "./store-service.js?v=104";
+import { responsiveImgAttrs } from "./perf-media.js?v=104";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=103";
-import { collectionSeoTitle, renderCollectionSeoGuideHtml } from "./seo-keywords.js?v=103";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=104";
+import { collectionSeoTitle, renderCollectionSeoGuideHtml } from "./seo-keywords.js?v=104";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=103";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=104";
 
 scheduleStorefrontVisitorTracking("collection");
 

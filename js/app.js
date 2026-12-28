@@ -5,17 +5,17 @@ import {
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
   orderHomeSections,
-} from "./catalog.js?v=103";
+} from "./catalog.js?v=104";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=103";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=103";
+} from "./store-service.js?v=104";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=104";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=103";
+import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=104";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -320,9 +320,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=103" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=103 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=103 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=104" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=104 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=104 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=103" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=103 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=103 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=104" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=104 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=104 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
@@ -852,9 +852,28 @@ function computeSpotlightSet(total) {
 }
 
 let catalogRenderToken = 0;
+function renderMobileNav() {
+  const drawer = document.getElementById("mobile-nav-drawer");
+  if (!drawer) return;
+  const esc = (t) => String(t ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+  const colLinks = orderHomeSections(COLLECTIONS)
+    .filter((c) => PRODUCTS.some((p) => p.collectionId === c.id))
+    .map(
+      (c) =>
+        `<a href="#sec-${encodeURIComponent(c.id)}" class="nav-link">${esc(
+          String(c.name || "").replace(/\s*\(All Colors\)/i, "")
+        )}</a>`
+    )
+    .join("");
+  const rating = STORE_INFO.rating ? ` (${STORE_INFO.rating} ★)` : "";
+  drawer.innerHTML = `<a href="#collections" class="nav-link">All Collections</a>${colLinks}<a href="#reviews" class="nav-link">Customer Reviews${rating}</a><a href="#boutique" class="nav-link">Store Location &amp; Google Map</a>`;
+  drawer.querySelectorAll("a").forEach((a) => a.addEventListener("click", () => drawer.classList.remove("open")));
+}
+
 function renderCatalog({ chunked = false } = {}) {
   const root = document.getElementById("catalog");
   if (!root) return;
+  renderMobileNav();
   const myToken = ++catalogRenderToken;
 
   const basePairCount = Math.max(2, Number(ACTIVE_THEME.sectionProductsCount || 6));
@@ -1099,7 +1118,72 @@ function openCartDrawer() {
   document.getElementById("modal-backdrop")?.classList.add("open");
 }
 
+function renderWishDrawer() {
+  const listEl = document.getElementById("wish-items-wrap");
+  if (!listEl) return;
+  const items = state.wishlist
+    .slice()
+    .reverse()
+    .map((id) => PRODUCTS.find((p) => p.id === id))
+    .filter(Boolean);
+  if (!items.length) {
+    listEl.innerHTML = `<div style="text-align:center;padding:48px 14px;color:var(--text-muted);">
+        <p style="font-family:var(--font-serif);font-size:1.5rem;color:var(--gold-light);margin-bottom:6px;">No Favorites Yet</p>
+        <p style="font-size:0.84rem;">Tap ♥ on any Product Page to save it here.</p></div>`;
+    return;
+  }
+  listEl.innerHTML = items
+    .map(
+      (p) => `
+      <div class="cart-item">
+        <a href="./product.html?id=${encodeURIComponent(p.id)}"><img src="${p.image}" alt="${p.title}" loading="lazy" /></a>
+        <div>
+          <a href="./product.html?id=${encodeURIComponent(p.id)}" style="font-size:0.86rem;font-weight:700;color:var(--text-ivory);line-height:1.25;display:block;">${p.title}</a>
+          <div style="font-size:0.84rem;font-weight:700;color:var(--gold-light);margin-top:4px;">${formatPKR(p.price)}</div>
+          <a href="./product.html?id=${encodeURIComponent(p.id)}" class="btn-view-all-sm" style="margin-top:8px;display:inline-flex;padding:6px 12px;font-size:0.7rem;">View &amp; Buy</a>
+        </div>
+        <button type="button" data-wish-rm="${p.id}" style="color:var(--text-dim);padding:6px;" title="Remove">✕</button>
+      </div>`
+    )
+    .join("");
+  listEl.querySelectorAll("[data-wish-rm]").forEach((b) =>
+    b.addEventListener("click", () => {
+      const id = b.getAttribute("data-wish-rm");
+      state.wishlist = state.wishlist.filter((x) => x !== id);
+      try {
+        localStorage.setItem("af_wishlist", JSON.stringify(state.wishlist));
+      } catch {}
+      const wc = document.getElementById("wish-count");
+      if (wc) {
+        wc.textContent = state.wishlist.length ? String(state.wishlist.length) : "";
+        wc.hidden = state.wishlist.length === 0;
+      }
+      renderWishDrawer();
+      if (!state.wishlist.length) closeOverlays();
+    })
+  );
+}
+
+function openWishDrawer() {
+  let drawer = document.getElementById("wish-drawer");
+  if (!drawer) {
+    drawer = document.createElement("aside");
+    drawer.className = "cart-drawer";
+    drawer.id = "wish-drawer";
+    drawer.setAttribute("aria-label", "My Favorites");
+    drawer.innerHTML = `<div class="cart-header"><h3>My Favorites ♥</h3>
+      <button type="button" class="modal-close-btn" style="position:static;" id="close-wish-btn" aria-label="Close Favorites">✕</button></div>
+      <div class="cart-items-wrap" id="wish-items-wrap"></div>`;
+    document.body.appendChild(drawer);
+    drawer.querySelector("#close-wish-btn").addEventListener("click", closeOverlays);
+  }
+  renderWishDrawer();
+  drawer.classList.add("open");
+  document.getElementById("modal-backdrop")?.classList.add("open");
+}
+
 function closeOverlays() {
+  document.getElementById("wish-drawer")?.classList.remove("open");
   document.getElementById("cart-drawer")?.classList.remove("open");
   document.getElementById("quickview-modal")?.classList.remove("open");
   document.getElementById("modal-backdrop")?.classList.remove("open");
@@ -1152,6 +1236,8 @@ function renderStoreGalleryAndHours() {
       : `<span class="hero-pill-dot"></span> ${
           isSunday
             ? "Closed Today (Sunday) · Opens Monday 12:00 PM"
+            : dayIndex === 6 && hour >= 23
+            ? "Currently Closed · Opens Monday 12:00 PM"
             : "Currently Closed · Opens 12:00 PM PKT"
         }`;
   }
@@ -1460,8 +1546,7 @@ function initEvents() {
       showToast("Open any outfit's Product Page to save favorites ♥");
       return;
     }
-    const firstWish = state.wishlist[state.wishlist.length - 1];
-    window.location.href = `./product.html?id=${encodeURIComponent(firstWish)}`;
+    openWishDrawer();
   });
 
   const mobBtn = document.getElementById("mobile-menu-btn");
