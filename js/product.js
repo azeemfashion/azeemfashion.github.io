@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=102";
+} from "./catalog.js?v=103";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,13 +12,12 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-  cardNameHtml,
-} from "./store-service.js?v=102";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=102";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=102";
-import { productSeoTitle, productSeoDescription, getColSeo, productTagsText } from "./seo-keywords.js?v=102";
+} from "./store-service.js?v=103";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=103";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=103";
+import { productSeoTitle, productSeoDescription, getColSeo, productTagsText } from "./seo-keywords.js?v=103";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=102";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=103";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -897,7 +896,6 @@ function renderRelatedProducts(currentProd) {
             }
           </div>
           <div class="product-price-only-bar">
-            ${cardNameHtml(item)}
             <span class="price-current">${formatPKR(item.price)}</span>
             ${hasDiscount ? `<span class="price-compare">${formatPKR(item.comparePrice)}</span>` : ""}
           </div>

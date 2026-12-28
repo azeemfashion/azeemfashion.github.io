@@ -8,21 +8,20 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=102";
+} from "./catalog.js?v=103";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-  cardNameHtml,
-} from "./store-service.js?v=102";
-import { responsiveImgAttrs } from "./perf-media.js?v=102";
+} from "./store-service.js?v=103";
+import { responsiveImgAttrs } from "./perf-media.js?v=103";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=102";
-import { collectionSeoTitle, renderCollectionSeoGuideHtml } from "./seo-keywords.js?v=102";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=103";
+import { collectionSeoTitle, renderCollectionSeoGuideHtml } from "./seo-keywords.js?v=103";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=102";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=103";
 
 scheduleStorefrontVisitorTracking("collection");
 
@@ -173,7 +172,6 @@ function renderCollectionPage() {
               }
             </div>
             <div class="product-price-only-bar">
-              ${cardNameHtml(p)}
               <span class="price-current">${formatPKR(p.price)}</span>
               ${hasDiscount ? `<span class="price-compare">${formatPKR(p.comparePrice)}</span>` : ""}
             </div>

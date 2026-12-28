@@ -2401,18 +2401,6 @@ function renderProductEditorTab(root) {
               />
             </div>
 
-            <div class="s-field">
-              <label>Card Name (short &amp; attractive — shown under photo on Home page)</label>
-              <input
-                type="text"
-                id="pm-short-title"
-                class="s-input"
-                maxlength="22"
-                value="${esc(draft.shortTitle || "")}"
-                placeholder="e.g. Midnight Rose"
-              />
-            </div>
-
             <div class="s-field" style="margin-bottom:0;">
               <label>Description</label>
               <div class="sp-rte-box">
@@ -2908,7 +2896,6 @@ function renderProductEditorTab(root) {
 
   function captureDraftFields() {
     draft.title = document.getElementById("pm-title")?.value || "";
-    draft.shortTitle = (document.getElementById("pm-short-title")?.value || "").trim();
     draft.collectionId = document.getElementById("pm-collection")?.value || draft.collectionId;
     draft.price = Number(document.getElementById("pm-price")?.value || 0);
     const cmp = document.getElementById("pm-compare")?.value;

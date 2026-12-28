@@ -748,7 +748,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=102"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=103"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -1022,7 +1022,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=102"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=103"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1460,15 +1460,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=102"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=102 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=102 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=103"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=103 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=103 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=102" />
-    <link rel="modulepreload" href="./js/catalog.js?v=102" />
-    <link rel="modulepreload" href="./js/store-service.js?v=102" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=102" />
+    <link rel="modulepreload" href="./js/app.js?v=103" />
+    <link rel="modulepreload" href="./js/catalog.js?v=103" />
+    <link rel="modulepreload" href="./js/store-service.js?v=103" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=103" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1505,8 +1505,8 @@ indexHtml = indexHtml.replace(
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=102`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=102 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=102 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=103`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=103 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=103 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1642,7 +1642,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=102"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=103"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
