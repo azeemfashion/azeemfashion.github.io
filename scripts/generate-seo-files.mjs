@@ -46,7 +46,7 @@ import {
 
 const __filename = fileURLToPath(import.meta.url);
 const ROOT = path.resolve(path.dirname(__filename), "..");
-const TODAY = new Date().toISOString().slice(0, 10);
+const TODAY = "2026-12-05";
 const INDEXNOW_KEY = "af88e4c2d9104b73a519e602f4c81b9a";
 
 function escXml(str) {
