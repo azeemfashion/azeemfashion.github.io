@@ -4,30 +4,21 @@
 // and Google Merchant JSON-LD Structured Data WITHOUT touching visible UI/DOM.
 // ============================================================================
 
+import {
+  SEO_KEYWORDS,
+  keywordsFor,
+  collectionSeoTitle,
+  collectionSeoDescription,
+  productSeoTitle,
+  productSeoDescription,
+  getCollectionFaq,
+} from "./seo-keywords.js?v=98";
+
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 
-export const COLLECTION_SEO_KEYWORDS = {
-  "3-pcs-suit":
-    "3 Pcs Suit, luxury 3 piece formal suit Pakistan, stitched 3pcs embroidered suit Karachi, cotton kaftan lace suit 3 pcs, zari zardozi tilla 3 piece dress, party wear Pakistani suits, wedding festive 3 piece suit Gulistan-e-Johar, Azeem Fashion 3 pcs suit, تھری پیس سوٹ",
-  "lawn-2pcs":
-    "Lawn 2 Pcs, 2 piece lawn suit Pakistan, stitched lawn 2pcs Karachi, digital printed lawn shirt trouser, chickenkari schiffli lawn 2 piece, summer lawn suits online Pakistan, daily wear lawn 2 piece suit Karachi, Azeem Fashion lawn 2pcs, لان 2 پیس",
-  "coat-set":
-    "Co-Ord Set, Coat Set, Korean crinkle co-ord set Pakistan, ladies 2 piece co-ord set Karachi, western eastern fusion coat trouser set, stitched printed co-ords women, pleated crinkle lounge co-ord set Pakistan, Azeem Fashion co-ord set, کو آرڈ سیٹ, کوٹ سیٹ",
-  "ladies-kurti":
-    "Ladies Kurti, stitched kurti Karachi, embroidered lawn kurti Pakistan, daily wear cotton cambric tunic, zari threadwork single shirt women, designer kurtis Gulistan-e-Johar Karachi, Azeem Fashion ladies kurti, لیڈیز کُرتی",
-  "farshi-shalwar-suit":
-    "Farshi Shalwar Dress, Farshi Shalwar Suit, farshi shalwar dress Pakistan, bridal wedding farshi shalwar zardozi suit Karachi, royal heritage Pakistani formal dress, gotta zari tissue dupatta farshi suit online, Azeem Fashion farshi shalwar suit, فرشی شلوار ڈریس",
-  "kaftaan-printed-2pcs":
-    "Kaftaan Printed 2 Pcs, printed kaftan with trouser Pakistan, silk digital print kaftan dress Karachi, resort luxury modest kaftan 2 piece, flowing printed kaftaan women, Azeem Fashion printed kaftan, کافتان پرنٹڈ",
-  "jorgat-long-maxi":
-    "Jorgat Long Maxi, georgette long maxi dress Pakistan, floor length kalidar anarkali frock Karachi, chiffon georgette formal party wear maxi, embroidered black maroon maxi gown Pakistan, Azeem Fashion jorgat long maxi, جارجٹ لانگ میکسی",
-  "lawn-long-maxi-3pcs":
-    "Lawn Long Maxi 3 Pcs, 3 piece lawn maxi frock Pakistan, summer flared full ghera lawn long dress Karachi, printed embroidered lawn anarkali suit with dupatta, breathable summer maxi suit, Azeem Fashion lawn long maxi, لان لانگ میکسی",
-  jeans:
-    "Ladies Jeans Karachi, high waist wide leg denim jeans women Pakistan, stretch palazzo straight fit ladies jeans, premium women denim pants online Pakistan, Basera Shopping Mall jeans boutique, Azeem Fashion jeans, لیڈیز ڈینم جینز",
-  trouser:
-    "Ladies Trousers Pakistan, stitched cambric cotton trouser Karachi, chickenkari lace white black pink purple red trouser, ladies shalwar capri pants online Pakistan, matching suit trousers Karachi, Azeem Fashion trousers, لیڈیز ٹراؤزر",
-};
+export const COLLECTION_SEO_KEYWORDS = Object.fromEntries(
+  Object.keys(SEO_KEYWORDS).map((id) => [id, keywordsFor(id)])
+);
 
 export function toCleanSeoImageUrl(imgPath) {
   if (!imgPath) return `${SITE_ORIGIN}/images/hero-banner-1.jpg`;
@@ -162,18 +153,15 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   const minPrice = prices.length ? Math.min(...prices) : 799;
   const maxPrice = prices.length ? Math.max(...prices) : 8950;
 
-  const desc = `Shop ${cleanName} (${items.length} stitched luxury designs from Rs. ${minPrice.toLocaleString(
-    "en-PK"
-  )}) at Azeem Fashion — Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi. ${
-    activeCol.shortDesc || ""
-  }. Fast Cash on Delivery across Karachi & Pakistan.`;
+  const desc = collectionSeoDescription(
+    activeCol.id,
+    { count: items.length, minPrice },
+    cleanName
+  );
+  const seoTitle = collectionSeoTitle(activeCol.id, cleanName);
+  const faqPairs = getCollectionFaq(activeCol.id, { count: items.length, minPrice, maxPrice });
 
-  const kwBase = COLLECTION_SEO_KEYWORDS[activeCol.id] || cleanName;
-  const itemTitles = items
-    .slice(0, 8)
-    .map((p) => p.title)
-    .join(", ");
-  const keywords = `${kwBase}, ${itemTitles}, Azeem Fashion Karachi, Basera Shopping Mall Gulistan-e-Johar, Pakistani ladies suits online`;
+  const keywords = keywordsFor(activeCol.id, [cleanName]);
 
   upsertLink("canonical", canonical);
   upsertLink("alternate", canonical, { hreflang: "en-PK" });
@@ -186,7 +174,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   upsertMeta("property", "og:type", "website");
   upsertMeta("property", "og:site_name", "Azeem Fashion");
   upsertMeta("property", "og:locale", "en_PK");
-  upsertMeta("property", "og:title", `${cleanName} Collection (${items.length} Designs) — Azeem Fashion`);
+  upsertMeta("property", "og:title", seoTitle);
   upsertMeta("property", "og:description", desc);
   upsertMeta("property", "og:url", canonical);
   upsertMeta("property", "og:image", ogSquareUrl);
@@ -197,7 +185,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
   upsertMeta("property", "og:image:alt", `${cleanName} — Azeem Fashion Luxury Couture Karachi`);
 
   upsertMeta("name", "twitter:card", "summary_large_image");
-  upsertMeta("name", "twitter:title", `${cleanName} (${items.length} Designs) — Azeem Fashion`);
+  upsertMeta("name", "twitter:title", seoTitle);
   upsertMeta("name", "twitter:description", desc);
   upsertMeta("name", "twitter:image", ogSquareUrl);
 
@@ -282,6 +270,19 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
           availability: "https://schema.org/InStock",
         },
       },
+      ...(faqPairs.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${canonical}#faq`,
+              mainEntity: faqPairs.map(([q, a]) => ({
+                "@type": "Question",
+                name: q,
+                acceptedAnswer: { "@type": "Answer", text: a },
+              })),
+            },
+          ]
+        : []),
     ],
   });
 }
@@ -303,18 +304,10 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
   const colorName =
     (Array.isArray(prod.colors) && prod.colors[0] && prod.colors[0].name) || "Signature Shade";
 
-  const desc = `Buy ${prod.title} (${colName}) for Rs. ${priceNum.toLocaleString(
-    "en-PK"
-  )} at Azeem Fashion Karachi. ${
-    prod.description || ""
-  } Fabric: ${prod.fabric || "Premium Stitched Couture"}. Sizes: ${
-    sizesList || "S, M, L, XL"
-  }. Cash on Delivery in Karachi & all Pakistan.`;
+  const desc = `${productSeoDescription(prod)} ${prod.description || ""}`.trim();
+  const seoTitle = productSeoTitle(prod);
 
-  const kwBase = COLLECTION_SEO_KEYWORDS[colId] || colName;
-  const keywords = `${prod.title}, ${prod.id}, ${colName}, ${prod.fabric || ""}, ${
-    prod.craftLabel || ""
-  }, ${colorName}, ${kwBase}, Azeem Fashion Gulistan-e-Johar Karachi`;
+  const keywords = keywordsFor(colId, [prod.title, prod.id, colName, colorName, prod.fabric || ""]);
 
   upsertLink("canonical", canonical);
   upsertLink("alternate", canonical, { hreflang: "en-PK" });
@@ -331,7 +324,7 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
   upsertMeta("property", "og:type", "product");
   upsertMeta("property", "og:site_name", "Azeem Fashion");
   upsertMeta("property", "og:locale", "en_PK");
-  upsertMeta("property", "og:title", `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`);
+  upsertMeta("property", "og:title", seoTitle);
   upsertMeta("property", "og:description", desc);
   upsertMeta("property", "og:url", canonical);
   upsertMeta("property", "og:image", ogProdSquareUrl);
@@ -345,7 +338,7 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
   upsertMeta("property", "product:availability", prod.inStock === false ? "out of stock" : "in stock");
 
   upsertMeta("name", "twitter:card", "summary_large_image");
-  upsertMeta("name", "twitter:title", `${prod.title} — Rs. ${priceNum.toLocaleString("en-PK")} | Azeem Fashion`);
+  upsertMeta("name", "twitter:title", seoTitle);
   upsertMeta("name", "twitter:description", desc);
   upsertMeta("name", "twitter:image", ogProdSquareUrl);
 

@@ -4373,3 +4373,59 @@ body.theme-light-mode .io-field textarea {
   content-visibility: auto;
   contain-intrinsic-size: auto 1100px;
 }
+
+/* ===== v98 SEO: collection shopping guide + FAQ, PDP keyword line ===== */
+.pdp-seo-line {
+  margin: 12px 2px 0;
+  font-size: 0.78rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  overflow-wrap: anywhere;
+}
+.collection-seo-guide {
+  padding: 8px 0 46px;
+}
+.seo-guide-card {
+  max-width: 860px;
+  margin: 0 auto;
+  border-radius: var(--radius-md);
+  border: 1px solid var(--border-gold-subtle);
+  background: var(--bg-card);
+  padding: 20px 18px;
+  overflow-wrap: anywhere;
+}
+.seo-guide-title {
+  font-family: var(--font-heading, inherit);
+  font-size: 1.12rem;
+  color: var(--gold-light);
+  margin: 0 0 10px;
+  line-height: 1.35;
+}
+.seo-guide-card p {
+  color: var(--text-muted);
+  font-size: 0.86rem;
+  line-height: 1.65;
+  margin: 0 0 10px;
+}
+.seo-guide-faq details {
+  border-top: 1px solid rgba(212, 175, 55, 0.12);
+  padding: 10px 0;
+}
+.seo-guide-faq summary {
+  cursor: pointer;
+  color: var(--text-ivory);
+  font-weight: 600;
+  font-size: 0.86rem;
+  line-height: 1.45;
+}
+.seo-guide-faq details p {
+  margin: 8px 0 0;
+}
+.seo-guide-card a {
+  color: var(--gold-champagne);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.home-seo-guide {
+  padding-top: 34px;
+}

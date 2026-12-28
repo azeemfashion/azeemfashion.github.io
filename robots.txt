@@ -47,5 +47,49 @@ User-agent: PerplexityBot
 Allow: /
 Disallow: /seller.html
 
+User-agent: Perplexity-User
+Allow: /
+Disallow: /seller.html
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /seller.html
+
+User-agent: ClaudeBot
+Allow: /
+Disallow: /seller.html
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /seller.html
+
+User-agent: Claude-User
+Allow: /
+Disallow: /seller.html
+
+User-agent: Google-Extended
+Allow: /
+Disallow: /seller.html
+
+User-agent: Applebot
+Allow: /
+Disallow: /seller.html
+
+User-agent: Applebot-Extended
+Allow: /
+Disallow: /seller.html
+
+User-agent: meta-externalagent
+Allow: /
+Disallow: /seller.html
+
+User-agent: DuckAssistBot
+Allow: /
+Disallow: /seller.html
+
+User-agent: YouBot
+Allow: /
+Disallow: /seller.html
+
 Sitemap: https://azeemfashion.github.io/sitemap.xml
 Sitemap: https://azeemfashion.github.io/image-sitemap.xml

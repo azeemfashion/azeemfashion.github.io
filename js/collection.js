@@ -8,19 +8,20 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=97";
+} from "./catalog.js?v=98";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=97";
-import { responsiveImgAttrs } from "./perf-media.js?v=97";
+} from "./store-service.js?v=98";
+import { responsiveImgAttrs } from "./perf-media.js?v=98";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=64";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=98";
+import { collectionSeoTitle, renderCollectionSeoGuideHtml } from "./seo-keywords.js?v=98";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=97";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=98";
 
 scheduleStorefrontVisitorTracking("collection");
 
@@ -85,10 +86,17 @@ function renderCollectionPage() {
       (Array.isArray(p.alsoInCollections) && p.alsoInCollections.includes(activeCol.id))
   );
 
-  document.title = `${cleanName} (${items.length} Designs) — ${
-    STORE_INFO.name || "Azeem Fashion"
-  }`;
+  document.title = collectionSeoTitle(activeCol.id, cleanName);
   updateCollectionSeoHead(activeCol, items, STORE_INFO);
+  const guideEl = document.getElementById("col-seo-guide");
+  if (guideEl) {
+    const pr = items.map((p) => Number(p.price || 0)).filter((n) => n > 0);
+    guideEl.innerHTML = renderCollectionSeoGuideHtml(activeCol.id, {
+      count: items.length,
+      minPrice: pr.length ? Math.min(...pr) : 0,
+      maxPrice: pr.length ? Math.max(...pr) : 0,
+    });
+  }
 
   const backBtn = document.getElementById("col-back-btn");
   if (backBtn) {

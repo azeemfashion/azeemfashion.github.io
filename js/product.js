@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=97";
+} from "./catalog.js?v=98";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,11 +12,12 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=97";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=97";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=64";
+} from "./store-service.js?v=98";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=98";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=98";
+import { productSeoTitle, productSeoDescription, getColSeo } from "./seo-keywords.js?v=98";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=97";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=98";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -323,7 +324,7 @@ function renderProductPage() {
   const p = getCurrentProduct();
   if (!p) return;
 
-  document.title = `${p.title} — ${STORE_INFO.name || "Azeem Fashion"}`;
+  document.title = productSeoTitle(p);
 
   const inStock = p.inStock !== false;
   const colObj = COLLECTIONS.find((c) => c.id === p.collectionId);
@@ -602,6 +603,15 @@ function renderProductPage() {
 
   document.getElementById("pdp-description").textContent =
     p.description || `${p.craftLabel || ""} crafted in ${p.fabric || "luxury fabric"}.`;
+  {
+    const kSeo = getColSeo(p.collectionId);
+    const catEl = document.getElementById("pdp-spec-category");
+    if (catEl) catEl.textContent = kSeo ? kSeo.productKw : "Stitched Women's Dress";
+    const prEl = document.getElementById("pdp-spec-price");
+    if (prEl) prEl.textContent = formatPKR(p.price);
+    const seoLine = document.getElementById("pdp-seo-line");
+    if (seoLine) seoLine.textContent = productSeoDescription(p);
+  }
 
   // 1. COLOR PHOTO THUMBNAIL STRIP (ONLY shown when THIS SAME DRESS has multiple color photos; NEVER shows other dresses!)
   const designSectionEl = document.getElementById("pdp-design-section");
