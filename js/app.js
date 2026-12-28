@@ -5,17 +5,18 @@ import {
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
   orderHomeSections,
-} from "./catalog.js?v=101";
+} from "./catalog.js?v=102";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=101";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=101";
+  cardNameHtml,
+} from "./store-service.js?v=102";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=102";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=101";
+import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=102";
 
 let isPageLoadedReady = document.readyState === "complete";
 const onAfterPageSettledCallbacks = [];
@@ -320,9 +321,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=101" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=101 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=101 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=102" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=102 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=102 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=101" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=101 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=101 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=102" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=102 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=102 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">
@@ -908,6 +909,7 @@ function renderCatalog({ chunked = false } = {}) {
               }
             </div>
             <div class="product-price-only-bar">
+              ${cardNameHtml(p)}
               <span class="price-current">${formatPKR(p.price)}</span>
               ${hasDiscount ? `<span class="price-compare">${formatPKR(p.comparePrice)}</span>` : ""}
             </div>

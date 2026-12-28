@@ -9,7 +9,7 @@ import {
   PRODUCTS,
   DEFAULT_THEME,
   THEME_PRESETS,
-} from "./catalog.js?v=101";
+} from "./catalog.js?v=102";
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
@@ -739,6 +739,27 @@ function groupThousands(n) {
   const grouped = intPart.replace(/\B(?=(\d{3})+(?!\d))/g, ",");
   return (neg ? "-" : "") + grouped + (decPart ? "." + decPart : "");
 }
+/** Short, attractive product name for cards (seller can set `shortTitle`). */
+export function cardShortName(p) {
+  const st = String(p?.shortTitle || "").trim();
+  if (st) return st;
+  const stop = /^(pcs|pc|2|3|suit|kurti|jeans|trouser|ladies|long|style|set|co-ord|korean|the|and|&|with)$/i;
+  const words = String(p?.title || "")
+    .replace(/\(.*?\)/g, " ")
+    .replace(/[-–—]/g, " ")
+    .split(/\s+/)
+    .filter((w) => w && !stop.test(w));
+  return words.slice(0, 2).join(" ") || String(p?.title || "");
+}
+
+const escCardName = (s) =>
+  String(s ?? "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+
+/** HTML for the name line shown above the price on product cards. */
+export function cardNameHtml(p) {
+  return `<span class="card-name">${escCardName(cardShortName(p))}</span>`;
+}
+
 export function formatPKR(amount) {
   return "Rs. " + groupThousands(amount || 0);
 }

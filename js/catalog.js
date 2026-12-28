@@ -335,7 +335,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-olive-doriloop-pose2.jpg?v=p5"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Olive Botanica"
   },
   {
     "id": "AF-KR-20",
@@ -396,7 +397,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-coral-paisley-pose2.jpg?v=p5"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Coral Paisley"
   },
   {
     "id": "AF-KR-12",
@@ -457,7 +459,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-slate-geo-pose3.jpg?v=p3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Indigo Pinwheel"
   },
   {
     "id": "AF-KR-17",
@@ -518,7 +521,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-zebra-mocha-pose2.jpg?v=p5"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Mocha Zebra"
   },
   {
     "id": "AF-KR-15",
@@ -579,7 +583,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-mauve-ditsy-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Mauve Blossom"
   },
   {
     "id": "AF-KR-21",
@@ -640,7 +645,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-meadow-blacklace-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Ivory Meadow"
   },
   {
     "id": "AF-KR-16",
@@ -701,7 +707,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-denim-trellis-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Denim Trellis"
   },
   {
     "id": "AF-KR-11",
@@ -762,7 +769,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-beige-paisley-pose2.jpg?v=p5"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Kashmiri Taupe"
   },
   {
     "id": "AF-KR-19",
@@ -823,7 +831,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-sage-microfloral-pose2.jpg?v=p5"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Sage Blossom"
   },
   {
     "id": "AF-KR-23",
@@ -884,7 +893,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-cream-olivebranch-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Olive Branch"
   },
   {
     "id": "AF-KR-14",
@@ -945,7 +955,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-ivory-botanical-pose2.jpg?v=p5"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Wildflower Ivory"
   },
   {
     "id": "AF-KR-10",
@@ -1006,7 +1017,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-chambray-blue-pose3.jpg?v=p3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Ice Chambray"
   },
   {
     "id": "AF-KR-13",
@@ -1067,7 +1079,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-ice-aqua-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Aqua Pearl"
   },
   {
     "id": "AF-KR-18",
@@ -1128,7 +1141,8 @@ export const PRODUCTS = [
         "image": "./images/kurti-999-latte-beige-pose3.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Latte Pearl"
   },
   {
     "id": "AF-CS-10",
@@ -1242,7 +1256,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/coord-af10-crimson-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Rib Crinkle Chic"
   },
   {
     "id": "AF-CS-11",
@@ -1333,7 +1348,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/coord-af11-navy-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Wildflower Crinkle"
   },
   {
     "id": "AF-CS-09",
@@ -1516,7 +1532,8 @@ export const PRODUCTS = [
         "label": "Border & Trouser",
         "image": "./images/coord-af09-pink-p4.jpg?v=p7"
       }
-    ]
+    ],
+    "shortTitle": "Cherry Blossom"
   },
   {
     "id": "AF-CS-12",
@@ -1676,7 +1693,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/coord-af12-mustard-p4.jpg?v=p7"
       }
-    ]
+    ],
+    "shortTitle": "Rose Silhouette"
   },
   {
     "id": "AF-FS-10",
@@ -1767,7 +1785,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/farshi-2pc-mustard-cross-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Tassel Charm"
   },
   {
     "id": "AF-FS-11",
@@ -1881,7 +1900,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/farshi-2pc-plum-paisley-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Kashmiri Arch"
   },
   {
     "id": "AF-FS-12",
@@ -2018,7 +2038,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/farshi-2pc-seafoam-garden-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Botanical Bloom"
   },
   {
     "id": "AF-FS-13",
@@ -2079,7 +2100,8 @@ export const PRODUCTS = [
         "image": "./images/farshi-2pc-black-redtassel-pose3.jpg?v=1"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Crimson Tassel"
   },
   {
     "id": "AF-FS-09",
@@ -2196,7 +2218,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/farshi-af09-crimson-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Paisley Chikankari"
   },
   {
     "id": "AF-3P-13",
@@ -2256,7 +2279,8 @@ export const PRODUCTS = [
         "image": "./images/kaftaan-3pc-lime-indigo-pose3.jpg?v=1"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Lime Paisley"
   },
   {
     "id": "AF-3P-10",
@@ -2393,7 +2417,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/suit3p10-black-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Floral Scallop"
   },
   {
     "id": "AF-3P-12",
@@ -2553,7 +2578,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/suit3p12-pink-p4.jpg?v=2"
       }
-    ]
+    ],
+    "shortTitle": "Rose Scallop"
   },
   {
     "id": "AF-3P-09",
@@ -2713,7 +2739,8 @@ export const PRODUCTS = [
         "label": "Border & Drape",
         "image": "./images/suit3p09-emerald-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Resham Royale"
   },
   {
     "id": "AF-3P-11",
@@ -2773,7 +2800,8 @@ export const PRODUCTS = [
         "image": "./images/kaftaan-3pc-black-botanical-pose3.jpg?v=1"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Noir Vine"
   },
   {
     "id": "AF-KP-16",
@@ -2831,7 +2859,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Timeless long kaftaan-style straight-cut 2-piece jet-black self-stripe lawn suit featuring a crisp white-and-red vertical placket with champagne-gold dori tie cords and symmetrical crimson-red blooming roses with lush olive-green stems, paired with a matching crimson-rose printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Noir Rose Garden"
   },
   {
     "id": "AF-KP-10",
@@ -2889,7 +2918,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Graceful long kaftaan-style straight-cut 2-piece cream self-stripe dobby lawn suit adorned with a curved rani-pink floral vine V-neck placket, symmetrical Mughal floral bootis, and vertical floral borders, paired with a matching rani-pink floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Rani Pink Bloom"
   },
   {
     "id": "AF-KP-19",
@@ -2958,7 +2988,8 @@ export const PRODUCTS = [
       "Breathable summer lawn 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": true
+    "featured": true,
+    "shortTitle": "Royal Coral Bloom"
   },
   {
     "id": "AF-KP-25",
@@ -3027,7 +3058,8 @@ export const PRODUCTS = [
       "Heritage luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": true
+    "featured": true,
+    "shortTitle": "Rust Paisley"
   },
   {
     "id": "AF-KP-15",
@@ -3085,7 +3117,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Striking long kaftaan-style straight-cut 2-piece self-stripe lawn suit combining bold oat-beige and jet-black argyle diamonds with vibrant hot-pink hibiscus blossoms and a beaded hot-pink silk V-neck tassel, paired with a matching diamond-and-floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Hibiscus Argyle"
   },
   {
     "id": "AF-KP-18",
@@ -3219,7 +3252,8 @@ export const PRODUCTS = [
     "isStorePhoto": true,
     "featured": true,
     "badge": "New · 4 Colors · Long 2 Pcs",
-    "description": "Soft pastel cloud tie-dye and floral long kaftaan-style straight-cut 2-piece lawn suit featuring all-over crisp white chikankari threadwork vertical leafy floral vines across the shirt with a beaded silk neck tassel, paired with a matching tie-dye/floral printed wide-straight trouser in 4 refreshing shades (2 Pcs — Long Shirt + Printed Trouser)."
+    "description": "Soft pastel cloud tie-dye and floral long kaftaan-style straight-cut 2-piece lawn suit featuring all-over crisp white chikankari threadwork vertical leafy floral vines across the shirt with a beaded silk neck tassel, paired with a matching tie-dye/floral printed wide-straight trouser in 4 refreshing shades (2 Pcs — Long Shirt + Printed Trouser).",
+    "shortTitle": "Tie-Dye Chikankari"
   },
   {
     "id": "AF-KP-13",
@@ -3277,7 +3311,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Sophisticated long kaftaan-style straight-cut 2-piece jet-black lawn suit showcasing an olive-gold framed floral panel, crimson-rose Mughal arch with palm fronds, and peach-lotus borders, paired with a matching floral printed jet-black straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Mughal Arch"
   },
   {
     "id": "AF-KP-12",
@@ -3335,7 +3370,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Regal long kaftaan-style straight-cut 2-piece jet-black lawn suit richly printed with symmetrical champagne-beige and antique-gold baroque arches and medallions, paired with a matching jet-black and cream geometric circle-and-line printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Golden Baroque"
   },
   {
     "id": "AF-KP-21",
@@ -3404,7 +3440,8 @@ export const PRODUCTS = [
       "Lightweight summer 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": false
+    "featured": false,
+    "shortTitle": "Ice Medallion"
   },
   {
     "id": "AF-KP-09",
@@ -3462,7 +3499,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Elegant long kaftaan-style straight-cut 2-piece self-stripe dobby lawn suit featuring a deep maroon-and-ivory geometric V-neck placket accented with crimson silk tassels, medallion-bordered sleeves and long daman, paired with a matching printed wide trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Maroon Medallion"
   },
   {
     "id": "AF-KP-14",
@@ -3520,7 +3558,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Refined long kaftaan-style straight-cut 2-piece warm cream self-stripe dobby lawn suit printed with watercolor lavender-violet and dusty-rose florals, detailed with an intricate royal indigo-blue embroidered collar yoke, diamond-lattice placket, and twin beaded navy silk tassels, paired with a matching floral printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Lavender Floral"
   },
   {
     "id": "AF-KP-17",
@@ -3578,7 +3617,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Rich espresso-noir long kaftaan-style straight-cut 2-piece self-stripe lawn suit showcasing an ornate ivory, teal-blue, and crimson-rose Persian mehrab neckline panel and vibrant terracotta-and-teal paisley cuff and daman borders, paired with a matching paisley printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Persian Mehrab"
   },
   {
     "id": "AF-KP-11",
@@ -3636,7 +3676,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · Long 2 Pcs",
     "description": "Statement long kaftaan-style straight-cut 2-piece ivory-cream self-stripe lawn suit featuring a slit V-neckline with twisted rust-brown dori tassel ties, a bold deep-maroon central panel, and black-and-cream harlequin diamond stripes, paired with a matching printed straight trouser (2 Pcs — Long Shirt + Printed Trouser).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Harlequin Diamond"
   },
   {
     "id": "AF-KP-22",
@@ -3705,7 +3746,8 @@ export const PRODUCTS = [
       "Chic monochrome 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": false
+    "featured": false,
+    "shortTitle": "Charcoal Baroque"
   },
   {
     "id": "AF-KP-23",
@@ -3774,7 +3816,8 @@ export const PRODUCTS = [
       "Refined festive-casual 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": false
+    "featured": false,
+    "shortTitle": "Kashmiri Chintz"
   },
   {
     "id": "AF-KP-20",
@@ -3843,7 +3886,8 @@ export const PRODUCTS = [
       "Easy everyday luxury 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": false
+    "featured": false,
+    "shortTitle": "Polka Geometric"
   },
   {
     "id": "AF-KP-24",
@@ -3912,7 +3956,8 @@ export const PRODUCTS = [
       "Statement modern 2-piece set (Shirt + Printed Trouser — No Dupatta)"
     ],
     "showPoseGallery": true,
-    "featured": false
+    "featured": false,
+    "shortTitle": "Espresso Ombre"
   },
   {
     "id": "AF-JM-11",
@@ -3978,7 +4023,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
     "description": "Classic single 1-piece jet-black georgette floor-length maxi printed all over with crisp white five-petal wildflowers, accented with a pearl-studded waist belt, round neckline, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Noir Wildflower"
   },
   {
     "id": "AF-JM-10",
@@ -4044,7 +4090,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
     "description": "Refreshing single 1-piece pastel mint-aqua georgette floor-length maxi scattered with blush-pink roses, buttercup yellow blossoms, and sage fern leaves, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Mint Rose Fern"
   },
   {
     "id": "AF-JM-09",
@@ -4110,7 +4157,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
     "description": "Graceful single 1-piece ivory, royal violet, and warm mustard autumn-leaf printed georgette floor-length maxi featuring a hand-applied white pearl-studded high waist belt, round scoop neckline, sheer flared bell sleeves, and full pleated ghera with soft inner lining (1 Pc Maxi Only — No Dupatta).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Violet Leaf"
   },
   {
     "id": "AF-JM-12",
@@ -4176,7 +4224,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New · 1 Pc Jorgat Maxi",
     "description": "Dreamy single 1-piece misty dove-grey georgette floor-length maxi painted with soft apricot-peach and warm terracotta watercolor florals, finished with a white pearl-studded high waist belt, sheer flared bell sleeves, and full inner lining (1 Pc Maxi Only — No Dupatta).",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Apricot Mist"
   },
   {
     "id": "AF-3P-01",
@@ -4243,7 +4292,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Regal royal cobalt-blue and crisp white 3-piece pure summer lawn gathered long maxi featuring a bead-and-tassel tie neckline, mustard-gold baroque sleeve cuff band, chevron & Mughal medallion flare, matching blue-dotted white trouser, and botanical leaf-vine printed lawn dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Cobalt Chevron"
   },
   {
     "id": "AF-LM-13",
@@ -4310,7 +4360,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Soft ivory-offwhite 3-piece pure lawn gathered long maxi featuring a geometric jaal bodice, tiered ruby-pink Mughal arches and grand paisley medallions finished with white scalloped lace hem, matching trouser, and ruby-bordered sheer ivory dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Ruby Paisley"
   },
   {
     "id": "AF-LM-09",
@@ -4385,7 +4436,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Signature jet-black 3-piece pure summer lawn long maxi featuring rich crimson rose & cream wildflower kalidar panels, traditional 5-band paisley daman, contrast pistachio-sage hem & cuffs, matching trouser, and printed maroon-black dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Midnight Rose"
   },
   {
     "id": "AF-LM-14",
@@ -4452,7 +4504,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Crisp pearl-ivory 3-piece pure lawn gathered long maxi designed with a central emerald-teal paisley neckline motif, crimson floral bouquets, wide deep-teal & black geometric border on daman and cuffs, matching trouser, and contrast maroon printed dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Crimson Bouquet"
   },
   {
     "id": "AF-LM-10",
@@ -4519,7 +4572,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Graceful warm taupe-beige and deep-plum 3-piece pure lawn long maxi styled with a white tassel tie neckline, vertical white piping panels, olive-and-maroon geometric borders, matching diamond-printed straight trouser, and printed lawn dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Plum Medallion"
   },
   {
     "id": "AF-LM-15",
@@ -4586,7 +4640,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Classic jet-black 3-piece pure summer lawn full-ghera long maxi covered in fine white floral-vine jaal print, finished with crisp white black-paisley cuff & daman bands, matching trouser, and geometric-bordered dotted dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Noir Floral Jaal"
   },
   {
     "id": "AF-LM-12",
@@ -4661,7 +4716,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Sweeping full-ghera crimson-maroon 3-piece pure lawn long maxi detailed with crochet-trimmed square neckline, botanical palm & cobalt floral print, rust-gold paisley panels, contrast royal-blue floral bell cuffs, matching trouser, and printed dupatta.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Crimson Palm"
   },
   {
     "id": "AF-LM-11",
@@ -4728,7 +4784,8 @@ export const PRODUCTS = [
     "featured": true,
     "badge": "New Arrival",
     "description": "Crisp ivory-white 3-piece pure summer lawn gathered long maxi adorned with fine black botanical florals, black lace-trimmed neckline & sleeves, maroon-green ajrak paisley hem border, matching trouser, and sheer rust-crimson dupatta with ivory floral pallu.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Ivory Noir Bloom"
   },
   {
     "id": "AF-JN-05",
@@ -4788,7 +4845,8 @@ export const PRODUCTS = [
         "image": "./images/jeans-sky-relaxed-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Sky Baggy Palazzo"
   },
   {
     "id": "AF-JN-09",
@@ -4848,7 +4906,8 @@ export const PRODUCTS = [
         "label": "Side & Waist Fit",
         "image": "./images/jeans-plain-black-pose2.jpg?v=p7"
       }
-    ]
+    ],
+    "shortTitle": "Classic Black"
   },
   {
     "id": "AF-JN-02",
@@ -4908,7 +4967,8 @@ export const PRODUCTS = [
         "image": "./images/jeans-indigo-wide-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Vintage Ice Palazzo"
   },
   {
     "id": "AF-JN-08",
@@ -4969,7 +5029,8 @@ export const PRODUCTS = [
       }
     ],
     "showPoseGallery": true,
-    "ogImage": "./images/og/af-jn-08-signature-dark.jpg"
+    "ogImage": "./images/og/af-jn-08-signature-dark.jpg",
+    "shortTitle": "Dark Bootcut"
   },
   {
     "id": "AF-JN-06",
@@ -5029,7 +5090,8 @@ export const PRODUCTS = [
         "image": "./images/jeans-classic-blue-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Heritage Wide Leg"
   },
   {
     "id": "AF-JN-07",
@@ -5090,7 +5152,8 @@ export const PRODUCTS = [
       }
     ],
     "showPoseGallery": true,
-    "ogImage": "./images/og/af-jn-07-royal-indigo.jpg"
+    "ogImage": "./images/og/af-jn-07-royal-indigo.jpg",
+    "shortTitle": "Indigo Pleated"
   },
   {
     "id": "AF-JN-01",
@@ -5150,7 +5213,8 @@ export const PRODUCTS = [
         "image": "./images/premium-jeans-indigo-wide-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Indigo Wide Leg"
   },
   {
     "id": "AF-JN-03",
@@ -5210,7 +5274,8 @@ export const PRODUCTS = [
         "image": "./images/jeans-straight-mid-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Classic Straight"
   },
   {
     "id": "AF-JN-04",
@@ -5270,7 +5335,8 @@ export const PRODUCTS = [
         "image": "./images/jeans-dark-rinse-wide-pose2.jpg?v=3"
       }
     ],
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Midnight Raw"
   },
   {
     "id": "AF-TR-07",
@@ -5450,7 +5516,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-ice-cutwork-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Scallop Cutwork"
   },
   {
     "id": "AF-TR-05",
@@ -5607,7 +5674,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-red-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Ruby Gold Trim"
   },
   {
     "id": "AF-TR-02",
@@ -5764,7 +5832,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-white-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Pearl Chikankari"
   },
   {
     "id": "AF-TR-04",
@@ -5921,7 +5990,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-purple-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Plum Gold Lace"
   },
   {
     "id": "AF-TR-03",
@@ -6078,7 +6148,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-pink-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Blush Pearl Slit"
   },
   {
     "id": "AF-TR-06",
@@ -6235,7 +6306,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-ivory-palazzo-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Zari Palazzo"
   },
   {
     "id": "AF-TR-01",
@@ -6392,7 +6464,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-black-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Noir Lace Hem"
   },
   {
     "id": "AF-TR-08",
@@ -6549,7 +6622,8 @@ export const PRODUCTS = [
         "label": "Hem & Fit",
         "image": "./images/trouser-purple-p4.jpg?v=1"
       }
-    ]
+    ],
+    "shortTitle": "Signature Pintuck"
   },
   {
     "id": "AF-L2-16",
@@ -6610,7 +6684,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Charming pastel blush-pink 2-piece pure summer lawn suit covered in miniature emerald-teal peacocks, garden trees, and tiny coral wildflowers, tailored with matching 3/4 printed sleeves, floral-trimmed hem, and matching blush-pink straight lawn trousers.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Peacock Garden"
   },
   {
     "id": "AF-L2-11",
@@ -6671,7 +6746,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Statement 2-piece pure summer lawn suit in rich jet-black covered in rust-red, coral, mustard-gold, and sage Mughal floral jaal print with flared bell sleeves, paired with a matching jet-black straight-wide lawn trouser finished with an ornate rust-and-gold floral ankle border.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Noir Rust Floral"
   },
   {
     "id": "AF-L2-15",
@@ -6732,7 +6808,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Refreshing crisp ivory 2-piece pure summer lawn suit designed with a turquoise-piped V-slit neckline inside a geometric U-frame, sky-blue floral panels, black botanical sketch daman above a deep-teal border, geometric striped 3/4 cuffs, and ivory straight lawn trousers.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Turquoise Sketch"
   },
   {
     "id": "AF-L2-10",
@@ -6793,7 +6870,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Graceful 2-piece pure summer lawn outfit featuring an ivory-cream straight shirt adorned with vertical crimson-red and emerald-green rose vines, floral daman border with red-and-cream diagonal stripe trim, full floral sleeves, and a matching warm beige-cream self-stripe straight lawn trouser.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Crimson Rose Vine"
   },
   {
     "id": "AF-L2-14",
@@ -6854,7 +6932,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Soft pastel blush-pink 2-piece pure summer lawn outfit adorned with delicate watercolor rose-pink, coral, and olive-leaf floral bouquets, full-length floral lawn sleeves, and matching soft blush-ivory straight tailored lawn trousers.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Blush Watercolor"
   },
   {
     "id": "AF-L2-09",
@@ -6915,7 +6994,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Chic 2-piece pure summer lawn ensemble in crisp cream-ivory and jet-black baroque botanical print, styled with vertical geometric front placket bands, flared 3/4 bell sleeves, subtle warm floral hem accent, and matching wide-leg botanical leaf printed palazzo culotte trousers.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Noir Baroque"
   },
   {
     "id": "AF-L2-12",
@@ -6976,7 +7056,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Refined 2-piece pure summer lawn suit in warm sandstone-beige featuring a black geometric V-slit neckline placket, central motif panel, and bold Prussian teal-blue baroque floral side panels and sleeves, paired with matching teal-and-sandstone printed straight lawn trousers.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Teal Medallion"
   },
   {
     "id": "AF-L2-13",
@@ -7037,7 +7118,8 @@ export const PRODUCTS = [
     "stockQty": 20,
     "badge": "New Arrival",
     "description": "Modern 2-piece pure summer lawn co-ord set in charcoal-black and ivory feather-wave print, accented with a mustard-yellow and crimson-red geometric square neckline yoke and matching ankle-bordered wide straight lawn trousers.",
-    "showPoseGallery": true
+    "showPoseGallery": true,
+    "shortTitle": "Zebra Wave"
   }
 ];
 

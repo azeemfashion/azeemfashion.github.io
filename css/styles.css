@@ -4459,3 +4459,34 @@ body.theme-light-mode .io-field textarea {
   color: var(--text-muted);
   overflow-wrap: anywhere;
 }
+
+/* ===== v102: short attractive product name on cards ===== */
+.product-price-only-bar .card-name {
+  flex: 0 0 100%;
+  min-width: 0;
+  text-align: center;
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.04rem;
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+  color: var(--text-ivory);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  margin-bottom: -2px;
+}
+.product-card--minimal:hover .card-name {
+  color: var(--gold-light);
+}
+@media (max-width: 900px) {
+  .product-card--spotlight .product-price-only-bar .card-name {
+    font-size: 1.18rem;
+  }
+}
+@media (max-width: 400px) {
+  .product-price-only-bar .card-name {
+    font-size: 0.96rem;
+  }
+}
