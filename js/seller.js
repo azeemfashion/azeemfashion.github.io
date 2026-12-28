@@ -6899,7 +6899,7 @@ function renderGlobalSettingsPane(pane) {
           <div class="sh-field">
             <label>Homepage Browser Title</label>
             <input type="text" class="s-input" data-th-str="seoTitle" value="${esc(
-              t.seoTitle || "Azeem Fashion"
+              t.seoTitle || "Azeem Fashion | Women's Clothing Boutique in Karachi"
             )}" />
           </div>
           <div class="sh-field">

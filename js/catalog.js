@@ -7216,8 +7216,8 @@ export const DEFAULT_THEME = {
   "socialInstagram": "",
   "socialFacebook": "",
   "socialTiktok": "",
-  "seoTitle": "Azeem Fashion",
-  "seoDescription": "Azeem Fashion — The Smart Choice. Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Explore 10 signature collections.",
+  "seoTitle": "Azeem Fashion | Women's Clothing Boutique in Karachi",
+  "seoDescription": "Azeem Fashion – women's clothing store in Gulistan-e-Johar, Karachi. Shop stitched 3 Pcs suits, lawn 2 Pcs, kurtis, co-ord sets, kaftans, jeans & trousers. Cash on Delivery all over Pakistan.",
   "customCss": ""
 };
 

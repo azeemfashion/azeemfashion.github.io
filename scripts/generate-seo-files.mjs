@@ -668,7 +668,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=96"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=97"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -940,7 +940,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=96"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=97"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1076,12 +1076,21 @@ for (const col of COLLECTIONS) {
   featuredProducts.push(...colItems.slice(0, 3));
 }
 
+// Homepage search-result title/description (Google shows these under the site name)
+const HOME_SEO_TITLE = "Azeem Fashion | Women's Clothing Boutique in Karachi";
+const HOME_SEO_DESC = "Azeem Fashion – women's clothing store in Gulistan-e-Johar, Karachi. Shop stitched 3 Pcs suits, lawn 2 Pcs, kurtis, co-ord sets, kaftans, jeans & trousers. Cash on Delivery all over Pakistan.";
+const N_COLS = COLLECTIONS.length;
+const N_PRODS = PRODUCTS.length;
+
 const websiteSiteNameSchema = {
   "@context": "https://schema.org",
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   name: "Azeem Fashion",
-  alternateName: ["Azeem Fashions", "Azeem Fashion Karachi", "azeemfashion.github.io"],
+  alternateName: ["Azeem Fashion Karachi", "Azeem Fashions", "Azeem Fashion Boutique"],
+  description: HOME_SEO_DESC,
+  inLanguage: "en-PK",
+  publisher: { "@id": `${SITE_ORIGIN}/#store` },
   url: `${SITE_ORIGIN}/`,
 };
 
@@ -1104,7 +1113,7 @@ const homeGraph = {
       name: "Azeem Fashion",
       slogan: "The Smart Choice",
       description:
-        "Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop 11 signature collections & 103 stitched designs including 3 Pcs Formal Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Dresses, Printed & Embroidered Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & 5-Color Trousers.",
+        `Women's clothing boutique in Karachi at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop ${N_COLS} collections & ${N_PRODS} stitched designs including 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & Trousers.`,
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
       priceRange: "PKR 799 - PKR 8,950",
@@ -1237,7 +1246,7 @@ const homeGraph = {
           name: "What women's clothing collections are available at Azeem Fashion?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion offers 11 stitched women's collections (103 designs): 3 Pcs Formal Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Dresses, Printed Kaftans, Embroidered Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Ladies Jeans, and 5-Color Tailored Trousers.",
+            text: `Azeem Fashion offers ${N_COLS} stitched women's collections (${N_PRODS} designs): 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Ladies Jeans and Tailored Trousers.`,
           },
         },
         {
@@ -1331,13 +1340,13 @@ const newIndexHead = `<head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="google-site-verification" content="JmM536lAP9zKHXVksYm3RTjhD-hTZB3letaVHSWC1pM" />
-    <title>Azeem Fashion</title>
+    <title>${escHtml(HOME_SEO_TITLE)}</title>
     <script type="application/ld+json" id="af-website-sitename">
 ${safeJsonLd(websiteSiteNameSchema)}
     </script>
     <meta
       name="description"
-      content="Azeem Fashion is Karachi's trusted luxury women's clothing boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched designer collections & 103 luxury outfits with Cash on Delivery across Pakistan."
+      content="${escHtml(HOME_SEO_DESC)}"
     />
 
     <meta name="keywords" content="${escHtml(masterKeywords)}" />
@@ -1363,10 +1372,10 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <script>window.addEventListener("beforeinstallprompt",function(e){e.preventDefault();});</script>
     <meta property="og:site_name" content="Azeem Fashion" />
     <meta property="og:locale" content="en_PK" />
-    <meta property="og:title" content="Azeem Fashion" />
+    <meta property="og:title" content="${escHtml(HOME_SEO_TITLE)}" />
     <meta
       property="og:description"
-      content="Explore 11 signature collections & 103 stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, ladies kurtis, Korean co-ord sets, lawn 2pcs, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
+      content="Explore ${N_COLS} signature collections & ${N_PRODS} stitched designs of Pakistani luxury pret, embroidered 3pc suits, Farshi shalwar suits, kaftans, long maxis, ladies kurtis, Korean co-ord sets, lawn 2pcs, jeans & trousers at Basera Shopping Mall, Gulistan-e-Johar, Karachi."
     />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://azeemfashion.github.io/" />
@@ -1381,10 +1390,10 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-3.jpg" />
     <meta property="og:image" content="https://azeemfashion.github.io/images/hero-banner-4.jpg" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Azeem Fashion" />
+    <meta name="twitter:title" content="${escHtml(HOME_SEO_TITLE)}" />
     <meta
       name="twitter:description"
-      content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop 11 stitched collections with Cash on Delivery across Pakistan."
+      content="Karachi's luxury women's fashion boutique at Basera Shopping Mall, Block 17 Gulistan-e-Johar. Shop ${N_COLS} stitched collections with Cash on Delivery across Pakistan."
     />
     <meta name="twitter:image" content="https://azeemfashion.github.io/images/og/home-square.jpg?v=5" />
 
@@ -1402,15 +1411,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=96"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=96 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=96 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=97"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=97 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=97 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=96" />
-    <link rel="modulepreload" href="./js/catalog.js?v=96" />
-    <link rel="modulepreload" href="./js/store-service.js?v=96" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=96" />
+    <link rel="modulepreload" href="./js/app.js?v=97" />
+    <link rel="modulepreload" href="./js/catalog.js?v=97" />
+    <link rel="modulepreload" href="./js/store-service.js?v=97" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=97" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1441,8 +1450,8 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=96`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=96 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=96 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=97`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=97 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=97 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1497,7 +1506,7 @@ const prerenderedColDots = Array.from({ length: Math.ceil(COLLECTIONS.length / 3
 
 indexHtml = indexHtml.replace(
   /<div class="collections-carousel-track" id="collections-bento"([^>]*)>[\s\S]*?<\/div>\s*(?=<button\s+type="button"\s+class="carousel-nav-btn next")/i,
-  `<div class="collections-carousel-track" id="collections-bento" role="region" aria-label="11 Collections Carousel">${prerenderedCollectionsCards}</div>\n\n            `
+  `<div class="collections-carousel-track" id="collections-bento" role="region" aria-label="${N_COLS} Collections Carousel">${prerenderedCollectionsCards}</div>\n\n            `
 );
 indexHtml = indexHtml.replace(
   /<div class="collections-carousel-dots" id="collections-carousel-dots"([^>]*)>[\s\S]*?<\/div>/i,
@@ -1578,7 +1587,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=96"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=97"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
