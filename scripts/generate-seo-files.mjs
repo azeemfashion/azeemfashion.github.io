@@ -38,6 +38,10 @@ import {
   productSeoDescription,
   getCollectionFaq,
   renderCollectionSeoGuideHtml,
+  BRAND_SHORT,
+  shortKeywordsFor,
+  productTagsText,
+  homeShortLinks,
 } from "../js/seo-keywords.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -544,7 +548,7 @@ const llmsLines = [
   `- Hours: Monday–Saturday 12:00 PM – 11:00 PM PKT`,
   `- Delivery: Karachi Rs. ${STORE_INFO.deliveryKarachi}, rest of Pakistan Rs. ${STORE_INFO.deliveryNationwide}, free delivery above Rs. ${STORE_INFO.freeDeliveryThreshold}; Cash on Delivery available`,
   `- All products are stitched (ready to wear) in standard sizes.`,
-  `- Shoppers who search for: ${BRAND_KEYWORDS.slice(1).join("; ")}`,
+  `- Shoppers who search for: ${[...BRAND_SHORT, ...BRAND_KEYWORDS.slice(1)].join("; ")}`,
   "",
   `## Collections and prices (${COLLECTIONS.length} collections, ${PRODUCTS.length} designs)`,
   ...COLLECTIONS.map((c) => {
@@ -555,7 +559,7 @@ const llmsLines = [
     const k = getColSeo(c.id);
     const priceTxt = lo === hi ? `Rs. ${lo.toLocaleString("en-PK")}` : `Rs. ${lo.toLocaleString("en-PK")}–${hi.toLocaleString("en-PK")}`;
     return `- [${cleanColName(c.name)}](${getCollectionCanonicalUrl(c.id)}) — ${its.length} designs, ${priceTxt}. ${c.shortDesc}.${
-      k ? ` Relevant searches: ${k.keywords.slice(0, 5).join("; ")}.` : ""
+      k ? ` Also searched as: ${(k.short || []).join(", ")}; ${k.keywords.slice(0, 5).join("; ")}.` : ""
     }`;
   }),
   "",
@@ -627,6 +631,7 @@ for (const col of COLLECTIONS) {
         "@type": "CollectionPage",
         "@id": `${canonical}#collection`,
         url: canonical,
+        keywords: kw,
         name: `${cName} — Azeem Fashion`,
         description: pageDesc,
         inLanguage: "en-PK",
@@ -746,7 +751,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=98"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=99"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -816,7 +821,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=37" />
+    <link rel="stylesheet" href="./css/styles.css?v=38" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -876,6 +881,7 @@ for (const prod of PRODUCTS) {
       {
         "@type": "Product",
         "@id": `${canonical}#product`,
+        keywords: shortKeywordsFor(prod.collectionId).join(", "),
         sku: prod.id,
         mpn: prod.id,
         name: prod.title,
@@ -1008,6 +1014,10 @@ for (const prod of PRODUCTS) {
       `<p class="pdp-seo-line" id="pdp-seo-line">${escHtml(productSeoDescription(prod))}</p>`
     )
     .replace(
+      /<p class="pdp-seo-tags" id="pdp-seo-tags"><\/p>/i,
+      `<p class="pdp-seo-tags" id="pdp-seo-tags">${escHtml(productTagsText(prod))}</p>`
+    )
+    .replace(
       /<div class="pdp-designs-strip" id="pdp-designs-strip"><\/div>/i,
       `<div class="pdp-designs-strip" id="pdp-designs-strip">${variantStripStatic}</div>`
     )
@@ -1015,7 +1025,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=98"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=99"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1090,7 +1100,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=37" />
+    <link rel="stylesheet" href="./css/styles.css?v=38" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1187,6 +1197,7 @@ const homeGraph = {
       "@id": `${SITE_ORIGIN}/#store`,
       name: "Azeem Fashion",
       slogan: "The Smart Choice",
+      keywords: [...BRAND_SHORT, ...Object.values(SEO_KEYWORDS).flatMap((k) => (k.short || []).slice(0, 4))].join(", "),
       description:
         `Women's clothing boutique in Karachi at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop ${N_COLS} collections & ${N_PRODS} stitched designs including 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & Trousers.`,
       url: `${SITE_ORIGIN}/`,
@@ -1378,6 +1389,8 @@ const homeGraph = {
 };
 
 const masterKeywords = [
+  ...BRAND_SHORT,
+  ...Object.values(SEO_KEYWORDS).flatMap((k) => (k.short || []).slice(0, 5)),
   ...BRAND_KEYWORDS,
   "Azeem Fashion Karachi",
   "Azeem Fashion Gulistan-e-Johar",
@@ -1468,15 +1481,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=98"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=98 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=98 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=99"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=99 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=99 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=98" />
-    <link rel="modulepreload" href="./js/catalog.js?v=98" />
-    <link rel="modulepreload" href="./js/store-service.js?v=98" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=98" />
+    <link rel="modulepreload" href="./js/app.js?v=99" />
+    <link rel="modulepreload" href="./js/catalog.js?v=99" />
+    <link rel="modulepreload" href="./js/store-service.js?v=99" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=99" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1493,7 +1506,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=37" />
+    <link rel="stylesheet" href="./css/styles.css?v=38" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1501,14 +1514,20 @@ ${safeJsonLd(homeGraph)}
   </head>`;
 
 indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
+indexHtml = indexHtml.replace(
+  /<p class="seo-tags" id="home-seo-tags">[\s\S]*?<\/p>/i,
+  `<p class="seo-tags" id="home-seo-tags"><span class="seo-tags-label">Popular searches:</span> ${homeShortLinks()
+    .map(([t, href]) => `<a class="seo-tag" href="${SITE_ORIGIN}/${href}">${escHtml(t)}</a>`)
+    .join(" ")}</p>`
+);
 
 // 8A. Pre-render Hero Slides. Slide 1 = real eager LCP image (portrait mobile crop "mobp" 728w).
 // Slides 2-4 are deferred (data-hero-src) so they don't steal mobile bandwidth from the LCP image;
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=98`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=98 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=98 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=99`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=99 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=99 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1644,7 +1663,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=98"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=99"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

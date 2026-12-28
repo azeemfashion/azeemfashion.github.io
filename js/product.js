@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=98";
+} from "./catalog.js?v=99";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,12 +12,12 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=98";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=98";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=98";
-import { productSeoTitle, productSeoDescription, getColSeo } from "./seo-keywords.js?v=98";
+} from "./store-service.js?v=99";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=99";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=99";
+import { productSeoTitle, productSeoDescription, getColSeo, productTagsText } from "./seo-keywords.js?v=99";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=98";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=99";
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -611,6 +611,8 @@ function renderProductPage() {
     if (prEl) prEl.textContent = formatPKR(p.price);
     const seoLine = document.getElementById("pdp-seo-line");
     if (seoLine) seoLine.textContent = productSeoDescription(p);
+    const seoTags = document.getElementById("pdp-seo-tags");
+    if (seoTags) seoTags.textContent = productTagsText(p);
   }
 
   // 1. COLOR PHOTO THUMBNAIL STRIP (ONLY shown when THIS SAME DRESS has multiple color photos; NEVER shows other dresses!)

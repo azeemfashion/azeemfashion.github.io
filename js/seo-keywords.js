@@ -23,9 +23,27 @@ export const BRAND_KEYWORDS = [
   "Pakistani women dress price in Pakistan",
 ];
 
+export const BRAND_SHORT = [
+  "dresses",
+  "dress",
+  "ladies dress",
+  "dresses for women",
+  "dresses for girls",
+  "women clothing",
+  "ladies boutique",
+  "boutique",
+  "ready to wear",
+  "pret",
+  "stitched dresses",
+  "online shopping",
+  "clothes",
+];
+
 export const SEO_KEYWORDS = {
   "3-pcs-suit": {
     label: "3 Piece Suit",
+    short: ["suit", "suits", "3 piece", "3 piece suit", "ladies suit", "embroidered suit", "stitched suit", "party wear", "party wear dresses", "eid dress", "eid dresses", "suit design"],
+    urdu: ["تھری پیس سوٹ", "لیڈیز سوٹ"],
     productKw: "Stitched 3 Piece Suit for Women",
     title: "Ladies 3 Piece Suit Price in Pakistan – Stitched & Embroidered | Azeem Fashion",
     keywords: [
@@ -48,6 +66,8 @@ export const SEO_KEYWORDS = {
   },
   "lawn-2pcs": {
     label: "2 Piece Lawn Suit",
+    short: ["lawn", "lawn suit", "lawn suits", "2 piece", "2 piece suit", "lawn 2 piece", "printed suit", "summer dresses", "lawn collection", "lawn suit design"],
+    urdu: ["لان سوٹ", "لان 2 پیس"],
     productKw: "Stitched 2 Piece Lawn Suit",
     title: "2 Piece Lawn Suit Price in Pakistan – Stitched Lawn Suits Online | Azeem Fashion",
     keywords: [
@@ -70,6 +90,8 @@ export const SEO_KEYWORDS = {
   },
   "coat-set": {
     label: "Co Ord Set",
+    short: ["co ord set", "co ord sets", "coord set", "co ords", "crinkle", "two piece", "two piece dress", "western dresses", "korean dress", "coat set"],
+    urdu: ["کو آرڈ سیٹ"],
     productKw: "Korean Crinkle Co Ord Set for Women",
     title: "Co Ord Set for Women Price in Pakistan – Korean Crinkle Co Ords | Azeem Fashion",
     keywords: [
@@ -92,6 +114,8 @@ export const SEO_KEYWORDS = {
   },
   "ladies-kurti": {
     label: "Ladies Kurti",
+    short: ["kurti", "kurtis", "kurta", "short kurti", "kurti design", "kurti designs", "kurta for women", "kurtis for girls", "kurti with jeans", "tunic", "top for girls", "shirt for girls"],
+    urdu: ["کرتی", "لیڈیز کرتی"],
     productKw: "Short Kurti for Girls",
     title: "Ladies Kurti Price in Pakistan – Short Kurti for Girls Online | Azeem Fashion",
     keywords: [
@@ -115,6 +139,8 @@ export const SEO_KEYWORDS = {
   },
   "farshi-shalwar-suit": {
     label: "Farshi Shalwar Suit",
+    short: ["farshi", "farshi shalwar", "farshi suit", "farshi salwar", "farshi shalwar kameez", "farshi shalwar design", "shalwar kameez", "shalwar", "sharara", "gharara"],
+    urdu: ["فرشی شلوار", "شلوار قمیض"],
     productKw: "Stitched Farshi Shalwar Suit",
     title: "Farshi Shalwar Suit Price in Pakistan – Stitched Farshi Shalwar Kameez | Azeem Fashion",
     keywords: [
@@ -137,6 +163,8 @@ export const SEO_KEYWORDS = {
   },
   "kaftaan-printed-2pcs": {
     label: "Kaftan Dress",
+    short: ["kaftan", "kaftaan", "kaftan dress", "printed kaftan", "kaftan style", "kaftan design", "kaftan suit"],
+    urdu: ["کافتان"],
     productKw: "Printed Kaftan 2 Piece Dress",
     title: "Kaftan Dress Price in Pakistan – Printed Kaftan 2 Piece | Azeem Fashion",
     keywords: [
@@ -159,6 +187,8 @@ export const SEO_KEYWORDS = {
   },
   "jorgat-long-maxi": {
     label: "Georgette Long Maxi",
+    short: ["maxi", "maxi dress", "long maxi", "frock", "long frock", "frock design", "georgette", "georgette dress", "gown", "anarkali frock", "jorjet maxi"],
+    urdu: ["میکسی", "جارجٹ میکسی", "فراک"],
     productKw: "Georgette Long Maxi Dress",
     title: "Georgette Long Maxi Dress Price in Pakistan – Stitched Maxi | Azeem Fashion",
     keywords: [
@@ -181,6 +211,8 @@ export const SEO_KEYWORDS = {
   },
   "lawn-long-maxi-3pcs": {
     label: "Lawn Maxi Dress",
+    short: ["lawn maxi", "lawn frock", "long frock", "lawn maxi dress", "lawn maxi frock", "lawn dress", "frock design", "3 piece maxi"],
+    urdu: ["لان میکسی", "لان فراک"],
     productKw: "Stitched Lawn Maxi Dress",
     title: "Lawn Maxi Dress Price in Pakistan – Lawn Long Frock 3 Piece | Azeem Fashion",
     keywords: [
@@ -203,6 +235,8 @@ export const SEO_KEYWORDS = {
   },
   jeans: {
     label: "Ladies Jeans",
+    short: ["jeans", "jeans for women", "jeans for girls", "baggy jeans", "wide leg jeans", "palazzo jeans", "black jeans", "denim", "denim jeans", "jeans pant", "high waist jeans"],
+    urdu: ["جینز", "لیڈیز جینز"],
     productKw: "Ladies Jeans for Girls",
     title: "Ladies Jeans Price in Pakistan – Baggy, Wide Leg & High Waist Jeans | Azeem Fashion",
     keywords: [
@@ -225,6 +259,8 @@ export const SEO_KEYWORDS = {
   },
   trouser: {
     label: "Ladies Trouser",
+    short: ["trouser", "trousers", "trousers for women", "trouser design", "pants for women", "cigarette pants", "chikankari", "chikankari trouser", "capri", "pajama"],
+    urdu: ["ٹراؤزر", "لیڈیز ٹراؤزر"],
     productKw: "Ladies Designer Trouser",
     title: "Ladies Trouser Price in Pakistan – Designer Trousers for Women | Azeem Fashion",
     keywords: [
@@ -292,6 +328,13 @@ export function renderCollectionSeoGuideHtml(colId, stats = {}) {
   return `<div class="seo-guide-card">
       <h2 class="seo-guide-title">${esc(k.guideTitle)}</h2>
       ${k.guide.map((p) => `<p>${esc(p)}</p>`).join("")}
+      ${
+        k.short && k.short.length
+          ? `<p class="seo-tags"><span class="seo-tags-label">Popular searches:</span> ${k.short
+              .map((t) => `<span class="seo-tag">${esc(t)}</span>`)
+              .join(" ")}</p>`
+          : ""
+      }
       <div class="seo-guide-faq">
         ${faq
           .map(
@@ -356,6 +399,43 @@ export function collectionSeoDescription(colId, { count = 0, minPrice = 0 } = {}
 /** Meta keywords string for a collection or product. */
 export function keywordsFor(colId, extra = []) {
   const k = getColSeo(colId);
-  const list = [...extra, ...(k ? k.keywords : []), BRAND, "Azeem Fashion Karachi"];
+  const list = [
+    ...extra,
+    ...(k ? k.short || [] : []),
+    ...(k ? k.keywords : []),
+    ...(k ? k.urdu || [] : []),
+    BRAND,
+    "Azeem Fashion Karachi",
+  ];
   return Array.from(new Set(list.filter(Boolean))).join(", ");
+}
+
+/** Short keyword list (array) for schema `keywords` on a collection/product. */
+export function shortKeywordsFor(colId) {
+  const k = getColSeo(colId);
+  return k ? [...(k.short || []), ...(k.urdu || [])] : [];
+}
+
+/** Visible short "Popular searches" line for product pages. */
+export function productTagsText(prod) {
+  const k = getColSeo(prod?.collectionId);
+  if (!k || !k.short) return "";
+  return `Popular searches: ${k.short.slice(0, 8).join(", ")}`;
+}
+
+/** Homepage chip links: short keyword → collection URL (relative). */
+export function homeShortLinks() {
+  const pick = [
+    ["kurti", "ladies-kurti"], ["short kurti", "ladies-kurti"],
+    ["jeans", "jeans"], ["baggy jeans", "jeans"],
+    ["trouser", "trouser"], ["cigarette pants", "trouser"],
+    ["farshi shalwar", "farshi-shalwar-suit"], ["shalwar kameez", "farshi-shalwar-suit"],
+    ["kaftan", "kaftaan-printed-2pcs"],
+    ["maxi", "jorgat-long-maxi"], ["frock", "jorgat-long-maxi"],
+    ["lawn maxi", "lawn-long-maxi-3pcs"],
+    ["co ord set", "coat-set"],
+    ["3 piece suit", "3-pcs-suit"], ["party wear", "3-pcs-suit"],
+    ["lawn suit", "lawn-2pcs"], ["2 piece", "lawn-2pcs"],
+  ];
+  return pick.map(([t, id]) => [t, `collections/${id}/`]);
 }

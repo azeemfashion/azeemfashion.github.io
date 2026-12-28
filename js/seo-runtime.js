@@ -12,7 +12,8 @@ import {
   productSeoTitle,
   productSeoDescription,
   getCollectionFaq,
-} from "./seo-keywords.js?v=98";
+  shortKeywordsFor,
+} from "./seo-keywords.js?v=99";
 
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 
@@ -216,6 +217,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
         "@type": "CollectionPage",
         "@id": `${canonical}#collection`,
         url: canonical,
+        keywords: keywords,
         name: `${cleanName} — Azeem Fashion`,
         description: desc,
         inLanguage: "en-PK",
@@ -374,6 +376,7 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
       {
         "@type": "Product",
         "@id": `${canonical}#product`,
+        keywords: shortKeywordsFor(colId).join(", "),
         sku: prod.id,
         mpn: prod.id,
         name: prod.title,
