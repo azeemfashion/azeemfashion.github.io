@@ -13,7 +13,7 @@ import {
   productSeoDescription,
   getCollectionFaq,
   shortKeywordsFor,
-} from "./seo-keywords.js?v=99";
+} from "./seo-keywords.js?v=100";
 
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 
@@ -237,6 +237,17 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
             url: getProductCanonicalUrl(p),
             item: {
               "@type": "Product",
+              "@id": `${getProductCanonicalUrl(p)}#product`,
+              url: getProductCanonicalUrl(p),
+              mpn: p.id,
+              ...(Array.isArray(p.colors) && p.colors[0] && p.colors[0].name
+                ? { color: p.colors[0].name }
+                : {}),
+              size: (Array.isArray(p.sizes) ? p.sizes : ["S", "M", "L", "XL"]).filter(
+                (x) => !/unstitch/i.test(String(x || ""))
+              ),
+              audience: { "@type": "PeopleAudience", suggestedGender: "female" },
+              keywords: shortKeywordsFor(p.collectionId).join(", "),
               sku: p.id,
               name: p.title,
               image: toAbsoluteImageUrl(p.image),
