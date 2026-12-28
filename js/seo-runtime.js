@@ -13,7 +13,7 @@ import {
   productSeoDescription,
   getCollectionFaq,
   shortKeywordsFor,
-} from "./seo-keywords.js?v=100";
+} from "./seo-keywords.js?v=101";
 
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 
@@ -94,6 +94,7 @@ function upsertJsonLd(id, graphObj) {
 function buildShippingAndReturnSchema(storeInfo) {
   const karachiFee = Number(storeInfo?.deliveryKarachi || 250);
   return {
+    validFrom: "2026-12-01T00:00:00+05:00",
     shippingDetails: {
       "@type": "OfferShippingDetails",
       shippingRate: {
@@ -235,43 +236,7 @@ export function updateCollectionSeoHead(activeCol, items = [], storeInfo = {}) {
             "@type": "ListItem",
             position: idx + 1,
             url: getProductCanonicalUrl(p),
-            item: {
-              "@type": "Product",
-              "@id": `${getProductCanonicalUrl(p)}#product`,
-              url: getProductCanonicalUrl(p),
-              mpn: p.id,
-              ...(Array.isArray(p.colors) && p.colors[0] && p.colors[0].name
-                ? { color: p.colors[0].name }
-                : {}),
-              size: (Array.isArray(p.sizes) ? p.sizes : ["S", "M", "L", "XL"]).filter(
-                (x) => !/unstitch/i.test(String(x || ""))
-              ),
-              audience: { "@type": "PeopleAudience", suggestedGender: "female" },
-              keywords: shortKeywordsFor(p.collectionId).join(", "),
-              sku: p.id,
-              name: p.title,
-              image: toAbsoluteImageUrl(p.image),
-              description:
-                p.description ||
-                `${p.title} crafted in ${p.fabric || "premium fabric"} by Azeem Fashion Karachi.`,
-              brand: { "@type": "Brand", name: "Azeem Fashion" },
-              category: cleanName,
-              material: p.fabric || "Luxury Pakistani Couture Fabric",
-              offers: {
-                "@type": "Offer",
-                url: getProductCanonicalUrl(p),
-                priceCurrency: "PKR",
-                price: String(Number(p.price || minPrice)),
-                priceValidUntil: "2027-12-31",
-                itemCondition: "https://schema.org/NewCondition",
-                availability:
-                  p.inStock === false
-                    ? "https://schema.org/OutOfStock"
-                    : "https://schema.org/InStock",
-                seller: { "@type": "Organization", name: "Azeem Fashion" },
-                ...merchantExtras,
-              },
-            },
+            name: p.title,
           })),
         },
         offers: {
