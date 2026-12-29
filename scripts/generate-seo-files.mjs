@@ -1560,7 +1560,7 @@ const websiteSiteNameSchema = {
   "@type": "WebSite",
   "@id": `${SITE_ORIGIN}/#website`,
   name: "Azeem Fashion",
-  alternateName: ["Azeem Fashion Karachi", "Azeem Fashions", "Azeem Fashion Boutique"],
+  alternateName: ["Azeem Fashion Karachi", "Azeem Fashions", "Azeem Fashion Boutique", "azeemfashion.github.io"],
   description: HOME_SEO_DESC,
   inLanguage: "en-PK",
   publisher: { "@id": `${SITE_ORIGIN}/#store` },
