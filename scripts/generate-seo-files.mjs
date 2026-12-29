@@ -626,6 +626,16 @@ const INFO_PAGES = buildInfoPages(STORE_INFO, {
   MIN_PRICE: Math.min(...INFO_PRICES),
   MAX_PRICE: Math.max(...INFO_PRICES),
   fmt: (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+  PRICE_LIST: orderedCols
+    .map((c) => {
+      const ps = PRODUCTS.filter((p) => p.collectionId === c.id).map((p) => Number(p.price) || 0).filter(Boolean);
+      if (!ps.length) return "";
+      const f = (n) => String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      const lo = Math.min(...ps), hi = Math.max(...ps);
+      return `${cleanColName(c.name)}: Rs. ${f(lo)}${hi > lo ? `–${f(hi)}` : ""}`;
+    })
+    .filter(Boolean)
+    .join(" · ") + ".",
 });
 const infoUrl = (slug) => `${SITE_ORIGIN}/${slug}/`;
 const INFO_NAV = INFO_PAGES.map((pg) => `<a href="${infoUrl(pg.slug)}">${escHtml(pg.short)}</a>`).join(" · ");
@@ -642,6 +652,15 @@ for (const pg of INFO_PAGES) {
       dateModified: TODAY,
       isPartOf: { "@type": "WebSite", name: "Azeem Fashion", url: `${SITE_ORIGIN}/` },
       about: { "@id": `${SITE_ORIGIN}/#store` },
+      ...(pg.faq
+        ? {
+            mainEntity: pg.faq.map((f) => ({
+              "@type": "Question",
+              name: f.q,
+              acceptedAnswer: { "@type": "Answer", text: f.a },
+            })),
+          }
+        : {}),
     },
     {
       "@context": "https://schema.org",
@@ -674,7 +693,7 @@ for (const pg of INFO_PAGES) {
     <loc>${url}</loc>
     <lastmod>${TODAY}</lastmod>
     <changefreq>monthly</changefreq>
-    <priority>${pg.slug === "about" || pg.slug === "contact" ? "0.5" : "0.3"}</priority>
+    <priority>${["about", "contact", "faq"].includes(pg.slug) ? "0.5" : "0.3"}</priority>
   </url>`);
 }
 
@@ -929,6 +948,9 @@ const llmsLines = [
   `- All products are stitched (ready to wear) in standard sizes.`,
   `- Shoppers who search for: ${[...BRAND_SHORT, ...BRAND_KEYWORDS.slice(1)].join("; ")}`,
   "",
+  `## Quick answers (from ${infoUrl("faq")})`,
+  ...(INFO_PAGES.find((pg) => pg.slug === "faq")?.faq || []).map((f) => `- ${f.q} ${f.a}`),
+  "",
   `## Collections and prices (${COLLECTIONS.length} collections, ${PRODUCTS.length} designs)`,
   ...COLLECTIONS.map((c) => {
     const its = PRODUCTS.filter((p) => p.collectionId === c.id);
@@ -1134,7 +1156,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=110"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=111"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -1413,7 +1435,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=110"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=111"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1590,7 +1612,7 @@ const homeGraph = {
         `Women's clothing boutique in Karachi at Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar. Shop ${N_COLS} collections & ${N_PRODS} stitched designs including 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & Trousers.`,
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
-      priceRange: "PKR 799 - PKR 8,950",
+      priceRange: `PKR ${Math.min(...INFO_PRICES)} - PKR ${Math.max(...INFO_PRICES)}`,
       currenciesAccepted: "PKR",
       paymentAccepted: "Cash, Cash on Delivery (COD), Bank Transfer, Easypaisa, JazzCash",
       image: storeHeroAndCollectionImages,
@@ -1685,76 +1707,7 @@ const homeGraph = {
         name: p.title,
       })),
     },
-    {
-      "@type": "FAQPage",
-      "@id": `${SITE_ORIGIN}/#faq`,
-      mainEntity: [
-        {
-          "@type": "Question",
-          name: "Where is Azeem Fashion boutique located in Karachi?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Azeem Fashion is located at Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi (Open Monday to Saturday, 12:00 PM to 11:00 PM).",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What women's clothing collections are available at Azeem Fashion?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: `Azeem Fashion offers ${N_COLS} stitched women's collections (${N_PRODS} designs): 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Georgette Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Ladies Jeans and Tailored Trousers.`,
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Does Azeem Fashion offer Cash on Delivery in Karachi and all over Pakistan?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes! Azeem Fashion offers fast Cash on Delivery across Karachi (Rs. 250) and nationwide across Pakistan (Rs. 350), with FREE delivery on orders above Rs. 8,000, plus instant WhatsApp ordering at +92 331 2206617.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What sizes are available in Azeem Fashion stitched suits, maxis, co-ord sets, kurtis, and jeans?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "All Azeem Fashion ready-to-wear 3 Pcs suits, Farshi shalwar dresses, kaftans, long maxis, co-ord sets, ladies kurtis, jeans, and trousers are available in stitched sizes Small (S), Medium (M), Large (L), and Extra Large (XL).",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "What is the price of stitched Lawn 2 Pcs, Co-Ord Sets, 3 Pcs Suits, and Farshi Shalwar Suits at Azeem Fashion?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "At Azeem Fashion Karachi, stitched Trousers start from Rs. 799, High-Waist Jeans at Rs. 1,499, Ladies Kurtis from Rs. 1,950, Lawn 2 Pcs & Korean Crinkle Co-Ord Sets from Rs. 2,350, Lawn & Jorgat Long Maxis & Kaftans from Rs. 2,850, and luxury embroidered 3 Pcs & Farshi Shalwar Suits up to Rs. 8,950.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "How can I order Azeem Fashion dresses online on WhatsApp?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Open any dress on https://azeemfashion.github.io/, select your size (S, M, L, XL) and color, and tap Order on WhatsApp (+92 331 2206617) or Cash on Delivery Checkout for instant confirmation.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Which boutique in Basera Shopping Mall Gulistan-e-Johar has stitched Farshi Shalwar suits, Co-Ord Sets, and Kaftans?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Azeem Fashion at Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi stocks ready-to-wear Farshi Shalwar Dresses, Embroidered & Printed Kaftans, Jorgat & Lawn Long Maxis, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Lawn 2 Pcs & 3 Pcs Suits.",
-          },
-        },
-        {
-          "@type": "Question",
-          name: "Can I exchange a dress size at Azeem Fashion?",
-          acceptedAnswer: {
-            "@type": "Answer",
-            text: "Yes, Azeem Fashion offers a 7-day easy size exchange policy on unused stitched outfits with original tags across Karachi and Pakistan.",
-          },
-        },
-      ],
-    },
+    // v110: homepage FAQ schema moved to the visible /faq/ page (markup must match visible content)
   ],
 };
 
@@ -1851,15 +1804,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=110"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=110 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=110 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=111"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=111 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=111 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=110" />
-    <link rel="modulepreload" href="./js/catalog.js?v=110" />
-    <link rel="modulepreload" href="./js/store-service.js?v=110" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=110" />
+    <link rel="modulepreload" href="./js/app.js?v=111" />
+    <link rel="modulepreload" href="./js/catalog.js?v=111" />
+    <link rel="modulepreload" href="./js/store-service.js?v=111" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=111" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1890,8 +1843,8 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=110`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=110 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=110 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=111`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=111 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=111 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -2027,7 +1980,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=110"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=111"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

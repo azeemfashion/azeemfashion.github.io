@@ -5,17 +5,17 @@ import {
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
   orderHomeSections,
-} from "./catalog.js?v=110";
+} from "./catalog.js?v=111";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=110";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=110";
+} from "./store-service.js?v=111";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement } from "./perf-media.js?v=111";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=110";
+import { initFacebookPixel, fbTrackCheckout, fbTrackSearch } from "./fb-pixel.js?v=111";
 // v106: keyword-rich image alt (product title + collection type), no stuffing
 const cardAlt = (p) => {
   const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();
@@ -327,9 +327,9 @@ function renderAndSetupHeroSlideshow() {
           };
           const altText = heroAlts[n] || `Azeem Fashion Couture Banner ${idx + 1}`;
           if (idx === 0) {
-            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=110" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=110 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=110 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
+            return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase 1"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=111" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=111 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=111 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" fetchpriority="high" /></a>`;
           }
-          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=110" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=110 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=110 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
+          return `<a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}"><img src="./images/webp-hero/hero-banner-${n}-mobp.webp?v=111" srcset="./images/webp-hero/hero-banner-${n}-mobp.webp?v=111 728w, ./images/webp-hero/hero-banner-${n}-desk.webp?v=111 1440w" sizes="(max-width: 720px) 96vw, 1280px" width="1280" height="1424" alt="${altText}" loading="lazy" decoding="async" /></a>`;
         }
         return `
         <a href="${href}" class="hero-slide" aria-label="Azeem Fashion Showcase ${idx + 1}">

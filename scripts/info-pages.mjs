@@ -6,7 +6,7 @@
 // Facts only from storeInfo — nothing invented (no founding year, no fake claims).
 // ============================================================================
 export function buildInfoPages(S, ctx) {
-  const { SITE_ORIGIN, N_COLS, N_PRODUCTS, MIN_PRICE, MAX_PRICE, fmt } = ctx;
+  const { SITE_ORIGIN, N_COLS, N_PRODUCTS, MIN_PRICE, MAX_PRICE, fmt, PRICE_LIST = "" } = ctx;
   const NAP = "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi";
   const phone = S.phoneDisplay || "+92 331 2206617";
   const wa = `https://wa.me/${S.whatsappNumber || "923312206617"}`;
@@ -18,6 +18,27 @@ export function buildInfoPages(S, ctx) {
     .map((h) => `<tr><td>${h.day}</td><td>${h.open === false ? "Closed" : h.hours}</td></tr>`)
     .join("");
   const rating = S.rating && S.reviewCount ? `${S.rating} out of 5 from ${S.reviewCount} Google reviews` : "";
+
+  // v110 — FAQ page for answer engines / voice search / AI answers (AEO · VSO · GEO).
+  // Questions are phrased the way people ask out loud; each answer starts with a
+  // short, direct sentence. Facts only from storeInfo + live catalog data.
+  const faq = [
+    ["Where is Azeem Fashion in Karachi?", `Azeem Fashion is at ${NAP}. <a href="${maps}" rel="noopener">Open in Google Maps</a> for directions.`],
+    ["What time does Azeem Fashion open and close?", "Azeem Fashion is open Monday to Saturday from 12 PM to 11 PM. The shop is closed on Sunday."],
+    ["Is Azeem Fashion open on Sunday?", "No. Azeem Fashion is closed on Sunday and open Monday to Saturday, 12 PM to 11 PM."],
+    ["What is Azeem Fashion's phone or WhatsApp number?", `Call or WhatsApp Azeem Fashion on <a href="tel:+${S.whatsappNumber || "923312206617"}">${phone}</a>.`],
+    ["How do I order a dress from Azeem Fashion online?", `Open any dress on the website, choose your size and colour, and tap Order on WhatsApp. You can also send a screenshot to <a href="${wa}" rel="noopener">${phone}</a> on WhatsApp.`],
+    ["Does Azeem Fashion deliver all over Pakistan?", "Yes. Azeem Fashion delivers to every city in Pakistan with Cash on Delivery."],
+    ["How much is delivery?", `Delivery is Rs. ${dK} in Karachi and Rs. ${dN} for the rest of Pakistan. It is free on orders above Rs. ${free}.`],
+    ["How long does delivery take?", "Orders are usually dispatched within a day and arrive in about 1 to 4 days, depending on your city."],
+    ["Can I pay cash on delivery?", "Yes. You can pay in cash when the parcel arrives, or pay and collect in the shop."],
+    ["Can I exchange the size?", `Yes. You can exchange an outfit for another size within 7 days if it is unused, unwashed and has its tags. Read the <a href="${SITE_ORIGIN}/delivery-exchange-policy/">exchange policy</a>.`],
+    ["Are Azeem Fashion dresses stitched or unstitched?", "All Azeem Fashion dresses are stitched and ready to wear in standard Pakistani pret sizes."],
+    ["What sizes are available?", `Most outfits come in S, M, L and XL, and jeans in waist sizes 26 to 36. See the <a href="${SITE_ORIGIN}/guides/ladies-dress-size-guide-pakistan/">size guide</a> to find your size.`],
+    ["What is the price range at Azeem Fashion?", `Prices start from Rs. ${fmt(MIN_PRICE)} and go up to Rs. ${fmt(MAX_PRICE)}.${PRICE_LIST ? ` ${PRICE_LIST}` : ""}`],
+    ["Can I see the dresses in the shop before buying?", `Yes. You can visit the shop at ${NAP} to see and try outfits before you buy.`],
+  ];
+  const stripTags = (h) => h.replace(/<[^>]+>/g, "");
   return [
     {
       slug: "about",
@@ -51,6 +72,17 @@ ${rating ? `<h2>What customers say</h2><p>Azeem Fashion is rated ${rating}. You 
 <div class="tbl"><table><thead><tr><th>Day</th><th>Hours</th></tr></thead><tbody>${hoursRows}</tbody></table></div>
 <h2>Orders &amp; delivery</h2>
 <p>Delivery is Rs. ${dK} in Karachi and Rs. ${dN} for the rest of Pakistan, free above Rs. ${free}, with Cash on Delivery. Read the full <a href="${SITE_ORIGIN}/delivery-exchange-policy/">delivery and exchange policy</a>.</p>`,
+    },
+    {
+      slug: "faq",
+      type: "FAQPage",
+      title: "Azeem Fashion FAQs – Delivery, Sizes, Prices & Shop Timings",
+      short: "FAQs",
+      desc: `Quick answers about Azeem Fashion Karachi: shop address and timings, WhatsApp orders, Cash on Delivery charges, delivery time, sizes, prices and 7-day size exchange.`,
+      h1: "Frequently Asked Questions",
+      faq: faq.map(([q, a]) => ({ q, a: stripTags(a) })),
+      body: `<p><strong>Short answers to the questions customers ask us most.</strong> Still have a question? WhatsApp us on <a href="${wa}" rel="noopener">${phone}</a>.</p>
+${faq.map(([q, a]) => `<h2>${q}</h2>\n<p>${a}</p>`).join("\n")}`,
     },
     {
       slug: "delivery-exchange-policy",

@@ -14,7 +14,7 @@ import {
   productMetaDescription,
   getCollectionFaq,
   shortKeywordsFor,
-} from "./seo-keywords.js?v=110";
+} from "./seo-keywords.js?v=111";
 
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 

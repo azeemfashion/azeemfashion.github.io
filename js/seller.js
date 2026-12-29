@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=110";
+} from "./store-service.js?v=111";
 
 import {
   PBKDF2_ITERATIONS,
@@ -47,7 +47,7 @@ import {
   getAuditLog,
   clearAuditLog,
   evaluatePasswordStrength,
-} from "./security-vault.js?v=110";
+} from "./security-vault.js?v=111";
 
 import {
   COURIER_PRESETS,
@@ -59,7 +59,7 @@ import {
   openPrintableCodLabel,
   buildCustomerTrackingWaUrl,
   getShipmentsHistory,
-} from "./courier-service.js?v=110";
+} from "./courier-service.js?v=111";
 
 import {
   loadVisitorAnalyticsReport,
