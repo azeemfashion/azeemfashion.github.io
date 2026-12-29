@@ -8,20 +8,27 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=105";
+} from "./catalog.js?v=106";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=105";
-import { responsiveImgAttrs } from "./perf-media.js?v=105";
+} from "./store-service.js?v=106";
+import { responsiveImgAttrs } from "./perf-media.js?v=106";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=105";
-import { collectionSeoTitle, renderCollectionSeoGuideHtml } from "./seo-keywords.js?v=105";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=106";
+import { collectionSeoTitle, renderCollectionSeoGuideHtml, getColSeo } from "./seo-keywords.js?v=106";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=105";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=106";
+// v106: keyword-rich image alt (product title + collection type), no stuffing
+const cardAlt = (p) => {
+  const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();
+  const t = String((p && p.title) || "");
+  return c && !t.toLowerCase().includes(c.toLowerCase()) ? `${t} – ${c} | Azeem Fashion` : `${t} | Azeem Fashion`;
+};
+
 
 scheduleStorefrontVisitorTracking("collection");
 
@@ -104,7 +111,7 @@ function renderCollectionPage() {
   }
 
   const titleEl = document.getElementById("col-page-title");
-  if (titleEl) titleEl.textContent = cleanName;
+  if (titleEl) titleEl.textContent = (getColSeo(activeCol.id) || {}).h1 || cleanName;
 
   const countEl = document.getElementById("col-page-count");
   if (countEl) {
@@ -164,7 +171,7 @@ function renderCollectionPage() {
             aria-label="${p.title} — ${formatPKR(p.price)}"
           >
             <div class="product-media">
-              <img ${responsiveImgAttrs(p.image, { spotlight: isSpotlight, eager: idx < 2 })} alt="${p.title} — Azeem Fashion" class="card-main-img" />
+              <img ${responsiveImgAttrs(p.image, { spotlight: isSpotlight, eager: idx < 2 })} alt="${cardAlt(p)}" class="card-main-img" />
               ${
                 !inStock
                   ? `<div class="product-badges"><span class="p-badge sold-out">Sold Out</span></div>`

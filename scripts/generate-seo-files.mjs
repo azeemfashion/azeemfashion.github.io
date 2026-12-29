@@ -36,6 +36,7 @@ import {
   collectionSeoDescription,
   productSeoTitle,
   productSeoDescription,
+  renderProductAboutHtml,
   productMetaDescription,
   getCollectionFaq,
   renderCollectionSeoGuideHtml,
@@ -427,6 +428,12 @@ const MINI_HEAD = (title, desc, canonical, robots) => `<!DOCTYPE html>
     <meta name="description" content="${escHtml(desc)}" />
     <meta name="robots" content="${robots}" />
     ${canonical ? `<link rel="canonical" href="${canonical}" />` : ""}
+    ${canonical ? `<meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Azeem Fashion" />
+    <meta property="og:title" content="${escHtml(title)}" />
+    <meta property="og:description" content="${escHtml(desc)}" />
+    <meta property="og:url" content="${canonical}" />
+    <meta property="og:image" content="${SITE_ORIGIN}/images/og/home-square.jpg?v=5" />` : ""}
     <link rel="icon" href="${SITE_ORIGIN}/favicon.ico?v=2" sizes="48x48" />
     <link rel="icon" type="image/svg+xml" href="${SITE_ORIGIN}/favicon.svg" />
     <meta name="theme-color" content="#070709" />
@@ -849,7 +856,7 @@ for (const col of COLLECTIONS) {
   let bodyWithHooks = collectionBodyTemplate
     .replace(
       /<h1 class="collection-page-title gold-text" id="col-page-title">[\s\S]*?<\/h1>/i,
-      `<h1 class="collection-page-title gold-text" id="col-page-title">${escHtml(cName)}</h1>`
+      `<h1 class="collection-page-title gold-text" id="col-page-title">${escHtml((getColSeo(col.id) || {}).h1 || cName)}</h1>`
     )
     .replace(
       /<span class="collection-page-count" id="col-page-count">[\s\S]*?<\/span>/i,
@@ -871,7 +878,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=105"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=106"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -941,7 +948,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=41" />
+    <link rel="stylesheet" href="./css/styles.css?v=42" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1139,6 +1146,10 @@ for (const prod of PRODUCTS) {
       `<p class="pdp-seo-tags" id="pdp-seo-tags">${escHtml(productTagsText(prod))}</p>`
     )
     .replace(
+      /<div class="pdp-about" id="pdp-about"><\/div>/i,
+      `<div class="pdp-about" id="pdp-about">${renderProductAboutHtml(prod, cName)}</div>`
+    )
+    .replace(
       /<div class="pdp-designs-strip" id="pdp-designs-strip"><\/div>/i,
       `<div class="pdp-designs-strip" id="pdp-designs-strip">${variantStripStatic}</div>`
     )
@@ -1146,7 +1157,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=105"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=106"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1221,7 +1232,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=41" />
+    <link rel="stylesheet" href="./css/styles.css?v=42" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1584,15 +1595,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=105"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=105 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=105 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=106"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=106 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=106 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=105" />
-    <link rel="modulepreload" href="./js/catalog.js?v=105" />
-    <link rel="modulepreload" href="./js/store-service.js?v=105" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=105" />
+    <link rel="modulepreload" href="./js/app.js?v=106" />
+    <link rel="modulepreload" href="./js/catalog.js?v=106" />
+    <link rel="modulepreload" href="./js/store-service.js?v=106" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=106" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1609,7 +1620,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=41" />
+    <link rel="stylesheet" href="./css/styles.css?v=42" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1623,8 +1634,8 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=105`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=105 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=105 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=106`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=106 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=106 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1760,7 +1771,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=105"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=106"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

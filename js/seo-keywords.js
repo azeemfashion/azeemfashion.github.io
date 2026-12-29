@@ -41,6 +41,7 @@ export const BRAND_SHORT = [
 
 export const SEO_KEYWORDS = {
   "3-pcs-suit": {
+    h1: "Ladies 3 Piece Suits",
     label: "3 Piece Suit",
     short: ["suit", "suits", "3 piece", "3 piece suit", "ladies suit", "embroidered suit", "stitched suit", "party wear", "party wear dresses", "eid dress", "eid dresses", "suit design"],
     urdu: ["تھری پیس سوٹ", "لیڈیز سوٹ"],
@@ -65,6 +66,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "lawn-2pcs": {
+    h1: "2 Piece Lawn Suits",
     label: "2 Piece Lawn Suit",
     short: ["lawn", "lawn suit", "lawn suits", "2 piece", "2 piece suit", "lawn 2 piece", "printed suit", "summer dresses", "lawn collection", "lawn suit design"],
     urdu: ["لان سوٹ", "لان 2 پیس"],
@@ -89,6 +91,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "coat-set": {
+    h1: "Co Ord Sets for Women",
     label: "Co Ord Set",
     short: ["co ord set", "co ord sets", "coord set", "co ords", "crinkle", "two piece", "two piece dress", "western dresses", "korean dress", "coat set"],
     urdu: ["کو آرڈ سیٹ"],
@@ -113,6 +116,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "ladies-kurti": {
+    h1: "Ladies Kurti Designs",
     label: "Ladies Kurti",
     short: ["kurti", "kurtis", "kurta", "short kurti", "kurti design", "kurti designs", "kurta for women", "kurtis for girls", "kurti with jeans", "tunic", "top for girls", "shirt for girls"],
     urdu: ["کرتی", "لیڈیز کرتی"],
@@ -138,6 +142,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "farshi-shalwar-suit": {
+    h1: "Farshi Shalwar Suits",
     label: "Farshi Shalwar Suit",
     short: ["farshi", "farshi shalwar", "farshi suit", "farshi salwar", "farshi shalwar kameez", "farshi shalwar design", "shalwar kameez", "shalwar", "sharara", "gharara"],
     urdu: ["فرشی شلوار", "شلوار قمیض"],
@@ -162,6 +167,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "kaftaan-printed-2pcs": {
+    h1: "Printed Kaftan Dresses",
     label: "Kaftan Dress",
     short: ["kaftan", "kaftaan", "kaftan dress", "printed kaftan", "kaftan style", "kaftan design", "kaftan suit"],
     urdu: ["کافتان"],
@@ -186,6 +192,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "jorgat-long-maxi": {
+    h1: "Georgette Long Maxi Dresses",
     label: "Georgette Long Maxi",
     short: ["maxi", "maxi dress", "long maxi", "frock", "long frock", "frock design", "georgette", "georgette dress", "gown", "anarkali frock", "jorjet maxi"],
     urdu: ["میکسی", "جارجٹ میکسی", "فراک"],
@@ -210,6 +217,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   "lawn-long-maxi-3pcs": {
+    h1: "Lawn Maxi Dresses – Long Frock",
     label: "Lawn Maxi Dress",
     short: ["lawn maxi", "lawn frock", "long frock", "lawn maxi dress", "lawn maxi frock", "lawn dress", "frock design", "3 piece maxi"],
     urdu: ["لان میکسی", "لان فراک"],
@@ -234,6 +242,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   jeans: {
+    h1: "Ladies Jeans – Baggy & Wide Leg",
     label: "Ladies Jeans",
     short: ["jeans", "jeans for women", "jeans for girls", "baggy jeans", "wide leg jeans", "palazzo jeans", "black jeans", "denim", "denim jeans", "jeans pant", "high waist jeans"],
     urdu: ["جینز", "لیڈیز جینز"],
@@ -258,6 +267,7 @@ export const SEO_KEYWORDS = {
     ],
   },
   trouser: {
+    h1: "Ladies Trouser Designs",
     label: "Ladies Trouser",
     short: ["trouser", "trousers", "trousers for women", "trouser design", "pants for women", "cigarette pants", "chikankari", "chikankari trouser", "capri", "pajama"],
     urdu: ["ٹراؤزر", "لیڈیز ٹراؤزر"],
@@ -328,6 +338,7 @@ export function renderCollectionSeoGuideHtml(colId, stats = {}) {
   return `<div class="seo-guide-card">
       <h2 class="seo-guide-title">${esc(k.guideTitle)}</h2>
       ${k.guide.map((p) => `<p>${esc(p)}</p>`).join("")}
+      ${collectionGuideExtraHtml(colId)}
       ${
         k.short && k.short.length
           ? `<p class="seo-tags"><span class="seo-tags-label">Popular searches:</span> ${k.short
@@ -456,3 +467,115 @@ export function homeShortLinks() {
   ];
   return pick.map(([t, id]) => [t, `collections/${id}/`]);
 }
+
+// ============================================================================
+// v106 — CONTENT OPTIMIZATION (topical / semantic coverage + contextual links)
+// Lesson from "Why Your Website Isn't Ranking" (Ghulam Ali SEO): the usual gap is
+// on-page CONTENT — cover the related entities shoppers & Google expect (fabric,
+// pieces, fit, styling, care, occasions) and add internal links from INSIDE the
+// content (not only header/footer). Everything below is factual, product-data
+// driven and visible to shoppers — no hidden text, no keyword stuffing.
+// [[collection-id|anchor text]] becomes a contextual internal link.
+// ============================================================================
+const CARE_LAWN = "Lawn is light and breathable: wash gently in cold water with similar colours, dry in shade so the print stays bright, and iron on medium heat while slightly damp.";
+const CARE_COTTON = "Wash in cold water and keep dark shades separate for the first few washes, dry in shade, and iron on medium heat on the reverse side.";
+
+export const PRODUCT_GUIDE = {
+  "ladies-kurti": {
+    fit: "A straight single kurti shirt cut to a comfortable hip-covering length with a rounded apple-cut hem. Available in S, M, L and XL standard Pakistani pret sizes — open the Size Guide above for chest measurements.",
+    style: "Wear it as a kurti with jeans — our [[jeans|baggy and wide-leg ladies jeans]] are the easiest match — or pair it with [[trouser|cambric and chikankari ladies trousers]] for a more traditional look.",
+    care: CARE_COTTON + " Avoid bleach on printed fabric.",
+    occasions: "University, office, everyday casual wear and weekend outings — a breathable kurti for girls that works in every season.",
+  },
+  jeans: {
+    fit: "Women's denim in waist sizes 26, 28, 30, 32, 34 and 36. Choose your usual waist size; if you are between two sizes, pick the larger one for a comfortable modest fit.",
+    style: "Keep it modest with a long-sleeve top or a [[ladies-kurti|printed short kurti]] — the most popular kurti with jeans look. A plain [[trouser|ladies trouser]] is the alternative when you want an eastern outfit.",
+    care: "Wash inside out in cold water, wash dark indigo and black denim separately for the first few washes, and line-dry in shade to keep the colour and shape.",
+    occasions: "Campus, travel, shopping and casual weekend outings.",
+  },
+  trouser: {
+    fit: "Ankle-length ladies trouser with a comfortable waistband in S, M, L and XL. Choose the shade you like from the colour options above.",
+    style: "Match it with any [[ladies-kurti|ladies kurti]], or use it to refresh the bottom of a [[lawn-2pcs|2 piece lawn suit]] or a [[kaftaan-printed-2pcs|printed kaftan]].",
+    care: "Wash in cold water, keep lace and embroidered hems away from rough fabrics, and iron on the reverse side on medium heat.",
+    occasions: "Daily wear, office and festive styling — depending on the design and shade.",
+  },
+  "lawn-2pcs": {
+    fit: "Stitched shirt and matching trouser (2 pieces, no dupatta) in S, M, L and XL standard pret sizes.",
+    style: "Add your own dupatta for formal days or swap the bottom with one of our [[trouser|ladies trousers]]. Want the dupatta included? See our [[3-pcs-suit|ladies 3 piece suits]].",
+    care: CARE_LAWN,
+    occasions: "Summer daily wear, office, college and family visits.",
+  },
+  "3-pcs-suit": {
+    fit: "Complete stitched 3 piece suit — shirt, trouser and dupatta — in S, M, L and XL standard pret sizes.",
+    style: "A complete look on its own. For hot days without a dupatta try our [[lawn-2pcs|2 piece lawn suits]], or the [[lawn-long-maxi-3pcs|lawn maxi 3 piece]] for a flared long frock.",
+    care: CARE_COTTON,
+    occasions: "Eid, family functions, office and everyday wear.",
+  },
+  "coat-set": {
+    fit: "Two matching pieces — textured tunic and wide-leg trouser — in S, M, L and XL with a relaxed, easy fit.",
+    style: "Wear both pieces together as a co ord set, or style the tunic with [[jeans|ladies jeans]] and the wide-leg trouser with a [[ladies-kurti|kurti]].",
+    care: "Crinkle-textured fabric needs little or no ironing: wash in cold water and hang to dry so the texture stays crisp.",
+    occasions: "Travel, brunch, office casual and summer outings.",
+  },
+  "farshi-shalwar-suit": {
+    fit: "Embroidered kameez with a wide white farshi shalwar in S, M, L and XL standard pret sizes. See the fabric details above for the exact pieces included.",
+    style: "The wide farshi shalwar is the statement piece, so keep jewellery simple. For a lighter daily look browse our [[lawn-2pcs|2 piece lawn suits]].",
+    care: "Hand wash embroidered pieces gently in cold water, wash the white shalwar separately, and iron on the reverse side of the embroidery.",
+    occasions: "Eid, mehndi, dholki, family dinners and festive gatherings.",
+  },
+  "kaftaan-printed-2pcs": {
+    fit: "Long straight kameez with a matching printed trouser (2 pieces, no dupatta) in S, M, L and XL standard pret sizes.",
+    style: "No dupatta needed. Swap the bottom with a plain [[trouser|ladies trouser]], or wear the long shirt over [[jeans|wide-leg jeans]] for a modern look.",
+    care: CARE_LAWN,
+    occasions: "Summer daily wear, office, university and travel.",
+  },
+  "jorgat-long-maxi": {
+    fit: "One flowing georgette (jorgat) maxi with inner lining in S, M, L and XL standard pret sizes.",
+    style: "Pair it with a plain [[trouser|ladies trouser]] in a matching shade. For breathable cotton daily wear see our [[lawn-long-maxi-3pcs|lawn maxi dresses]].",
+    care: "Georgette is delicate: hand wash in cold water or dry clean, do not wring, and iron on low heat.",
+    occasions: "Parties, dinners, wedding guest outfits and Eid evenings.",
+  },
+  "lawn-long-maxi-3pcs": {
+    fit: "Flared lawn maxi (long frock) with matching trouser and dupatta — 3 pieces — in S, M, L and XL standard pret sizes.",
+    style: "A full-ghera long frock ready for summer. For evening events see our [[jorgat-long-maxi|georgette long maxi dresses]].",
+    care: CARE_LAWN,
+    occasions: "Summer functions, Eid, family visits and daily wear.",
+  },
+};
+
+const linkify = (txt) =>
+  esc(txt).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, (_, id, a) => `<a href="collections/${id}/">${a}</a>`);
+
+/** Visible "About this product" block on product pages (static + runtime use the same HTML). */
+export function renderProductAboutHtml(prod, colName = "") {
+  if (!prod) return "";
+  const g = PRODUCT_GUIDE[prod.collectionId];
+  const k = getColSeo(prod.collectionId);
+  if (!g) return "";
+  const typeLabel = k ? k.productKw : "Stitched Women's Dress";
+  const cName = String(colName || prod.collectionName || (k ? k.label : "")).replace(/\s*\(All Colors\)/i, "");
+  const colors = Array.isArray(prod.colors) ? prod.colors.map((c) => c && c.name).filter(Boolean) : [];
+  const sizes = (Array.isArray(prod.sizes) ? prod.sizes : []).filter((s) => !/unstitch/i.test(String(s || "")));
+  const cmp = Number(prod.comparePrice) > Number(prod.price) ? ` (regular price Rs. ${fmt(prod.comparePrice)})` : "";
+  const shade = colors.length > 1 ? `${colors.length} shades — ${colors.join(", ")}` : colors.length ? `the ${colors[0]} shade` : "";
+  const intro = `${prod.title} is a ${typeLabel.toLowerCase()} from the ${cName} collection at ${BRAND}, priced at Rs. ${fmt(prod.price)}${cmp}${shade ? ` and available in ${shade}` : ""}${sizes.length ? `, sizes ${sizes.join(", ")}` : ""}. It is stitched and ready to wear, with Cash on Delivery all over Pakistan.`;
+  const detail = [prod.fabric, prod.craftLabel].filter(Boolean).map((t) => String(t).replace(/\s*•\s*/g, ", ")).join(". ");
+  const rows = [
+    ["Fabric & details", esc(detail ? `${detail}.` : "Premium stitched fabric.")],
+    ["Size & fit", linkify(g.fit)],
+    ["How to style it", linkify(g.style)],
+    ["Care instructions", linkify(g.care)],
+    ["Best for", linkify(g.occasions)],
+  ];
+  return `<h2 class="pdp-about-title">About this ${esc(typeLabel)}</h2>
+      <p>${esc(intro)}</p>
+      ${rows.map(([h, p]) => `<h3>${esc(h)}</h3><p>${p}</p>`).join("\n      ")}`;
+}
+
+/** Contextual styling + care paragraph for collection guide cards. */
+export function collectionGuideExtraHtml(colId) {
+  const g = PRODUCT_GUIDE[colId];
+  if (!g) return "";
+  return `<p><strong>Styling tip:</strong> ${linkify(g.style)}</p><p><strong>Fabric care:</strong> ${linkify(g.care)} <strong>Best for:</strong> ${linkify(g.occasions)}</p>`;
+}
+

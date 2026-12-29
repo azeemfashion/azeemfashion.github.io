@@ -1426,7 +1426,7 @@ function renderDashboardTab(root) {
       ${
         ui.setupOpen
           ? `<div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--s-border);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px;font-size:0.8rem;">
-              <div>✅ <strong>106 Couture Products Listed</strong> across all 13 collections</div>
+              <div>✅ <strong>${(storeState.products || []).length} Products Listed</strong> across ${(storeState.collections || []).length} collections</div>
               <div>✅ <strong>Direct WhatsApp Buy Now</strong> active (${esc(storeState.storeInfo?.phoneDisplay || "+92 331 2206617")})</div>
               <div>✅ <strong>Free Lifetime Domain</strong> live on <code>azeemfashion.github.io</code></div>
               <div>✅ <strong>Seller Dashboard Visual Theme Customizer</strong> enabled with live preview</div>

@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=105";
+} from "./catalog.js?v=106";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,12 +12,19 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=105";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=105";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=105";
-import { productSeoTitle, productSeoDescription, getColSeo, productTagsText } from "./seo-keywords.js?v=105";
+} from "./store-service.js?v=106";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=106";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=106";
+import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=106";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=105";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=106";
+// v106: keyword-rich image alt (product title + collection type), no stuffing
+const cardAlt = (p) => {
+  const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();
+  const t = String((p && p.title) || "");
+  return c && !t.toLowerCase().includes(c.toLowerCase()) ? `${t} – ${c} | Azeem Fashion` : `${t} | Azeem Fashion`;
+};
+
 
 scheduleStorefrontVisitorTracking("product");
 
@@ -613,6 +620,8 @@ function renderProductPage() {
     if (seoLine) seoLine.textContent = productSeoDescription(p);
     const seoTags = document.getElementById("pdp-seo-tags");
     if (seoTags) seoTags.textContent = productTagsText(p);
+    const aboutEl = document.getElementById("pdp-about");
+    if (aboutEl) aboutEl.innerHTML = renderProductAboutHtml(p, collectionTitle);
   }
 
   // 1. COLOR PHOTO THUMBNAIL STRIP (ONLY shown when THIS SAME DRESS has multiple color photos; NEVER shows other dresses!)
@@ -888,7 +897,7 @@ function renderRelatedProducts(currentProd) {
           aria-label="${item.title} — ${formatPKR(item.price)}"
         >
           <div class="product-media">
-            <img ${responsiveImgAttrs(item.image, { spotlight: isSpotlight })} alt="${item.title} — Azeem Fashion" class="card-main-img" />
+            <img ${responsiveImgAttrs(item.image, { spotlight: isSpotlight })} alt="${cardAlt(item)}" class="card-main-img" />
             ${
               !inStock
                 ? `<div class="product-badges"><span class="p-badge sold-out">Sold Out</span></div>`
