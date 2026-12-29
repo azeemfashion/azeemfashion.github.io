@@ -27,6 +27,7 @@ import {
   getProductCanonicalUrl,
 } from "../js/seo-runtime.js";
 import { responsiveImgAttrs, webpVariantUrls } from "../js/perf-media.js";
+import { GUIDES } from "./guides-content.mjs";
 import {
   SEO_KEYWORDS,
   BRAND_KEYWORDS,
@@ -37,6 +38,8 @@ import {
   productSeoTitle,
   productSeoDescription,
   renderProductAboutHtml,
+  collectionIntroText,
+  GUIDE_LINKS,
   productMetaDescription,
   getCollectionFaq,
   renderCollectionSeoGuideHtml,
@@ -442,6 +445,170 @@ const MINI_HEAD = (title, desc, canonical, robots) => `<!DOCTYPE html>
 const fmtRs = (n) => `Rs. ${Number(n || 0).toLocaleString("en-PK")}`;
 const orderedCols = orderHomeSections(COLLECTIONS).filter((c) => PRODUCTS.some((p) => p.collectionId === c.id));
 
+// ---------------------------------------------------------------------------
+// v107: STYLE & BUYING GUIDES (/guides/ + /guides/<slug>/) — informational content
+// that links (contextually) to collections, products and other guides.
+// ---------------------------------------------------------------------------
+const GUIDE_CSS = `
+  .crumbs{font-size:.8rem;color:#8f887a;margin:0 0 12px}.crumbs a{color:#c9b47a}
+  article{max-width:820px}article p,article li{color:#cfc8b6;font-size:.95rem;line-height:1.7;overflow-wrap:anywhere}
+  article h2{font-size:1.5rem;margin:30px 0 8px}article h3{color:#f0e2b0;font-size:1.02rem;margin:18px 0 4px;font-family:inherit}
+  article ul,article ol{padding-left:20px;margin:6px 0 12px}article ul{list-style:disc}article li{border:0;padding:3px 0}
+  article a{text-decoration:underline;text-underline-offset:2px}
+  .toc{border:1px solid rgba(212,175,55,.25);border-radius:12px;padding:12px 16px;margin:16px 0;background:#0d0d10}
+  .toc strong{color:#e2bd4e;font-size:.9rem}.toc ol{margin:6px 0 0}.toc li{font-size:.88rem}
+  .tbl{overflow-x:auto;max-width:100%;margin:10px 0}table{border-collapse:collapse;width:100%;font-size:.85rem}
+  th,td{border:1px solid rgba(212,175,55,.2);padding:8px;text-align:left;vertical-align:top;color:#cfc8b6}th{color:#e2bd4e;background:#0d0d10}
+  .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:12px 0 4px;padding:0;list-style:none}
+  .cards li{border:1px solid rgba(212,175,55,.18);border-radius:12px;overflow:hidden;padding:0;background:#0d0d10}
+  .cards a{display:block;text-decoration:none}.cards img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block;background:#15151a}
+  .cards span{display:block;padding:8px 10px 2px;color:#e9e2cf;font-size:.82rem;line-height:1.35}.cards b{display:block;padding:0 10px 10px;color:#e2bd4e;font-size:.85rem}
+  .cta{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:16px;margin:22px 0;background:#0f0e0a}
+  .cta .btn{margin:8px 8px 0 0;background:#e2bd4e;color:#070709;font-weight:600;text-decoration:none}
+  details{border-top:1px solid rgba(212,175,55,.15);padding:10px 0}summary{cursor:pointer;color:#f0e2b0;font-weight:600}
+  .guide-list li{padding:12px 0}.guide-list p{margin:4px 0 0;color:#a9a293;font-size:.88rem}
+`;
+const guideUrl = (slug) => `${SITE_ORIGIN}/guides/${slug}/`;
+const guidesIndexUrl = `${SITE_ORIGIN}/guides/`;
+const PROD_BY_ID = Object.fromEntries(PRODUCTS.map((p) => [p.id, p]));
+const absImg = (src) => `${SITE_ORIGIN}/${String(src || "").replace(/^\.\//, "").replace(/\?.*$/, "")}`;
+const rootImg = (src) => `/${String(src || "").replace(/^\.\//, "")}`;
+function guideLinkify(html) {
+  return String(html).replace(/\[\[([cpg]):([A-Za-z0-9-]+)\|([^\]]+)\]\]/g, (m, t, id, a) => {
+    if (t === "c") {
+      if (!COLLECTIONS.some((c) => c.id === id)) throw new Error(`guide link: unknown collection ${id}`);
+      return `<a href="${getCollectionCanonicalUrl(id)}">${a}</a>`;
+    }
+    if (t === "p") {
+      const p = PROD_BY_ID[id];
+      if (!p) throw new Error(`guide link: unknown product ${id}`);
+      return `<a href="${getProductCanonicalUrl(p)}">${a}</a>`;
+    }
+    if (!GUIDES.some((x) => x.slug === id)) throw new Error(`guide link: unknown guide ${id}`);
+    return `<a href="${guideUrl(id)}">${a}</a>`;
+  });
+}
+const guideCard = (p) => {
+  const w = webpVariantUrls(p.image);
+  const img = w ? rootImg(w.sm) : rootImg(p.image);
+  return `<li><a href="${getProductCanonicalUrl(p)}"><img src="${escHtml(img)}" alt="${escHtml(`${p.title} – ${cleanColName(p.collectionName)} | Azeem Fashion`)}" width="340" height="425" loading="lazy" decoding="async" /><span>${escHtml(p.shortTitle || p.title)}</span><b>${fmtRs(p.price)}</b></a></li>`;
+};
+fs.mkdirSync(path.join(ROOT, "guides"), { recursive: true });
+for (const gd of GUIDES) {
+  const url = guideUrl(gd.slug);
+  const picks = gd.picks.map((id) => PROD_BY_ID[id]).filter(Boolean);
+  if (picks.length !== gd.picks.length) throw new Error(`guide ${gd.slug}: missing pick`);
+  const secs = gd.sections.map((s, i) => ({ ...s, id: `s${i + 1}` }));
+  const faqLd = {
+    "@type": "FAQPage",
+    "@id": `${url}#faq`,
+    mainEntity: gd.faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+  const ld = {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Azeem Fashion", item: `${SITE_ORIGIN}/` },
+          { "@type": "ListItem", position: 2, name: "Style Guides", item: guidesIndexUrl },
+          { "@type": "ListItem", position: 3, name: gd.h1, item: url },
+        ],
+      },
+      {
+        "@type": "Article",
+        "@id": `${url}#article`,
+        headline: gd.h1.slice(0, 110),
+        description: gd.desc,
+        image: [absImg(gd.image), ...picks.slice(0, 2).map((p) => absImg(p.image))],
+        datePublished: TODAY,
+        dateModified: TODAY,
+        author: { "@type": "Organization", name: "Azeem Fashion", url: `${SITE_ORIGIN}/` },
+        publisher: { "@type": "Organization", name: "Azeem Fashion", logo: { "@type": "ImageObject", url: `${SITE_ORIGIN}/images/og/home-square.jpg` } },
+        mainEntityOfPage: url,
+        about: gd.collections.map((c) => ({ "@type": "Thing", name: cleanColName((COLLECTIONS.find((x) => x.id === c) || {}).name || c), url: getCollectionCanonicalUrl(c) })),
+      },
+      faqLd,
+    ],
+  };
+  const others = GUIDES.filter((x) => x.slug !== gd.slug);
+  const page = `${MINI_HEAD(gd.title, gd.desc, url, "index, follow, max-image-preview:large").replace(
+    `<meta property="og:image" content="${SITE_ORIGIN}/images/og/home-square.jpg?v=5" />`,
+    `<meta property="og:image" content="${absImg(gd.image)}" />`
+  ).replace("</style>", `${GUIDE_CSS}</style>`).replace('<meta property="og:type" content="website" />', '<meta property="og:type" content="article" />')}
+  <body>
+    <div class="wrap">
+      <div class="top"><a class="brand" href="${SITE_ORIGIN}/">AZEEM FASHION</a><a class="btn" href="${guidesIndexUrl}">All Guides</a></div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE_ORIGIN}/">Home</a> › <a href="${guidesIndexUrl}">Style Guides</a> › ${escHtml(gd.short)}</nav>
+      <article>
+        <h1>${escHtml(gd.h1)}</h1>
+        <p class="lead">By Azeem Fashion, Karachi · Updated ${TODAY}</p>
+        ${gd.intro.map((p) => `<p>${guideLinkify(p)}</p>`).join("\n        ")}
+        <nav class="toc" aria-label="Contents"><strong>In this guide</strong><ol>
+          ${secs.map((s) => `<li><a href="#${s.id}">${escHtml(s.h2)}</a></li>`).join("")}<li><a href="#picks">Our picks</a></li><li><a href="#faq">FAQ</a></li>
+        </ol></nav>
+        ${secs.map((s) => `<h2 id="${s.id}">${escHtml(s.h2)}</h2>\n${guideLinkify(s.html)}`).join("\n        ")}
+        <h2 id="picks">Our picks</h2>
+        <ul class="cards">${picks.map(guideCard).join("")}</ul>
+        <div class="cta">
+          <h2 style="margin-top:0">Conclusion</h2>
+          <p>${guideLinkify(gd.conclusion)}</p>
+          <a class="btn" href="https://wa.me/${STORE_INFO.whatsappNumber}">Order on WhatsApp</a><a class="btn" href="${getCollectionCanonicalUrl(gd.collections[0])}">Shop ${escHtml(cleanColName((COLLECTIONS.find((x) => x.id === gd.collections[0]) || {}).name || ""))}</a>
+        </div>
+        <h2 id="faq">Frequently asked questions</h2>
+        ${gd.faq.map(([q, a]) => `<details><summary>${escHtml(q)}</summary><p>${escHtml(a)}</p></details>`).join("\n        ")}
+        <h2>More style guides</h2>
+        <ul>${others.map((o) => `<li><a href="${guideUrl(o.slug)}">${escHtml(o.h1)}</a></li>`).join("")}</ul>
+      </article>
+    </div>
+    <script type="application/ld+json">${JSON.stringify(ld)}</script>
+  </body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, "guides", gd.slug), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, "guides", gd.slug, "index.html"), page, "utf8");
+  sitemapEntries.push(`  <url>
+    <loc>${url}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.6</priority>
+    <image:image><image:loc>${escHtml(absImg(gd.image))}</image:loc><image:title>${escHtml(gd.h1)}</image:title></image:image>
+  </url>`);
+}
+const guidesIndexDesc = `Style and buying guides from Azeem Fashion Karachi: kurti with jeans ideas, best summer fabrics and a ladies size guide for ordering stitched dresses online.`;
+const guidesIndexPage = `${MINI_HEAD("Style & Buying Guides for Women's Clothing | Azeem Fashion", guidesIndexDesc, guidesIndexUrl, "index, follow").replace("</style>", `${GUIDE_CSS}</style>`)}
+  <body>
+    <div class="wrap">
+      <div class="top"><a class="brand" href="${SITE_ORIGIN}/">AZEEM FASHION</a><a class="btn" href="${SITE_ORIGIN}/">← Home</a></div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE_ORIGIN}/">Home</a> › Style Guides</nav>
+      <article>
+        <h1>Style &amp; Buying Guides</h1>
+        <p class="lead">Practical guides to help you choose, style and size stitched Pakistani clothing — written by the Azeem Fashion team in Gulistan-e-Johar, Karachi.</p>
+        <ul class="guide-list" style="list-style:none;padding:0">
+${GUIDES.map((gd) => `          <li><h2 style="margin:0;font-size:1.25rem"><a href="${guideUrl(gd.slug)}">${escHtml(gd.h1)}</a></h2><p>${escHtml(gd.desc)}</p></li>`).join("\n")}
+        </ul>
+        <p>Shop all collections: ${orderedCols.map((c) => `<a href="${getCollectionCanonicalUrl(c.id)}">${escHtml(cleanColName(c.name))}</a>`).join(" · ")}</p>
+      </article>
+    </div>
+    <script type="application/ld+json">${JSON.stringify({
+      "@context": "https://schema.org",
+      "@type": "CollectionPage",
+      name: "Style & Buying Guides",
+      url: guidesIndexUrl,
+      hasPart: GUIDES.map((gd) => ({ "@type": "Article", headline: gd.h1.slice(0, 110), url: guideUrl(gd.slug) })),
+    })}</script>
+  </body>
+</html>
+`;
+fs.writeFileSync(path.join(ROOT, "guides", "index.html"), guidesIndexPage, "utf8");
+sitemapEntries.push(`  <url>
+    <loc>${guidesIndexUrl}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>`);
+for (const k of Object.keys(GUIDE_LINKS)) if (!GUIDES.some((x) => x.slug === k)) throw new Error(`GUIDE_LINKS slug without page: ${k}`);
+
 const htmlSitemapUrl = `${SITE_ORIGIN}/sitemap/`;
 const htmlSitemapSections = orderedCols
   .map((col) => {
@@ -475,6 +642,12 @@ const htmlSitemapPage = `${MINI_HEAD(
 ${orderedCols.map((c) => `        <a href="${getCollectionCanonicalUrl(c.id)}">${escHtml(cleanColName(c.name))}</a>`).join("\n")}
       </nav>
 ${htmlSitemapSections}
+      <section>
+        <h2><a href="${guidesIndexUrl}">Style &amp; Buying Guides</a></h2>
+        <ul class="grid">
+${GUIDES.map((gd) => `          <li><a href="${guideUrl(gd.slug)}">${escHtml(gd.h1)}</a></li>`).join("\n")}
+        </ul>
+      </section>
     </div>
   </body>
 </html>
@@ -694,6 +867,9 @@ const llmsLines = [
     }`;
   }),
   "",
+  `## Style & buying guides`,
+  ...GUIDES.map((gd) => `- [${gd.h1}](${guideUrl(gd.slug)}): ${gd.desc}`),
+  "",
   `## Complete product catalog`,
   ...PRODUCTS.map((p) => {
     const k = getColSeo(p.collectionId);
@@ -863,6 +1039,10 @@ for (const col of COLLECTIONS) {
       `<span class="collection-page-count" id="col-page-count">${items.length} Stitched Designs</span>`
     )
     .replace(
+      /<p class="collection-page-intro" id="col-page-intro"><\/p>/i,
+      `<p class="collection-page-intro" id="col-page-intro">${escHtml(collectionIntroText(col.id, { count: items.length, minPrice }))}</p>`
+    )
+    .replace(
       /<div class="col-switcher-scroll" id="col-switcher-pills"([^>]*)><\/div>/i,
       `<div class="col-switcher-scroll" id="col-switcher-pills"$1>${staticSwitcherHtml}</div>`
     )
@@ -878,7 +1058,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=106"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=107"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -948,7 +1128,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=42" />
+    <link rel="stylesheet" href="./css/styles.css?v=43" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1147,7 +1327,7 @@ for (const prod of PRODUCTS) {
     )
     .replace(
       /<div class="pdp-about" id="pdp-about"><\/div>/i,
-      `<div class="pdp-about" id="pdp-about">${renderProductAboutHtml(prod, cName)}</div>`
+      `<div class="pdp-about" id="pdp-about">${renderProductAboutHtml(prod, cName, STORE_INFO)}</div>`
     )
     .replace(
       /<div class="pdp-designs-strip" id="pdp-designs-strip"><\/div>/i,
@@ -1157,7 +1337,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=106"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=107"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1232,7 +1412,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=42" />
+    <link rel="stylesheet" href="./css/styles.css?v=43" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1595,15 +1775,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=106"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=106 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=106 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=107"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=107 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=107 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=106" />
-    <link rel="modulepreload" href="./js/catalog.js?v=106" />
-    <link rel="modulepreload" href="./js/store-service.js?v=106" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=106" />
+    <link rel="modulepreload" href="./js/app.js?v=107" />
+    <link rel="modulepreload" href="./js/catalog.js?v=107" />
+    <link rel="modulepreload" href="./js/store-service.js?v=107" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=107" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1620,7 +1800,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=42" />
+    <link rel="stylesheet" href="./css/styles.css?v=43" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1634,8 +1814,8 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=106`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=106 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=106 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=107`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=107 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=107 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1771,7 +1951,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=106"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=107"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");

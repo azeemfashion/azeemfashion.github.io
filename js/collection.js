@@ -8,20 +8,20 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=106";
+} from "./catalog.js?v=107";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=106";
-import { responsiveImgAttrs } from "./perf-media.js?v=106";
+} from "./store-service.js?v=107";
+import { responsiveImgAttrs } from "./perf-media.js?v=107";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=106";
-import { collectionSeoTitle, renderCollectionSeoGuideHtml, getColSeo } from "./seo-keywords.js?v=106";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=107";
+import { collectionSeoTitle, renderCollectionSeoGuideHtml, getColSeo, collectionIntroText } from "./seo-keywords.js?v=107";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=106";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=107";
 // v106: keyword-rich image alt (product title + collection type), no stuffing
 const cardAlt = (p) => {
   const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();
@@ -112,6 +112,15 @@ function renderCollectionPage() {
 
   const titleEl = document.getElementById("col-page-title");
   if (titleEl) titleEl.textContent = (getColSeo(activeCol.id) || {}).h1 || cleanName;
+
+  const introEl = document.getElementById("col-page-intro");
+  if (introEl) {
+    const prI = items.map((x) => Number(x.price || 0)).filter((n) => n > 0);
+    introEl.textContent = collectionIntroText(activeCol.id, {
+      count: items.length,
+      minPrice: prI.length ? Math.min(...prI) : 0,
+    });
+  }
 
   const countEl = document.getElementById("col-page-count");
   if (countEl) {

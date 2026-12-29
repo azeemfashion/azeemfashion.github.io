@@ -4531,3 +4531,31 @@ body.theme-light-mode .io-field textarea {
   text-underline-offset: 2px;
 }
 .collection-page-title { overflow-wrap: anywhere; }
+
+/* ===== v107: benefit/trust lists, guide link, collection intro ===== */
+.pdp-about-list {
+  margin: 2px 0 8px;
+  padding-left: 18px;
+  list-style: disc;
+}
+.pdp-about-list li {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  margin: 2px 0;
+}
+.pdp-about-trust li::marker { color: var(--gold-champagne); }
+.pdp-about .pdp-about-guide {
+  margin-top: 6px;
+  color: var(--text-ivory);
+}
+.collection-page-intro {
+  max-width: 640px;
+  margin: 8px auto 0;
+  font-size: 0.84rem;
+  line-height: 1.55;
+  color: var(--text-muted);
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+.collection-page-intro:empty { display: none; }

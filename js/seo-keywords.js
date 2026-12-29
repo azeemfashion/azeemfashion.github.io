@@ -482,60 +482,80 @@ const CARE_COTTON = "Wash in cold water and keep dark shades separate for the fi
 
 export const PRODUCT_GUIDE = {
   "ladies-kurti": {
+    intro: "Printed single kurtis with apple-cut hems — made to wear with jeans or trousers.",
+    benefits: ["Breathable cotton-based fabric — comfortable through long, hot days", "Hip-covering apple-cut hem — modest with jeans or trousers", "Stitched and ready to wear — wear it the day it arrives", "Budget-friendly — build a full week of outfits"],
     fit: "A straight single kurti shirt cut to a comfortable hip-covering length with a rounded apple-cut hem. Available in S, M, L and XL standard Pakistani pret sizes — open the Size Guide above for chest measurements.",
     style: "Wear it as a kurti with jeans — our [[jeans|baggy and wide-leg ladies jeans]] are the easiest match — or pair it with [[trouser|cambric and chikankari ladies trousers]] for a more traditional look.",
     care: CARE_COTTON + " Avoid bleach on printed fabric.",
     occasions: "University, office, everyday casual wear and weekend outings — a breathable kurti for girls that works in every season.",
   },
   jeans: {
+    intro: "Modest baggy, wide-leg and straight denim in waist sizes 26–36, made to pair with kurtis.",
+    benefits: ["Modest denim styles — made to pair with kurtis and long tops", "Waist sizes 26 to 36 — a fit for most body types", "Cotton and stretch denim — easy movement all day", "One pair, many outfits — works with every kurti"],
     fit: "Women's denim in waist sizes 26, 28, 30, 32, 34 and 36. Choose your usual waist size; if you are between two sizes, pick the larger one for a comfortable modest fit.",
     style: "Keep it modest with a long-sleeve top or a [[ladies-kurti|printed short kurti]] — the most popular kurti with jeans look. A plain [[trouser|ladies trouser]] is the alternative when you want an eastern outfit.",
     care: "Wash inside out in cold water, wash dark indigo and black denim separately for the first few washes, and line-dry in shade to keep the colour and shape.",
     occasions: "Campus, travel, shopping and casual weekend outings.",
   },
   trouser: {
+    intro: "Cambric and chikankari ankle trousers in many shades to match any kurti or suit.",
+    benefits: ["Cambric cotton fabrics — smooth, structured and comfortable", "Several shades per design — match any kurti or shirt", "Ankle length — neat with khussa, sandals or heels", "An easy way to refresh your old suits"],
     fit: "Ankle-length ladies trouser with a comfortable waistband in S, M, L and XL. Choose the shade you like from the colour options above.",
     style: "Match it with any [[ladies-kurti|ladies kurti]], or use it to refresh the bottom of a [[lawn-2pcs|2 piece lawn suit]] or a [[kaftaan-printed-2pcs|printed kaftan]].",
     care: "Wash in cold water, keep lace and embroidered hems away from rough fabrics, and iron on the reverse side on medium heat.",
     occasions: "Daily wear, office and festive styling — depending on the design and shade.",
   },
   "lawn-2pcs": {
+    intro: "Summer lawn shirt and matching trouser sets — light, breathable and ready to wear.",
+    benefits: ["100% summer lawn — light and breathable in Karachi heat", "Matching shirt and trouser — a coordinated look, no extra shopping", "No dupatta — cooler and easier for daily wear", "Stitched in standard sizes — ready to wear"],
     fit: "Stitched shirt and matching trouser (2 pieces, no dupatta) in S, M, L and XL standard pret sizes.",
     style: "Add your own dupatta for formal days or swap the bottom with one of our [[trouser|ladies trousers]]. Want the dupatta included? See our [[3-pcs-suit|ladies 3 piece suits]].",
     care: CARE_LAWN,
     occasions: "Summer daily wear, office, college and family visits.",
   },
   "3-pcs-suit": {
+    intro: "Pure soft cotton shirt, trouser and printed dupatta — complete stitched suits.",
+    benefits: ["Pure soft cotton — comfortable for all-day wear", "Shirt, trouser and printed dupatta — a complete outfit in one order", "Stitched in standard sizes — ready for Eid and functions", "Several shades available on selected designs"],
     fit: "Complete stitched 3 piece suit — shirt, trouser and dupatta — in S, M, L and XL standard pret sizes.",
     style: "A complete look on its own. For hot days without a dupatta try our [[lawn-2pcs|2 piece lawn suits]], or the [[lawn-long-maxi-3pcs|lawn maxi 3 piece]] for a flared long frock.",
     care: CARE_COTTON,
     occasions: "Eid, family functions, office and everyday wear.",
   },
   "coat-set": {
+    intro: "Korean crinkle-textured tunics with matching wide-leg trousers.",
+    benefits: ["Korean crinkle-textured fabric — airy and low-iron", "Matching wide-leg trouser — a put-together look in seconds", "Pieces work separately too — more outfits from one set", "Relaxed fit — comfortable for travel and long days"],
     fit: "Two matching pieces — textured tunic and wide-leg trouser — in S, M, L and XL with a relaxed, easy fit.",
     style: "Wear both pieces together as a co ord set, or style the tunic with [[jeans|ladies jeans]] and the wide-leg trouser with a [[ladies-kurti|kurti]].",
     care: "Crinkle-textured fabric needs little or no ironing: wash in cold water and hang to dry so the texture stays crisp.",
     occasions: "Travel, brunch, office casual and summer outings.",
   },
   "farshi-shalwar-suit": {
+    intro: "Embroidered kameez with wide white farshi shalwar for Eid and festive days.",
+    benefits: ["Embroidered kameez — a festive finish for Eid and family events", "Wide white farshi shalwar — graceful flow and movement", "Stitched and ready — perfect for last-minute festive plans", "Standard S–XL sizes chosen by kameez chest"],
     fit: "Embroidered kameez with a wide white farshi shalwar in S, M, L and XL standard pret sizes. See the fabric details above for the exact pieces included.",
     style: "The wide farshi shalwar is the statement piece, so keep jewellery simple. For a lighter daily look browse our [[lawn-2pcs|2 piece lawn suits]].",
     care: "Hand wash embroidered pieces gently in cold water, wash the white shalwar separately, and iron on the reverse side of the embroidery.",
     occasions: "Eid, mehndi, dholki, family dinners and festive gatherings.",
   },
   "kaftaan-printed-2pcs": {
+    intro: "Long straight lawn kameez with matching printed trouser — no dupatta needed.",
+    benefits: ["Self-stripe dobby and printed lawn — breathable for summer", "Long straight kameez — modest, flattering length", "Matching printed trouser — a coordinated look", "No dupatta needed — easy daily styling"],
     fit: "Long straight kameez with a matching printed trouser (2 pieces, no dupatta) in S, M, L and XL standard pret sizes.",
     style: "No dupatta needed. Swap the bottom with a plain [[trouser|ladies trouser]], or wear the long shirt over [[jeans|wide-leg jeans]] for a modern look.",
     care: CARE_LAWN,
     occasions: "Summer daily wear, office, university and travel.",
   },
   "jorgat-long-maxi": {
+    intro: "Flowing georgette long maxis with inner lining for parties and evenings.",
+    benefits: ["Soft flowing georgette — elegant drape for events", "Inner lining — no see-through worries", "One-piece maxi — dressed up in seconds", "Lightweight — comfortable for long evenings"],
     fit: "One flowing georgette (jorgat) maxi with inner lining in S, M, L and XL standard pret sizes.",
     style: "Pair it with a plain [[trouser|ladies trouser]] in a matching shade. For breathable cotton daily wear see our [[lawn-long-maxi-3pcs|lawn maxi dresses]].",
     care: "Georgette is delicate: hand wash in cold water or dry clean, do not wring, and iron on low heat.",
     occasions: "Parties, dinners, wedding guest outfits and Eid evenings.",
   },
   "lawn-long-maxi-3pcs": {
+    intro: "Flared lawn long frocks with matching trouser and dupatta.",
+    benefits: ["100% summer lawn — breathable even in a long frock", "Flared full-ghera cut — graceful movement", "Complete 3 pieces with trouser and dupatta", "Stitched and ready to wear"],
     fit: "Flared lawn maxi (long frock) with matching trouser and dupatta — 3 pieces — in S, M, L and XL standard pret sizes.",
     style: "A full-ghera long frock ready for summer. For evening events see our [[jorgat-long-maxi|georgette long maxi dresses]].",
     care: CARE_LAWN,
@@ -547,7 +567,7 @@ const linkify = (txt) =>
   esc(txt).replace(/\[\[([a-z0-9-]+)\|([^\]]+)\]\]/g, (_, id, a) => `<a href="collections/${id}/">${a}</a>`);
 
 /** Visible "About this product" block on product pages (static + runtime use the same HTML). */
-export function renderProductAboutHtml(prod, colName = "") {
+export function renderProductAboutHtml(prod, colName = "", store = {}) {
   if (!prod) return "";
   const g = PRODUCT_GUIDE[prod.collectionId];
   const k = getColSeo(prod.collectionId);
@@ -560,22 +580,79 @@ export function renderProductAboutHtml(prod, colName = "") {
   const shade = colors.length > 1 ? `${colors.length} shades — ${colors.join(", ")}` : colors.length ? `the ${colors[0]} shade` : "";
   const intro = `${prod.title} is a ${typeLabel.toLowerCase()} from the ${cName} collection at ${BRAND}, priced at Rs. ${fmt(prod.price)}${cmp}${shade ? ` and available in ${shade}` : ""}${sizes.length ? `, sizes ${sizes.join(", ")}` : ""}. It is stitched and ready to wear, with Cash on Delivery all over Pakistan.`;
   const detail = [prod.fabric, prod.craftLabel].filter(Boolean).map((t) => String(t).replace(/\s*•\s*/g, ", ")).join(". ");
+  const dK = Number(store.deliveryKarachi ?? 250);
+  const dN = Number(store.deliveryNationwide ?? 350);
+  const free = Number(store.freeDeliveryThreshold ?? 8000);
+  const guideSlug = COLLECTION_GUIDE[prod.collectionId];
+  const sizeGuide = "ladies-dress-size-guide-pakistan";
+  const fitHtml = `${linkify(g.fit)} See the full <a href="guides/${sizeGuide}/">ladies size guide</a>.`;
   const rows = [
     ["Fabric & details", esc(detail ? `${detail}.` : "Premium stitched fabric.")],
-    ["Size & fit", linkify(g.fit)],
-    ["How to style it", linkify(g.style)],
-    ["Care instructions", linkify(g.care)],
     ["Best for", linkify(g.occasions)],
+    ["How to style it", linkify(g.style)],
+    ["Size & fit", fitHtml],
+    ["Care instructions", linkify(g.care)],
+  ];
+  const trust = [
+    `Cash on Delivery all over Pakistan`,
+    `Delivery Rs. ${fmt(dK)} in Karachi · Rs. ${fmt(dN)} nationwide · free above Rs. ${fmt(free)}`,
+    `7-day size exchange on unused outfits with tags`,
+    `Try it in store: Basera Shopping Mall, Gulistan-e-Johar, Karachi`,
   ];
   return `<h2 class="pdp-about-title">About this ${esc(typeLabel)}</h2>
       <p>${esc(intro)}</p>
-      ${rows.map(([h, p]) => `<h3>${esc(h)}</h3><p>${p}</p>`).join("\n      ")}`;
+      ${
+        Array.isArray(g.benefits) && g.benefits.length
+          ? `<h3>Why you'll love it</h3><ul class="pdp-about-list">${g.benefits.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>`
+          : ""
+      }
+      ${rows.map(([h, p]) => `<h3>${esc(h)}</h3><p>${p}</p>`).join("\n      ")}
+      <h3>Shop with confidence</h3><ul class="pdp-about-list pdp-about-trust">${trust.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      ${
+        guideSlug && guideSlug !== sizeGuide && GUIDE_LINKS[guideSlug]
+          ? `<p class="pdp-about-guide">Style guide: <a href="guides/${guideSlug}/">${esc(GUIDE_LINKS[guideSlug])}</a></p>`
+          : ""
+      }`;
+}
+
+/** Short visible intro above the collection grid (~1–2 lines). */
+export function collectionIntroText(colId, { count = 0, minPrice = 0 } = {}) {
+  const g = PRODUCT_GUIDE[colId];
+  const k = getColSeo(colId);
+  if (!g || !k) return "";
+  const lead = count ? `${count} stitched designs${minPrice ? ` from Rs. ${fmt(minPrice)}` : ""}. ` : "";
+  return `${lead}${g.intro} Cash on Delivery all over Pakistan.`;
 }
 
 /** Contextual styling + care paragraph for collection guide cards. */
 export function collectionGuideExtraHtml(colId) {
   const g = PRODUCT_GUIDE[colId];
   if (!g) return "";
-  return `<p><strong>Styling tip:</strong> ${linkify(g.style)}</p><p><strong>Fabric care:</strong> ${linkify(g.care)} <strong>Best for:</strong> ${linkify(g.occasions)}</p>`;
+  const gs = COLLECTION_GUIDE[colId];
+  const guides = [gs, "ladies-dress-size-guide-pakistan"].filter((x, i, a) => x && GUIDE_LINKS[x] && a.indexOf(x) === i);
+  return `<p><strong>Styling tip:</strong> ${linkify(g.style)}</p><p><strong>Fabric care:</strong> ${linkify(g.care)} <strong>Best for:</strong> ${linkify(g.occasions)}</p>${
+    guides.length
+      ? `<p><strong>Buying guides:</strong> ${guides.map((x) => `<a href="guides/${x}/">${esc(GUIDE_LINKS[x])}</a>`).join(" · ")}</p>`
+      : ""
+  }`;
 }
 
+
+// v107 — Style & buying guides (/guides/<slug>/): contextual links from collections & products.
+export const GUIDE_LINKS = {
+  "kurti-with-jeans-styling-guide": "Kurti with Jeans – 7 styling ideas",
+  "best-fabric-for-summer-in-pakistan": "Lawn vs Cotton vs Georgette – best summer fabric",
+  "ladies-dress-size-guide-pakistan": "Ladies dress size guide (S, M, L, XL & jeans)",
+};
+export const COLLECTION_GUIDE = {
+  "ladies-kurti": "kurti-with-jeans-styling-guide",
+  jeans: "kurti-with-jeans-styling-guide",
+  trouser: "kurti-with-jeans-styling-guide",
+  "lawn-2pcs": "best-fabric-for-summer-in-pakistan",
+  "lawn-long-maxi-3pcs": "best-fabric-for-summer-in-pakistan",
+  "kaftaan-printed-2pcs": "best-fabric-for-summer-in-pakistan",
+  "jorgat-long-maxi": "best-fabric-for-summer-in-pakistan",
+  "coat-set": "best-fabric-for-summer-in-pakistan",
+  "3-pcs-suit": "ladies-dress-size-guide-pakistan",
+  "farshi-shalwar-suit": "ladies-dress-size-guide-pakistan",
+};

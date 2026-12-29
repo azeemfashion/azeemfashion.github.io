@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=106";
+} from "./catalog.js?v=107";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,12 +12,12 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=106";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=106";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=106";
-import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=106";
+} from "./store-service.js?v=107";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=107";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=107";
+import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=107";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=106";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=107";
 // v106: keyword-rich image alt (product title + collection type), no stuffing
 const cardAlt = (p) => {
   const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();
@@ -621,7 +621,7 @@ function renderProductPage() {
     const seoTags = document.getElementById("pdp-seo-tags");
     if (seoTags) seoTags.textContent = productTagsText(p);
     const aboutEl = document.getElementById("pdp-about");
-    if (aboutEl) aboutEl.innerHTML = renderProductAboutHtml(p, collectionTitle);
+    if (aboutEl) aboutEl.innerHTML = renderProductAboutHtml(p, collectionTitle, STORE_INFO);
   }
 
   // 1. COLOR PHOTO THUMBNAIL STRIP (ONLY shown when THIS SAME DRESS has multiple color photos; NEVER shows other dresses!)
