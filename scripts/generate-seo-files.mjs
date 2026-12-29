@@ -1493,12 +1493,6 @@ ${safeJsonLd(homeGraph)}
   </head>`;
 
 indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
-indexHtml = indexHtml.replace(
-  /<p class="seo-tags" id="home-seo-tags">[\s\S]*?<\/p>/i,
-  `<p class="seo-tags" id="home-seo-tags"><span class="seo-tags-label">Popular searches:</span> ${homeShortLinks()
-    .map(([t, href]) => `<a class="seo-tag" href="${SITE_ORIGIN}/${href}">${escHtml(t)}</a>`)
-    .join(" ")}</p>`
-);
 
 // 8A. Pre-render Hero Slides. Slide 1 = real eager LCP image (portrait mobile crop "mobp" 728w).
 // Slides 2-4 are deferred (data-hero-src) so they don't steal mobile bandwidth from the LCP image;
