@@ -1604,7 +1604,8 @@ button {
   margin-bottom: 46px;
 }
 
-.footer-col h4 {
+.footer-col h4,
+.footer-col .footer-h {
   font-family: var(--font-serif);
   font-size: 1.25rem;
   color: var(--gold-light);

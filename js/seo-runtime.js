@@ -11,9 +11,10 @@ import {
   collectionSeoDescription,
   productSeoTitle,
   productSeoDescription,
+  productMetaDescription,
   getCollectionFaq,
   shortKeywordsFor,
-} from "./seo-keywords.js?v=104";
+} from "./seo-keywords.js?v=105";
 
 export const SITE_ORIGIN = "https://azeemfashion.github.io";
 
@@ -282,7 +283,7 @@ export function updateProductSeoHead(prod, col = null, storeInfo = {}) {
   const colorName =
     (Array.isArray(prod.colors) && prod.colors[0] && prod.colors[0].name) || "Signature Shade";
 
-  const desc = `${productSeoDescription(prod)} ${prod.description || ""}`.trim();
+  const desc = productMetaDescription(prod);
   const seoTitle = productSeoTitle(prod);
 
   const keywords = keywordsFor(colId, [prod.title, prod.id, colName, colorName, prod.fabric || ""]);

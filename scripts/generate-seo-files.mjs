@@ -36,6 +36,7 @@ import {
   collectionSeoDescription,
   productSeoTitle,
   productSeoDescription,
+  productMetaDescription,
   getCollectionFaq,
   renderCollectionSeoGuideHtml,
   BRAND_SHORT,
@@ -399,6 +400,128 @@ ${imgNodes}
   </url>`);
 }
 
+// ---------------------------------------------------------------------------
+// HTML Sitemap page (/sitemap/) + smart 404 page (/404.html)
+// ---------------------------------------------------------------------------
+const MINI_PAGE_CSS = `
+  *{box-sizing:border-box}body{margin:0;background:#070709;color:#e9e2cf;font-family:"Plus Jakarta Sans",system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}
+  a{color:#e2bd4e;text-decoration:none}a:hover{text-decoration:underline}
+  .wrap{max-width:1080px;margin:0 auto;padding:28px 18px 60px}
+  .top{display:flex;align-items:center;justify-content:space-between;gap:12px;border-bottom:1px solid rgba(212,175,55,.22);padding-bottom:16px;margin-bottom:22px}
+  .brand{font-family:"Cormorant Garamond",Georgia,serif;font-size:1.5rem;letter-spacing:.14em;color:#e2bd4e;font-weight:600}
+  .btn{display:inline-block;border:1px solid rgba(212,175,55,.45);border-radius:999px;padding:8px 16px;font-size:.85rem}
+  h1{font-family:"Cormorant Garamond",Georgia,serif;color:#f6e7a8;font-size:2rem;margin:0 0 6px;font-weight:600}
+  h2{font-family:"Cormorant Garamond",Georgia,serif;color:#e2bd4e;font-size:1.35rem;margin:26px 0 8px;font-weight:600}
+  p.lead{color:#a9a293;margin:0 0 10px;font-size:.95rem}
+  .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:4px 26px}
+  ul{list-style:none;padding:0;margin:0}li{padding:5px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:.9rem}
+  .price{color:#8f887a;font-size:.8rem;margin-left:6px;white-space:nowrap}
+  .pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.pills a{border:1px solid rgba(212,175,55,.35);border-radius:999px;padding:7px 14px;font-size:.85rem}
+`;
+const MINI_HEAD = (title, desc, canonical, robots) => `<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>${escHtml(title)}</title>
+    <meta name="description" content="${escHtml(desc)}" />
+    <meta name="robots" content="${robots}" />
+    ${canonical ? `<link rel="canonical" href="${canonical}" />` : ""}
+    <link rel="icon" href="${SITE_ORIGIN}/favicon.ico?v=2" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="${SITE_ORIGIN}/favicon.svg" />
+    <meta name="theme-color" content="#070709" />
+    <style>${MINI_PAGE_CSS}</style>
+  </head>`;
+const fmtRs = (n) => `Rs. ${Number(n || 0).toLocaleString("en-PK")}`;
+const orderedCols = orderHomeSections(COLLECTIONS).filter((c) => PRODUCTS.some((p) => p.collectionId === c.id));
+
+const htmlSitemapUrl = `${SITE_ORIGIN}/sitemap/`;
+const htmlSitemapSections = orderedCols
+  .map((col) => {
+    const cName = cleanColName(col.name);
+    const items = PRODUCTS.filter((p) => p.collectionId === col.id);
+    return `      <section>
+        <h2><a href="${getCollectionCanonicalUrl(col.id)}">${escHtml(cName)}</a> <span class="price">(${items.length} designs)</span></h2>
+        <ul class="grid">
+${items
+  .map(
+    (p) =>
+      `          <li><a href="${getProductCanonicalUrl(p)}">${escHtml(p.title)}</a><span class="price">${fmtRs(p.price)}</span></li>`
+  )
+  .join("\n")}
+        </ul>
+      </section>`;
+  })
+  .join("\n");
+const htmlSitemapPage = `${MINI_HEAD(
+  "Site Map – All Collections & Products | Azeem Fashion",
+  `Full site map of Azeem Fashion Karachi: all ${orderedCols.length} collections and ${PRODUCTS.length} stitched women's dresses with prices. Cash on Delivery all over Pakistan.`,
+  htmlSitemapUrl,
+  "index, follow"
+)}
+  <body>
+    <div class="wrap">
+      <div class="top"><a class="brand" href="${SITE_ORIGIN}/">AZEEM FASHION</a><a class="btn" href="${SITE_ORIGIN}/">← Home</a></div>
+      <h1>Site Map</h1>
+      <p class="lead">All ${orderedCols.length} collections and ${PRODUCTS.length} designs at Azeem Fashion, Basera Shopping Mall, Gulistan-e-Johar, Karachi.</p>
+      <nav class="pills" aria-label="Collections">
+${orderedCols.map((c) => `        <a href="${getCollectionCanonicalUrl(c.id)}">${escHtml(cleanColName(c.name))}</a>`).join("\n")}
+      </nav>
+${htmlSitemapSections}
+    </div>
+  </body>
+</html>
+`;
+fs.mkdirSync(path.join(ROOT, "sitemap"), { recursive: true });
+fs.writeFileSync(path.join(ROOT, "sitemap", "index.html"), htmlSitemapPage, "utf8");
+sitemapEntries.push(`  <url>
+    <loc>${htmlSitemapUrl}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.4</priority>
+  </url>`);
+
+// Smart 404: old/renamed product URLs (any slug that starts with a known SKU) jump to the live page.
+const redirectMap = {};
+for (const p of PRODUCTS) {
+  const key = String(p.id || "").toLowerCase();
+  if (key) redirectMap[key] = getProductCanonicalUrl(p);
+}
+const colMap = {};
+for (const c of COLLECTIONS) colMap[c.id] = getCollectionCanonicalUrl(c.id);
+const notFoundPage = `${MINI_HEAD(
+  "Page Not Found | Azeem Fashion",
+  "This page has moved. Browse all Azeem Fashion collections – stitched women's clothing with Cash on Delivery all over Pakistan.",
+  "",
+  "noindex, follow"
+)}
+  <body>
+    <script>
+      (function () {
+        var P = ${JSON.stringify(redirectMap)};
+        var C = ${JSON.stringify(colMap)};
+        var path = (location.pathname || "").toLowerCase();
+        var q = (location.search || "").toLowerCase();
+        var m = (path + " " + q).match(/af-[a-z0-9]{2}-\\d{2}/);
+        if (m && P[m[0]]) { location.replace(P[m[0]]); return; }
+        var c = path.match(/collections\\/([a-z0-9-]+)/);
+        if (c && C[c[1]]) { location.replace(C[c[1]]); return; }
+      })();
+    </script>
+    <div class="wrap">
+      <div class="top"><a class="brand" href="${SITE_ORIGIN}/">AZEEM FASHION</a><a class="btn" href="${SITE_ORIGIN}/">← Home</a></div>
+      <h1>Page not found</h1>
+      <p class="lead">This design may have moved. Choose a collection below or open the full <a href="${htmlSitemapUrl}">site map</a>.</p>
+      <nav class="pills" aria-label="Collections">
+${orderedCols.map((c) => `        <a href="${getCollectionCanonicalUrl(c.id)}">${escHtml(cleanColName(c.name))}</a>`).join("\n")}
+      </nav>
+      <p class="lead">Need help? <a href="https://wa.me/923312206617">WhatsApp +92 331 2206617</a></p>
+    </div>
+  </body>
+</html>
+`;
+fs.writeFileSync(path.join(ROOT, "404.html"), notFoundPage, "utf8");
+
 const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset
   xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -616,7 +739,7 @@ function renderStaticProductCard(prod, cName) {
       <img ${responsiveImgAttrs(prod.image)} width="900" height="1125" alt="${escHtml(alt)}" />
     </a>
     <div class="product-body">
-      <h3 class="product-title"><a href="${escHtml(pUrl)}">${escHtml(prod.title)}</a></h3>
+      <h2 class="product-title"><a href="${escHtml(pUrl)}">${escHtml(prod.title)}</a></h2>
       <div class="product-price-row"><span class="product-price">${escHtml(priceStr)}</span></div>
     </div>
   </article>`;
@@ -748,7 +871,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=104"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=105"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -818,7 +941,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=40" />
+    <link rel="stylesheet" href="./css/styles.css?v=41" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -858,7 +981,8 @@ for (const prod of PRODUCTS) {
   const colorName = colorNamesArr[0] || "Signature Shade";
 
   const pageTitle = productSeoTitle(prod);
-  const pageDesc = `${productSeoDescription(prod)} ${prod.description || ""}`.trim();
+  const schemaDesc = `${productSeoDescription(prod)} ${prod.description || ""}`.trim();
+  const pageDesc = productMetaDescription(prod);
   const prodSeoK = getColSeo(prod.collectionId);
   const prodTypeLabel = prodSeoK ? prodSeoK.productKw : cName;
   const kw = keywordsFor(prod.collectionId, [prod.title, prod.id, cName, prod.fabric || "", ...colorNamesArr]);
@@ -882,7 +1006,7 @@ for (const prod of PRODUCTS) {
         sku: prod.id,
         mpn: prod.id,
         name: prod.title,
-        description: pageDesc,
+        description: schemaDesc,
         image: allImgs.map((im) => im.url),
         url: canonical,
         category: cName,
@@ -924,7 +1048,7 @@ for (const prod of PRODUCTS) {
   const noscriptBlock = `<noscript>
       <article aria-label="${escHtml(prod.title)}">
         <h2>${escHtml(prod.title)} — Rs. ${priceNum.toLocaleString("en-PK")}</h2>
-        <p>${escHtml(pageDesc)}</p>
+        <p>${escHtml(schemaDesc)}</p>
         <p>SKU: ${escHtml(prod.id)} | Collection: <a href="${escHtml(colCanonical)}">${escHtml(cName)}</a> | Boutique: Azeem Fashion, Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi (${escHtml(
     STORE_INFO.phoneDisplay
   )})</p>
@@ -1022,7 +1146,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=104"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=105"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1097,7 +1221,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=40" />
+    <link rel="stylesheet" href="./css/styles.css?v=41" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1460,15 +1584,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=104"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=104 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=104 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=105"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=105 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=105 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=104" />
-    <link rel="modulepreload" href="./js/catalog.js?v=104" />
-    <link rel="modulepreload" href="./js/store-service.js?v=104" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=104" />
+    <link rel="modulepreload" href="./js/app.js?v=105" />
+    <link rel="modulepreload" href="./js/catalog.js?v=105" />
+    <link rel="modulepreload" href="./js/store-service.js?v=105" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=105" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1485,7 +1609,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=40" />
+    <link rel="stylesheet" href="./css/styles.css?v=41" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1499,8 +1623,8 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=104`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=104 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=104 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=105`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=105 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=105 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1636,7 +1760,7 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=104"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=105"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
