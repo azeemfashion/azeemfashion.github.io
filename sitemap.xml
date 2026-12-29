@@ -2366,6 +2366,30 @@
     <priority>0.5</priority>
   </url>
   <url>
+    <loc>https://azeemfashion.github.io/about/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/contact/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/delivery-exchange-policy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
+    <loc>https://azeemfashion.github.io/privacy-policy/</loc>
+    <lastmod>2026-12-05</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <url>
     <loc>https://azeemfashion.github.io/sitemap/</loc>
     <lastmod>2026-12-05</lastmod>
     <changefreq>weekly</changefreq>

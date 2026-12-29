@@ -13,6 +13,7 @@
 export const GUIDES = [
   {
     slug: "kurti-with-jeans-styling-guide",
+    quick: ["Pick a hip-covering kurti with a rounded apple-cut hem — modest, but the jeans still show their shape.", "Busy print → plain dark or black jeans; plain or light kurti → mid or light-wash jeans.", "Baggy and wide-leg jeans balance a straight kurti; flats, khussa or white sneakers finish the look.", "Our kurtis are Rs. 999 and jeans Rs. 1,499, with Cash on Delivery all over Pakistan."],
     title: "Kurti with Jeans: 7 Styling Ideas for Girls | Azeem Fashion",
     h1: "Kurti with Jeans – 7 Easy Styling Ideas for Girls in Pakistan",
     desc: "How to wear a kurti with jeans: 7 modest, easy outfit ideas for university, office and outings, with kurti length tips. Kurtis from Rs. 999, COD in Pakistan.",
@@ -69,6 +70,7 @@ export const GUIDES = [
   },
   {
     slug: "best-fabric-for-summer-in-pakistan",
+    quick: ["Lawn is the best fabric for Pakistani summers — the lightest and most breathable for daily wear.", "Cotton or cambric is softer, slightly thicker and not see-through — good for office and all seasons.", "Georgette (jorgat) is for parties and evenings; choose lined designs so it is not see-through.", "Crinkle-textured co ord sets are airy and need little ironing — ideal for travel."],
     title: "Lawn vs Cotton vs Georgette: Best Summer Fabric | Azeem Fashion",
     h1: "Lawn vs Cotton vs Georgette – Which Fabric Is Best for Summer in Pakistan?",
     desc: "Lawn, cotton, cambric, georgette or denim? Compare feel, breathability and care to pick the best fabric for Karachi summer, office, Eid and parties.",
@@ -122,6 +124,7 @@ export const GUIDES = [
   },
   {
     slug: "ladies-dress-size-guide-pakistan",
+    quick: ["Measure a shirt that fits you flat across the chest, armpit to armpit.", "Flat chest: S 19\", M 20.5\", L 22\", XL 23.5\" (double it for the full chest).", "Between two sizes? Choose the larger one. Jeans come in waist sizes 26 to 36.", "Unused outfits with tags can be exchanged for another size within 7 days."],
     title: "Ladies Dress Size Guide Pakistan: S, M, L, XL | Azeem Fashion",
     h1: "Ladies Dress Size Guide Pakistan – How to Choose S, M, L, XL and Jeans Size",
     desc: "Find your size before ordering: Azeem Fashion's ladies pret size chart (S–XL chest in inches), jeans waist sizes 26–36 and a 2-minute way to measure at home.",

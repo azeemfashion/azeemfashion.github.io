@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=107";
+} from "./catalog.js?v=108";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,12 +12,12 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=107";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=107";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=107";
-import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=107";
+} from "./store-service.js?v=108";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=108";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=108";
+import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=108";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=107";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=108";
 // v106: keyword-rich image alt (product title + collection type), no stuffing
 const cardAlt = (p) => {
   const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();
@@ -1845,3 +1845,25 @@ document.addEventListener("DOMContentLoaded", async () => {
     hydrateFromState(updatedState);
   });
 });
+
+// v108 — mobile: hide the fixed header while scrolling down so header + sticky
+// buy bar never cover more than ~15% of the screen; it returns on scroll up.
+(() => {
+  if (typeof window === "undefined" || !window.matchMedia) return;
+  const mq = window.matchMedia("(max-width: 720px)");
+  let lastY = window.scrollY || 0;
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      const y = window.scrollY || 0;
+      const hide = mq.matches && y > 240 && y > lastY + 4 && !document.body.classList.contains("menu-open");
+      if (hide) document.body.classList.add("af-hide-header");
+      else if (y < lastY - 4 || y <= 240 || !mq.matches) document.body.classList.remove("af-hide-header");
+      lastY = y;
+      ticking = false;
+    });
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+})();

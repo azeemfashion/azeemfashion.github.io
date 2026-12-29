@@ -2575,7 +2575,7 @@ function renderProductEditorTab(root) {
 
             <div style="border-top:1px solid var(--s-border);border-bottom:1px solid var(--s-border);padding:10px 0;margin-bottom:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;">
               <div>
-                <div style="font-weight:600;font-size:0.81rem;color:var(--s-text);">Basera Shopping Mall · Block 17 Johar</div>
+                <div style="font-weight:600;font-size:0.81rem;color:var(--s-text);">Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar</div>
                 <div style="font-size:0.72rem;color:var(--s-muted);">Karachi Flagship Boutique &amp; Online Warehouse</div>
               </div>
               <div style="width:110px;">
@@ -3762,7 +3762,7 @@ function printOrderInvoice(order) {
         <div class="box">
           <h1>AZEEM FASHION (${esc(s.domain || "azeemfashion.github.io")})</h1>
           <div style="font-size:12px;margin-bottom:14px;">
-            ${esc(s.addressShort || "Basera Shopping Mall, Block 17 Johar, Karachi")} · Tel: ${esc(
+            ${esc(s.addressShort || "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi")} · Tel: ${esc(
     s.phoneDisplay || "+92 331 2206617"
   )}
           </div>
@@ -4805,7 +4805,7 @@ function renderMarketingTab(root) {
           <div class="s-field">
             <label>Free Delivery Above (PKR)</label>
             <input type="number" id="mkt-free-min" class="s-input" value="${Number(
-              s.freeDeliveryThreshold ?? 6000
+              s.freeDeliveryThreshold ?? 8000
             )}" />
           </div>
         </div>
@@ -6405,7 +6405,7 @@ function renderSectionDetailPane(pane, secId) {
       <div class="sh-field">
         <label>Boutique Location Heading</label>
         <input type="text" class="s-input" data-st-str="addressShort" value="${esc(
-          s.addressShort || "Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi"
+          s.addressShort || "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi"
         )}" />
       </div>
 
@@ -6632,7 +6632,7 @@ function renderSectionDetailPane(pane, secId) {
     s.storePhotos.push({
       src: "./images/premium-boutique-racks.jpg",
       title: "Azeem Fashion Salon Showcase",
-      caption: "Basera Shopping Mall, Block 17 Johar, Karachi",
+      caption: "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi",
     });
     recordDraftSnapshot();
     renderSectionDetailPane(pane, secId);
@@ -7855,7 +7855,7 @@ function renderCouriersTab(root) {
       shipperName: sInfo.name || "Azeem Fashion",
       shipperPhone: sInfo.phoneLocal || "0331-2206617",
       shipperAddress:
-        sInfo.addressLine || "Basera Shopping Mall, Block 17 Main Gulistan-e-Johar, Karachi",
+        sInfo.addressLine || "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi",
       defaultWeightKg,
       trackingUrlTemplate,
       customJsonTemplate,

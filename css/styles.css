@@ -4559,3 +4559,39 @@ body.theme-light-mode .io-field textarea {
   overflow-wrap: anywhere;
 }
 .collection-page-intro:empty { display: none; }
+
+/* ===== v108: PDP quick answers + mobile usability (Ghulam Ali SEO technical audit:
+   body text >=16px on mobile, tap targets ~48px, sticky elements <15% of screen) ===== */
+.pdp-faq { margin: 4px 0 10px; }
+.pdp-faq dt {
+  font-weight: 600;
+  color: var(--text-ivory);
+  font-size: 0.86rem;
+  margin: 10px 0 2px;
+}
+.pdp-faq dd {
+  margin: 0;
+  font-size: 0.82rem;
+  line-height: 1.6;
+  color: var(--text-muted);
+}
+.icon-btn, .pdp-swipe-dot { position: relative; }
+.icon-btn::after, .pdp-swipe-dot::after {
+  content: "";
+  position: absolute;
+  inset: -6px;
+}
+.pdp-swipe-dot::after { inset: -9px; }
+@media (max-width: 720px) {
+  .pdp-about p, .pdp-about-list li, .pdp-faq dd, .seo-guide-card p, .seo-guide-faq details p {
+    font-size: 1rem;
+    line-height: 1.6;
+  }
+  .pdp-faq dt { font-size: 1rem; }
+  .collection-page-intro { font-size: 0.95rem; }
+  .col-pill-btn, .col-switch-pill { min-height: 42px; display: inline-flex; align-items: center; }
+  .pdp-back-chip { min-height: 40px; display: inline-flex; align-items: center; }
+  .pdp-breadcrumb a { display: inline-block; padding: 12px 2px; }
+  .site-header { transition: transform 0.25s ease; }
+  body.af-hide-header .site-header { transform: translateY(-100%); }
+}

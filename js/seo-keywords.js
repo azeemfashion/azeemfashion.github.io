@@ -386,9 +386,14 @@ export function productSeoTitle(prod) {
   const label = k ? k.label : "Stitched Dress";
   const withLabel = name.toLowerCase().includes(label.toLowerCase().split(" ").pop()) ? name : `${name} ${label}`;
   const full = `${withLabel} – Rs. ${fmt(prod?.price)} | ${BRAND}`;
-  if (full.length <= 65) return full;
+  // v108: keep titles within ~60 characters so Google does not cut them (Ghulam Ali
+  // on-page audit). Google already shows the site name above the result, so the
+  // price is kept before the brand suffix when space is short.
+  if (full.length <= 60) return full;
+  const priceOnly = `${withLabel} – Rs. ${fmt(prod?.price)}`;
+  if (priceOnly.length <= 60) return priceOnly;
   const noPrice = `${withLabel} | ${BRAND}`;
-  return noPrice.length <= 65 ? noPrice : `${name} | ${BRAND}`;
+  return noPrice.length <= 60 ? noPrice : `${name} | ${BRAND}`;
 }
 
 /** Short meta description for a product page (Google snippet, ~120–160 chars). */
@@ -597,7 +602,19 @@ export function renderProductAboutHtml(prod, colName = "", store = {}) {
     `Cash on Delivery all over Pakistan`,
     `Delivery Rs. ${fmt(dK)} in Karachi · Rs. ${fmt(dN)} nationwide · free above Rs. ${fmt(free)}`,
     `7-day size exchange on unused outfits with tags`,
-    `Try it in store: Basera Shopping Mall, Gulistan-e-Johar, Karachi`,
+    `Try it in store: Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi`,
+  ];
+  // v108 — answer-first quick Q&A (Ghulam Ali SEO: PDP FAQs + self-contained answers that
+  // Google / AI answers can lift). Product-specific facts only, fully visible.
+  const sizeAns = sizes.length
+    ? `Yes. It comes stitched and ready to wear in sizes ${sizes.join(", ")}. If you are between two sizes, choose the larger one.`
+    : `Yes. It comes stitched and ready to wear in standard Pakistani pret sizes.`;
+  const faq = [
+    [`What is the price of ${prod.title}?`, `${prod.title} costs Rs. ${fmt(prod.price)}${cmp} at ${BRAND}, with Cash on Delivery all over Pakistan.`],
+    [`Is it stitched, and which sizes are available?`, sizeAns],
+    [`How much is delivery and how long does it take?`, `Delivery is Rs. ${fmt(dK)} in Karachi and Rs. ${fmt(dN)} for the rest of Pakistan, and free on orders above Rs. ${fmt(free)}. Orders are dispatched within a day and usually arrive in 1–4 days.`],
+    [`Can I exchange the size?`, `Yes. Unused outfits with tags can be exchanged for another size within 7 days of delivery.`],
+    [`Can I see it in the shop before buying?`, `Yes. Visit ${BRAND} at Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi, Monday to Saturday from 12 PM to 11 PM.`],
   ];
   return `<h2 class="pdp-about-title">About this ${esc(typeLabel)}</h2>
       <p>${esc(intro)}</p>
@@ -608,6 +625,8 @@ export function renderProductAboutHtml(prod, colName = "", store = {}) {
       }
       ${rows.map(([h, p]) => `<h3>${esc(h)}</h3><p>${p}</p>`).join("\n      ")}
       <h3>Shop with confidence</h3><ul class="pdp-about-list pdp-about-trust">${trust.map((t) => `<li>${esc(t)}</li>`).join("")}</ul>
+      <p class="pdp-about-guide">Read our <a href="delivery-exchange-policy/">delivery &amp; exchange policy</a> or <a href="contact/">contact us</a>.</p>
+      <h3>Quick answers</h3><dl class="pdp-faq">${faq.map(([q, a]) => `<dt>${esc(q)}</dt><dd>${esc(a)}</dd>`).join("")}</dl>
       ${
         guideSlug && guideSlug !== sizeGuide && GUIDE_LINKS[guideSlug]
           ? `<p class="pdp-about-guide">Style guide: <a href="guides/${guideSlug}/">${esc(GUIDE_LINKS[guideSlug])}</a></p>`

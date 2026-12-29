@@ -245,7 +245,7 @@ function getDefaultStarterCourier(storeInfo = {}) {
     shipperPhone: storeInfo.phoneLocal || "0331-2206617",
     shipperAddress:
       storeInfo.addressLine ||
-      "Basera Shopping Mall, Block 17 Main Gulistan-e-Johar, Karachi",
+      "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi",
     defaultWeightKg: 0.5,
     trackingUrlTemplate: "",
     customJsonTemplate: DEFAULT_CUSTOM_JSON_TEMPLATE,
@@ -897,7 +897,7 @@ export function openPrintableCodLabel(order, storeInfo = {}, courier = null) {
 
     <div style="font-size:10.5px;line-height:1.4;">
       <strong>Shipper / Return Address:</strong> ${esc(storeInfo.name || "Azeem Fashion")}, ${esc(
-    storeInfo.addressLine || "Basera Shopping Mall, Block 17 Gulistan-e-Johar, Karachi"
+    storeInfo.addressLine || "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi"
   )} · 📞 ${esc(storeInfo.phoneDisplay || "+92 331 2206617")}
     </div>
   </div>

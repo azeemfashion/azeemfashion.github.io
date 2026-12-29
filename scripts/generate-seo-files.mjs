@@ -28,6 +28,7 @@ import {
 } from "../js/seo-runtime.js";
 import { responsiveImgAttrs, webpVariantUrls } from "../js/perf-media.js";
 import { GUIDES } from "./guides-content.mjs";
+import { buildInfoPages } from "./info-pages.mjs";
 import {
   SEO_KEYWORDS,
   BRAND_KEYWORDS,
@@ -158,7 +159,7 @@ function buildShippingAndReturnSchema() {
 // ============================================================================
 const robotsTxt = `# Azeem Fashion — Official Search Engine Crawler Directives
 # Website: ${SITE_ORIGIN}/
-# Boutique: Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi
+# Boutique: Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi
 
 User-agent: *
 Allow: /
@@ -466,6 +467,9 @@ const GUIDE_CSS = `
   .cta{border:1px solid rgba(212,175,55,.35);border-radius:14px;padding:16px;margin:22px 0;background:#0f0e0a}
   .cta .btn{margin:8px 8px 0 0;background:#e2bd4e;color:#070709;font-weight:600;text-decoration:none}
   details{border-top:1px solid rgba(212,175,55,.15);padding:10px 0}summary{cursor:pointer;color:#f0e2b0;font-weight:600}
+  .quick{border-left:3px solid #e2bd4e;background:#0f0e0a;border-radius:10px;padding:12px 16px;margin:14px 0}.quick strong{color:#e2bd4e;font-size:.95rem}.quick ul{margin:6px 0 0}
+  .author{font-size:.85rem;color:#a9a293;border-top:1px solid rgba(212,175,55,.15);padding-top:12px;margin-top:20px}
+  @media(max-width:720px){article p,article li{font-size:1rem}}
   .guide-list li{padding:12px 0}.guide-list p{margin:4px 0 0;color:#a9a293;font-size:.88rem}
 `;
 const guideUrl = (slug) => `${SITE_ORIGIN}/guides/${slug}/`;
@@ -544,6 +548,7 @@ for (const gd of GUIDES) {
         <h1>${escHtml(gd.h1)}</h1>
         <p class="lead">By Azeem Fashion, Karachi · Updated ${TODAY}</p>
         ${gd.intro.map((p) => `<p>${guideLinkify(p)}</p>`).join("\n        ")}
+        ${Array.isArray(gd.quick) && gd.quick.length ? `<div class="quick"><strong>Quick answer</strong><ul>${gd.quick.map((q) => `<li>${escHtml(q)}</li>`).join("")}</ul></div>` : ""}
         <nav class="toc" aria-label="Contents"><strong>In this guide</strong><ol>
           ${secs.map((s) => `<li><a href="#${s.id}">${escHtml(s.h2)}</a></li>`).join("")}<li><a href="#picks">Our picks</a></li><li><a href="#faq">FAQ</a></li>
         </ol></nav>
@@ -557,6 +562,7 @@ for (const gd of GUIDES) {
         </div>
         <h2 id="faq">Frequently asked questions</h2>
         ${gd.faq.map(([q, a]) => `<details><summary>${escHtml(q)}</summary><p>${escHtml(a)}</p></details>`).join("\n        ")}
+        <p class="author">Written by the Azeem Fashion boutique team at Basera Shopping Mall, Gulistan-e-Johar, Karachi — we help customers choose fabrics, sizes and outfits in our shop every day. Questions? WhatsApp us on ${escHtml(STORE_INFO.phoneDisplay || "+92 331 2206617")}.</p>
         <h2>More style guides</h2>
         <ul>${others.map((o) => `<li><a href="${guideUrl(o.slug)}">${escHtml(o.h1)}</a></li>`).join("")}</ul>
       </article>
@@ -609,6 +615,69 @@ sitemapEntries.push(`  <url>
   </url>`);
 for (const k of Object.keys(GUIDE_LINKS)) if (!GUIDES.some((x) => x.slug === k)) throw new Error(`GUIDE_LINKS slug without page: ${k}`);
 
+// ---------------------------------------------------------------------------
+// v108: TRUST / E-E-A-T PAGES — /about/, /contact/, /delivery-exchange-policy/, /privacy-policy/
+// ---------------------------------------------------------------------------
+const INFO_PRICES = PRODUCTS.map((p) => Number(p.price) || 0).filter(Boolean);
+const INFO_PAGES = buildInfoPages(STORE_INFO, {
+  SITE_ORIGIN,
+  N_COLS: orderedCols.length,
+  N_PRODUCTS: PRODUCTS.length,
+  MIN_PRICE: Math.min(...INFO_PRICES),
+  MAX_PRICE: Math.max(...INFO_PRICES),
+  fmt: (n) => String(Math.round(Number(n) || 0)).replace(/\B(?=(\d{3})+(?!\d))/g, ","),
+});
+const infoUrl = (slug) => `${SITE_ORIGIN}/${slug}/`;
+const INFO_NAV = INFO_PAGES.map((pg) => `<a href="${infoUrl(pg.slug)}">${escHtml(pg.short)}</a>`).join(" · ");
+for (const pg of INFO_PAGES) {
+  const url = infoUrl(pg.slug);
+  const ld = [
+    {
+      "@context": "https://schema.org",
+      "@type": pg.type,
+      name: pg.h1,
+      url,
+      description: pg.desc,
+      inLanguage: "en-PK",
+      dateModified: TODAY,
+      isPartOf: { "@type": "WebSite", name: "Azeem Fashion", url: `${SITE_ORIGIN}/` },
+      about: { "@id": `${SITE_ORIGIN}/#store` },
+    },
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: [
+        { "@type": "ListItem", position: 1, name: "Home", item: `${SITE_ORIGIN}/` },
+        { "@type": "ListItem", position: 2, name: pg.h1, item: url },
+      ],
+    },
+  ];
+  const html = `${MINI_HEAD(pg.title, pg.desc, url, "index, follow").replace("</style>", `${GUIDE_CSS}</style>`)}
+  <body>
+    <div class="wrap">
+      <div class="top"><a class="brand" href="${SITE_ORIGIN}/">AZEEM FASHION</a><a class="btn" href="${SITE_ORIGIN}/">← Shop</a></div>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="${SITE_ORIGIN}/">Home</a> › ${escHtml(pg.short)}</nav>
+      <article>
+        <h1>${escHtml(pg.h1)}</h1>
+        ${pg.body}
+        <p class="author">Shop all collections: ${orderedCols.map((c) => `<a href="${getCollectionCanonicalUrl(c.id)}">${escHtml(cleanColName(c.name))}</a>`).join(" · ")}</p>
+        <p class="author">${INFO_NAV} · <a href="${SITE_ORIGIN}/guides/">Style guides</a> · <a href="${SITE_ORIGIN}/sitemap/">Site map</a></p>
+      </article>
+    </div>
+    ${ld.map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join("\n    ")}
+  </body>
+</html>
+`;
+  fs.mkdirSync(path.join(ROOT, pg.slug), { recursive: true });
+  fs.writeFileSync(path.join(ROOT, pg.slug, "index.html"), html, "utf8");
+  sitemapEntries.push(`  <url>
+    <loc>${url}</loc>
+    <lastmod>${TODAY}</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>${pg.slug === "about" || pg.slug === "contact" ? "0.5" : "0.3"}</priority>
+  </url>`);
+}
+
 const htmlSitemapUrl = `${SITE_ORIGIN}/sitemap/`;
 const htmlSitemapSections = orderedCols
   .map((col) => {
@@ -646,6 +715,12 @@ ${htmlSitemapSections}
         <h2><a href="${guidesIndexUrl}">Style &amp; Buying Guides</a></h2>
         <ul class="grid">
 ${GUIDES.map((gd) => `          <li><a href="${guideUrl(gd.slug)}">${escHtml(gd.h1)}</a></li>`).join("\n")}
+        </ul>
+      </section>
+      <section>
+        <h2>Store information</h2>
+        <ul class="grid">
+${INFO_PAGES.map((pg) => `          <li><a href="${infoUrl(pg.slug)}">${escHtml(pg.h1)}</a></li>`).join("\n")}
         </ul>
       </section>
     </div>
@@ -869,6 +944,7 @@ const llmsLines = [
   "",
   `## Style & buying guides`,
   ...GUIDES.map((gd) => `- [${gd.h1}](${guideUrl(gd.slug)}): ${gd.desc}`),
+  ...INFO_PAGES.map((pg) => `- [${pg.h1}](${infoUrl(pg.slug)}): ${pg.desc}`),
   "",
   `## Complete product catalog`,
   ...PRODUCTS.map((p) => {
@@ -1058,7 +1134,7 @@ for (const col of COLLECTIONS) {
       /<script\s+type="module"\s+src="\.\/js\/collection\.js\?v=\d+"><\/script>/i,
       `${noscriptLinks}\n    <script>window.__SEO_COLLECTION_ID__ = ${JSON.stringify(
         col.id
-      )};</script>\n    <script type="module" src="./js/collection.js?v=107"></script>`
+      )};</script>\n    <script type="module" src="./js/collection.js?v=108"></script>`
     );
 
   const ogColSquareUrl = `${SITE_ORIGIN}/images/og/col-${col.id}.jpg?v=5`;
@@ -1128,7 +1204,7 @@ for (const col of COLLECTIONS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=43" />
+    <link rel="stylesheet" href="./css/styles.css?v=44" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1337,7 +1413,7 @@ for (const prod of PRODUCTS) {
       /<script\s+type="module"\s+src="\.\/js\/product\.js\?v=\d+"><\/script>/i,
       `${noscriptBlock}\n    <script>window.__SEO_PRODUCT_ID__ = ${JSON.stringify(
         prod.id
-      )};</script>\n    <script type="module" src="./js/product.js?v=107"></script>`
+      )};</script>\n    <script type="module" src="./js/product.js?v=108"></script>`
     );
 
   const shortShareSlug = toShortShareSlug(prod);
@@ -1412,7 +1488,7 @@ for (const prod of PRODUCTS) {
         rel="stylesheet"
       />
     </noscript>
-    <link rel="stylesheet" href="./css/styles.css?v=43" />
+    <link rel="stylesheet" href="./css/styles.css?v=44" />
     <script type="application/ld+json" id="af-dynamic-schema">
 ${safeJsonLd(schemaObj)}
     </script>
@@ -1511,7 +1587,7 @@ const homeGraph = {
       slogan: "The Smart Choice",
       keywords: [...BRAND_SHORT, ...Object.values(SEO_KEYWORDS).flatMap((k) => (k.short || []).slice(0, 4))].join(", "),
       description:
-        `Women's clothing boutique in Karachi at Basera Shopping Mall, Block 17 Main Gulistan-e-Johar. Shop ${N_COLS} collections & ${N_PRODS} stitched designs including 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & Trousers.`,
+        `Women's clothing boutique in Karachi at Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar. Shop ${N_COLS} collections & ${N_PRODS} stitched designs including 3 Pcs Suits, Lawn 2 Pcs, Korean Crinkle Co-Ord Sets, Ladies Kurtis, Farshi Shalwar Suits, Printed Kaftans, Jorgat Long Maxis, Lawn Long Maxi 3 Pcs, High-Waist Jeans & Trousers.`,
       url: `${SITE_ORIGIN}/`,
       telephone: "+92-331-2206617",
       priceRange: "PKR 799 - PKR 8,950",
@@ -1532,7 +1608,7 @@ const homeGraph = {
       ],
       address: {
         "@type": "PostalAddress",
-        streetAddress: "Basera Shopping Mall, Chowrangi Street, Block 17 Main Gulistan-e-Johar",
+        streetAddress: "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar",
         addressLocality: "Karachi",
         addressRegion: "Sindh",
         postalCode: "75290",
@@ -1618,7 +1694,7 @@ const homeGraph = {
           name: "Where is Azeem Fashion boutique located in Karachi?",
           acceptedAnswer: {
             "@type": "Answer",
-            text: "Azeem Fashion is located at Basera Shopping Mall, Chowrangi Street, Block 17, Main Gulistan-e-Johar, Karachi (Open Monday to Saturday, 12:00 PM to 11:00 PM).",
+            text: "Azeem Fashion is located at Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi (Open Monday to Saturday, 12:00 PM to 11:00 PM).",
           },
         },
         {
@@ -1775,15 +1851,15 @@ ${safeJsonLd(websiteSiteNameSchema)}
     <link
       rel="preload"
       as="image"
-      href="./images/webp-hero/hero-banner-1-mobp.webp?v=107"
-      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=107 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=107 1440w"
+      href="./images/webp-hero/hero-banner-1-mobp.webp?v=108"
+      imagesrcset="./images/webp-hero/hero-banner-1-mobp.webp?v=108 728w, ./images/webp-hero/hero-banner-1-desk.webp?v=108 1440w"
       imagesizes="(max-width: 720px) 96vw, 1280px"
       fetchpriority="high"
     />
-    <link rel="modulepreload" href="./js/app.js?v=107" />
-    <link rel="modulepreload" href="./js/catalog.js?v=107" />
-    <link rel="modulepreload" href="./js/store-service.js?v=107" />
-    <link rel="modulepreload" href="./js/perf-media.js?v=107" />
+    <link rel="modulepreload" href="./js/app.js?v=108" />
+    <link rel="modulepreload" href="./js/catalog.js?v=108" />
+    <link rel="modulepreload" href="./js/store-service.js?v=108" />
+    <link rel="modulepreload" href="./js/perf-media.js?v=108" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1800,7 +1876,7 @@ ${safeJsonLd(websiteSiteNameSchema)}
       />
     </noscript>
 
-    <link rel="stylesheet" href="./css/styles.css?v=43" />
+    <link rel="stylesheet" href="./css/styles.css?v=44" />
 
     <script type="application/ld+json" id="af-home-schema">
 ${safeJsonLd(homeGraph)}
@@ -1814,8 +1890,8 @@ indexHtml = indexHtml.replace(/<head>[\s\S]*?<\/head>/i, newIndexHead);
 // app.js hydrates them after page settles or on first swipe. All hero URLs stay in image-sitemap.xml for SEO.
 const HERO_BLANK_GIF = "data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7";
 const prerenderedHeroSlides = HERO_SEO_SLIDES.map((h, idx) => {
-  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=107`;
-  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=107 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=107 1440w`;
+  const src = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=108`;
+  const srcset = `./images/webp-hero/hero-banner-${h.n}-mobp.webp?v=108 728w, ./images/webp-hero/hero-banner-${h.n}-desk.webp?v=108 1440w`;
   const sizes = "(max-width: 720px) 96vw, 1280px";
   const imgAttrs =
     idx === 0
@@ -1951,14 +2027,38 @@ const homeNoscript = `<noscript id="af-seo-noscript-directory">
 indexHtml = indexHtml.replace(/<noscript id="af-seo-noscript-directory">[\s\S]*?<\/noscript>\s*/gi, "");
 indexHtml = indexHtml.replace(
   /<script\s+type="module"\s+src="\.\/js\/app\.js\?v=\d+"><\/script>/i,
-  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=107"></script>`
+  `${homeNoscript}\n    <script type="module" src="./js/app.js?v=108"></script>`
 );
 
 fs.writeFileSync(path.join(ROOT, "index.html"), indexHtml, "utf8");
 
+// v108 — ACCURATE <lastmod>: only move a URL's lastmod when its page content really
+// changed (Ghulam Ali "Fast indexing": fresh, trustworthy crawl signals; Google
+// ignores lastmod values that change on every build). Hashes live in data/lastmod.json.
+{
+  const crypto = await import("node:crypto");
+  const mapPath = path.join(ROOT, "data", "lastmod.json");
+  let lm = {};
+  try { lm = JSON.parse(fs.readFileSync(mapPath, "utf8")); } catch (_) { lm = {}; }
+  const smPath = path.join(ROOT, "sitemap.xml");
+  let sm = fs.readFileSync(smPath, "utf8");
+  sm = sm.replace(/<loc>([^<]+)<\/loc>(\s*)<lastmod>[^<]*<\/lastmod>/g, (all, loc, ws) => {
+    const rel = loc.replace(SITE_ORIGIN, "").replace(/^\/+/, "");
+    const file = path.join(ROOT, rel, rel === "" || rel.endsWith("/") ? "index.html" : "");
+    let html = "";
+    try { html = fs.readFileSync(file, "utf8"); } catch (_) { return all; }
+    const norm = html.replace(/\d{4}-\d{2}-\d{2}(T[0-9:.]+Z)?/g, "").replace(/\?v=\d+/g, "");
+    const h = crypto.createHash("sha1").update(norm).digest("hex");
+    if (!lm[loc] || lm[loc].hash !== h) lm[loc] = { hash: h, date: TODAY };
+    return `<loc>${loc}</loc>${ws}<lastmod>${lm[loc].date}</lastmod>`;
+  });
+  fs.writeFileSync(smPath, sm, "utf8");
+  fs.writeFileSync(mapPath, JSON.stringify(lm, null, 0), "utf8");
+}
+
 console.log(
   `✅ Generated SEO suite: robots.txt, sitemap.xml (${
-    1 + COLLECTIONS.length + PRODUCTS.length
+    (fs.readFileSync(path.join(ROOT, "sitemap.xml"), "utf8").match(/<loc>/g) || []).length
   } URLs, ${homeImageNodes.length} homepage images, ${totalIndexedProductImages} product+variant images), image-sitemap.xml, google-shopping-feed.xml (${
     PRODUCTS.length
   } PKR items), llms.txt, ${COLLECTIONS.length} /collections/* pages, and ${

@@ -1,6 +1,6 @@
 {
-  "version": 107,
-  "updatedAt": "2026-12-29T04:00:00.000Z",
+  "version": 108,
+  "updatedAt": "2026-12-29T20:44:18.561Z",
   "storeInfo": {
     "name": "Azeem Fashion",
     "legalName": "Azeem Fashion",
@@ -12,8 +12,8 @@
     "deliveryKarachi": 250,
     "deliveryNationwide": 350,
     "freeDeliveryThreshold": 8000,
-    "addressShort": "Basera Shopping Mall, Block 17, Main Gulistan-e-Johar, Karachi",
-    "addressFull": "W46F+QXM, Basera Shopping Mall, Chowrangi Street, Block 17 Main Johar, Karachi, Pakistan",
+    "addressShort": "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi",
+    "addressFull": "Basera Shopping Mall, Chowrangi Street, Block 17, Gulistan-e-Johar, Karachi, Pakistan",
     "mallName": "Basera Shopping Mall",
     "googleMapsShortUrl": "https://maps.app.goo.gl/PTuHhgvPrWQZowBd9",
     "googleMapsDirectUrl": "https://www.google.com/maps/place/Azeem+Fashions/@24.9120994,67.1250912,17z",
