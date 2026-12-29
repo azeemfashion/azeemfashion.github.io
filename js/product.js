@@ -4,7 +4,7 @@ import {
   TROUSER_COLOR_VARIANTS as DEFAULT_TROUSERS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=108";
+} from "./catalog.js?v=109";
 import {
   loadStoreState,
   subscribeToLiveUpdates,
@@ -12,12 +12,12 @@ import {
   buildDirectWhatsAppBuyUrl,
   buildMultiItemWhatsAppBuyUrl,
   formatPKR,
-} from "./store-service.js?v=108";
-import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=108";
-import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=108";
-import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=108";
+} from "./store-service.js?v=109";
+import { responsiveImgAttrs, applyResponsiveAttrsToElement, webpVariantUrls } from "./perf-media.js?v=109";
+import { updateProductSeoHead, toProductSlug } from "./seo-runtime.js?v=109";
+import { productSeoTitle, productSeoDescription, getColSeo, productTagsText, renderProductAboutHtml } from "./seo-keywords.js?v=109";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=108";
+import { initFacebookPixel, fbTrackViewContent, fbTrackAddToCart, fbTrackCheckout } from "./fb-pixel.js?v=109";
 // v106: keyword-rich image alt (product title + collection type), no stuffing
 const cardAlt = (p) => {
   const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();

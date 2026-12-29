@@ -339,13 +339,6 @@ export function renderCollectionSeoGuideHtml(colId, stats = {}) {
       <h2 class="seo-guide-title">${esc(k.guideTitle)}</h2>
       ${k.guide.map((p) => `<p>${esc(p)}</p>`).join("")}
       ${collectionGuideExtraHtml(colId)}
-      ${
-        k.short && k.short.length
-          ? `<p class="seo-tags"><span class="seo-tags-label">Popular searches:</span> ${k.short
-              .map((t) => `<span class="seo-tag">${esc(t)}</span>`)
-              .join(" ")}</p>`
-          : ""
-      }
       <div class="seo-guide-faq">
         ${faq
           .map(
@@ -452,8 +445,9 @@ export function shortKeywordsFor(colId) {
 /** Visible short "Popular searches" line for product pages. */
 export function productTagsText(prod) {
   const k = getColSeo(prod?.collectionId);
-  if (!k || !k.short) return "";
-  return `Popular searches: ${k.short.slice(0, 8).join(", ")}`;
+  // v108.1: no longer shown on product pages (user request) — keywords stay in backend config.
+  void k;
+  return "";
 }
 
 /** Homepage chip links: short keyword → collection URL (relative). */
