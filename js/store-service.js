@@ -9,7 +9,7 @@ import {
   PRODUCTS,
   DEFAULT_THEME,
   THEME_PRESETS,
-} from "./catalog.js?v=109";
+} from "./catalog.js?v=110";
 
 const LOCAL_DB_KEY = "af_store_db_v2";
 const CHANNEL_NAME = "azeem_fashion_live_sync";
@@ -50,86 +50,10 @@ export function createDefaultState() {
       stockQty: 15,
       ...clone(p),
     })),
-    orders: [
-      {
-        orderId: "AF-1001",
-        createdAt: "2026-12-05T11:20:00.000Z",
-        createdAtPKT: "05 Dec 2026, 04:20 PM",
-        status: "Confirmed",
-        source: "Website Order (azeemfashions.com)",
-        customer: {
-          name: "Sana Tariq",
-          phone: "0321-8459920",
-          city: "Karachi",
-          address: "House R-42, Block 15, Gulistan-e-Johar, Near Continental Bakery, Karachi",
-          paymentMethod: "Cash on Delivery (COD)",
-          notes: "Call before rider arrival please.",
-        },
-        items: [
-          {
-            id: "AF-FRS-01",
-            title: "Shahi Noir & 24K Gold Zardozi Farshi Shalwar Suit",
-            collectionName: "Farshi Shalwar Dress",
-            craftLabel: "Heavy Zardozi, Tilla & Gotta Work",
-            size: "M",
-            color: "Noir & 24K Gold",
-            qty: 1,
-            price: 7950,
-            image: "./images/farshi-black-gold.jpg",
-          },
-          {
-            id: "AF-TR-01",
-            title: "Jet Black Tailored Trouser",
-            collectionName: "Trouser (All Colors)",
-            craftLabel: "Pintuck & Lace Detail",
-            size: "M",
-            color: "Black",
-            qty: 1,
-            price: 1250,
-            image: "./images/trouser-black.jpg",
-          },
-        ],
-        subtotal: 9200,
-        deliveryFee: 0,
-        total: 9200,
-        trackingNote: "Bykea Evening Dispatch — Johar Block 15",
-      },
-      {
-        orderId: "AF-1002",
-        createdAt: "2026-12-05T14:05:00.000Z",
-        createdAtPKT: "05 Dec 2026, 07:05 PM",
-        status: "New",
-        source: "Website Order (azeemfashions.com)",
-        customer: {
-          name: "Hira Zubair",
-          phone: "0333-2910448",
-          city: "Karachi",
-          address: "Flat A-6, Saima Classic, Main Rashid Minhas Road, Karachi",
-          paymentMethod: "Cash on Delivery (COD)",
-          notes: "Size Large confirm kr dein.",
-        },
-        items: [
-          {
-            id: "AF-JM-01",
-            title: "Midnight Rose Floral Pure Jorgat Long Maxi",
-            collectionName: "Jorgat Long Maxi",
-            craftLabel: "Digital Floral Print · Flared Kalidar",
-            size: "L",
-            color: "Midnight Black Floral",
-            qty: 1,
-            price: 4950,
-            image: "./images/gmap-maxi-black.jpg",
-          },
-        ],
-        subtotal: 4950,
-        deliveryFee: 250,
-        total: 5200,
-        trackingNote: "",
-      },
-    ],
+    // v109 security: no sample customer names/phones/addresses shipped in public front-end code
+    orders: [],
     settings: {
       pinEnabled: true,
-      sellerPin: "1234",
       orderCounter: 1002,
       githubRepo: "azeemfashion/azeemfashion.github.io",
       githubBranch: "main",

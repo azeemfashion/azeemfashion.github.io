@@ -711,14 +711,23 @@ export async function verifyAndUnlockVault({
   return { ok: true, vaultRecord: getEffectiveVaultRecord(cloudSecurityMeta) };
 }
 
+// v109: reject weak / default passwords (min 8 chars, not all digits, not common)
+export function getPasswordWeakness(pw) {
+  const v = String(pw || "").trim();
+  const common = ["1234", "12345678", "123456789", "password", "azeem123", "azeemfashion", "qwerty123", "11111111", "00000000"];
+  if (v.length < 8) return "New password must be at least 8 characters.";
+  if (/^\d+$/.test(v)) return "Use letters + numbers — a numbers-only password is too easy to guess.";
+  if (common.includes(v.toLowerCase())) return "This password is too common. Choose a different one.";
+  return "";
+}
+
 // Change primary Seller password & re-encrypt AES-256-GCM GitHub token seamlessly
 export async function updateVaultPassword({ currentPassword, newPassword, cloudSecurityMeta = null }) {
   if (!_unlocked) throw new Error("Unlock Seller Dashboard first.");
   const cur = String(currentPassword || "").trim();
   const next = String(newPassword || "").trim();
-  if (next.length < 6) {
-    throw new Error("New password must be at least 6 characters long for strong protection.");
-  }
+  const weakErr = getPasswordWeakness(next);
+  if (weakErr) throw new Error(weakErr);
 
   const rec = getEffectiveVaultRecord(cloudSecurityMeta);
   const curCandidate = await derivePbkdf2Hex(cur, rec.pwSalt, Number(rec.iter) || PBKDF2_ITERATIONS);

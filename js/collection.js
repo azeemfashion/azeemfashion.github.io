@@ -8,20 +8,20 @@ import {
   COLLECTIONS as DEFAULT_COLLECTIONS,
   PRODUCTS as DEFAULT_PRODUCTS,
   DEFAULT_THEME,
-} from "./catalog.js?v=109";
+} from "./catalog.js?v=110";
 
 import {
   loadStoreState,
   subscribeToLiveUpdates,
   applyThemeToDocument,
   buildMultiItemWhatsAppBuyUrl,
-} from "./store-service.js?v=109";
-import { responsiveImgAttrs } from "./perf-media.js?v=109";
+} from "./store-service.js?v=110";
+import { responsiveImgAttrs } from "./perf-media.js?v=110";
 
-import { updateCollectionSeoHead } from "./seo-runtime.js?v=109";
-import { collectionSeoTitle, renderCollectionSeoGuideHtml, getColSeo, collectionIntroText } from "./seo-keywords.js?v=109";
+import { updateCollectionSeoHead } from "./seo-runtime.js?v=110";
+import { collectionSeoTitle, renderCollectionSeoGuideHtml, getColSeo, collectionIntroText } from "./seo-keywords.js?v=110";
 import { scheduleStorefrontVisitorTracking } from "./visitor-analytics.js?v=63";
-import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=109";
+import { initFacebookPixel, fbTrackCheckout } from "./fb-pixel.js?v=110";
 // v106: keyword-rich image alt (product title + collection type), no stuffing
 const cardAlt = (p) => {
   const c = String((p && p.collectionName) || "").replace(/\s*\(All Colors\)/i, "").trim();

@@ -4,8 +4,6 @@ export const STORE_INFO = {
   "legalName": "Azeem Fashion",
   "tagline": "The Smart Choice",
   "domain": "azeemfashion.github.io",
-  "adminPasswordHash": "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4",
-  "adminPasswordUpdatedAt": 1,
   "phoneDisplay": "+92 331 2206617",
   "phoneLocal": "0331-2206617",
   "whatsappNumber": "923312206617",

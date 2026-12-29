@@ -23,7 +23,7 @@ import {
   DEFAULT_THEME,
   setRuntimeAdminSession,
   clearRuntimeAdminSession,
-} from "./store-service.js?v=64";
+} from "./store-service.js?v=110";
 
 import {
   PBKDF2_ITERATIONS,
@@ -38,6 +38,7 @@ import {
   setApiSessionToken,
   verifyAndUnlockVault,
   updateVaultPassword,
+  getPasswordWeakness,
   configureTwoFactorPin,
   lockSecurityVault,
   getIdleTimeoutMinutes,
@@ -46,7 +47,7 @@ import {
   getAuditLog,
   clearAuditLog,
   evaluatePasswordStrength,
-} from "./security-vault.js?v=63";
+} from "./security-vault.js?v=110";
 
 import {
   COURIER_PRESETS,
@@ -58,7 +59,7 @@ import {
   openPrintableCodLabel,
   buildCustomerTrackingWaUrl,
   getShipmentsHistory,
-} from "./courier-service.js?v=63";
+} from "./courier-service.js?v=110";
 
 import {
   loadVisitorAnalyticsReport,
@@ -210,6 +211,67 @@ function esc(str) {
 }
 
 let toastTimer = null;
+// v109 security: mandatory password change when the factory default is still in use
+function showForcedPasswordChange(currentPw) {
+  if (document.getElementById("af-force-pw")) return;
+  const wrap = document.createElement("div");
+  wrap.id = "af-force-pw";
+  wrap.setAttribute("role", "dialog");
+  wrap.setAttribute("aria-modal", "true");
+  wrap.style.cssText =
+    "position:fixed;inset:0;z-index:99999;background:rgba(10,10,12,0.86);display:flex;align-items:center;justify-content:center;padding:16px;box-sizing:border-box;";
+  wrap.innerHTML = `
+    <form id="af-force-pw-form" autocomplete="off" style="width:100%;max-width:380px;box-sizing:border-box;background:#fff;color:#111;border-radius:14px;padding:20px;box-shadow:0 20px 60px rgba(0,0,0,.4);">
+      <h3 style="margin:0 0 6px;font-size:1.05rem;">🔐 Set your own password</h3>
+      <p style="margin:0 0 14px;font-size:0.85rem;color:#555;line-height:1.45;">
+        Dashboard abhi default password par hai jo safe nahi. Aage barhne se pehle naya password set karein
+        (kam az kam 8 characters, letters + numbers).
+      </p>
+      <input id="af-force-pw-new" type="password" placeholder="New password" autocomplete="new-password"
+        style="width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border:1px solid #ccc;border-radius:9px;margin-bottom:10px;" />
+      <input id="af-force-pw-confirm" type="password" placeholder="Confirm new password" autocomplete="new-password"
+        style="width:100%;box-sizing:border-box;font-size:16px;padding:11px 12px;border:1px solid #ccc;border-radius:9px;margin-bottom:10px;" />
+      <p id="af-force-pw-err" style="display:none;margin:0 0 10px;color:#b42318;font-size:0.82rem;"></p>
+      <button type="submit" style="width:100%;min-height:46px;border:0;border-radius:9px;background:#111;color:#fff;font-size:0.95rem;font-weight:600;cursor:pointer;">Save new password</button>
+    </form>`;
+  document.body.appendChild(wrap);
+  const form = wrap.querySelector("#af-force-pw-form");
+  const errEl = wrap.querySelector("#af-force-pw-err");
+  const showErr = (m) => {
+    errEl.textContent = m;
+    errEl.style.display = "block";
+  };
+  wrap.querySelector("#af-force-pw-new")?.focus();
+  form.addEventListener("submit", async (ev) => {
+    ev.preventDefault();
+    const next = (wrap.querySelector("#af-force-pw-new")?.value || "").trim();
+    const conf = (wrap.querySelector("#af-force-pw-confirm")?.value || "").trim();
+    const weak = getPasswordWeakness(next);
+    if (weak) return showErr(weak);
+    if (next !== conf) return showErr("Dono passwords match nahi kar rahe.");
+    const btn = form.querySelector("button");
+    btn.disabled = true;
+    btn.textContent = "Saving...";
+    try {
+      const updatedRec = await updateVaultPassword({
+        currentPassword: currentPw,
+        newPassword: next,
+        cloudSecurityMeta: storeState?.adminSecurity,
+      });
+      if (storeState) storeState.adminSecurity = updatedRec;
+      if (getApiSessionToken()) await syncVaultRecordEverywhere(updatedRec);
+      currentPw = "";
+      wrap.remove();
+      showToast("✅ New password saved. Default password ab kaam nahi karega.");
+      if (ui.activeTab === "security") renderActiveTab();
+    } catch (err) {
+      btn.disabled = false;
+      btn.textContent = "Save new password";
+      showErr(err?.message || "Password save nahi hua. Dobara try karein.");
+    }
+  });
+}
+
 function showToast(msg) {
   const el = document.getElementById("s-toast");
   if (!el) return;
@@ -8427,8 +8489,8 @@ function renderSecurityTab(root) {
       fb.textContent = msg;
     };
 
-    if (newVal.length < 6) {
-      showFb("New password must be at least 6 characters long.", false);
+    if (getPasswordWeakness(newVal)) {
+      showFb(getPasswordWeakness(newVal), false);
       return;
     }
     if (newVal !== confVal) {
@@ -9221,6 +9283,11 @@ document.addEventListener("DOMContentLoaded", async () => {
     renderActiveTab();
     refreshVisitorAnalytics(true);
     startVisitorLiveRefreshLoop();
+
+    // v109: the factory default password must be replaced before the dashboard can be used
+    if (isUsingDefaultPassword(result.vaultRecord)) {
+      showForcedPasswordChange(entered);
+    }
 
     if (typeof liveSubUnsubscribe === "function") liveSubUnsubscribe();
     liveSubUnsubscribe = subscribeToLiveUpdates(
