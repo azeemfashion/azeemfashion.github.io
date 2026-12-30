@@ -121,7 +121,7 @@ export const SEO_KEYWORDS = {
     short: ["kurti", "kurtis", "kurta", "short kurti", "kurti design", "kurti designs", "kurta for women", "kurtis for girls", "kurti with jeans", "tunic", "top for girls", "shirt for girls"],
     urdu: ["کرتی", "لیڈیز کرتی"],
     productKw: "Short Kurti for Girls",
-    title: "Ladies Kurti Price in Pakistan – Short Kurti | Azeem Fashion",
+    title: "Short Ladies Kurti Price in Pakistan | Azeem Fashion",
     keywords: [
       "ladies kurti price in Pakistan",
       "ladies kurti online shopping in Pakistan",
@@ -222,7 +222,7 @@ export const SEO_KEYWORDS = {
     short: ["lawn maxi", "lawn frock", "long frock", "lawn maxi dress", "lawn maxi frock", "lawn dress", "frock design", "3 piece maxi"],
     urdu: ["لان میکسی", "لان فراک"],
     productKw: "Stitched Lawn Maxi Dress",
-    title: "Lawn Maxi Dress Price in Pakistan – Long Frock | Azeem Fashion",
+    title: "Lawn Maxi Price in Pakistan – Long Frock | Azeem Fashion",
     keywords: [
       "lawn maxi dresses Pakistan",
       "lawn maxi online Pakistan with price",
@@ -247,7 +247,7 @@ export const SEO_KEYWORDS = {
     short: ["jeans", "jeans for women", "jeans for girls", "baggy jeans", "wide leg jeans", "palazzo jeans", "black jeans", "denim", "denim jeans", "jeans pant", "high waist jeans"],
     urdu: ["جینز", "لیڈیز جینز"],
     productKw: "Ladies Jeans for Girls",
-    title: "Ladies Jeans Price in Pakistan – Baggy & Wide Leg | Azeem Fashion",
+    title: "Ladies Jeans Price in Pakistan – Baggy | Azeem Fashion",
     keywords: [
       "ladies jeans price in Pakistan",
       "baggy jeans for women in Pakistan",

@@ -43,7 +43,7 @@ export function buildInfoPages(S, ctx) {
     {
       slug: "about",
       type: "AboutPage",
-      title: "About Azeem Fashion – Ladies Boutique in Gulistan-e-Johar, Karachi",
+      title: "About Azeem Fashion – Ladies Boutique in Gulistan-e-Johar",
       short: "About us",
       desc: `Azeem Fashion is a women's clothing boutique at Basera Shopping Mall, Gulistan-e-Johar, Karachi, selling ${N_PRODUCTS} stitched designs with Cash on Delivery across Pakistan.`,
       h1: "About Azeem Fashion",
@@ -76,7 +76,7 @@ ${rating ? `<h2>What customers say</h2><p>Azeem Fashion is rated ${rating}. You 
     {
       slug: "faq",
       type: "FAQPage",
-      title: "Azeem Fashion FAQs – Delivery, Sizes, Prices & Shop Timings",
+      title: "Azeem Fashion FAQs – Delivery, Sizes, Prices & Timings",
       short: "FAQs",
       desc: `Quick answers about Azeem Fashion Karachi: shop address and timings, WhatsApp orders, Cash on Delivery charges, delivery time, sizes, prices and 7-day size exchange.`,
       h1: "Frequently Asked Questions",
